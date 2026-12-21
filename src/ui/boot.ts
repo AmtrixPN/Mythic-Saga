@@ -61,7 +61,7 @@ export async function showLoadingScreen(): Promise<void> {
     hero ? h('div.load-art', null, spriteEl(assetIds.heroSplash(hero.id, 1), { kind: 'splash', heroId: hero.id, tier: 1 }, { height: 560, className: 'splash', alt: hero.name })) : null,
     h('div.load-logo', null, logoEl(64)),
     hero ? h('div.load-name', null,
-      h('div.ln-stars', null, '★'.repeat(stars)),
+      h('div.ln-stars', { 'aria-label': `Tier 1 of ${stars}` }, h('span.on', null, '★'), h('span.off', null, '★'.repeat(stars - 1))),
       h('div.ln-name', null, hero.name),
       h('div.ln-title', null, hero.epithet ?? '')) : null,
     h('div.load-bottom', null,
@@ -124,8 +124,8 @@ export function initTapEffects() {
  */
 export const SKIN_SLOTS = {
   'ui.skin.panel': 'panel',
-  'ui.skin.button': 'button',
-  'ui.skin.button_primary': 'button-primary',
+  // The pixel-art button skins are out of style since 0.3.7 (menus are HD only); the CSS gold/teal
+  // buttons stand in until the HD ornate kit (ui.button.ornate_*) arrives.
   'ui.skin.nav_tile': 'nav-tile',
   'ui.skin.topbar': 'topbar',
   'ui.skin.unit_frame': 'unit-frame',

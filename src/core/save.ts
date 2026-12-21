@@ -4,7 +4,7 @@ import { STARTER_SUPPLIES, newPlayer, newVillage, type PlayerState } from '../sy
  * Local save system. Saves are versioned; add a migration whenever PlayerState changes shape.
  * A cloud account backend can later implement the same SaveStore interface.
  */
-export const SAVE_VERSION = 4;
+export const SAVE_VERSION = 5;
 const KEY = 'mythic-saga.save';
 
 export interface SaveFile {
@@ -42,6 +42,8 @@ const migrations: Record<number, (save: SaveFile) => SaveFile> = {
     for (const [id, n] of Object.entries(STARTER_SUPPLIES)) inventory[id] = (inventory[id] ?? 0) + n;
     return { ...save, version: 4, player: { ...save.player, inventory } };
   },
+  // v5 adds soul stones: forge mastery and infused stat bonuses (optional per unit).
+  4: (save) => ({ ...save, version: 5, player: { ...save.player, progress: { ...save.player.progress, smithing: { level: 1, xp: 0 } } } }),
 };
 
 export function serialize(player: PlayerState): string {

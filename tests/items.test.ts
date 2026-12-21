@@ -51,7 +51,7 @@ describe('battle items', () => {
   });
 
   it('gives old saves the starter supplies', () => {
-    expect(SAVE_VERSION).toBe(4);
+    expect(SAVE_VERSION).toBeGreaterThanOrEqual(4);
     const v3 = JSON.stringify({ version: 3, player: { heroes: [], inventory: { tome_minor: 2 }, energy: { value: 30, at: 0 } } });
     const p = deserialize(v3);
     for (const [id, n] of Object.entries(STARTER_SUPPLIES)) expect(p.inventory[id] ?? 0).toBeGreaterThanOrEqual(n);

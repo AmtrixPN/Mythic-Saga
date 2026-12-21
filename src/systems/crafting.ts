@@ -49,12 +49,13 @@ export function unequip(hero: OwnedHero, slot: GearSlot) {
 }
 
 /** Flat stat bonus from everything a unit has equipped. */
-export function gearBonus(db: ContentDB, hero: Pick<OwnedHero, 'gear'>): Stats {
+export function gearBonus(db: ContentDB, hero: Pick<OwnedHero, 'gear'>, smithLevel = 1): Stats {
   const out: Stats = { hp: 0, atk: 0, def: 0, rec: 0 };
+  const mult = 1 + 0.05 * (Math.max(1, smithLevel) - 1); // forge mastery (soul stones)
   for (const id of Object.values(hero.gear ?? {})) {
     const g = id ? db.equipment.get(id) : undefined;
     if (!g) continue;
-    for (const k of STAT_KEYS) out[k] += g.stats[k] ?? 0;
+    for (const k of STAT_KEYS) out[k] += Math.round((g.stats[k] ?? 0) * mult);
   }
   return out;
 }

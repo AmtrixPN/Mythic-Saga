@@ -54,6 +54,7 @@ Legend: [x] done · [~] partial / placeholder · [ ] not started
 - [~] Battle VFX (CSS flashes now; sprite VFX plug in through the registry)
 - [x] Battle items (heal, revive once per unit per mission, gauge) and run boosters (0.3.5)
 - [x] BATTLE START banner, log bar, Saga Burst cut-in, DOWN stamp, shake on big hits (0.3.5)
+- [x] Soul stones: element drops, infusion, guild selling, forge mastery (0.3.7)
 - [ ] Status effects (poison, stun), crit and accuracy stats
 
 ## Content

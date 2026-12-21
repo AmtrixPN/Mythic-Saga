@@ -16,6 +16,20 @@ evolutions, quest camps, satisfying cut-ins), with Zane's own twist layered on t
   used only for combat sprites on the battlefield and the village/kingdom view. A screen never shows a
   pixel and an HD version of the same character together.
 
+## Soul stones (Zane, 2026-12-21; in the game since 0.3.7)
+Defeated monsters drop a soul stone in their element's colour: Fire red (Ember), Water blue (Tide),
+Earth green (Verdant), Thunder yellow (Storm), Light white (Dawn), Dark purple (Shadow).
+- **Sizes** follow monster strength: Soul Mote, Soul Shard, Soul Stone, Soul Crystal, Soul Heart
+  (one size per 10 monster levels; bosses drop one size up and always drop).
+- **Quality**: Cracked (flawed, 60% value), Clear, Radiant (150% value plus a stat trait: Vital HP,
+  Fierce ATK, Stalwart DEF, Mending REC). 6 × 5 × 6 = 180 variants from 30 base stones.
+- **Uses**: infuse into a unit for XP (double for its own element; radiant stones add their trait
+  permanently), sell to the guild for gold, or temper at the Forge for forge mastery (+5% to all
+  equipped gear per level, up to 20).
+- Values live in `data/soul/soul_stones.json`; logic in `src/systems/soulstones.ts`.
+- Next ideas: guild buy orders, soul stones as Blacksmith upgrade and recipe ingredients, fusing
+  three stones into the next size.
+
 ## Core loop
 Summon heroes → build a team of 5 → clear campaign stages → earn gold, XP, gems and materials → level and evolve heroes → take on harder stages, dungeons and bosses.
 

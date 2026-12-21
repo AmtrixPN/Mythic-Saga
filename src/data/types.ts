@@ -161,13 +161,15 @@ export interface StageDef {
 export interface ItemDef {
   id: string;
   name: string;
-  kind: 'material' | 'consumable' | 'currency' | 'battle' | 'booster';
+  kind: 'material' | 'consumable' | 'currency' | 'battle' | 'booster' | 'soul';
   rarity: 1 | 2 | 3 | 4 | 5;
   description: string;
   /** Battle items: used from the item bar during a quest. */
   battle?: { effect: 'heal' | 'revive' | 'gauge'; amount: number; target: 'one' | 'all' | 'ko' };
   /** Boosters: equipped before a run, used up when it starts. */
   booster?: { stat: 'gold' | 'xp' | 'atk' | 'def'; amount: number };
+  /** Soul stones: dropped by monsters; infuse into units, sell to the guild or feed the Blacksmith. */
+  soul?: SoulInfo;
   /** For XP consumables. */
   xp?: number;
   element?: Element;
@@ -253,4 +255,15 @@ export interface ExpeditionDef {
     items: { itemId: string; min: number; max: number }[];
     rare?: { itemId: string; qty: number; chance: number };
   };
+}
+
+export type SoulQuality = 'cracked' | 'clear' | 'radiant';
+export interface SoulInfo { element: Element; tier: number; quality: SoulQuality; trait?: StatKey; xp: number; gold: number; smith: number; traitAmount: number }
+export interface SoulStoneConfig {
+  elements: Record<Element, { prefix: string; color: string; colorName: string }>;
+  tiers: { tier: number; name: string; xp: number; gold: number; smith: number; trait: number; traitHp: number }[];
+  qualities: { id: SoulQuality; label: string; value: number; note: string }[];
+  traits: Record<StatKey, { label: string }>;
+  elementMatchXp: number;
+  drops: { chance: number; bossChance: number; levelsPerTier: number; bossTierBonus: number; cracked: number; radiant: number; bossRadiant: number };
 }

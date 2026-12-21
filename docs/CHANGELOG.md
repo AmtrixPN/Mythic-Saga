@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-21: Soul stones, tier stars, lighting (Claude)
+- Soul stones: monsters drop element-coloured stones (5 sizes; Cracked/Clear/Radiant with stat traits). Infuse into units (own element ×2 XP, radiant traits permanent), sell to the guild from the Bag, or temper at the Forge (forge mastery boosts all gear). A glint pops out of each defeated monster.
+- Unit tiers shown as stars on tiles, menu cards and the evolution track.
+- Toned down the bright portal glow in the middle of the menu and loading screens; empty team slots are solid.
+- Pixel-art button skins switched off (menus are HD only) until the ornate kit arrives.
+- Save v5 (forge mastery). Art batch 7: 30 soul stone icons (AR-272 to AR-301). Android 0.3.7.
+
 ## 2026-12-21: Menu stutter fix (Claude)
 - The main menu unit cards no longer pulse their zoomed splash every frame. The scale animation on a 5x-zoomed image made the Android WebView redraw it and jump by a few pixels (seen frame by frame in Zane's recording). The busts are now static on their own layer with an opacity-only light sweep. Large title/loading splashes get their own GPU layer.
 - Android 0.3.6.

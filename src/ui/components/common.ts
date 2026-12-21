@@ -4,6 +4,7 @@ import { game } from '../../core/game';
 import { assetIds, assets, bestTierAsset } from '../../assets/registry';
 import { spriteEl } from '../../assets/sprite';
 import { ELEMENT_COLORS } from '../../assets/placeholder';
+import { soulConfig } from '../../data/content';
 import type { Element, ItemStack } from '../../data/types';
 import type { OwnedHero } from '../../systems/player';
 import { fmt, h } from '../dom';
@@ -24,6 +25,7 @@ const RESOURCE_LOOK: Record<string, [string, string]> = {
 
 export function itemIcon(itemId: string, size = 28): HTMLElement {
   const item = game.db.items.get(itemId);
+  if (item?.soul) return soulIcon(itemId, size);
   const res = RESOURCE_LOOK[itemId];
   const color = res?.[0] ?? (item?.element ? ELEMENT_COLORS[item.element] : item?.id === 'mythic_core' ? '#ff5ad1' : item?.id === 'saga_crystal' ? '#7fe3ff' : '#d8c38a');
   return spriteEl(assetIds.item(itemId), { kind: 'icon', label: res?.[1] ?? item?.name[0] ?? '?', color, shape: res ? 'circle' : item?.kind === 'consumable' ? 'square' : 'gem' }, { height: size, className: 'icon', alt: item?.name ?? itemId });
@@ -61,7 +63,8 @@ export function heroTile(owned: Pick<OwnedHero, 'heroId' | 'tier' | 'level'> | {
     h('div.tile-el', null, elementIcon(def.element, 16)),
     opts.badge ? h('div.tile-badge', null, opts.badge) : null,
     h('div.tile-name', null, def.name),
-    h('div.tile-meta', null, `T${owned.tier}`, owned.level ? ` · Lv ${owned.level}` : ''),
+    h('div.tile-stars', { 'aria-label': `Tier ${owned.tier}` }, '★'.repeat(owned.tier)),
+    owned.level ? h('div.tile-meta', null, `Lv ${owned.level}`) : null,
   );
 }
 
@@ -214,4 +217,28 @@ export function ornateButton(label: string, onclick: (e: Event) => void, variant
     hilt('l'), h('span.ob-label', null, label), hilt('r'), h('span.ob-sheen', { 'aria-hidden': 'true' })) as HTMLButtonElement;
   if (art) btn.style.setProperty('--ob-art', `url("${art}")`);
   return btn;
+}
+
+/**
+ * Soul stone icon: ChatGPT's `icon.soul.<element>.<size>` art when delivered, otherwise a crisp
+ * faceted gem drawn in SVG in the element colour. Cracked stones get a crack overlay, radiant ones
+ * a glow and a trait pip. Bigger sizes get more facets.
+ */
+let soulGradId = 0;
+export function soulIcon(itemId: string, size = 28): HTMLElement {
+  const it = game.db.item(itemId);
+  const s = it.soul!;
+  const color = soulConfig.elements[s.element].color;
+  const wrap = h('span.soul-icon', { class: `q-${s.quality} t${s.tier}`, style: { '--soul': color, width: `${size}px`, height: `${size}px` } as unknown as CSSStyleDeclaration, title: it.name });
+  const art = assets.url(assetIds.soul(s.element, s.tier));
+  if (art) wrap.append(spriteEl(assetIds.soul(s.element, s.tier), { kind: 'icon', label: '', color, shape: 'gem' }, { height: size, className: 'icon', alt: it.name }));
+  else {
+    const gid = `sg${++soulGradId}`;
+    const pts = [[16, 2], [27, 10], [24, 26], [16, 31], [8, 26], [5, 10]];
+    const facets = s.tier >= 3 ? '<path d="M16 2 L16 31 M5 10 L27 10 M8 26 L24 26" stroke="#ffffff55" stroke-width="0.8"/>' : '<path d="M16 2 L16 31" stroke="#ffffff44" stroke-width="0.8"/>';
+    wrap.innerHTML = `<svg viewBox="0 0 32 33" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="${gid}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0.85"/><stop offset="0.35" stop-color="${color}"/><stop offset="1" stop-color="#000" stop-opacity="0.55"/></linearGradient></defs><polygon points="${pts.map((p) => p.join(',')).join(' ')}" fill="${color}"/><polygon points="${pts.map((p) => p.join(',')).join(' ')}" fill="url(#${gid})" opacity="0.75" stroke="#1a1206" stroke-width="1.4" stroke-linejoin="round"/>${facets}<path d="M10 8 L15 5 L13 12 Z" fill="#fff" opacity="0.8"/></svg>`;
+  }
+  if (s.quality === 'cracked') wrap.append(h('span.soul-crack', { 'aria-hidden': 'true' }));
+  if (s.trait) wrap.append(h('span.soul-trait', null, s.trait === 'hp' ? 'HP' : s.trait === 'atk' ? 'AT' : s.trait === 'def' ? 'DF' : 'RC'));
+  return wrap;
 }

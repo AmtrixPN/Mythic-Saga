@@ -75,6 +75,7 @@ export class Battle {
   turn = 1;
   phase: BattlePhase = 'player';
   private readonly log: BattleEvent[] = [];
+  private smithLevel = 1;
 
   constructor(
     private readonly db: ContentDB,
@@ -82,9 +83,10 @@ export class Battle {
     readonly stage: StageDef,
     private readonly rng: Rng,
     /** Booster stat multipliers for this run, e.g. { atk: 0.15 }. */
-    boosts: Partial<Record<'atk' | 'def', number>> = {},
+    boosts: Partial<Record<'atk' | 'def', number>> & { smithLevel?: number } = {},
   ) {
     if (!team.length) throw new Error('A battle needs at least one hero');
+    this.smithLevel = boosts.smithLevel ?? 1;
     this.heroes = team.map((h, i) => this.buildHero(h, i));
     this.applyLeaderSkill(team[0]);
     for (const u of this.heroes) {
@@ -231,7 +233,7 @@ export class Battle {
   private buildHero(h: OwnedHero, index: number): Unit {
     const def = this.db.hero(h.heroId);
     const tier = this.db.heroTier(h.heroId, h.tier);
-    const stats = heroStats(this.db, h);
+    const stats = heroStats(this.db, h, this.smithLevel);
     let gaugePerTurn = 0;
     for (const p of tier.abilities.passives) {
       for (const e of this.db.ability(p).effects) {

@@ -99,6 +99,8 @@ export const assetIds = {
   enemyAttack: (enemyId: string) => `enemy.${enemyId}.attack`,
   element: (el: string) => `icon.element.${el}`,
   item: (itemId: string) => `icon.item.${itemId}`,
+  /** One icon per soul stone element and size; quality (cracked/radiant) is drawn as an overlay. */
+  soul: (element: string, tier: number) => `icon.soul.${element}.${tier}`,
   currency: (c: 'gems' | 'gold') => `icon.currency.${c}`,
   hitVfx: (el: string) => `vfx.hit.${el}`,
   building: (id: string, level: number) => `building.${id}.l${level}`,

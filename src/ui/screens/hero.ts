@@ -5,7 +5,8 @@ import { ELEMENT_COLORS } from '../../assets/placeholder';
 import { ELEMENT_LABEL, STAT_KEYS, TIER_COUNT, type HeroTierDef } from '../../data/types';
 import type { OwnedHero } from '../../systems/player';
 import { canEvolve, evolve, heroStats, useTomes, xpToNext } from '../../systems/progression';
-import { elementIcon, heroPortrait, heroSplashEl, itemIcon, itemStack, modal, statBar, tierStars, topBar } from '../components/common';
+import { infuseSoul, ownedSouls, soulXpFor } from '../../systems/soulstones';
+import { elementIcon, heroPortrait, heroSplashEl, itemIcon, itemStack, modal, soulIcon, statBar, tierStars, topBar } from '../components/common';
 import { fmt, h, sleep } from '../dom';
 import type { Screen } from '../router';
 import { gearSlots } from '../components/gear';
@@ -58,7 +59,7 @@ export const heroScreen: Screen = ({ navigate, params }) => {
 
   function render() {
     const t = game.db.heroTier(o!.heroId, o!.tier);
-    const stats = heroStats(game.db, o!);
+    const stats = heroStats(game.db, o!, game.player.progress.smithing?.level ?? 1);
     const atMax = o!.level >= t.maxLevel;
     const need = xpToNext(o!.level, o!.tier);
     const tomes = (['tome_minor', 'tome_greater'] as const).map((id) => {
@@ -76,6 +77,7 @@ export const heroScreen: Screen = ({ navigate, params }) => {
         h('div.row', null,
           h('button.btn.primary', { onclick: () => navigate(`evolve/${o!.uid}`) }, o!.tier < TIER_COUNT ? 'Evolution' : 'Evolution path'),
           h('button.btn', { onclick: () => { game.update((p) => { if (!p.team.includes(o!.uid) && p.team.length < 5) p.team.push(o!.uid); }); navigate('team'); } }, 'Team'))),
+      soulPanel(o!, render),
       h('section.panel', null, h('h3', null, 'Equipment'), gearSlots(o!, render)),
       h('section.panel', null, h('h3', null, 'Abilities'), abilityList(t, o!.heroId)),
       h('section.panel', null, h('h3', null, 'Lore'), h('p', null, def.lore)),
@@ -85,6 +87,38 @@ export const heroScreen: Screen = ({ navigate, params }) => {
   const el = h('main.screen', null, backgroundEl('bg.hub'), bar.el, body);
   return { el, dispose: bar.dispose };
 };
+
+/** Soul infusion: feed dropped soul stones to the unit. Its own element gives double XP. */
+function soulPanel(o: OwnedHero, render: () => void): HTMLElement {
+  const def = game.db.hero(o.heroId);
+  const souls = ownedSouls(game.db, game.player);
+  const atMax = o.level >= game.db.heroTier(o.heroId, o.tier).maxLevel;
+  const infuse = (id: string, n: number) => {
+    const r = game.update((p) => infuseSoul(game.db, p, p.heroes.find((x) => x.uid === o.uid)!, id, n));
+    if (r.used) {
+      const traits = Object.entries(r.traits).map(([k, v]) => `+${v} ${k.toUpperCase()}`).join(', ');
+      game.toast(`Infused ${r.used}: ${r.xp ? `+${fmt(r.xp)} XP` : ''}${r.levelsGained ? `, +${r.levelsGained} Lv` : ''}${traits ? ` ${traits}` : ''}`);
+    }
+    render();
+  };
+  const matching = souls.filter((x) => game.db.item(x.itemId).soul!.element === def.element && !game.db.item(x.itemId).soul!.trait);
+  const infused = Object.entries(o.infused ?? {}).filter(([, v]) => v);
+  return h('section.panel.soul-panel', null,
+    h('h3', null, 'Soul infusion'),
+    h('p.small', null, `Feed soul stones to ${def.name}. ${ELEMENT_LABEL[def.element]} stones give double XP. Radiant stones also add a stat for good.`),
+    infused.length ? h('p.small.good', null, `Infused bonus: ${infused.map(([k, v]) => `+${v} ${k.toUpperCase()}`).join(' · ')}`) : null,
+    souls.length ? h('div.soul-list', null, ...souls.map(({ itemId, qty }) => {
+      const it = game.db.item(itemId);
+      const sx = it.soul!;
+      const match = sx.element === def.element;
+      const gain = soulXpFor(game.db, o, itemId);
+      return h('button.soul-row', { class: match ? 'match' : '', disabled: atMax && !sx.trait, onclick: () => infuse(itemId, 1), title: it.description },
+        soulIcon(itemId, 30),
+        h('span', null, h('div.sr-name', null, it.name), h('div.sr-sub', null, `+${fmt(gain)} XP${match ? ' ×2' : ''}${sx.trait ? ` · +${sx.traitAmount} ${sx.trait.toUpperCase()}` : ''}`)),
+        h('b.sr-qty', null, `×${qty}`));
+    })) : h('p.small', null, 'No soul stones yet. Monsters drop them when you clear quests.'),
+    matching.length && !atMax ? h('div.soul-actions', null, h('button.btn.primary', { onclick: () => { for (const m of matching) infuse(m.itemId, m.qty); } }, `Infuse all ${ELEMENT_LABEL[def.element]} stones`)) : null);
+}
 
 /** Evolution screen: the 8-tier path, a preview of any tier, requirements and the evolve sequence. */
 export const evolveScreen: Screen = ({ navigate, params }) => {
@@ -99,7 +133,7 @@ export const evolveScreen: Screen = ({ navigate, params }) => {
     const track = h('div.tier-track', null, ...def.tiers.map((t) => h('button.tier-node', {
       class: [t.tier <= o!.tier ? 'unlocked' : 'locked', t.tier === o!.tier ? 'current' : '', t.tier === preview ? 'previewing' : ''].join(' '),
       onclick: () => { preview = t.tier; render(); }, 'aria-label': `Preview tier ${t.tier}`,
-    }, heroPortrait(o!.heroId, t.tier, 44, true), h('span', null, t.tier))));
+    }, heroPortrait(o!.heroId, t.tier, 44, true), h('span.node-stars', null, `${t.tier}★`))));
 
     const pt = game.db.heroTier(o!.heroId, preview);
     const cur = game.db.heroTier(o!.heroId, o!.tier);

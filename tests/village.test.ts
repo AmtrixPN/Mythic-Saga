@@ -108,7 +108,7 @@ describe('save migration', () => {
     const v1 = newPlayer('Old', 'brann') as unknown as Record<string, unknown>;
     delete v1.village; delete v1.expeditions; delete v1.gear;
     const p = deserialize(JSON.stringify({ version: 1, savedAt: 0, player: v1 }));
-    expect(SAVE_VERSION).toBe(4);
+    expect(SAVE_VERSION).toBeGreaterThanOrEqual(4);
     expect(p.energy.value).toBe(30);
     expect(p.village.buildings.town_hall.level).toBe(1);
     expect(p.expeditions.active).toEqual([]);

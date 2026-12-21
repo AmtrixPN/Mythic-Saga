@@ -11,14 +11,14 @@ export function xpToNext(level: number, tier: number): number {
 
 /**
  * Stats for a hero at its current tier and level: linear from baseStats (Lv1) to maxStats (max Lv),
- * plus flat bonuses from equipped gear.
+ * plus flat bonuses from equipped gear (scaled by forge mastery) and infused soul stone traits.
  */
-export function heroStats(db: ContentDB, hero: Pick<OwnedHero, 'heroId' | 'tier' | 'level' | 'gear'>): Stats {
+export function heroStats(db: ContentDB, hero: Pick<OwnedHero, 'heroId' | 'tier' | 'level' | 'gear' | 'infused'>, smithLevel = 1): Stats {
   const t = db.heroTier(hero.heroId, hero.tier);
   const f = t.maxLevel <= 1 ? 1 : (hero.level - 1) / (t.maxLevel - 1);
-  const bonus = gearBonus(db, hero);
+  const bonus = gearBonus(db, hero, smithLevel);
   const out = {} as Stats;
-  for (const k of STAT_KEYS) out[k] = Math.round(t.baseStats[k] + (t.maxStats[k] - t.baseStats[k]) * f) + bonus[k];
+  for (const k of STAT_KEYS) out[k] = Math.round(t.baseStats[k] + (t.maxStats[k] - t.baseStats[k]) * f) + bonus[k] + (hero.infused?.[k] ?? 0);
   return out;
 }
 

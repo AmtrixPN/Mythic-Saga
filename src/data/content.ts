@@ -1,5 +1,6 @@
-import type { AbilityDef, BannerDef, BuildingDef, EnemyDef, EquipmentDef, ExpeditionDef, HeroDef, ItemDef, StageDef, ChapterDef } from './types';
-import { ELEMENTS, GEAR_SLOTS, HERO_CLASSES, TIER_COUNT } from './types';
+import type { SoulStoneConfig, StatKey, AbilityDef, BannerDef, BuildingDef, EnemyDef, EquipmentDef, ExpeditionDef, HeroDef, ItemDef, StageDef, ChapterDef } from './types';
+import { ELEMENTS, GEAR_SLOTS, HERO_CLASSES, STAT_KEYS, TIER_COUNT } from './types';
+import soulJson from '../../data/soul/soul_stones.json';
 
 /**
  * Content database. All JSON under /data is bundled at build time through import.meta.glob,
@@ -23,6 +24,37 @@ const buildings = flatten<BuildingDef>(import.meta.glob('/data/village/buildings
 const expeditions = flatten<ExpeditionDef>(import.meta.glob('/data/village/expeditions*.json', { eager: true }));
 const banners = flatten<BannerDef>(import.meta.glob('/data/summon/*.json', { eager: true }));
 
+export const soulConfig = soulJson as unknown as SoulStoneConfig;
+
+/** Soul stone id for an element, size, quality and (radiant only) stat trait. */
+export const soulId = (element: string, tier: number, quality: string, trait?: string) => `soul_${element}_${tier}_${quality}${trait ? `_${trait}` : ''}`;
+
+/** Expands the compact soul stone table into one item per element, size, quality and trait. */
+function soulItems(cfg: SoulStoneConfig): ItemDef[] {
+  const out: ItemDef[] = [];
+  for (const el of ELEMENTS) {
+    const e = cfg.elements[el];
+    for (const t of cfg.tiers) {
+      for (const q of cfg.qualities) {
+        const traits: (StatKey | undefined)[] = q.id === 'radiant' ? [...STAT_KEYS] : [undefined];
+        for (const tr of traits) {
+          const traitLabel = tr ? `${cfg.traits[tr].label} ` : '';
+          out.push({
+            id: soulId(el, t.tier, q.id, tr),
+            name: `${q.id === 'clear' ? '' : `${q.label} `}${traitLabel}${e.prefix} ${t.name}`,
+            kind: 'soul',
+            rarity: Math.min(5, t.tier) as ItemDef['rarity'],
+            element: el,
+            description: `A ${e.colorName} soul stone left by a ${el} monster. ${q.note}${tr ? ` Infusing it also adds +${tr === 'hp' ? t.traitHp : t.trait} ${tr.toUpperCase()} for good.` : ''}`,
+            soul: { element: el, tier: t.tier, quality: q.id, trait: tr, xp: Math.round(t.xp * q.value), gold: Math.round(t.gold * q.value), smith: Math.round(t.smith * q.value), traitAmount: tr ? (tr === 'hp' ? t.traitHp : t.trait) : 0 },
+          });
+        }
+      }
+    }
+  }
+  return out;
+}
+
 const byId = <T extends { id: string }>(list: T[]) => new Map(list.map((x) => [x.id, x]));
 
 function required<T>(map: Map<string, T>, kind: string, id: string): T {
@@ -37,7 +69,7 @@ export class ContentDB {
   readonly enemies = byId(enemies);
   readonly chapters = new Map(chapters.map((c) => [c.id, c] as const));
   readonly stages = byId(stages.sort((a, b) => a.chapter - b.chapter || a.order - b.order));
-  readonly items = byId(items);
+  readonly items = byId([...items, ...soulItems(soulConfig)]);
   readonly banners = byId(banners);
   readonly equipment = byId(equipment);
   readonly buildings = byId(buildings);
@@ -85,6 +117,7 @@ export class ContentDB {
     for (const e of this.enemies.values()) e.abilities.forEach((a) => abil(e.id, a));
     for (const it of this.items.values()) {
       if (it.kind === 'battle' && !it.battle) errors.push(`${it.id}: battle item needs a battle effect`);
+      if (it.kind === 'soul' && !it.soul) errors.push(`${it.id}: soul stone needs soul info`);
       if (it.kind === 'booster' && !it.booster) errors.push(`${it.id}: booster needs a booster effect`);
     }
     for (const s of this.stages.values()) {

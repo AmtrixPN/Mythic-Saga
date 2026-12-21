@@ -9,6 +9,7 @@ import { XP_PER_ENERGY, addSummonerXp } from '../../systems/account';
 import { confirmDialog, currencyIcon, elementIcon, heroPortrait, heroSplashEl, itemIcon, itemStack, modal, sigilEl } from '../components/common';
 import { ITEM_CARRY_MAX } from '../../systems/rewards';
 import { countUp, shake, staggerIn } from '../motion';
+import { soulConfig } from '../../data/content';
 import type { ItemDef } from '../../data/types';
 import { readBoosters } from './campaign';
 import { fmt, h, sleep } from '../dom';
@@ -35,7 +36,7 @@ export const battleScreen: Screen = ({ navigate, params }) => {
   const boosters = readBoosters().filter((id) => (game.player.inventory[id] ?? 0) > 0 && game.db.items.get(id)?.booster);
   const boost: Partial<Record<'gold' | 'xp' | 'atk' | 'def', number>> = {};
   if (boosters.length) game.update((p) => { for (const id of boosters) { p.inventory[id]--; const b = game.db.item(id).booster!; boost[b.stat] = (boost[b.stat] ?? 0) + b.amount; } });
-  const battle = new Battle(game.db, team, stage, game.rng, { atk: boost.atk, def: boost.def });
+  const battle = new Battle(game.db, team, stage, game.rng, { atk: boost.atk, def: boost.def, smithLevel: game.player.progress.smithing?.level ?? 1 });
   // Battle items carried into this mission: up to ITEM_CARRY_MAX of each, taken from the bag as they are used.
   const battleItems = [...game.db.items.values()].filter((it) => it.kind === 'battle');
   const carry = new Map(battleItems.map((it) => [it.id, Math.min(ITEM_CARRY_MAX, game.player.inventory[it.id] ?? 0)]));
@@ -274,6 +275,12 @@ export const battleScreen: Screen = ({ navigate, params }) => {
           const v = views.get(e.target);
           v?.root.classList.add('ko');
           if (v) log(`${v.unit.name} fell`);
+          // A defeated monster drops a glint of soul in its element colour (the real drop is rolled on victory).
+          if (v && v.unit.side === 'enemy' && game.player.settings.effects) {
+            const gem = h('span.soul-drop', { style: { '--soul': soulConfig.elements[v.unit.element].color } as unknown as CSSStyleDeclaration });
+            v.root.append(gem);
+            setTimeout(() => gem.remove(), 1400);
+          }
           await wait(250);
           break;
         }

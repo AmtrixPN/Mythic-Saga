@@ -5,7 +5,8 @@ import { assets } from '../../assets/registry';
 import { backgroundEl, spriteEl } from '../../assets/sprite';
 import { serialize, deserialize } from '../../core/save';
 import { TIER_COUNT } from '../../data/types';
-import { confirmDialog, currencyBar, elementIcon, energyChip, heroBustEl, itemIcon, modal } from '../components/common';
+import { confirmDialog, currencyBar, elementIcon, energyChip, heroBustEl, itemIcon, modal, soulIcon } from '../components/common';
+import { ownedSouls, sellSouls } from '../../systems/soulstones';
 import { xpToNext } from '../../systems/account';
 import { ELEMENT_COLORS } from '../../assets/placeholder';
 import { TEAM_SIZE, type OwnedHero } from '../../systems/player';
@@ -60,6 +61,7 @@ function teamCard(o: OwnedHero | undefined, index: number, navigate: (p: string)
     heroBustEl(o.heroId, o.tier),
     h('span.card-el', null, elementIcon(def.element, 18)),
     index === 0 ? h('span.leader-crown', { 'aria-hidden': 'true' }, '♛') : null,
+    h('span.card-stars', { 'aria-label': `Tier ${o.tier}` }, '★'.repeat(o.tier)),
     h('b.card-name', null, def.name));
 }
 
@@ -203,11 +205,28 @@ export const menuScreen: Screen = ({ navigate }) => {
 
 /** Quick look at materials and resources. Opened from the Units screen. */
 export function openBag() {
-  const items = [...game.db.items.values()].filter((it) => (game.player.inventory[it.id] ?? 0) > 0);
-  const m = modal(h('div.bag', null, h('h2', null, 'Bag'),
-    items.length ? h('div.bag-grid', null, ...items.map((it) => h('div.bag-item', { title: it.description }, itemIcon(it.id, 32), h('b', null, fmt(game.player.inventory[it.id] ?? 0)), h('span.small', null, it.name))))
-      : h('p.small', null, 'Your bag is empty. Clear quests and send out expeditions to find materials.'),
-    h('button.btn.primary', { onclick: () => m.close() }, 'Close')));
+  const body = h('div.bag');
+  const m = modal(body);
+  function render() {
+    const items = [...game.db.items.values()].filter((it) => !it.soul && (game.player.inventory[it.id] ?? 0) > 0);
+    const souls = ownedSouls(game.db, game.player);
+    const sell = (id: string, n: number) => { const g = game.update((p) => sellSouls(game.db, p, id, n)); if (g) game.toast(`Sold to the guild for ${fmt(g)} gold`, 'good'); render(); };
+    body.replaceChildren(h('h2', null, 'Bag'),
+      items.length ? h('div.bag-grid', null, ...items.map((it) => h('div.bag-item', { title: it.description }, itemIcon(it.id, 32), h('b', null, fmt(game.player.inventory[it.id] ?? 0)), h('span.small', null, it.name))))
+        : h('p.small', null, 'Your bag is empty. Clear quests and send out expeditions to find materials.'),
+      h('h3', null, 'Soul stones'),
+      souls.length ? h('div', null,
+        h('p.small', null, 'Tap a stone to sell one to the guild. Infuse them from a unit\'s page, or temper them at the Forge.'),
+        h('div.soul-list', null, ...souls.map(({ itemId, qty }) => {
+          const it = game.db.item(itemId);
+          return h('button.soul-row', { onclick: () => sell(itemId, 1), title: it.description }, soulIcon(itemId, 30),
+            h('span', null, h('div.sr-name', null, it.name), h('div.sr-sub', null, `Sells for ${fmt(it.soul!.gold)} gold`)), h('b.sr-qty', null, `×${qty}`));
+        })),
+        h('div.soul-actions', null, h('button.btn', { onclick: () => { for (const x of ownedSouls(game.db, game.player).filter((y) => game.db.item(y.itemId).soul!.quality === 'cracked')) sell(x.itemId, x.qty); } }, 'Sell all cracked')))
+        : h('p.small', null, 'Monsters drop soul stones in their element\'s colour when you clear quests.'),
+      h('button.btn.primary', { onclick: () => m.close() }, 'Close'));
+  }
+  render();
 }
 
 function openSettings(navigate: (p: string) => void) {

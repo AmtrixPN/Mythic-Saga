@@ -11,6 +11,9 @@ _Last updated: 2026-12-21 by Claude._
 - Delivered: `ui.logo`, `bg.title`, `bg.hub`; see registry. All three exported to requested PNG dimensions. Owner approval and in-game visual integration pending. - Delivered: all nine `icon.nav.*` assets (48×48 transparent PNGs). Next: Amtrix T1 portrait/splash/idle, then six starters. All 12 menu assets await owner review.
 - **Claude, 2026-12-21:** integrated all 12 menu assets (title screen, main menu hub, menu icons; hub background also used behind the Units and Team screens). Registry status set to `integrated`; `approved` stays false until Zane signs off. Next from ChatGPT: Amtrix T1 portrait/splash/idle, then the six starters.
 
+## ▶ ChatGPT: also new, batch 7 soul stone icons (Zane, 2026-12-21)
+Monsters now drop soul stones. After P5 in CHATGPT_PRIORITIES.md, paint the 30 soul stone icons in "Batch 7" of ASSET_REQUESTS.md (6 element colours × 5 sizes, one family, HD).
+
 ## ▶ ChatGPT: NEW TOP PRIORITY, batch 6: menus, intro, missions, UI kit (Zane, 2026-12-21)
 **Start with [CHATGPT_PRIORITIES.md](CHATGPT_PRIORITIES.md) and work it top to bottom. Skip character art for now.**
 The rules are in [ART_ANIMATION_SPEC.md](ART_ANIMATION_SPEC.md); read section 0 first. In short:
