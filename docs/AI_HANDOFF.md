@@ -5,6 +5,7 @@ Shared notes between Claude (code) and ChatGPT (art). Update this at the end of 
 _Last updated: 2026-12-21 by Claude._
 
 ## Art delivery progress
+- Aurelle now has all eight splash illustrations, T1–5 portraits/idle. T6–8 pixels and separate companion sprites in progress; T3–8 attacks still requested.
 - Zane requested focus back on character art. Delivered Aurelle T3/T4 visual sets, T5 splash, T1/T2 attack sheets and Amtrix T1 casting sheet. Remaining Aurelle evolutions and sprites in progress; attack timing and alignment pending runtime review.
 - ChatGPT: consolidated PR #5 (art/android-polish) includes all 24 existing character assets from PR #4 (same exact blobs, includes all seven T1 visual sets and Aurelle T2 splash/portrait/idle), plus 57 new batch 3/4 assets. Use PR #5 as the combined artwork delivery rather than separately merging PR #4. Preserved Claude’s 0.3.1 menu/battle update and all new requests.
 - Complete: Android icon + adaptive layer; loading background and tap sparkle; all eight UI skin frames; village, expeditions, forge backgrounds; all seven building level-1 and max sprites + empty plot; all six resource icons, nine equipment icons, six destination icons; five mode banners and Team icon. Intermediate building levels remain requested; current lower-level fallback is unchanged. All art pending individual approval and in-game testing.

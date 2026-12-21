@@ -1346,7 +1346,7 @@ Summary: 84 assets. P0: 25, P1: 55, P2: 4.
 - **Format:** PNG, transparent background, pixel art (hard edges, no anti-aliasing blur)
 - **Animation:** 4 frames of 96x96, 6 fps, looping
 - **Priority:** P1
-- **Status:** requested
+- **Status:** delivered
 - **Description:** Aurelle, tier 5 "Warden of Chains". Ornate druid robes with gold leaf embroidery, a bark-and-blossom shoulder piece. Faint spirit outlines of a moss fox and a flower stag behind her. Palette: chestnut hair (#8a5a33), cream robe (#e8e0c4), leaf green (#4f8f3a), blossom pink (#e58fb0), magic green glow (#7dffb0). REDESIGNED 2026-12-21: Aurelle is now a flower druid and must NOT resemble Amtrix (no blonde hair, no teal hood, no chains). Full-body combat sprite, 3/4 view FACING RIGHT, feet on the bottom row, gentle breathing/robe-sway idle loop. Companions are NOT drawn in this sheet (they are separate sprites).
 
 #### AR-018 · Aurelle T5 Warden of Chains: combat attack
@@ -1504,7 +1504,7 @@ Summary: 84 assets. P0: 25, P1: 55, P2: 4.
 - **Format:** PNG, transparent background, pixel art (hard edges, no anti-aliasing blur)
 - **Animation:** Static image
 - **Priority:** P1
-- **Status:** requested
+- **Status:** delivered
 - **Description:** Aurelle, tier 5 "Warden of Chains". Ornate druid robes with gold leaf embroidery, a bark-and-blossom shoulder piece. Faint spirit outlines of a moss fox and a flower stag behind her. Palette: chestnut hair (#8a5a33), cream robe (#e8e0c4), leaf green (#4f8f3a), blossom pink (#e58fb0), magic green glow (#7dffb0). REDESIGNED 2026-12-21: Aurelle is now a flower druid and must NOT resemble Amtrix (no blonde hair, no teal hood, no chains). Head-and-shoulders pixel-art portrait for hero lists and battle cards, facing slightly right. Transparent background, no frame (the UI draws the frame).
 
 #### AR-023 · Aurelle T6 Twin-Pact Summoner: portrait icon
@@ -1605,7 +1605,7 @@ Summary: 84 assets. P0: 25, P1: 55, P2: 4.
 - **Format:** PNG, transparent background, high-detail illustration
 - **Animation:** Static image
 - **Priority:** P1
-- **Status:** requested
+- **Status:** delivered
 - **Description:** Aurelle, tier 6 "Twin-Pact Summoner". FIRST COMPANION Thornfang appears: a fox-sized moss spirit with a fluffy leaf tail. Robes grow a long split train of leaves. Grimoire floats open, blooming. Palette: chestnut hair (#8a5a33), cream robe (#e8e0c4), leaf green (#4f8f3a), blossom pink (#e58fb0), magic green glow (#7dffb0). REDESIGNED 2026-12-21: Aurelle is now a flower druid and must NOT resemble Amtrix (no blonde hair, no teal hood, no chains). High-detail full-body splash illustration for the hero detail, summon reveal and evolution screens. Dynamic pose, magic effects allowed, transparent background. Tiers 6-8 include the active companion(s) in the splash.
 
 #### AR-028 · Aurelle T7 Archsummoner: splash art
@@ -1616,7 +1616,7 @@ Summary: 84 assets. P0: 25, P1: 55, P2: 4.
 - **Format:** PNG, transparent background, high-detail illustration
 - **Animation:** Static image
 - **Priority:** P1
-- **Status:** requested
+- **Status:** delivered
 - **Description:** Aurelle, tier 7 "Archsummoner". BOTH COMPANIONS: Thornfang and Bramblehorn, a towering flower-stag spirit with blossoming antlers. Her crown becomes a wreath of glowing flowers. Palette: chestnut hair (#8a5a33), cream robe (#e8e0c4), leaf green (#4f8f3a), blossom pink (#e58fb0), magic green glow (#7dffb0). REDESIGNED 2026-12-21: Aurelle is now a flower druid and must NOT resemble Amtrix (no blonde hair, no teal hood, no chains). High-detail full-body splash illustration for the hero detail, summon reveal and evolution screens. Dynamic pose, magic effects allowed, transparent background. Tiers 6-8 include the active companion(s) in the splash.
 
 #### AR-032 · Aurelle T8 Sovereign of the Eternal Grimoire: splash art
@@ -1627,7 +1627,7 @@ Summary: 84 assets. P0: 25, P1: 55, P2: 4.
 - **Format:** PNG, transparent background, high-detail illustration
 - **Animation:** Static image
 - **Priority:** P1
-- **Status:** requested
+- **Status:** delivered
 - **Description:** Aurelle, tier 8 "Sovereign of the Eternal Grimoire". Final form: robes dissolve into petals and light at the edges, a halo of blossoms, the grimoire opens into a giant flower-beast. Ascended companions with crystal blossoms. Palette: chestnut hair (#8a5a33), cream robe (#e8e0c4), leaf green (#4f8f3a), blossom pink (#e58fb0), magic green glow (#7dffb0). REDESIGNED 2026-12-21: Aurelle is now a flower druid and must NOT resemble Amtrix (no blonde hair, no teal hood, no chains). High-detail full-body splash illustration for the hero detail, summon reveal and evolution screens. Dynamic pose, magic effects allowed, transparent background. Tiers 6-8 include the active companion(s) in the splash.
 
 ### Enemy sprites

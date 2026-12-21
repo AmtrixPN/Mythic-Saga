@@ -377,9 +377,9 @@
       },
       "priority": "P1",
       "batch": 1,
-      "status": "requested",
+      "status": "delivered",
       "approved": false,
-      "notes": ""
+      "notes": "Original progression art in approved bold outlined anime style, dimensions and alpha checked; pending in-game testing and owner approval."
     },
     {
       "id": "hero.aurelle.t5.attack",
@@ -420,9 +420,9 @@
       "pixelArt": true,
       "priority": "P1",
       "batch": 1,
-      "status": "requested",
+      "status": "delivered",
       "approved": false,
-      "notes": ""
+      "notes": "Original progression art in approved bold outlined anime style, dimensions and alpha checked; pending in-game testing and owner approval."
     },
     {
       "id": "hero.aurelle.t5.splash",
@@ -524,9 +524,9 @@
       "pixelArt": false,
       "priority": "P1",
       "batch": 1,
-      "status": "requested",
+      "status": "delivered",
       "approved": false,
-      "notes": ""
+      "notes": "Original progression art in approved bold outlined anime style, dimensions and alpha checked; pending in-game testing and owner approval."
     },
     {
       "id": "hero.aurelle.t7.idle",
@@ -610,9 +610,9 @@
       "pixelArt": false,
       "priority": "P1",
       "batch": 1,
-      "status": "requested",
+      "status": "delivered",
       "approved": false,
-      "notes": ""
+      "notes": "Original progression art in approved bold outlined anime style, dimensions and alpha checked; pending in-game testing and owner approval."
     },
     {
       "id": "hero.aurelle.t8.idle",
@@ -696,9 +696,9 @@
       "pixelArt": false,
       "priority": "P1",
       "batch": 1,
-      "status": "requested",
+      "status": "delivered",
       "approved": false,
-      "notes": ""
+      "notes": "Original progression art in approved bold outlined anime style, dimensions and alpha checked; pending in-game testing and owner approval."
     },
     {
       "id": "hero.aurelle.companion.thornfang.idle",

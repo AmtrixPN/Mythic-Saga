@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-21 (ChatGPT): Aurelle full splash evolution
+- Delivered T5 portrait/idle and T6–8 splash art. All eight illustrated tiers are available, T6 introduces Thornfang, T7 adds Bramblehorn, T8 ascends both with crystalline blossoms. Pixel sprites for T6–8 and companions are in progress; no gameplay changes.
+
 ## 2026-12-21 (ChatGPT): character evolution and attacks
 - Aurelle T3/T4 splash, portrait and four-frame idle, T5 splash, T1/T2 six-frame attack sheets; Amtrix T1 six-frame casting sheet (missile effect remains separate). No gameplay code changes. Animation timing and sprite alignment require in-game review.
 
