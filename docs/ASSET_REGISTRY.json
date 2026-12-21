@@ -1857,9 +1857,9 @@
       "pixelArt": true,
       "priority": "P0",
       "batch": 2,
-      "status": "requested",
+      "status": "delivered",
       "approved": false,
-      "notes": ""
+      "notes": "Generated as matching atlas; split into 48×48 PNG, transparent, inspected at target size. Awaiting owner review."
     },
     {
       "id": "icon.nav.world_map",
@@ -1875,9 +1875,9 @@
       "pixelArt": true,
       "priority": "P0",
       "batch": 2,
-      "status": "requested",
+      "status": "delivered",
       "approved": false,
-      "notes": ""
+      "notes": "Generated as matching atlas; split into 48×48 PNG, transparent, inspected at target size. Awaiting owner review."
     },
     {
       "id": "icon.nav.village",
@@ -1893,9 +1893,9 @@
       "pixelArt": true,
       "priority": "P0",
       "batch": 2,
-      "status": "requested",
+      "status": "delivered",
       "approved": false,
-      "notes": ""
+      "notes": "Generated as matching atlas; split into 48×48 PNG, transparent, inspected at target size. Awaiting owner review."
     },
     {
       "id": "icon.nav.units",
@@ -1911,9 +1911,9 @@
       "pixelArt": true,
       "priority": "P0",
       "batch": 2,
-      "status": "requested",
+      "status": "delivered",
       "approved": false,
-      "notes": ""
+      "notes": "Generated as matching atlas; split into 48×48 PNG, transparent, inspected at target size. Awaiting owner review."
     },
     {
       "id": "icon.nav.summon",
@@ -1929,9 +1929,9 @@
       "pixelArt": true,
       "priority": "P0",
       "batch": 2,
-      "status": "requested",
+      "status": "delivered",
       "approved": false,
-      "notes": ""
+      "notes": "Generated as matching atlas; split into 48×48 PNG, transparent, inspected at target size. Awaiting owner review."
     },
     {
       "id": "icon.nav.expeditions",
@@ -1947,9 +1947,9 @@
       "pixelArt": true,
       "priority": "P0",
       "batch": 2,
-      "status": "requested",
+      "status": "delivered",
       "approved": false,
-      "notes": ""
+      "notes": "Generated as matching atlas; split into 48×48 PNG, transparent, inspected at target size. Awaiting owner review."
     },
     {
       "id": "icon.nav.equipment",
@@ -1965,9 +1965,9 @@
       "pixelArt": true,
       "priority": "P0",
       "batch": 2,
-      "status": "requested",
+      "status": "delivered",
       "approved": false,
-      "notes": ""
+      "notes": "Generated as matching atlas; split into 48×48 PNG, transparent, inspected at target size. Awaiting owner review."
     },
     {
       "id": "icon.nav.dungeons",
@@ -1983,9 +1983,9 @@
       "pixelArt": true,
       "priority": "P0",
       "batch": 2,
-      "status": "requested",
+      "status": "delivered",
       "approved": false,
-      "notes": ""
+      "notes": "Generated as matching atlas; split into 48×48 PNG, transparent, inspected at target size. Awaiting owner review."
     },
     {
       "id": "icon.nav.raids",
@@ -2001,9 +2001,9 @@
       "pixelArt": true,
       "priority": "P0",
       "batch": 2,
-      "status": "requested",
+      "status": "delivered",
       "approved": false,
-      "notes": ""
+      "notes": "Generated as matching atlas; split into 48×48 PNG, transparent, inspected at target size. Awaiting owner review."
     },
     {
       "id": "icon.element.shadow",

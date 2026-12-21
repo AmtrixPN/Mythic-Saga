@@ -274,7 +274,7 @@ Work through this batch first, in this order:
 - **Format:** PNG, transparent background, pixel art (hard edges, no anti-aliasing blur)
 - **Animation:** Static image
 - **Priority:** P0
-- **Status:** requested
+- **Status:** delivered
 - **Description:** Main menu tile icon for "Quest": a rolled parchment quest scroll with a red wax seal and a small sword. 48x48 pixel art, transparent background, 1px dark outline, warm gold and teal accents to match the menu frames.
 
 #### AR-088 · Menu icon: World Map
@@ -285,7 +285,7 @@ Work through this batch first, in this order:
 - **Format:** PNG, transparent background, pixel art (hard edges, no anti-aliasing blur)
 - **Animation:** Static image
 - **Priority:** P0
-- **Status:** requested
+- **Status:** delivered
 - **Description:** Main menu tile icon for "World Map": a folded fantasy map with a compass rose. 48x48 pixel art, transparent background, 1px dark outline, warm gold and teal accents to match the menu frames.
 
 #### AR-089 · Menu icon: Village
@@ -296,7 +296,7 @@ Work through this batch first, in this order:
 - **Format:** PNG, transparent background, pixel art (hard edges, no anti-aliasing blur)
 - **Animation:** Static image
 - **Priority:** P0
-- **Status:** requested
+- **Status:** delivered
 - **Description:** Main menu tile icon for "Village": a small wooden house with a chimney and a banner. 48x48 pixel art, transparent background, 1px dark outline, warm gold and teal accents to match the menu frames.
 
 #### AR-090 · Menu icon: Units
@@ -307,7 +307,7 @@ Work through this batch first, in this order:
 - **Format:** PNG, transparent background, pixel art (hard edges, no anti-aliasing blur)
 - **Animation:** Static image
 - **Priority:** P0
-- **Status:** requested
+- **Status:** delivered
 - **Description:** Main menu tile icon for "Units": three tiny hero silhouettes (sword, staff, bow) side by side. 48x48 pixel art, transparent background, 1px dark outline, warm gold and teal accents to match the menu frames.
 
 #### AR-091 · Menu icon: Summon
@@ -318,7 +318,7 @@ Work through this batch first, in this order:
 - **Format:** PNG, transparent background, pixel art (hard edges, no anti-aliasing blur)
 - **Animation:** Static image
 - **Priority:** P0
-- **Status:** requested
+- **Status:** delivered
 - **Description:** Main menu tile icon for "Summon": a glowing teal-and-gold summoning circle with a rising crystal. 48x48 pixel art, transparent background, 1px dark outline, warm gold and teal accents to match the menu frames.
 
 #### AR-092 · Menu icon: Expeditions
@@ -329,7 +329,7 @@ Work through this batch first, in this order:
 - **Format:** PNG, transparent background, pixel art (hard edges, no anti-aliasing blur)
 - **Animation:** Static image
 - **Priority:** P0
-- **Status:** requested
+- **Status:** delivered
 - **Description:** Main menu tile icon for "Expeditions": a backpack with a pickaxe and a lantern. 48x48 pixel art, transparent background, 1px dark outline, warm gold and teal accents to match the menu frames.
 
 #### AR-093 · Menu icon: Equipment
@@ -340,7 +340,7 @@ Work through this batch first, in this order:
 - **Format:** PNG, transparent background, pixel art (hard edges, no anti-aliasing blur)
 - **Animation:** Static image
 - **Priority:** P0
-- **Status:** requested
+- **Status:** delivered
 - **Description:** Main menu tile icon for "Equipment": a crossed sword and shield on an anvil. 48x48 pixel art, transparent background, 1px dark outline, warm gold and teal accents to match the menu frames.
 
 #### AR-094 · Menu icon: Dungeons
@@ -351,7 +351,7 @@ Work through this batch first, in this order:
 - **Format:** PNG, transparent background, pixel art (hard edges, no anti-aliasing blur)
 - **Animation:** Static image
 - **Priority:** P0
-- **Status:** requested
+- **Status:** delivered
 - **Description:** Main menu tile icon for "Dungeons": a dark stone archway with a skull keystone and torches. 48x48 pixel art, transparent background, 1px dark outline, warm gold and teal accents to match the menu frames.
 
 #### AR-095 · Menu icon: Raids
@@ -362,7 +362,7 @@ Work through this batch first, in this order:
 - **Format:** PNG, transparent background, pixel art (hard edges, no anti-aliasing blur)
 - **Animation:** Static image
 - **Priority:** P0
-- **Status:** requested
+- **Status:** delivered
 - **Description:** Main menu tile icon for "Raids": a huge horned boss skull with glowing red eyes. 48x48 pixel art, transparent background, 1px dark outline, warm gold and teal accents to match the menu frames.
 
 #### AR-096 · Element icon: Shadow Summoning (owner-only)

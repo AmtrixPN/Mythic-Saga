@@ -2,6 +2,9 @@
 
 Newest first. Both Claude and ChatGPT add entries here.
 
+## 2026-12-21 (ChatGPT): menu art delivery, part 2
+- Delivered AR-087 through AR-095 (Quest, World Map, Village, Units, Summon, Expeditions, Equipment, Dungeons, Raids): nine separate 48×48 transparent PNGs from a matching original atlas. Registry/request status updated; awaiting review.
+
 ## 2026-12-21 (ChatGPT): menu art delivery, part 1
 - Delivered AR-047 Mythic Saga logo (1024×384, transparent), AR-085 title key art and AR-086 village hub (640×360 each). Registry and request status updated; awaiting review.
 
