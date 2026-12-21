@@ -67,7 +67,7 @@ function teamCard(o: OwnedHero | undefined, index: number, navigate: (p: string)
  * The menu scene behind the hub. ChatGPT's `bg.menu` painting when delivered; until then a clean
  * animated stand-in: a fortress gate with a glowing portal, drifting clouds and swaying banners.
  */
-function menuBackdrop(): HTMLElement {
+export function menuBackdrop(): HTMLElement {
   if (assets.url('bg.menu')) return h('div.menu-scene.painted', null, backgroundEl('bg.menu'), h('div.scene-glow'));
   const svg = `
 <svg viewBox="0 0 420 900" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">

@@ -52,6 +52,8 @@ Legend: [x] done · [~] partial / placeholder · [ ] not started
 - [x] Waves, boss pattern AI, victory/defeat, rewards
 - [x] Auto-battle and 2x speed
 - [~] Battle VFX (CSS flashes now; sprite VFX plug in through the registry)
+- [x] Battle items (heal, revive once per unit per mission, gauge) and run boosters (0.3.5)
+- [x] BATTLE START banner, log bar, Saga Burst cut-in, DOWN stamp, shake on big hits (0.3.5)
 - [ ] Status effects (poison, stun), crit and accuracy stats
 
 ## Content
@@ -64,4 +66,6 @@ Legend: [x] done · [~] partial / placeholder · [ ] not started
 - [x] Batch 1 requested: 84 assets
 - [x] Batch 1b requested: 31 assets (menu, Amtrix T1, starters)
 - [x] 100-unit concept roster (UNIT_ROSTER.md)
+- [x] Batch 6 requested (AR-203 to AR-271): UI/button kit, menu, title/intro, maps, loading, battle UI; spec in ART_ANIMATION_SPEC.md, order in CHATGPT_PRIORITIES.md
+- [ ] Kingdom points and civilisation eras (planned, GAME_DESIGN.md)
 - [ ] Batch 1 delivered: 0 / 84

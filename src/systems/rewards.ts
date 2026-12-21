@@ -14,25 +14,33 @@ export interface StageRewards {
 }
 
 /** Rolls and applies the rewards for clearing a stage with the given team. */
-export function grantStageRewards(db: ContentDB, player: PlayerState, stage: StageDef, teamUids: string[], rng: Rng): StageRewards {
+/** `boost` adds booster bonuses, e.g. { gold: 0.5 } for +50% gold. */
+export function grantStageRewards(db: ContentDB, player: PlayerState, stage: StageDef, teamUids: string[], rng: Rng, boost: { gold?: number; xp?: number } = {}): StageRewards {
+  const gold = Math.round(stage.rewards.gold * (1 + (boost.gold ?? 0)));
+  const heroXp = Math.round(stage.rewards.heroXp * (1 + (boost.xp ?? 0)));
   const firstClear = !player.progress.clearedStages.includes(stage.id);
   const items: ItemStack[] = [];
   for (const d of stage.rewards.drops) if (rng() < d.chance) items.push({ itemId: d.itemId, qty: d.qty });
   if (firstClear) items.push(...stage.rewards.firstClear.items);
   const gems = firstClear ? stage.rewards.firstClear.gems : 0;
 
-  player.currencies.gold += stage.rewards.gold;
+  player.currencies.gold += gold;
   player.currencies.gems += gems;
   for (const it of items) player.inventory[it.itemId] = (player.inventory[it.itemId] ?? 0) + it.qty;
   if (firstClear) player.progress.clearedStages.push(stage.id);
 
   const levelUps = teamUids.flatMap((uid) => {
     const hero = player.heroes.find((h) => h.uid === uid);
-    return hero ? [{ uid, ...addXp(db, hero, stage.rewards.heroXp) }] : [];
+    return hero ? [{ uid, ...addXp(db, hero, heroXp) }] : [];
   });
-  return { gold: stage.rewards.gold, gems, heroXp: stage.rewards.heroXp, items, firstClear, levelUps };
+  return { gold, gems, heroXp, items, firstClear, levelUps };
 }
 
 export function isStageUnlocked(player: PlayerState, stage: StageDef): boolean {
   return !stage.requires || player.progress.clearedStages.includes(stage.requires);
 }
+
+/** Battle items the player brings into a quest: up to this many of each kind. */
+export const ITEM_CARRY_MAX = 5;
+/** Boosters that can be equipped for one run. */
+export const BOOSTER_SLOTS = 2;

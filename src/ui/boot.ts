@@ -1,7 +1,10 @@
 import { stageEl, toStage } from './stage';
 import { game } from '../core/game';
-import { assets } from '../assets/registry';
-import { backgroundEl, spriteEl } from '../assets/sprite';
+import { assetIds, assets } from '../assets/registry';
+import { content } from '../data/content';
+import { ELEMENT_COLORS } from '../assets/placeholder';
+import { sigilEl } from './components/common';
+import { spriteEl } from '../assets/sprite';
 import { logoEl } from './screens/title';
 import { h, sleep } from './dom';
 
@@ -11,43 +14,83 @@ import { h, sleep } from './dom';
  * delivering files (see docs/ASSET_REQUESTS.md, batch 3) without code changes.
  */
 
-const TIPS = [
-  'Units of the matching element bring back 50% more from expeditions.',
+export const TIPS = [
+  'Matching an enemy\'s weak element deals 50% more damage. Fire beats Earth, Earth beats Thunder, Thunder beats Water, Water beats Fire. Light and Dark beat each other.',
+  'Each unit can be revived once per mission. Carry Phoenix Feathers for the hard camps.',
+  'Battle items never use up a unit\'s turn. Heal first, then attack.',
+  'Equip up to two boosters before you depart: more gold, more XP, or stronger attacks.',
+  'Energy refills over time and fully when your summoner levels up.',
+  'Clearing a camp opens the next one on the map. Boss camps guard each region.',
+  'Turn on auto-repeat in mission prep to farm a camp while you relax.',
+  'Fill the Saga gauge to unleash a unit\'s Burst. Saga Embers fill it instantly.',
   'Producers in your village keep working while you are away.',
-  'Evolve units to unlock companions, new skills and a new look.',
-  'Each evolution tier adds 10% to what a unit gathers.',
-  'Craft gear at the Blacksmith, then equip it from a unit\'s page.',
   'Upgrade the Town Hall to raise every other building\'s level cap.',
+  'Units of the matching element bring back 50% more from expeditions.',
+  'Evolve units to unlock companions, new skills and a new look.',
+  'Craft gear at the Blacksmith, then equip it from a unit\'s page.',
+  'Your leader\'s skill helps the whole team. Pick the crown wisely.',
 ];
 
-/** Preloads every delivered image, then fades the loading screen out. Never blocks for long. */
+/** A random unit whose HD splash has been delivered, for the loading card. */
+function loadingHero() {
+  const ready = [...content.heroes.values()].filter((hd) => assets.url(assetIds.heroSplash(hd.id, 1)));
+  return ready.length ? ready[Math.floor(Math.random() * ready.length)] : undefined;
+}
+
+/**
+ * Boot loading screen: a full-bleed HD splash card on the unit's element colour with a faded sigil,
+ * a slanted name banner with stars, a framed progress bar with a two-decimal percentage, and a tips
+ * panel the player can page through. Preloads every delivered image, then fades out.
+ */
 export async function showLoadingScreen(): Promise<void> {
   const fill = h('div.load-fill');
-  const pct = h('span.load-pct', null, '0%');
-  const el = h('div.loading-screen', { role: 'progressbar', 'aria-label': 'Loading' },
-    backgroundEl('bg.loading'),
-    h('div.load-center', null,
-      logoEl(110),
+  const pct = h('span.load-pct', null, '0.00%');
+  const hero = loadingHero();
+  const color = hero ? ELEMENT_COLORS[hero.element] : '#58e0c8';
+  let tipAt = Math.floor(Math.random() * TIPS.length);
+  const tipText = h('p.load-tip', null, TIPS[tipAt]);
+  const showTip = (d: number) => {
+    tipAt = (tipAt + d + TIPS.length) % TIPS.length;
+    tipText.classList.remove('swap'); void tipText.offsetWidth; tipText.classList.add('swap');
+    tipText.textContent = TIPS[tipAt];
+  };
+  const stars = hero ? Math.min(8, Math.max(3, hero.tiers.length)) : 0;
+  const el = h('div.loading-screen.v2', { role: 'progressbar', 'aria-label': 'Loading', style: { '--el': color } as unknown as CSSStyleDeclaration },
+    h('div.load-backdrop'),
+    sigilEl('load-sigil'),
+    hero ? h('div.load-art', null, spriteEl(assetIds.heroSplash(hero.id, 1), { kind: 'splash', heroId: hero.id, tier: 1 }, { height: 560, className: 'splash', alt: hero.name })) : null,
+    h('div.load-logo', null, logoEl(64)),
+    hero ? h('div.load-name', null,
+      h('div.ln-stars', null, '★'.repeat(stars)),
+      h('div.ln-name', null, hero.name),
+      h('div.ln-title', null, hero.epithet ?? '')) : null,
+    h('div.load-bottom', null,
+      h('div.load-tips', null,
+        h('button.tip-arrow', { 'aria-label': 'Previous tip', onclick: () => showTip(-1) }, '‹'),
+        h('div.tip-body', null, h('span.tip-label', null, 'Tip'), tipText),
+        h('button.tip-arrow', { 'aria-label': 'Next tip', onclick: () => showTip(1) }, '›')),
       h('div.load-bar', null, fill, h('div.load-frame')),
-      h('div.load-row', null, h('span.load-text', null, 'Gathering the legends…'), pct),
-      h('p.load-tip', null, TIPS[Math.floor(Math.random() * TIPS.length)])),
-    h('p.load-foot', null, 'Mythic Saga · prototype'));
+      h('div.load-row', null, h('span.load-text', null, 'Loading…'), pct)));
   stageEl().append(el);
+  const cycle = setInterval(() => showTip(1), 4200);
 
   const urls = [...new Set(assets.all().map((a) => assets.url(a.id)).filter((u): u is string => !!u))];
   let done = 0;
-  const set = (v: number) => { fill.style.width = `${v}%`; pct.textContent = `${Math.round(v)}%`; };
+  let shown = 0;
+  const set = (v: number) => { shown = Math.max(shown, v); fill.style.width = `${shown}%`; pct.textContent = `${shown.toFixed(2)}%`; };
   const load = (u: string) => new Promise<void>((resolve) => {
     const img = new Image();
-    img.onload = img.onerror = () => { done++; set((done / Math.max(1, urls.length)) * 100); resolve(); };
+    img.onload = img.onerror = () => { done++; set((done / Math.max(1, urls.length)) * 96); resolve(); };
     img.src = u;
   });
-  const minimum = sleep(1400);
+  const minimum = sleep(1800);
   // Wait for the bundled fonts too, so text never reflows after the loader fades.
   await Promise.race([Promise.all([...urls.map(load), document.fonts?.ready]), sleep(6000)]);
-  // Animate to 100% so the bar never jumps when there is little to load.
-  set(100);
+  // Count up to 100% so the bar never jumps when there is little to load.
+  const from = shown;
+  for (let i = 1; i <= 12; i++) { set(from + ((100 - from) * i) / 12); await sleep(28); }
   await minimum;
+  clearInterval(cycle);
   el.classList.add('out');
   await sleep(450);
   el.remove();

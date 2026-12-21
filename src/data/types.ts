@@ -161,9 +161,13 @@ export interface StageDef {
 export interface ItemDef {
   id: string;
   name: string;
-  kind: 'material' | 'consumable' | 'currency';
+  kind: 'material' | 'consumable' | 'currency' | 'battle' | 'booster';
   rarity: 1 | 2 | 3 | 4 | 5;
   description: string;
+  /** Battle items: used from the item bar during a quest. */
+  battle?: { effect: 'heal' | 'revive' | 'gauge'; amount: number; target: 'one' | 'all' | 'ko' };
+  /** Boosters: equipped before a run, used up when it starts. */
+  booster?: { stat: 'gold' | 'xp' | 'atk' | 'def'; amount: number };
   /** For XP consumables. */
   xp?: number;
   element?: Element;

@@ -59,6 +59,9 @@ export function makeUid(prefix = 'h'): string {
 }
 
 /** A fresh save. Without a starter the player picks one on the starter screen. */
+/** Battle items and boosters every new summoner starts with (older saves get them in migration 3 to 4). */
+export const STARTER_SUPPLIES: Record<string, number> = { herb_tonic: 10, grand_elixir: 2, phoenix_feather: 5, saga_ember: 3, booster_gold: 2, booster_xp: 2, booster_might: 1, booster_ward: 1 };
+
 export function newPlayer(name = 'Summoner', starterId?: string): PlayerState {
   const starter: OwnedHero | null = starterId ? { uid: makeUid(), heroId: starterId, tier: 1, level: 1, xp: 0, obtainedAt: Date.now() } : null;
   return {
@@ -66,7 +69,7 @@ export function newPlayer(name = 'Summoner', starterId?: string): PlayerState {
     currencies: { gems: 500, gold: 2000 },
     heroes: starter ? [starter] : [],
     team: starter ? [starter.uid] : [],
-    inventory: { tome_minor: 5 },
+    inventory: { tome_minor: 5, ...STARTER_SUPPLIES },
     progress: { clearedStages: [], summonerLevel: 1, summonerXp: 0 },
     summon: { pity: {}, totalPulls: 0 },
     settings: { battleSpeed: 1, autoBattle: false, effects: true },

@@ -1,5 +1,5 @@
 import type { ContentDB } from '../data/content';
-import type { AbilityDef, AbilityEffect, Element, StageDef, StatKey, Stats } from '../data/types';
+import type { AbilityDef, AbilityEffect, Element, ItemDef, StageDef, StatKey, Stats } from '../data/types';
 import { STAT_KEYS } from '../data/types';
 import type { Rng } from '../core/rng';
 import { pick } from '../core/rng';
@@ -61,6 +61,8 @@ export type BattleEvent =
   | { type: 'buff'; target: string; stat: StatKey; amount: number; turns: number }
   | { type: 'gauge'; target: string; gauge: number }
   | { type: 'ko'; target: string }
+  | { type: 'item'; itemId: string; name: string; targets: string[] }
+  | { type: 'revive'; target: string; hp: number }
   | { type: 'victory' }
   | { type: 'defeat' };
 
@@ -79,10 +81,56 @@ export class Battle {
     team: OwnedHero[],
     readonly stage: StageDef,
     private readonly rng: Rng,
+    /** Booster stat multipliers for this run, e.g. { atk: 0.15 }. */
+    boosts: Partial<Record<'atk' | 'def', number>> = {},
   ) {
     if (!team.length) throw new Error('A battle needs at least one hero');
     this.heroes = team.map((h, i) => this.buildHero(h, i));
     this.applyLeaderSkill(team[0]);
+    for (const u of this.heroes) {
+      if (boosts.atk) u.stats.atk = Math.round(u.stats.atk * (1 + boosts.atk));
+      if (boosts.def) u.stats.def = Math.round(u.stats.def * (1 + boosts.def));
+    }
+  }
+
+  /** Units revived this mission: each unit can be revived once. */
+  readonly revived = new Set<string>();
+
+  /** Whether a battle item can be used on this unit now (target ignored for 'all' items). */
+  canUseItem(item: ItemDef, targetId?: string): boolean {
+    if (this.phase !== 'player' || !item.battle) return false;
+    const b = item.battle;
+    if (b.target === 'all') return b.effect === 'heal' && this.aliveHeroes().some((u) => u.hp < u.maxHp);
+    const u = this.heroes.find((x) => x.id === targetId);
+    if (!u) return false;
+    if (b.effect === 'revive') return u.hp <= 0 && !this.revived.has(u.id);
+    if (u.hp <= 0) return false;
+    if (b.effect === 'heal') return u.hp < u.maxHp;
+    if (b.effect === 'gauge') return !!u.abilities.ultimate && u.gauge < GAUGE_MAX;
+    return false;
+  }
+
+  /** Uses a battle item. Items do not use up a unit's action. The caller removes it from the bag. */
+  useItem(item: ItemDef, targetId?: string): BattleEvent[] {
+    if (!this.canUseItem(item, targetId)) return [];
+    const b = item.battle!;
+    const targets = b.target === 'all' ? this.aliveHeroes() : [this.heroes.find((x) => x.id === targetId)!];
+    this.emit({ type: 'item', itemId: item.id, name: item.name, targets: targets.map((t) => t.id) });
+    for (const u of targets) {
+      if (b.effect === 'revive') {
+        this.revived.add(u.id);
+        u.hp = Math.max(1, Math.round(u.maxHp * b.amount));
+        u.acted = false;
+        this.emit({ type: 'revive', target: u.id, hp: u.hp });
+      } else if (b.effect === 'heal') {
+        const amount = Math.min(u.maxHp - u.hp, Math.round(u.maxHp * b.amount));
+        u.hp += amount;
+        this.emit({ type: 'heal', target: u.id, amount, hp: u.hp });
+      } else if (b.effect === 'gauge') {
+        this.addGauge(u, b.amount);
+      }
+    }
+    return this.flush();
   }
 
   /** Starts the battle; returns the opening events. */

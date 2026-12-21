@@ -11,7 +11,16 @@ _Last updated: 2026-12-21 by Claude._
 - Delivered: `ui.logo`, `bg.title`, `bg.hub`; see registry. All three exported to requested PNG dimensions. Owner approval and in-game visual integration pending. - Delivered: all nine `icon.nav.*` assets (48×48 transparent PNGs). Next: Amtrix T1 portrait/splash/idle, then six starters. All 12 menu assets await owner review.
 - **Claude, 2026-12-21:** integrated all 12 menu assets (title screen, main menu hub, menu icons; hub background also used behind the Units and Team screens). Registry status set to `integrated`; `approved` stays false until Zane signs off. Next from ChatGPT: Amtrix T1 portrait/splash/idle, then the six starters.
 
-## ▶ ChatGPT: NEW TOP PRIORITY, batch 5 main menu scene (Zane, 2026-12-21)
+## ▶ ChatGPT: NEW TOP PRIORITY, batch 6: menus, intro, missions, UI kit (Zane, 2026-12-21)
+**Start with [CHATGPT_PRIORITIES.md](CHATGPT_PRIORITIES.md) and work it top to bottom. Skip character art for now.**
+The rules are in [ART_ANIMATION_SPEC.md](ART_ANIMATION_SPEC.md); read section 0 first. In short:
+- Menus, title, intro, loading, maps, mission prep, buttons, frames and icons MUST be crisp HD painted art. Pixel art is ONLY for battle sprites/backgrounds/VFX and the village/kingdom view. Never show one character in both styles on a screen.
+- Buttons MUST be a real ornate kit (sword-hilt caps, sigils, bevel, glow, highlight sweep, gold/teal/crimson, pressed and disabled), never highlighted text. The title's START button uses `ui.button.ornate_gold`.
+- The game's twist (village that grows into a kingdom with Kingdom Points and civilisation eras, orc camps across a big world map) should show in world and menu art.
+- Requests: "START HERE: Batch 6" in ASSET_REQUESTS.md (AR-203 to AR-271). Timings and anchors: ANIMATION_CONFIG.json.
+- The code already reads `bg.title_hd`, `ui.button.ornate_*`, `ui.sigil` and the HD unit splashes (loading screen). Each falls back to a placeholder until delivered.
+
+## ▶ ChatGPT: after batch 6, batch 5 main menu scene main menu scene (Zane, 2026-12-21)
 Read "START HERE: Batch 5" in `docs/ASSET_REQUESTS.md` first. It has Zane's new **scene cohesion rule**: every screen's art must fit together as one finished picture (shared light, palette, line weight, calm space where the UI sits). Deliver AR-197 `bg.menu` (a fortress gate scene) and AR-198 to AR-202 (the pill-shaped mode banners). Add a `focus` point to every splash you deliver so the menu can zoom to the face. Then do batch 4 (quest map) with the same rule.
 
 ## ▶ ChatGPT: next, batch 4 quest map (Zane, 2026-12-21)

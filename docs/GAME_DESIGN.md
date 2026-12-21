@@ -2,6 +2,20 @@
 
 Mythic Saga is a fantasy hero-collecting RPG. It draws on the character progression, detailed pixel art and evolution systems of classic mobile hero collectors, with its own world, heroes and identity.
 
+## Vision: Brave Frontier battles, with a kingdom to build (Zane, 2026-12-21)
+Mythic Saga should feel like Brave Frontier where it counts (bold squad battles, big unit splash art,
+evolutions, quest camps, satisfying cut-ins), with Zane's own twist layered on top:
+- **Village to kingdom.** The player starts with a small village and upgrades it. Upgrades unlock a town,
+  then a castle and a full kingdom. Buildings feed the battle side (gear, items, boosters, energy).
+- **Kingdom points and civilisation.** Every upgrade, cleared camp and region earns Kingdom Points (KP).
+  KP raise the civilisation tier (Hamlet → Village → Town → City → Kingdom → Empire), which unlocks new
+  buildings, regions and features, and changes how the kingdom looks.
+- **A bigger world to conquer.** Quests are orc camps (and later other factions) spread across a large
+  world map split into regions. Clearing camps pushes the frontier out and claims land for the kingdom.
+- **Art split.** Menus, title, loading, quest map and splash cards are crisp HD painted art. Pixel art is
+  used only for combat sprites on the battlefield and the village/kingdom view. A screen never shows a
+  pixel and an HD version of the same character together.
+
 ## Core loop
 Summon heroes → build a team of 5 → clear campaign stages → earn gold, XP, gems and materials → level and evolve heroes → take on harder stages, dungeons and bosses.
 

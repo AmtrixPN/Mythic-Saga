@@ -16,7 +16,88 @@ Requests from Claude (game development) to ChatGPT (art and creative design).
 Statuses: `requested` → `in_progress` → `delivered` → `approved` → `integrated` (or `rejected`, with a note).
 Priority: **P0** = needed for the playable slice, **P1** = next, **P2** = nice to have.
 
-## START HERE: Batch 5, main menu scene (requested by Zane 2026-12-21)
+## START HERE: Batch 6 (menus, intro, missions, UI kit; characters later)
+
+Zane's direction, 2026-12-21: the main menu, title and intro, missions and the overall look come first. Character art waits.
+Work in the order of [CHATGPT_PRIORITIES.md](CHATGPT_PRIORITIES.md) and follow [ART_ANIMATION_SPEC.md](ART_ANIMATION_SPEC.md) to the letter, starting with its section 0 hard rules:
+- Menus, title, intro, loading, maps, mission prep, buttons and frames MUST be crisp HD painted art. Pixel art MUST be used ONLY for battle sprites, battle backgrounds and VFX, and the village/kingdom view.
+- The same character MUST NOT appear in both pixel and HD style on one screen.
+- Buttons MUST be real ornate buttons (sword-hilt caps, sigils, bevel, inner glow, highlight sweep), never highlighted text.
+- Each screen's art MUST read as one picture (shared light, palette, line weight) with calm space left for the UI.
+Full per-asset descriptions are in the registry entries below (`description` and `notes`). Animation timings live in [ANIMATION_CONFIG.json](ANIMATION_CONFIG.json).
+
+| Request | Asset id | Size | Path | What |
+| --- | --- | --- | --- | --- |
+| AR-203 | `ui.button.ornate_gold` | 480×128 | `assets/ui/buttons/ornate_gold.png` | Ornate button: gold (normal) |
+| AR-204 | `ui.button.ornate_gold_pressed` | 480×128 | `assets/ui/buttons/ornate_gold_pressed.png` | Ornate button: gold (pressed) |
+| AR-205 | `ui.button.ornate_gold_disabled` | 480×128 | `assets/ui/buttons/ornate_gold_disabled.png` | Ornate button: gold (disabled) |
+| AR-206 | `ui.button.ornate_teal` | 480×128 | `assets/ui/buttons/ornate_teal.png` | Ornate button: teal (normal) |
+| AR-207 | `ui.button.ornate_teal_pressed` | 480×128 | `assets/ui/buttons/ornate_teal_pressed.png` | Ornate button: teal (pressed) |
+| AR-208 | `ui.button.ornate_teal_disabled` | 480×128 | `assets/ui/buttons/ornate_teal_disabled.png` | Ornate button: teal (disabled) |
+| AR-209 | `ui.button.ornate_crimson` | 480×128 | `assets/ui/buttons/ornate_crimson.png` | Ornate button: crimson (normal) |
+| AR-210 | `ui.button.ornate_crimson_pressed` | 480×128 | `assets/ui/buttons/ornate_crimson_pressed.png` | Ornate button: crimson (pressed) |
+| AR-211 | `ui.button.ornate_crimson_disabled` | 480×128 | `assets/ui/buttons/ornate_crimson_disabled.png` | Ornate button: crimson (disabled) |
+| AR-212 | `ui.button.round` | 144×144 | `assets/ui/buttons/round.png` | Round icon button (normal) |
+| AR-213 | `ui.button.round_pressed` | 144×144 | `assets/ui/buttons/round_pressed.png` | Round icon button (pressed) |
+| AR-214 | `ui.frame.panel` | 288×288 | `assets/ui/frames/panel.png` | Panel frame |
+| AR-215 | `ui.frame.modal` | 360×360 | `assets/ui/frames/modal.png` | Modal dialog frame |
+| AR-216 | `ui.frame.ribbon` | 900×150 | `assets/ui/frames/ribbon.png` | Header ribbon |
+| AR-217 | `ui.frame.card` | 600×200 | `assets/ui/frames/card.png` | Command card frame |
+| AR-218 | `ui.frame.item_slot` | 192×192 | `assets/ui/frames/item_slot.png` | Item slot frame |
+| AR-219 | `ui.bar.frame` | 600×60 | `assets/ui/frames/bar.png` | Bar frame |
+| AR-220 | `ui.sigil` | 1024×1024 | `assets/ui/sigil.png` | Faded sigil (magic circle) |
+| AR-221 | `ui.menu.top_panel` | 1080×220 | `assets/ui/menu/top_panel.png` | Main menu top panel |
+| AR-222 | `ui.menu.unit_card` | 240×426 | `assets/ui/menu/unit_card.png` | Main menu unit card frame |
+| AR-223 | `ui.menu.dock` | 1080×300 | `assets/ui/menu/dock.png` | Main menu dock |
+| AR-224 | `bg.title_hd` | 1080×1920 | `assets/backgrounds/title_hd.png` | Title key art (HD) |
+| AR-225 | `bg.intro.1` | 1080×1920 | `assets/backgrounds/intro_1.png` | Intro slide 1 |
+| AR-226 | `bg.intro.2` | 1080×1920 | `assets/backgrounds/intro_2.png` | Intro slide 2 |
+| AR-227 | `bg.intro.3` | 1080×1920 | `assets/backgrounds/intro_3.png` | Intro slide 3 |
+| AR-228 | `bg.intro.4` | 1080×1920 | `assets/backgrounds/intro_4.png` | Intro slide 4 |
+| AR-229 | `map.world` | 1080×1920 | `assets/maps/world.png` | World map |
+| AR-230 | `icon.map.camp_cleared` | 144×144 | `assets/icons/map_camp_cleared.png` | Map marker: cleared camp |
+| AR-231 | `icon.map.camp_locked` | 144×144 | `assets/icons/map_camp_locked.png` | Map marker: locked camp |
+| AR-232 | `bg.prep` | 1080×1920 | `assets/backgrounds/prep.png` | Mission prep backdrop |
+| AR-234 | `ui.loading.name_banner` | 900×180 | `assets/ui/loading/name_banner.png` | Loading name banner |
+| AR-235 | `ui.loading.star` | 96×96 | `assets/ui/loading/star.png` | Rarity star |
+| AR-236 | `ui.loading.tip_panel` | 960×420 | `assets/ui/loading/tip_panel.png` | Loading tip panel |
+| AR-237 | `ui.battle.start_banner` | 1024×384 | `assets/ui/battle/start_banner.png` | BATTLE START banner |
+| AR-238 | `ui.battle.down_stamp` | 256×128 | `assets/ui/battle/down_stamp.png` | DOWN stamp |
+| AR-239 | `ui.cutin.fire` | 1080×1920 | `assets/ui/cutin/fire.png` | Saga Burst cut-in background: fire |
+| AR-240 | `ui.cutin.water` | 1080×1920 | `assets/ui/cutin/water.png` | Saga Burst cut-in background: water |
+| AR-241 | `ui.cutin.earth` | 1080×1920 | `assets/ui/cutin/earth.png` | Saga Burst cut-in background: earth |
+| AR-242 | `ui.cutin.thunder` | 1080×1920 | `assets/ui/cutin/thunder.png` | Saga Burst cut-in background: thunder |
+| AR-243 | `ui.cutin.light` | 1080×1920 | `assets/ui/cutin/light.png` | Saga Burst cut-in background: light |
+| AR-244 | `ui.cutin.dark` | 1080×1920 | `assets/ui/cutin/dark.png` | Saga Burst cut-in background: dark |
+| AR-245 | `icon.item.herb_tonic` | 128×128 | `assets/icons/item_herb_tonic.png` | Item icon: Herb Tonic |
+| AR-246 | `icon.item.grand_elixir` | 128×128 | `assets/icons/item_grand_elixir.png` | Item icon: Grand Elixir |
+| AR-247 | `icon.item.phoenix_feather` | 128×128 | `assets/icons/item_phoenix_feather.png` | Item icon: Phoenix Feather |
+| AR-248 | `icon.item.saga_ember` | 128×128 | `assets/icons/item_saga_ember.png` | Item icon: Saga Ember |
+| AR-249 | `icon.item.booster_gold` | 128×128 | `assets/icons/item_booster_gold.png` | Item icon: Golden Charm |
+| AR-250 | `icon.item.booster_xp` | 128×128 | `assets/icons/item_booster_xp.png` | Item icon: Scholar's Seal |
+| AR-251 | `icon.item.booster_might` | 128×128 | `assets/icons/item_booster_might.png` | Item icon: War Horn |
+| AR-252 | `icon.item.booster_ward` | 128×128 | `assets/icons/item_booster_ward.png` | Item icon: Iron Ward |
+| AR-253 | `vfx.heal` | 960×128 | `assets/abilities/common/heal.png` | Heal effect |
+| AR-254 | `vfx.revive` | 1536×192 | `assets/abilities/common/revive.png` | Revive effect (Phoenix Feather) |
+| AR-255 | `vfx.buff` | 512×96 | `assets/abilities/common/buff.png` | Buff effect |
+| AR-256 | `vfx.debuff` | 512×96 | `assets/abilities/common/debuff.png` | Debuff effect |
+| AR-257 | `vfx.slash.fire` | 768×128 | `assets/abilities/slash/fire.png` | Slash effect: fire |
+| AR-258 | `vfx.slash.water` | 768×128 | `assets/abilities/slash/water.png` | Slash effect: water |
+| AR-259 | `vfx.slash.earth` | 768×128 | `assets/abilities/slash/earth.png` | Slash effect: earth |
+| AR-260 | `vfx.slash.thunder` | 768×128 | `assets/abilities/slash/thunder.png` | Slash effect: thunder |
+| AR-261 | `vfx.slash.light` | 768×128 | `assets/abilities/slash/light.png` | Slash effect: light |
+| AR-262 | `vfx.slash.dark` | 768×128 | `assets/abilities/slash/dark.png` | Slash effect: dark |
+| AR-263 | `icon.kingdom_points` | 128×128 | `assets/icons/kingdom_points.png` | Kingdom points icon |
+| AR-264 | `hero.brann.t1.move` | 576×96 | `assets/heroes/brann/sprites/t1_move.png` | Brann T1 Ember Recruit: combat move |
+| AR-265 | `hero.brann.t1.skill` | 768×96 | `assets/heroes/brann/sprites/t1_skill.png` | Brann T1 Ember Recruit: combat skill |
+| AR-266 | `hero.brann.t1.burst` | 1152×96 | `assets/heroes/brann/sprites/t1_burst.png` | Brann T1 Ember Recruit: combat burst |
+| AR-267 | `hero.brann.t1.hurt` | 288×96 | `assets/heroes/brann/sprites/t1_hurt.png` | Brann T1 Ember Recruit: combat hurt |
+| AR-268 | `hero.brann.t1.ko` | 576×96 | `assets/heroes/brann/sprites/t1_ko.png` | Brann T1 Ember Recruit: combat ko |
+| AR-269 | `hero.brann.t1.victory` | 768×96 | `assets/heroes/brann/sprites/t1_victory.png` | Brann T1 Ember Recruit: combat victory |
+| AR-270 | `hero.brann.t1.revive` | 768×96 | `assets/heroes/brann/sprites/t1_revive.png` | Brann T1 Ember Recruit: combat revive |
+| AR-271 | `icon.nav.forge` | 192×192 | `assets/icons/nav_forge.png` | Nav icon: Forge (HD) |
+
+## Batch 5, main menu scene (requested by Zane 2026-12-21)
 
 Zane redesigned the main menu (sketch in the project thread): level panel and currency on top, five tall unit cards that show a zoomed-in bust of each unit's splash art with just the name, a Quests pill you swipe to change mode, then the Village / Units / Summon / Forge / Team buttons. The screen is built and running.
 

@@ -1,10 +1,10 @@
-import { newPlayer, newVillage, type PlayerState } from '../systems/player';
+import { STARTER_SUPPLIES, newPlayer, newVillage, type PlayerState } from '../systems/player';
 
 /**
  * Local save system. Saves are versioned; add a migration whenever PlayerState changes shape.
  * A cloud account backend can later implement the same SaveStore interface.
  */
-export const SAVE_VERSION = 3;
+export const SAVE_VERSION = 4;
 const KEY = 'mythic-saga.save';
 
 export interface SaveFile {
@@ -36,6 +36,12 @@ const migrations: Record<number, (save: SaveFile) => SaveFile> = {
   1: (save) => ({ ...save, version: 2, player: { ...save.player, village: newVillage(), expeditions: { active: [], completed: 0 }, gear: {} } }),
   // v3 adds quest energy, starting full.
   2: (save) => ({ ...save, version: 3, player: { ...save.player, energy: { value: 30, at: Date.now() } } }),
+  // v4 adds battle items and boosters: existing players get the starter supplies.
+  3: (save) => {
+    const inventory = { ...save.player.inventory };
+    for (const [id, n] of Object.entries(STARTER_SUPPLIES)) inventory[id] = (inventory[id] ?? 0) + n;
+    return { ...save, version: 4, player: { ...save.player, inventory } };
+  },
 };
 
 export function serialize(player: PlayerState): string {

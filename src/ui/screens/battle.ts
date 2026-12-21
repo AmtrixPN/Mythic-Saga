@@ -6,7 +6,11 @@ import { Battle, GAUGE_MAX, type ActionKind, type BattleEvent, type Unit } from 
 import { grantStageRewards, isStageUnlocked } from '../../systems/rewards';
 import { currentEnergy, spendEnergy } from '../../systems/energy';
 import { XP_PER_ENERGY, addSummonerXp } from '../../systems/account';
-import { confirmDialog, currencyIcon, elementIcon, heroPortrait, itemStack, modal } from '../components/common';
+import { confirmDialog, currencyIcon, elementIcon, heroPortrait, heroSplashEl, itemIcon, itemStack, modal, sigilEl } from '../components/common';
+import { ITEM_CARRY_MAX } from '../../systems/rewards';
+import { countUp, shake, staggerIn } from '../motion';
+import type { ItemDef } from '../../data/types';
+import { readBoosters } from './campaign';
 import { fmt, h, sleep } from '../dom';
 import type { Screen } from '../router';
 
@@ -27,7 +31,15 @@ export const battleScreen: Screen = ({ navigate, params }) => {
   const repeating = runsLeft > 0;
   const team = game.teamHeroes();
   const teamUids = team.map((t) => t.uid);
-  const battle = new Battle(game.db, team, stage, game.rng);
+  // Boosters chosen on the prep screen are used up as the run starts.
+  const boosters = readBoosters().filter((id) => (game.player.inventory[id] ?? 0) > 0 && game.db.items.get(id)?.booster);
+  const boost: Partial<Record<'gold' | 'xp' | 'atk' | 'def', number>> = {};
+  if (boosters.length) game.update((p) => { for (const id of boosters) { p.inventory[id]--; const b = game.db.item(id).booster!; boost[b.stat] = (boost[b.stat] ?? 0) + b.amount; } });
+  const battle = new Battle(game.db, team, stage, game.rng, { atk: boost.atk, def: boost.def });
+  // Battle items carried into this mission: up to ITEM_CARRY_MAX of each, taken from the bag as they are used.
+  const battleItems = [...game.db.items.values()].filter((it) => it.kind === 'battle');
+  const carry = new Map(battleItems.map((it) => [it.id, Math.min(ITEM_CARRY_MAX, game.player.inventory[it.id] ?? 0)]));
+  let pendingItem: ItemDef | null = null;
   let disposed = false;
   let busy = false;
   let target: string | undefined;
@@ -46,6 +58,10 @@ export const battleScreen: Screen = ({ navigate, params }) => {
   const autoBtn = h('button.btn.btn-small', { onclick: toggleAuto, 'aria-pressed': String(auto) }, `Auto: ${auto ? 'on' : 'off'}`) as HTMLButtonElement;
   const speedBtn = h('button.btn.btn-small', { onclick: () => { game.update((p) => { p.settings.battleSpeed = p.settings.battleSpeed === 1 ? 2 : 1; }); speedBtn.textContent = `${speed()}x`; } }, `${speed()}x`) as HTMLButtonElement;
   const commandBar = h('div.command-bar');
+  const logBar = h('div.battle-log', { 'aria-live': 'polite' });
+  const log = (text: string) => { logBar.textContent = text; logBar.classList.remove('pop'); void logBar.offsetWidth; logBar.classList.add('pop'); };
+  const itemBar = h('div.item-bar');
+  const overlay = h('div.battle-overlay');
   const targetName = h('span.target-name');
   const targetEl = h('span.target-el');
   const targetFill = h('div.fill');
@@ -98,7 +114,7 @@ export const battleScreen: Screen = ({ navigate, params }) => {
     const root = h('div.hero-card', { role: 'button', tabindex: 0, 'aria-label': `${u.name}: tap to attack, swipe up for Saga Burst`, style: { '--el': ELEMENT_COLORS[u.element] } as unknown as CSSStyleDeclaration,
       onpointerdown: (e: PointerEvent) => { startY = e.clientY; swiped = false; },
       onpointerup: (e: PointerEvent) => { if (startY - e.clientY > 40) { swiped = true; if (battle.canUse(u, 'ultimate')) void heroAct(u.id, 'ultimate'); else game.toast('Saga Burst gauge not full yet'); } },
-      onclick: () => { if (!swiped) void heroAct(u.id, 'attack'); },
+      onclick: () => { if (pendingItem) { void applyItem(pendingItem, u.id); return; } if (!swiped) void heroAct(u.id, 'attack'); },
       onkeydown: (e: KeyboardEvent) => { if (e.key === 'Enter' || e.key === ' ') void heroAct(u.id, 'attack'); } },
       h('div.card-portrait', null, heroPortrait(u.defId, u.tier!, 60), h('span.card-el', null, elementIcon(u.element, 18))),
       h('div.card-main', null,
@@ -106,7 +122,8 @@ export const battleScreen: Screen = ({ navigate, params }) => {
         h('div.hp-row', null, h('span.hp-tag', null, 'HP'), hpText),
         h('div.bar.hp', null, hp),
         h('div.gauge-row', null, h('span.gauge-tag', null, 'SAGA BURST'), h('div.bar.gauge', null, gauge))),
-      h('div.card-actions', null, skill, ult));
+      h('div.card-actions', null, skill, ult),
+      h('span.ko-stamp', { 'aria-hidden': 'true' }, 'DOWN'));
     setHp({ hp, hpText }, u.hp, u.maxHp);
     gauge.style.width = `${(u.gauge / GAUGE_MAX) * 100}%`;
     return { root, hp, hpText, gauge, skill, ult };
@@ -148,6 +165,8 @@ export const battleScreen: Screen = ({ navigate, params }) => {
       c.gauge.parentElement!.hidden = !u.abilities.ultimate;
     }
     endBtn.disabled = busy || battle.phase !== 'player';
+    for (const u of battle.heroes) cards.get(u.id)!.root.classList.toggle('item-target', !!pendingItem && battle.canUseItem(pendingItem, u.id));
+    renderItems();
     waveLabel.textContent = `Wave ${battle.wave + 1}/${battle.totalWaves}`;
     turnLabel.textContent = `Turn ${battle.turn}`;
   }
@@ -178,6 +197,7 @@ export const battleScreen: Screen = ({ navigate, params }) => {
       if (disposed) return;
       switch (e.type) {
         case 'wave_start':
+          log(e.wave === 1 ? 'Enemies approach…' : `Wave ${e.wave} of ${e.totalWaves}!`);
           if (e.wave > 1) { callout.textContent = `Wave ${e.wave}/${e.totalWaves}`; callout.className = 'callout show'; await wait(700); callout.className = 'callout'; }
           buildEnemies();
           if (battle.enemies.some((x) => x.boss)) { callout.textContent = 'BOSS'; callout.className = 'callout show boss'; await wait(900); callout.className = 'callout'; }
@@ -188,6 +208,8 @@ export const battleScreen: Screen = ({ navigate, params }) => {
           const v = views.get(e.actor);
           if (!v) break;
           v.root.classList.add('acting');
+          if (e.kind !== 'attack') log(`${v.unit.name}'s ${e.name}!`);
+          if (e.kind === 'ultimate' && v.unit.side === 'hero') await cutIn(v.unit, e.name);
           if (e.kind === 'skill' || e.kind === 'ultimate' || (e.kind === 'enemy' && v.unit.boss)) {
             callout.textContent = e.name;
             callout.className = `callout show ${e.kind}`;
@@ -208,7 +230,8 @@ export const battleScreen: Screen = ({ navigate, params }) => {
           if (card) setHp(card, e.hp, v.unit.maxHp);
           floatText(v, `${fmt(e.damage)}${e.crit ? '!' : ''}`, `dmg ${e.matchup} ${e.crit ? 'crit' : ''}`);
           v.root.classList.remove('hurt'); void v.root.offsetWidth; v.root.classList.add('hurt');
-          await wait(70);
+          { const bf = document.querySelector<HTMLElement>('.battlefield'); if (bf && (e.crit || e.damage >= v.unit.maxHp * 0.3)) shake(bf, e.crit ? 7 : 5, 260); }
+          await wait(e.crit ? 110 : 70);
           break;
         }
         case 'heal': {
@@ -231,9 +254,26 @@ export const battleScreen: Screen = ({ navigate, params }) => {
           if (c) { c.gauge.style.width = `${(e.gauge / GAUGE_MAX) * 100}%`; c.gauge.classList.toggle('full', e.gauge >= GAUGE_MAX); }
           break;
         }
+        case 'item': {
+          log(`Used ${e.name}`);
+          break;
+        }
+        case 'revive': {
+          const v = views.get(e.target);
+          if (!v) break;
+          v.root.classList.remove('ko');
+          setHp(v, e.hp, v.unit.maxHp);
+          const card = cards.get(e.target);
+          if (card) setHp(card, e.hp, v.unit.maxHp);
+          floatText(v, 'REVIVED', 'heal');
+          log(`${v.unit.name} is back on their feet!`);
+          await wait(300);
+          break;
+        }
         case 'ko': {
           const v = views.get(e.target);
           v?.root.classList.add('ko');
+          if (v) log(`${v.unit.name} fell`);
           await wait(250);
           break;
         }
@@ -293,7 +333,7 @@ export const battleScreen: Screen = ({ navigate, params }) => {
   }
 
   function showVictory() {
-    const rewards = game.update((p) => grantStageRewards(game.db, p, stage!, teamUids, game.rng));
+    const rewards = game.update((p) => grantStageRewards(game.db, p, stage!, teamUids, game.rng, { gold: boost.gold, xp: boost.xp }));
     const summonerXp = stage!.energyCost * XP_PER_ENERGY;
     const summonerUp = game.update((p) => addSummonerXp(p, summonerXp));
     if (summonerUp) game.toast(`Summoner level ${game.player.progress.summonerLevel}! Energy refilled`, 'good');
@@ -318,11 +358,12 @@ export const battleScreen: Screen = ({ navigate, params }) => {
     const stopBtn = canRepeat ? h('button.btn.danger', { onclick: () => { clearInterval(timer); repeatNote.textContent = 'Auto-repeat stopped.'; stopBtn!.remove(); } }, 'Stop repeat') : null;
     const lvl = rewards.levelUps.filter((l) => l.levelsGained > 0);
     const next = [...game.db.stages.values()].find((s) => s.requires === stage!.id);
+    const goldNum = h('span.num', null, '0');
     const m = modal(h('div.result.victory', null,
       h('h2', null, 'Victory!'),
       rewards.firstClear ? h('p.good', null, 'First clear bonus!') : null,
       h('div.row.center', null,
-        h('span.reward', null, currencyIcon('gold', 18), ` +${fmt(rewards.gold)}`),
+        h('span.reward', null, currencyIcon('gold', 18), ' +', goldNum),
         rewards.gems ? h('span.reward', null, currencyIcon('gems', 18), ` +${rewards.gems}`) : null,
         h('span.reward', null, `+${rewards.heroXp} XP each`),
         h('span.reward', null, `+${summonerXp} Summoner XP`)),
@@ -334,6 +375,8 @@ export const battleScreen: Screen = ({ navigate, params }) => {
         h('button.btn', { onclick: () => { clearInterval(timer); m.close(); navigate(`battle/${stage!.id}`); } }, 'Fight again'),
         next ? h('button.btn', { onclick: () => { clearInterval(timer); m.close(); navigate(`campaign/${next.id}`); } }, 'Next stage') : null,
         h('button.btn.primary', { onclick: () => { clearInterval(timer); m.close(); navigate('campaign'); } }, 'Continue'))), { dismissable: false });
+    countUp(goldNum, 0, rewards.gold, 800);
+    staggerIn([...document.querySelectorAll<HTMLElement>('.result.victory .reward, .result.victory .item-stack')], 80);
   }
 
   function showDefeat() {
@@ -346,6 +389,66 @@ export const battleScreen: Screen = ({ navigate, params }) => {
         h('button.btn', { onclick: () => { m.close(); navigate(`team/prep/${stage!.id}`); } }, 'Edit team'),
         h('button.btn', { onclick: () => { m.close(); navigate(`battle/${stage!.id}`); } }, 'Retry'),
         h('button.btn.primary', { onclick: () => { m.close(); navigate('campaign'); } }, 'Leave'))), { dismissable: false });
+  }
+
+  // ------------------------------------------------------------------ items
+  function renderItems() {
+    itemBar.replaceChildren(...battleItems.map((it) => {
+      const n = carry.get(it.id) ?? 0;
+      return h('button.item-slot', {
+        class: [pendingItem?.id === it.id ? 'on' : '', n ? '' : 'empty'].join(' '),
+        disabled: !n || busy || battle.phase !== 'player',
+        title: it.description, 'aria-label': `${it.name}, ${n} left`,
+        onclick: () => selectItem(it),
+      }, itemIcon(it.id, 34), h('b.item-count', null, `×${n}`), h('span.item-name', null, it.name.split(' ').pop()!));
+    }));
+  }
+
+  function selectItem(it: ItemDef) {
+    if (pendingItem?.id === it.id) { pendingItem = null; log('Item cancelled'); refreshCards(); return; }
+    if (it.battle!.target === 'all') { void applyItem(it); return; }
+    const any = battle.heroes.some((u) => battle.canUseItem(it, u.id));
+    if (!any) { log(it.battle!.effect === 'revive' ? 'Nobody to revive (each unit can be revived once per mission)' : `No one needs ${it.name} right now`); return; }
+    pendingItem = it;
+    log(it.battle!.effect === 'revive' ? `Tap a fallen unit to use ${it.name}` : `Tap a unit to use ${it.name}`);
+    refreshCards();
+  }
+
+  async function applyItem(it: ItemDef, targetId?: string) {
+    if (busy) return;
+    if (!battle.canUseItem(it, targetId)) {
+      log(it.battle!.effect === 'revive' && targetId && battle.revived.has(targetId) ? 'That unit was already revived this mission' : `${it.name} can't be used on that unit`);
+      return;
+    }
+    pendingItem = null;
+    const events = battle.useItem(it, targetId);
+    carry.set(it.id, (carry.get(it.id) ?? 1) - 1);
+    game.update((p) => { p.inventory[it.id] = Math.max(0, (p.inventory[it.id] ?? 1) - 1); });
+    busy = true; refreshCards();
+    await play(events);
+    busy = false; refreshCards();
+  }
+
+  // ------------------------------------------------------------------ presentation
+  /** Full-screen Saga Burst cut-in: the unit's splash art over element speed lines, then a flash. */
+  async function cutIn(u: Unit, name: string) {
+    if (!game.player.settings.effects) return;
+    const art = h('div.cutin-art', null, heroSplashEl(u.defId, u.tier!, 520));
+    const panel = h('div.cutin', { style: { '--el': ELEMENT_COLORS[u.element] } as unknown as CSSStyleDeclaration },
+      h('div.cutin-lines'), art, h('div.cutin-name', null, name), h('div.cutin-flash'));
+    overlay.append(panel);
+    await wait(1150);
+    panel.remove();
+  }
+
+  async function battleStart() {
+    const banner = h('div.battle-start', null, sigilEl('battle-start-sigil'), h('b', null, 'BATTLE START'));
+    overlay.append(banner);
+    log('I sense the presence of enemies…');
+    await wait(1100);
+    banner.classList.add('out');
+    await wait(250);
+    banner.remove();
   }
 
   // ------------------------------------------------------------------ mount
@@ -365,12 +468,14 @@ export const battleScreen: Screen = ({ navigate, params }) => {
       h('div.hud-right', null, speedBtn, autoBtn)),
     h('div.battlefield', null, backgroundEl(stage.background), heroSide, enemySide, callout),
     targetBar,
-    commandBar,
-    h('div.battle-foot', null, h('p.small', null, 'Tap a unit to attack · swipe up for Saga Burst · tap an enemy to target')));
+    h('div.battle-lower', null, sigilEl('lower-sigil'), commandBar, itemBar),
+    logBar,
+    overlay);
   // End turn sits in the card grid's free cell, so the cards keep their full size.
   commandBar.append(h('div.end-cell', null, endBtn));
 
+  if (boosters.length) game.toast(`Boosters active: ${boosters.map((id) => game.db.item(id).name).join(', ')}`, 'good');
   const opening = battle.start();
-  requestAnimationFrame(() => void run(opening));
+  requestAnimationFrame(() => void battleStart().then(() => { log('Tap a unit to attack · swipe up for Saga Burst'); return run(opening); }));
   return { el, dispose: () => { disposed = true; } };
 };

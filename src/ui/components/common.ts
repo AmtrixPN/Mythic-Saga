@@ -7,6 +7,7 @@ import { ELEMENT_COLORS } from '../../assets/placeholder';
 import type { Element, ItemStack } from '../../data/types';
 import type { OwnedHero } from '../../systems/player';
 import { fmt, h } from '../dom';
+import { motionOff } from '../motion';
 
 export function elementIcon(el: Element, size = 18): HTMLElement {
   return spriteEl(assetIds.element(el), { kind: 'icon', label: el[0].toUpperCase(), color: ELEMENT_COLORS[el], shape: 'circle' }, { height: size, className: 'icon', alt: el });
@@ -112,7 +113,16 @@ export function statBar(value: number, max: number, cls: string): HTMLElement {
 
 export function modal(content: HTMLElement, opts: { onClose?: () => void; dismissable?: boolean } = {}): { close: () => void } {
   const backdrop = h('div.modal-backdrop');
-  const close = () => { backdrop.remove(); opts.onClose?.(); };
+  let closed = false;
+  const close = () => {
+    if (closed) return;
+    closed = true;
+    opts.onClose?.();
+    if (motionOff()) { backdrop.remove(); return; }
+    backdrop.classList.add('closing');
+    backdrop.addEventListener('animationend', (e) => { if (e.target === backdrop) backdrop.remove(); });
+    setTimeout(() => backdrop.remove(), 260); // safety net
+  };
   if (opts.dismissable !== false) backdrop.addEventListener('click', (e) => { if (e.target === backdrop) close(); });
   backdrop.append(h('div.modal.panel', null, content));
   stageEl().append(backdrop);
@@ -162,4 +172,46 @@ export function heroBustEl(heroId: string, tier: number): HTMLElement {
 
 export function heroSplashEl(heroId: string, tier: number, height: number, exact = false): HTMLElement {
   return spriteEl(exact ? assetIds.heroSplash(heroId, tier) : bestTierAsset(assetIds.heroSplash, heroId, tier), { kind: 'splash', heroId, tier }, { height, className: 'splash' });
+}
+
+/**
+ * Faded decorative sigil (a magic circle) drawn behind UI: battle lower panel, loading screen,
+ * pop-ups. Uses ChatGPT's `ui.sigil` art when delivered, otherwise a vector circle.
+ */
+export function sigilEl(className = ''): HTMLElement {
+  const url = assets.url('ui.sigil');
+  const el = h('div.sigil', { class: className, 'aria-hidden': 'true' });
+  if (url) { el.style.backgroundImage = `url(${url})`; el.classList.add('art'); return el; }
+  const ticks = Array.from({ length: 48 }, (_, i) => {
+    const a = (i / 48) * Math.PI * 2, r1 = 88, r2 = i % 4 ? 84 : 80;
+    return `<line x1="${(100 + Math.cos(a) * r1).toFixed(1)}" y1="${(100 + Math.sin(a) * r1).toFixed(1)}" x2="${(100 + Math.cos(a) * r2).toFixed(1)}" y2="${(100 + Math.sin(a) * r2).toFixed(1)}"/>`;
+  }).join('');
+  const glyphs = Array.from({ length: 6 }, (_, i) => {
+    const a = (i / 6) * Math.PI * 2 - Math.PI / 2, x = 100 + Math.cos(a) * 66, y = 100 + Math.sin(a) * 66;
+    return `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="9"/><path d="M${(x - 4).toFixed(1)} ${(y + 3).toFixed(1)} L${x.toFixed(1)} ${(y - 5).toFixed(1)} L${(x + 4).toFixed(1)} ${(y + 3).toFixed(1)}"/>`;
+  }).join('');
+  el.innerHTML = `<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg"><g fill="none" stroke="currentColor" stroke-width="1.2">
+    <circle cx="100" cy="100" r="96"/><circle cx="100" cy="100" r="90" stroke-dasharray="2 3"/><g>${ticks}</g>
+    <circle cx="100" cy="100" r="76"/><g class="sg-spin">${glyphs}</g>
+    <path d="M100 40 L152 130 L48 130 Z M100 160 L48 70 L152 70 Z"/><circle cx="100" cy="100" r="40"/><circle cx="100" cy="100" r="22" stroke-dasharray="4 3"/>
+    <path d="M100 82 L104 96 L118 100 L104 104 L100 118 L96 104 L82 100 L96 96 Z" fill="currentColor" fill-opacity="0.5"/></g></svg>`;
+  return el;
+}
+
+/**
+ * Ornate call-to-action button: gold bevel, sword-hilt caps and a sigil gem, with a light sweep.
+ * Uses ChatGPT's `ui.button.ornate_<variant>` art as a 9-slice frame once delivered; until then the
+ * frame is drawn in CSS/SVG so it stays crisp at any scale (no pixel art on menu screens).
+ */
+export function ornateButton(label: string, onclick: (e: Event) => void, variant: 'gold' | 'teal' | 'crimson' = 'gold', className = ''): HTMLButtonElement {
+  const hilt = (side: 'l' | 'r') => {
+    const s = h('span.ob-hilt', { class: side, 'aria-hidden': 'true' });
+    s.innerHTML = `<svg viewBox="0 0 40 60" xmlns="http://www.w3.org/2000/svg"><path d="M34 30 L14 30" stroke="#fff6d6" stroke-width="3" stroke-linecap="round"/><path d="M14 10 Q8 30 14 50" fill="none" stroke="#f3d98a" stroke-width="4" stroke-linecap="round"/><path d="M14 22 L4 30 L14 38 Z" fill="#7a5a1c" stroke="#f3d98a" stroke-width="2"/><circle cx="14" cy="30" r="4.5" fill="currentColor" stroke="#fff6d6" stroke-width="1.5"/></svg>`;
+    return s;
+  };
+  const art = assets.url(`ui.button.ornate_${variant}`);
+  const btn = h('button.ornate-btn', { class: `${variant} ${className} ${art ? 'art' : ''}`, onclick, type: 'button' },
+    hilt('l'), h('span.ob-label', null, label), hilt('r'), h('span.ob-sheen', { 'aria-hidden': 'true' })) as HTMLButtonElement;
+  if (art) btn.style.setProperty('--ob-art', `url("${art}")`);
+  return btn;
 }

@@ -1,0 +1,78 @@
+# ChatGPT work order
+
+## Do these first. Skip characters for now.
+
+Zane's direction (2026-12-21): the menus, intro, missions and overall look come first. Character art is low priority until P8 (one exception: HD splash for the six starter units, needed by loading screens in P5).
+Full rules: [ART_ANIMATION_SPEC.md](ART_ANIMATION_SPEC.md). Read section 0 (hard rules) before starting. Request details: batch 6 (AR-203 to AR-271) in [ASSET_REGISTRY.json](ASSET_REGISTRY.json).
+
+**Hard rule:** every menu and UI piece is crisp HD painted art. Pixel art is ONLY for battle sprites, battle backgrounds and battle VFX, and the village / kingdom view. Never the same character in both styles on one screen.
+
+Work strictly top to bottom. Finish a group before starting the next. Sizes are width×height px; paths are under `public/`.
+
+### P1 · Button and UI kit (spec B)
+| Asset ids | Size | Where it shows |
+| --- | --- | --- |
+| `ui.button.ornate_gold`, `_pressed`, `_disabled` | 480×128, 9-slice 30 top/bottom, 60 left/right | primary buttons everywhere; the title screen START button |
+| `ui.button.ornate_teal`, `_pressed`, `_disabled` | 480×128, same insets | secondary buttons (Team, Info, Auto, Back) |
+| `ui.button.ornate_crimson`, `_pressed`, `_disabled` | 480×128, same insets | danger buttons (Retreat, Sell) |
+| `ui.button.round`, `ui.button.round_pressed` | 144×144 | small icon buttons (back, settings, speed, auto) |
+| `ui.frame.panel` / `ui.frame.modal` / `ui.frame.ribbon` | 288×288 / 360×360 / 900×150 | panels, dialogs and screen title ribbons on every menu |
+| `ui.frame.card` / `ui.frame.item_slot` / `ui.bar.frame` | 600×200 / 192×192 / 600×60 | battle command cards and list rows, item and booster slots, HP / Saga Burst / loading bars |
+| `ui.sigil` | 1024×1024 | faded magic circle behind the title, loading screen and battle lower panel |
+
+### P2 · Main menu concept: the Gate of Legends (spec C)
+| Asset ids | Size | Where it shows |
+| --- | --- | --- |
+| `bg.menu` (AR-197, already requested) | 1080×1920 | main menu backdrop |
+| `ui.menu.top_panel` | 1080×220 | top 12 % of the menu: level panel and currencies |
+| `ui.menu.unit_card` | 240×426 | frame of the five unit cards (HD splash busts, name only) |
+| `ui.menu.dock` | 1080×300 | bottom dock: Village, Units, Summon, Forge, Team |
+| `ui.modepill.quest`, `.expeditions`, `.world_map`, `.dungeons`, `.raids` (AR-198 to AR-202) | 900×276 | swipeable mode pill under the unit cards |
+| `icon.nav.forge` (new, AR-271) and HD redo of `icon.nav.village`, `.units`, `.summon`, `.team` | 192×192 | dock icons. The four redos replace existing pixel ids: wait until Claude updates their registry entries to HD before delivering. |
+
+### P3 · Title screen and intro (spec D)
+| Asset ids | Size | Where it shows |
+| --- | --- | --- |
+| `bg.title_hd` | 1080×1920 | title screen key art (logo top 20 %, START button bottom 15 %) |
+| `bg.intro.1` to `bg.intro.4` | 1080×1920 each | four-slide first-launch story: village, orc raid, the grimoire summons heroes, dawn and the promise of a kingdom |
+
+### P4 · Quest map, world map and mission prep (spec E)
+| Asset ids | Size | Where it shows |
+| --- | --- | --- |
+| `map.chapter.1`, `icon.map.camp`, `icon.map.camp_boss`, `ui.map.plate`, `icon.energy` (AR-192 to AR-196, already requested) | 1080×1920, 144×144, 192×192, 240×72, 64×64 | chapter quest map with orc camps, plates and energy cost |
+| `icon.map.camp_cleared`, `icon.map.camp_locked` | 144×144 | camp states on the quest map |
+| `map.world` | 1080×1920 | world map: kingdom at the bottom, orc frontier and warlord fortress at the top |
+| `bg.prep` | 1080×1920 | mission prep screen (team, items, boosters, auto-repeat) |
+
+### P5 · Loading screens (spec F)
+Loading screens are built in code from HD splash art, so:
+| Asset ids | Size | Where it shows |
+| --- | --- | --- |
+| HD splash `hero.<id>.t1.splash` for Brann, Nerissa, Talon, Cassian, Nyx, Aurelle (meeting the crop rule `ui.loading.card_guide`) | 1024×1536 | featured unit on loading cards and in Saga Burst cut-ins |
+| `ui.sigil` (from P1) | 1024×1024 | spinning faintly behind the loading card |
+| optional after the above: `ui.loading.name_banner`, `ui.loading.star`, `ui.loading.tip_panel` | 900×180, 96×96, 960×420 | name banner with rarity stars, tip panel |
+
+### P6 · Battle UI frames and effects (spec G)
+| Asset ids | Size | Where it shows |
+| --- | --- | --- |
+| `ui.battle.start_banner` | 1024×384 | BATTLE START at the start of each battle |
+| `ui.battle.down_stamp` | 256×128 | stamped on a knocked-out unit's card |
+| `ui.cutin.fire`, `.water`, `.earth`, `.thunder`, `.light`, `.dark` | 1080×1920 each | Saga Burst cut-in backgrounds (and dimmed behind loading cards) |
+| `icon.item.herb_tonic`, `.grand_elixir`, `.phoenix_feather`, `.saga_ember` | 128×128 | battle item bar and mission prep |
+| `icon.item.booster_gold`, `.booster_xp`, `.booster_might`, `.booster_ward` | 128×128 | booster picker on mission prep |
+| `vfx.heal`, `vfx.revive`, `vfx.buff`, `vfx.debuff` (pixel) | strips of 96×128, 128×192, 64×96, 64×96 frames | battlefield effects |
+| `vfx.slash.<element>` ×6 (pixel) | 6 frames of 128×128 | battlefield attack slashes |
+
+### P7 · Village and kingdom (spec H)
+| Asset ids | Size | Where it shows |
+| --- | --- | --- |
+| `icon.kingdom_points` (HD) | 128×128 | kingdom points counter in menus |
+| later: one pixel village background per kingdom era (`bg.village.era1` to `era5`) | 640×360 | village view; Claude requests them when kingdom points are built |
+
+### P8 · More characters (spec I, low priority)
+| Asset ids | Size | Where it shows |
+| --- | --- | --- |
+| Pilot: `hero.brann.t1.move`, `.skill`, `.burst`, `.hurt`, `.ko`, `.victory`, `.revive` (pixel) | 96×96 frames | battlefield animation set, to prove the plan in ANIMATION_CONFIG.json |
+| then splash, portraits and sprites for the other units, tier by tier | per ART_DIRECTION.md | everywhere |
+
+When you finish an asset: set its `status` to `delivered` in ASSET_REGISTRY.json, add a CHANGELOG line, and tick it here.

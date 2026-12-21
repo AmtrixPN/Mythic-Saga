@@ -1,5 +1,16 @@
 # Changelog
 
+## 2026-12-21: Battle items, boosters, loading cards, title button and the ChatGPT art spec (Claude)
+- Battle items under the unit cards: Herb Tonic (heal one), Grand Elixir (heal all), Phoenix Feather (revive, once per unit per mission), Saga Ember (fill the Burst gauge). Up to 5 of each per run; items don't use a unit's turn. New players and old saves (migration v3 to v4) get starter supplies.
+- Boosters picked in mission prep (2 slots): Golden Charm (+50% gold), Scholar's Seal (+50% XP), War Horn (+15% ATK), Iron Ward (+15% DEF).
+- Battle presentation: BATTLE START banner, narration log bar, Saga Burst cut-in with the unit's splash, DOWN stamp, faded sigil under the cards, screen shake on big hits, counting rewards.
+- Loading screen rebuilt as an HD unit card (element backdrop, sigil, name banner with stars, tips you can page through, two-decimal progress).
+- Title screen shows one HD look (no pixel/HD mix) with an ornate START button.
+- Motion layer (`src/ui/motion.ts`, `src/styles/motion.css`): screen transitions, modal pop, toast slide, springy press feedback, countUp/staggerIn/popIn/shake.
+- Readability pass: no text under 12 px, gold primary buttons, two-line battle title.
+- Docs for ChatGPT: ART_ANIMATION_SPEC.md (binding rules, HD vs pixel split), ANIMATION_CONFIG.json, CHATGPT_PRIORITIES.md, batch 6 requests AR-203 to AR-271. GAME_DESIGN.md gains Zane's kingdom/civilisation vision.
+- Android 0.3.5.
+
 ## 2026-12-21: Main menu from Zane's sketch (Claude)
 - Hub rebuilt: summoner level panel and currency/energy panel on top, five tall team cards showing a face-centred bust of each splash (registry `focus`, `heroBustEl`) with only the name, a swipeable Quests pill (modes) and the five-button dock. Edit team / Bag / unit count moved off the menu (Bag is on the Units screen).
 - Animated vector gate backdrop until `bg.menu` arrives. Cards slide in, busts breathe slightly.

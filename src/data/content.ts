@@ -83,6 +83,10 @@ export class ContentDB {
       });
     }
     for (const e of this.enemies.values()) e.abilities.forEach((a) => abil(e.id, a));
+    for (const it of this.items.values()) {
+      if (it.kind === 'battle' && !it.battle) errors.push(`${it.id}: battle item needs a battle effect`);
+      if (it.kind === 'booster' && !it.booster) errors.push(`${it.id}: booster needs a booster effect`);
+    }
     for (const s of this.stages.values()) {
       if (s.requires && !this.stages.has(s.requires)) errors.push(`${s.id}: requires unknown stage ${s.requires}`);
       if (!this.chapters.has(s.chapter)) errors.push(`${s.id}: unknown chapter ${s.chapter}`);

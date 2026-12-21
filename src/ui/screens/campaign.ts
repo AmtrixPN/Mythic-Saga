@@ -1,14 +1,21 @@
 import { game } from '../../core/game';
 import { backgroundEl, spriteEl } from '../../assets/sprite';
 import { assetIds } from '../../assets/registry';
-import { isStageUnlocked } from '../../systems/rewards';
 import { currentEnergy, nextEnergyIn } from '../../systems/energy';
 import type { StageDef } from '../../data/types';
-import { currencyIcon, energyChip, energyIcon, heroPortrait, itemStack, modal } from '../components/common';
+import { currencyIcon, energyChip, energyIcon, heroPortrait, itemIcon, itemStack, modal } from '../components/common';
+import { BOOSTER_SLOTS, ITEM_CARRY_MAX, isStageUnlocked } from '../../systems/rewards';
 import { h } from '../dom';
 import type { Screen } from '../router';
 
 const REPEAT_KEY = 'mythic-saga.repeat';
+const BOOSTER_KEY = 'mythic-saga.boosters';
+
+/** Boosters equipped on the prep screen, used up by the next battle that starts. */
+export function readBoosters(): string[] {
+  try { const v = JSON.parse(sessionStorage.getItem(BOOSTER_KEY) ?? '[]'); return Array.isArray(v) ? v.filter((x): x is string => typeof x === 'string') : []; } catch { return []; }
+}
+function writeBoosters(ids: string[]) { try { sessionStorage.setItem(BOOSTER_KEY, JSON.stringify(ids)); } catch { /* ignore */ } }
 /** Auto-repeat choices: how many runs in a row. 0 = off, -1 = until out of energy. */
 const REPEAT_OPTIONS: { runs: number; label: string }[] = [
   { runs: 0, label: 'Off' }, { runs: 3, label: '×3' }, { runs: 5, label: '×5' }, { runs: -1, label: '∞' },
@@ -92,6 +99,23 @@ export const campaignScreen: Screen = ({ navigate, params }) => {
         : `You have ${have} energy.`;
     };
     startBtn.onclick = () => { m.close(); navigate(repeat ? `battle/${s.id}/${repeat > 0 ? repeat : 'inf'}` : `battle/${s.id}`); };
+    const boosterRow = h('div.booster-row');
+    let chosen = readBoosters().filter((id) => (game.player.inventory[id] ?? 0) > 0);
+    const renderBoosters = () => {
+      const owned = [...game.db.items.values()].filter((it) => it.kind === 'booster');
+      boosterRow.replaceChildren(...owned.map((it) => {
+        const have = game.player.inventory[it.id] ?? 0;
+        const on = chosen.includes(it.id);
+        return h('button.booster', {
+          class: on ? 'on' : '', disabled: !have, title: it.description, 'aria-pressed': String(on),
+          onclick: () => {
+            chosen = on ? chosen.filter((x) => x !== it.id) : [...chosen, it.id].slice(-BOOSTER_SLOTS);
+            writeBoosters(chosen); renderBoosters();
+          },
+        }, itemIcon(it.id, 30), h('span.booster-name', null, it.name), h('b', null, `×${have}`));
+      }));
+    };
+    renderBoosters();
     renderRepeat(); renderStart();
 
     const m = modal(h('div.prep', null,
@@ -117,6 +141,13 @@ export const campaignScreen: Screen = ({ navigate, params }) => {
           return o ? h('div.prep-unit', { class: i === 0 ? 'leader' : '' }, heroPortrait(o.heroId, o.tier, 56), h('span', null, `Lv ${o.level}`))
             : h('div.prep-unit.empty', null, '+');
         }))),
+      h('div.prep-block', null,
+        h('div.row.spread', null, h('h3', null, 'Boosters'), h('span.small', null, `Up to ${BOOSTER_SLOTS}, used up per run`)),
+        boosterRow),
+      h('div.prep-block', null,
+        h('div.row.spread', null, h('h3', null, 'Battle items'), h('span.small', null, `You bring up to ${ITEM_CARRY_MAX} of each`)),
+        h('div.prep-items', null, ...[...game.db.items.values()].filter((it) => it.kind === 'battle').map((it) =>
+          h('div.prep-item', { title: it.description }, itemIcon(it.id, 30), h('b', null, `×${Math.min(ITEM_CARRY_MAX, game.player.inventory[it.id] ?? 0)}`))))),
       h('div.prep-block', null, h('h3', null, 'Auto-repeat'), repeatRow),
       startBtn,
       energyNote,
