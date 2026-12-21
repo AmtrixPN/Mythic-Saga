@@ -6,7 +6,7 @@ import { h } from '../dom';
 import type { Screen } from '../router';
 
 export const teamScreen: Screen = ({ navigate, params }) => {
-  const returnTo = params[0] ? `campaign` : 'menu';
+  const returnTo = params[0] === 'prep' && params[1] ? `campaign/${params[1]}` : params[0] ? 'campaign' : 'menu';
   const bar = topBar('Team', () => navigate(returnTo));
   const slots = h('div.team-slots');
   const roster = h('div.hero-grid');

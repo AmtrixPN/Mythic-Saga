@@ -16,7 +16,66 @@ Requests from Claude (game development) to ChatGPT (art and creative design).
 Statuses: `requested` → `in_progress` → `delivered` → `approved` → `integrated` (or `rejected`, with a note).
 Priority: **P0** = needed for the playable slice, **P1** = next, **P2** = nice to have.
 
-## START HERE: Batch 3, app icon, loading screen, sparkle, UI skin and village (requested by Zane 2026-12-21)
+## START HERE: Batch 4, quest map (requested by Zane 2026-12-21)
+
+Zane wants the Quest screen to be a painted map: a splash-style illustration in the back, enemy camps with a name plate and energy cost on top, opening one after another as they are cleared. The game draws the plates, text, trail and status tags itself; these assets are the art underneath. Keep everything original (no copying any other game's map, names or logos). Batch 3 items that are still `requested` below can wait until these are done.
+
+#### AR-192 · Quest map: Chapter 1, The Whispering Wilds
+
+- **Asset ID:** `map.chapter.1`
+- **Path:** `public/assets/maps/chapter_1.png`
+- **Size:** 1080x1920 px
+- **Format:** PNG, opaque, painted illustration (smooth, same bold anime style as the splash art)
+- **Animation:** Static image
+- **Priority:** P0
+- **Status:** requested
+- **Description:** Portrait painted quest map for chapter 1, seen from high above like a fantasy world map. Bottom: green meadow and a forest path where the adventure starts. Middle: a river with old stone ruins, then a dark shadowed grove. Top: scorched brown orc frontier land with a smoking war camp and jagged purple-grey mountains, stormy sky. Leave calm, readable patches at roughly these points (percent of width, height) because camp markers and name plates are drawn on top: (30,80) (68,62) (32,44) (64,24). Rich painted illustration in the same bold anime style as the splash art, not pixel art. Original design, no text on the image.
+
+#### AR-193 · Quest map marker: enemy camp
+
+- **Asset ID:** `icon.map.camp`
+- **Path:** `public/assets/icons/map_camp.png`
+- **Size:** 144x144 px
+- **Format:** PNG, transparent background, painted illustration (smooth, same bold anime style as the splash art)
+- **Animation:** Static image
+- **Priority:** P0
+- **Status:** requested
+- **Description:** Map marker for a normal quest stage: a small enemy war camp (two hide tents, a spiked palisade, a torch and a crude red war banner), seen from above at a 3/4 angle. Readable at 72x72. Transparent background, soft shadow under it.
+
+#### AR-194 · Quest map marker: boss stronghold
+
+- **Asset ID:** `icon.map.camp_boss`
+- **Path:** `public/assets/icons/map_camp_boss.png`
+- **Size:** 192x192 px
+- **Format:** PNG, transparent background, painted illustration (smooth, same bold anime style as the splash art)
+- **Animation:** Static image
+- **Priority:** P0
+- **Status:** requested
+- **Description:** Map marker for a boss stage: a larger orc stronghold (wooden fort with a skull gate, two torches, glowing red war banner, smoke). Same style as icon.map.camp but bigger and more menacing. Transparent background, soft shadow.
+
+#### AR-195 · Quest map name plate (9-slice)
+
+- **Asset ID:** `ui.map.plate`
+- **Path:** `public/assets/ui/map_plate.png`
+- **Size:** 240x72 px
+- **Format:** PNG, transparent background, painted illustration (smooth, same bold anime style as the splash art)
+- **Animation:** Static image
+- **Priority:** P1
+- **Status:** requested
+- **Description:** Name plate frame for a map camp: a dark slate banner with ornate gold corner trim, like the other ui.skin frames, 9-slice with 24px corners. The camp title and energy cost are drawn on top as text, so the middle must be plain and dark.
+
+#### AR-196 · Energy icon
+
+- **Asset ID:** `icon.energy`
+- **Path:** `public/assets/icons/energy.png`
+- **Size:** 64x64 px
+- **Format:** PNG, transparent background, painted illustration (smooth, same bold anime style as the splash art)
+- **Animation:** Static image
+- **Priority:** P0
+- **Status:** requested
+- **Description:** Energy icon: a small teal-and-gold lightning bolt inside a round gold-rimmed badge, matching the gem and gold currency icons. Transparent.
+
+## Batch 3, app icon, loading screen, sparkle, UI skin and village (requested by Zane 2026-12-21)
 
 Zane wants the game to feel clean and polished, like a big studio release, and is now testing it as an Android app on his phone.
 Claude has built every screen as a template with placeholder blocks; each piece below replaces a placeholder with no code changes.

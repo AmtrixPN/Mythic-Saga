@@ -1,3 +1,5 @@
+import { stageEl } from '../stage';
+import { currentEnergy, maxEnergy, nextEnergyIn } from '../../systems/energy';
 import { game } from '../../core/game';
 import { assetIds, bestTierAsset } from '../../assets/registry';
 import { spriteEl } from '../../assets/sprite';
@@ -72,6 +74,27 @@ export function currencyBar(): { el: HTMLElement; dispose: () => void } {
   return { el: h('div.currencies', null, h('div.currency', null, currencyIcon('gems'), gems), h('div.currency', null, currencyIcon('gold'), gold)), dispose: off };
 }
 
+/** Energy icon: registry art when delivered, a teal bolt placeholder until then. */
+export function energyIcon(size = 18): HTMLElement {
+  return spriteEl('icon.energy', { kind: 'icon', label: '⚡', color: '#58e0c8' }, { height: size, className: 'icon', alt: 'energy' });
+}
+
+/** Live energy readout with a refill countdown. */
+export function energyChip(): { el: HTMLElement; dispose: () => void } {
+  const amount = h('span.amount');
+  const timer = h('span.energy-timer');
+  const render = () => {
+    const now = Date.now();
+    amount.textContent = `${currentEnergy(game.player, now)}/${maxEnergy(game.player)}`;
+    const ms = nextEnergyIn(game.player, now);
+    timer.textContent = ms ? `${Math.floor(ms / 60000)}:${String(Math.floor((ms % 60000) / 1000)).padStart(2, '0')}` : 'Full';
+  };
+  render();
+  const off = game.events.on('change', render);
+  const id = setInterval(render, 1000);
+  return { el: h('div.currency.energy', null, energyIcon(22), h('span.energy-stack', null, amount, timer)), dispose: () => { off(); clearInterval(id); } };
+}
+
 export function topBar(title: string, back?: () => void): { el: HTMLElement; dispose: () => void } {
   const cur = currencyBar();
   const el = h('header.topbar', null,
@@ -92,7 +115,7 @@ export function modal(content: HTMLElement, opts: { onClose?: () => void; dismis
   const close = () => { backdrop.remove(); opts.onClose?.(); };
   if (opts.dismissable !== false) backdrop.addEventListener('click', (e) => { if (e.target === backdrop) close(); });
   backdrop.append(h('div.modal.panel', null, content));
-  document.body.append(backdrop);
+  stageEl().append(backdrop);
   return { close };
 }
 
@@ -106,7 +129,7 @@ export function confirmDialog(text: string, yes: string, onYes: () => void, yesC
 
 export function initToasts() {
   const host = h('div.toast-host', { 'aria-live': 'polite' });
-  document.body.append(host);
+  stageEl().append(host);
   game.events.on('toast', ({ text, kind }) => {
     const t = h('div.toast', { class: kind ?? 'info' }, text);
     host.append(t);

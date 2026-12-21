@@ -1,4 +1,4 @@
-import type { AbilityDef, BannerDef, BuildingDef, EnemyDef, EquipmentDef, ExpeditionDef, HeroDef, ItemDef, StageDef } from './types';
+import type { AbilityDef, BannerDef, BuildingDef, EnemyDef, EquipmentDef, ExpeditionDef, HeroDef, ItemDef, StageDef, ChapterDef } from './types';
 import { ELEMENTS, GEAR_SLOTS, HERO_CLASSES, TIER_COUNT } from './types';
 
 /**
@@ -16,6 +16,7 @@ const heroes = flatten<HeroDef>(import.meta.glob('/data/heroes/*.json', { eager:
 const abilities = flatten<AbilityDef>(import.meta.glob('/data/abilities/*.json', { eager: true }));
 const enemies = flatten<EnemyDef>(import.meta.glob('/data/enemies/*.json', { eager: true }));
 const stages = flatten<StageDef>(import.meta.glob('/data/stages/*.json', { eager: true }));
+const chapters = flatten<ChapterDef>(import.meta.glob('/data/world/chapters*.json', { eager: true }));
 const items = flatten<ItemDef>(import.meta.glob('/data/items/*.json', { eager: true }));
 const equipment = flatten<EquipmentDef>(import.meta.glob('/data/equipment/*.json', { eager: true }));
 const buildings = flatten<BuildingDef>(import.meta.glob('/data/village/buildings*.json', { eager: true }));
@@ -34,6 +35,7 @@ export class ContentDB {
   readonly heroes = byId(heroes);
   readonly abilities = byId(abilities);
   readonly enemies = byId(enemies);
+  readonly chapters = new Map(chapters.map((c) => [c.id, c] as const));
   readonly stages = byId(stages.sort((a, b) => a.chapter - b.chapter || a.order - b.order));
   readonly items = byId(items);
   readonly banners = byId(banners);
@@ -44,6 +46,7 @@ export class ContentDB {
   hero(id: string) { return required(this.heroes, 'hero', id); }
   ability(id: string) { return required(this.abilities, 'ability', id); }
   enemy(id: string) { return required(this.enemies, 'enemy', id); }
+  chapter(id: number) { const c = this.chapters.get(id); if (!c) throw new Error(`Unknown chapter ${id}`); return c; }
   stage(id: string) { return required(this.stages, 'stage', id); }
   item(id: string) { return required(this.items, 'item', id); }
   banner(id: string) { return required(this.banners, 'banner', id); }
@@ -82,6 +85,8 @@ export class ContentDB {
     for (const e of this.enemies.values()) e.abilities.forEach((a) => abil(e.id, a));
     for (const s of this.stages.values()) {
       if (s.requires && !this.stages.has(s.requires)) errors.push(`${s.id}: requires unknown stage ${s.requires}`);
+      if (!this.chapters.has(s.chapter)) errors.push(`${s.id}: unknown chapter ${s.chapter}`);
+      if (!s.map || s.map.x < 0 || s.map.x > 100 || s.map.y < 0 || s.map.y > 100) errors.push(`${s.id}: map position must be 0-100%`);
       s.waves.forEach((w) => w.enemies.forEach((e) => { if (!this.enemies.has(e.enemyId)) errors.push(`${s.id}: unknown enemy ${e.enemyId}`); }));
       s.rewards.drops.forEach((d) => item(s.id, d.itemId));
       s.rewards.firstClear.items.forEach((d) => item(s.id, d.itemId));

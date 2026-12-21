@@ -8,6 +8,10 @@
     "background": "bg.battle.forest",
     "energyCost": 3,
     "requires": null,
+    "map": {
+      "x": 30,
+      "y": 80
+    },
     "waves": [
       {
         "enemies": [
@@ -75,6 +79,10 @@
     "background": "bg.battle.ruins",
     "energyCost": 4,
     "requires": "c1_s1",
+    "map": {
+      "x": 68,
+      "y": 62
+    },
     "waves": [
       {
         "enemies": [
@@ -155,6 +163,10 @@
     "background": "bg.battle.forest",
     "energyCost": 5,
     "requires": "c1_s2",
+    "map": {
+      "x": 32,
+      "y": 44
+    },
     "waves": [
       {
         "enemies": [
@@ -251,6 +263,10 @@
     "background": "bg.battle.boss",
     "energyCost": 8,
     "requires": "c1_s3",
+    "map": {
+      "x": 64,
+      "y": 24
+    },
     "waves": [
       {
         "enemies": [

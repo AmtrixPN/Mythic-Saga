@@ -1,3 +1,4 @@
+import { stageEl, toStage } from './stage';
 import { game } from '../core/game';
 import { assets } from '../assets/registry';
 import { backgroundEl, spriteEl } from '../assets/sprite';
@@ -31,7 +32,7 @@ export async function showLoadingScreen(): Promise<void> {
       h('div.load-row', null, h('span.load-text', null, 'Gathering the legends…'), pct),
       h('p.load-tip', null, TIPS[Math.floor(Math.random() * TIPS.length)])),
     h('p.load-foot', null, 'Mythic Saga · prototype'));
-  document.body.append(el);
+  stageEl().append(el);
 
   const urls = [...new Set(assets.all().map((a) => assets.url(a.id)).filter((u): u is string => !!u))];
   let done = 0;
@@ -42,7 +43,8 @@ export async function showLoadingScreen(): Promise<void> {
     img.src = u;
   });
   const minimum = sleep(1400);
-  await Promise.race([Promise.all(urls.map(load)), sleep(6000)]);
+  // Wait for the bundled fonts too, so text never reflows after the loader fades.
+  await Promise.race([Promise.all([...urls.map(load), document.fonts?.ready]), sleep(6000)]);
   // Animate to 100% so the bar never jumps when there is little to load.
   set(100);
   await minimum;
@@ -56,7 +58,8 @@ export function initTapEffects() {
   const reduce = globalThis.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
   document.addEventListener('pointerdown', (e) => {
     if (reduce || !game.player.settings.effects) return;
-    const host = h('div.tap-fx', { style: { left: `${e.clientX}px`, top: `${e.clientY}px` } });
+    const at = toStage(e.clientX, e.clientY);
+    const host = h('div.tap-fx', { style: { left: `${at.x}px`, top: `${at.y}px` } });
     if (assets.url('vfx.tap')) {
       host.append(spriteEl('vfx.tap', { kind: 'icon', label: '', color: '#f3d98a' }, { height: 64, className: 'tap-sheet' }));
     } else {
@@ -67,7 +70,7 @@ export function initTapEffects() {
         host.append(h('span.tap-spark', { class: i % 2 ? 'teal' : '', style: { '--dx': `${Math.cos(a) * d}px`, '--dy': `${Math.sin(a) * d}px` } as unknown as CSSStyleDeclaration }));
       }
     }
-    document.body.append(host);
+    stageEl().append(host);
     setTimeout(() => host.remove(), 650);
   }, { passive: true });
 }
@@ -85,6 +88,7 @@ export const SKIN_SLOTS = {
   'ui.skin.unit_frame': 'unit-frame',
   'ui.skin.modal': 'modal',
   'ui.skin.loading_bar': 'loading-bar',
+  'ui.map.plate': 'map-plate',
 } as const;
 
 export function applySkin() {

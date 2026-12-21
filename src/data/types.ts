@@ -127,6 +127,16 @@ export interface StageWave {
   enemies: { enemyId: string; level: number }[];
 }
 
+/** A chapter of the quest map: a painted map with one camp per stage. */
+export interface ChapterDef {
+  id: number;
+  name: string;
+  region: string;
+  /** Asset id of the map illustration. */
+  map: string;
+  color: string;
+}
+
 export interface StageDef {
   id: string;
   chapter: number;
@@ -137,6 +147,8 @@ export interface StageDef {
   energyCost: number;
   /** Stage that must be cleared first, or null. */
   requires: string | null;
+  /** Camp position on the chapter map, in percent of the map's width and height. */
+  map: { x: number; y: number };
   waves: StageWave[];
   rewards: {
     gold: number;

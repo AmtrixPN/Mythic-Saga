@@ -1,4 +1,10 @@
+import '@fontsource/cinzel/700.css';
+import '@fontsource/cinzel/900.css';
+import '@fontsource/nunito/700.css';
+import '@fontsource/nunito/800.css';
+import '@fontsource/nunito/900.css';
 import './styles/main.css';
+import { initStage } from './ui/stage';
 import { game } from './core/game';
 import { Router } from './ui/router';
 import { initToasts } from './ui/components/common';
@@ -19,6 +25,7 @@ import { applySkin, initNativeShell, initTapEffects, showLoadingScreen } from '.
 const problems = game.db.validate();
 if (problems.length) console.error('[content] data problems:\n' + problems.join('\n'));
 
+initStage();
 const root = document.getElementById('app')!;
 initToasts();
 applySkin();

@@ -132,6 +132,35 @@ function drawBackground(ctx: CanvasRenderingContext2D, id: string, w: number, h:
   ctx.globalAlpha = 1;
 }
 
+/** Blocky stand-in for a painted quest map (portrait): mountains, forest, river and scorched orc land. */
+function drawMap(ctx: CanvasRenderingContext2D, w: number, h: number) {
+  const g = ctx.createLinearGradient(0, 0, 0, h);
+  g.addColorStop(0, '#3a2a2a'); g.addColorStop(0.3, '#5a4a32'); g.addColorStop(0.45, '#3f6b2e'); g.addColorStop(1, '#4f8a3a');
+  ctx.fillStyle = g; ctx.fillRect(0, 0, w, h);
+  // mountains along the top
+  for (let i = 0; i < 7; i++) {
+    const x = i * 15 - 6, base = 30 + (i % 3) * 6, peak = 4 + ((i * 7) % 10);
+    ctx.fillStyle = i % 2 ? '#5a4e66' : '#4a3f58';
+    ctx.beginPath(); ctx.moveTo(x, base); ctx.lineTo(x + 11, peak); ctx.lineTo(x + 24, base); ctx.closePath(); ctx.fill();
+    ctx.fillStyle = '#d8d0e8'; ctx.fillRect(x + 10, peak, 3, 2);
+  }
+  // scorched orc land near the top
+  ctx.fillStyle = '#7a3a22'; ctx.globalAlpha = 0.55;
+  for (let i = 0; i < 26; i++) ctx.fillRect(40 + ((i * 13) % 44), 30 + ((i * 7) % 18), 4, 3);
+  ctx.globalAlpha = 1;
+  // river
+  ctx.fillStyle = '#3d7fb0';
+  for (let y = 40; y < h; y++) { const x = 8 + Math.round(10 * Math.sin(y / 14)) + y * 0.12; ctx.fillRect(x, y, 4, 1); }
+  ctx.fillStyle = '#8fd3ff';
+  for (let y = 44; y < h; y += 9) { const x = 9 + Math.round(10 * Math.sin(y / 14)) + y * 0.12; ctx.fillRect(x, y, 2, 1); }
+  // forest clumps
+  for (let i = 0; i < 90; i++) {
+    const x = (i * 37) % w, y = 50 + ((i * 53) % (h - 52));
+    ctx.fillStyle = i % 3 ? '#24502a' : '#2f6b34'; ctx.fillRect(x, y, 3, 3);
+    ctx.fillStyle = '#173a1c'; ctx.fillRect(x + 1, y + 3, 1, 1);
+  }
+}
+
 function drawIcon(ctx: CanvasRenderingContext2D, label: string, color: string, shape: string) {
   ctx.fillStyle = '#0b0f17';
   if (shape === 'gem') { ctx.beginPath(); ctx.moveTo(8, 1); ctx.lineTo(15, 6); ctx.lineTo(8, 15); ctx.lineTo(1, 6); ctx.closePath(); ctx.fill(); ctx.fillStyle = color; ctx.beginPath(); ctx.moveTo(8, 2); ctx.lineTo(14, 6); ctx.lineTo(8, 13); ctx.lineTo(2, 6); ctx.closePath(); ctx.fill(); ctx.fillStyle = '#ffffffaa'; ctx.fillRect(6, 4, 2, 2); return; }
@@ -179,7 +208,10 @@ export function placeholderUrl(spec: PlaceholderSpec): string {
     case 'companion': { const r = canvas(32, 32); drawCompanion(r.ctx, spec.companionId); c = r.c; break; }
     case 'enemy': { const r = canvas(32, 32); drawEnemy(r.ctx, spec.enemyId); c = r.c; break; }
     case 'splash': { const r = canvas(64, 96); drawSplash(r.ctx, spec.heroId, spec.tier); c = r.c; break; }
-    case 'background': { const r = canvas(320, 180); drawBackground(r.ctx, spec.id, 320, 180); c = r.c; break; }
+    case 'background': {
+      if (spec.id.startsWith('map.')) { const r = canvas(90, 160); drawMap(r.ctx, 90, 160); c = r.c; break; }
+      const r = canvas(320, 180); drawBackground(r.ctx, spec.id, 320, 180); c = r.c; break;
+    }
     case 'building': { const r = canvas(32, 32); drawBuilding(r.ctx, spec.color, spec.level); c = r.c; break; }
     case 'icon': { const r = canvas(16, 16); drawIcon(r.ctx, spec.label, spec.color, spec.shape ?? 'circle'); c = r.c; break; }
   }

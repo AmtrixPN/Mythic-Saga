@@ -1,9 +1,11 @@
+import { stageScale } from '../stage';
+import { addEnergy } from '../../systems/energy';
 import { game } from '../../core/game';
 import { assets } from '../../assets/registry';
 import { backgroundEl, spriteEl } from '../../assets/sprite';
 import { serialize, deserialize } from '../../core/save';
 import { TIER_COUNT } from '../../data/types';
-import { confirmDialog, currencyBar, elementIcon, heroSplashEl, itemIcon, modal } from '../components/common';
+import { confirmDialog, currencyBar, elementIcon, energyChip, heroSplashEl, itemIcon, modal } from '../components/common';
 import { ELEMENT_COLORS } from '../../assets/placeholder';
 import { TEAM_SIZE, type OwnedHero } from '../../systems/player';
 import { logoEl } from './title';
@@ -63,22 +65,38 @@ export const menuScreen: Screen = ({ navigate }) => {
   if (!game.player.heroes.length) { navigate('starter'); return { el: h('main.screen') }; }
   const p = game.player;
   const cur = currencyBar();
+  const energy = energyChip();
   const team = game.teamHeroes();
   const cleared = p.progress.clearedStages.length;
   const totalStages = game.db.stages.size;
 
-  // Mode carousel: native horizontal scroll with snap, so swiping feels right on touch screens.
+  // Mode carousel: a transform-driven swipe. The rail follows the finger 1:1 and settles with one
+  // eased animation, and card scale is computed from position, so nothing fights a scroll snap.
   const dots = h('div.mode-dots', null, ...MODES.map(() => h('span')));
   const caption = h('p.mode-caption');
   let active = Math.min(MODES.length - 1, Math.max(0, Number(sessionStorage.getItem(CAROUSEL_KEY) ?? 0) || 0));
+  let dragged = false;
   const cards = MODES.map((m, i) => h('button.mode-card', {
     class: m.route ? '' : 'soon',
     onclick: () => {
-      if (i !== active) { scrollTo(i); return; }
+      if (dragged) return;
+      if (i !== active) { goTo(i); return; }
       if (m.route) navigate(m.route); else game.toast(`${m.label} is coming soon`);
     },
   }, modeArt(m), h('span.mode-title', null, m.label), m.route ? null : h('span.mode-soon', null, 'Coming soon')));
-  const track = h('div.mode-track', null, ...cards);
+  const rail = h('div.mode-rail', null, ...cards);
+  const track = h('div.mode-track', null, rail);
+  const CARD_W = 300, GAP = 12, STEP = CARD_W + GAP;
+  /** pos is a fractional card index: 0 = first card centred. */
+  const paint = (pos: number) => {
+    rail.style.transform = `translate3d(${-pos * STEP}px, 0, 0)`;
+    cards.forEach((c, k) => {
+      const d = Math.min(1, Math.abs(k - pos));
+      c.style.transform = `scale(${1 - 0.16 * d})`;
+      c.style.opacity = String(1 - 0.5 * d);
+      c.style.filter = d > 0.01 ? `saturate(${1 - 0.4 * d}) brightness(${1 - 0.2 * d})` : '';
+    });
+  };
   const setActive = (i: number) => {
     active = i;
     cards.forEach((c, k) => c.classList.toggle('active', k === i));
@@ -86,22 +104,44 @@ export const menuScreen: Screen = ({ navigate }) => {
     caption.textContent = MODES[i].sub;
     try { sessionStorage.setItem(CAROUSEL_KEY, String(i)); } catch { /* ignore */ }
   };
-  const scrollTo = (i: number, smooth = true) => {
-    const c = cards[Math.max(0, Math.min(MODES.length - 1, i))];
-    track.scrollTo({ left: c.offsetLeft - (track.clientWidth - c.clientWidth) / 2, behavior: smooth ? 'smooth' : 'auto' });
+  const goTo = (i: number, animate = true) => {
+    const next = Math.max(0, Math.min(MODES.length - 1, i));
+    track.classList.toggle('settling', animate);
+    setActive(next);
+    paint(next);
   };
-  let raf = 0;
-  track.addEventListener('scroll', () => {
-    cancelAnimationFrame(raf);
-    raf = requestAnimationFrame(() => {
-      const mid = track.scrollLeft + track.clientWidth / 2;
-      let best = 0, dist = Infinity;
-      cards.forEach((c, k) => { const d = Math.abs(c.offsetLeft + c.clientWidth / 2 - mid); if (d < dist) { dist = d; best = k; } });
-      if (best !== active) setActive(best);
-    });
-  }, { passive: true });
-  setActive(active);
-  requestAnimationFrame(() => scrollTo(active, false));
+  let startX = 0, startY = 0, startT = 0, pointer = -1, horizontal: boolean | null = null;
+  track.addEventListener('pointerdown', (e) => {
+    pointer = e.pointerId; startX = e.clientX; startY = e.clientY; startT = performance.now();
+    horizontal = null; dragged = false;
+  });
+  track.addEventListener('pointermove', (e) => {
+    if (e.pointerId !== pointer) return;
+    const dx = e.clientX - startX, dy = e.clientY - startY;
+    if (horizontal === null && Math.hypot(dx, dy) > 8) {
+      horizontal = Math.abs(dx) > Math.abs(dy);
+      if (horizontal) { dragged = true; track.setPointerCapture(pointer); track.classList.remove('settling'); }
+    }
+    if (!horizontal) return;
+    // Pointer deltas are in screen pixels; the stage is scaled, so convert.
+    let pos = active - dx / stageScale() / STEP;
+    if (pos < 0) pos *= 0.3; else if (pos > MODES.length - 1) pos = MODES.length - 1 + (pos - (MODES.length - 1)) * 0.3;
+    paint(pos);
+  });
+  const release = (e: PointerEvent) => {
+    if (e.pointerId !== pointer) return;
+    pointer = -1;
+    if (!horizontal) return;
+    const dx = (e.clientX - startX) / stageScale();
+    const v = dx / Math.max(1, performance.now() - startT); // stage px per ms
+    let i = Math.round(active - dx / STEP);
+    if (i === active && Math.abs(v) > 0.35) i = active - Math.sign(v);
+    goTo(i);
+    setTimeout(() => { dragged = false; }, 0);
+  };
+  track.addEventListener('pointerup', release);
+  track.addEventListener('pointercancel', release);
+  goTo(active, false);
 
   const el = h('main.screen.hub-screen', null,
     backgroundEl('bg.hub'),
@@ -112,7 +152,7 @@ export const menuScreen: Screen = ({ navigate }) => {
         h('div.rank-row', null, h('span.rank', null, `Chapter 1`), h('span.small', null, `${cleared}/${totalStages} stages`)),
         h('div.bar.rank-bar', null, h('div.fill', { style: { width: `${(cleared / Math.max(1, totalStages)) * 100}%` } }))),
       h('div.hub-logo', null, logoEl(64)),
-      h('div.hub-wallet', null, cur.el, h('button.btn.btn-icon', { onclick: () => openSettings(navigate), 'aria-label': 'Settings' }, '⚙'))),
+      h('div.hub-wallet', null, h('div.wallet-stack', null, cur.el, energy.el), h('button.btn.btn-icon', { onclick: () => openSettings(navigate), 'aria-label': 'Settings' }, '⚙'))),
     h('section.team-strip', { 'aria-label': 'Your team' }, ...Array.from({ length: TEAM_SIZE }, (_, i) => teamCard(team[i], i, navigate))),
     h('div.hub-shortcuts', null,
       h('button.chip', { onclick: () => navigate('team') }, 'Edit team'),
@@ -120,14 +160,14 @@ export const menuScreen: Screen = ({ navigate }) => {
       h('button.chip', { onclick: () => navigate('heroes') }, `${p.heroes.length} units`)),
     h('section.mode-carousel', null,
       h('div.mode-ring', { 'aria-hidden': 'true' }),
-      h('button.mode-arrow.left', { onclick: () => scrollTo(active - 1), 'aria-label': 'Previous mode' }, '‹'),
+      h('button.mode-arrow.left', { onclick: () => goTo(active - 1), 'aria-label': 'Previous mode' }, '‹'),
       track,
-      h('button.mode-arrow.right', { onclick: () => scrollTo(active + 1), 'aria-label': 'Next mode' }, '›'),
+      h('button.mode-arrow.right', { onclick: () => goTo(active + 1), 'aria-label': 'Next mode' }, '›'),
       dots),
     caption,
-    h('nav.dock', null, ...DOCK.map((d) => h('button.dock-btn', { onclick: () => navigate(d.route) }, navIcon(d.key, d.label, d.color, 40), h('span', null, d.label)))),
+    h('nav.dock', null, ...DOCK.map((d) => h('button.dock-btn', { onclick: () => navigate(d.route) }, navIcon(d.key, d.label, d.color, 50), h('span', null, d.label)))),
   );
-  return { el, dispose: () => { cur.dispose(); cancelAnimationFrame(raf); } };
+  return { el, dispose: () => { cur.dispose(); energy.dispose(); } };
 };
 
 /** Quick look at materials and resources. */
@@ -162,7 +202,7 @@ function openSettings(navigate: (p: string) => void) {
     h('h3', null, 'Developer tools (playtest only)'),
     h('p.small', null, `Art registry: ${Object.entries(stats).map(([k, v]) => `${v} ${k}`).join(', ')}.`),
     h('div.row', null,
-      h('button.btn', { onclick: () => { game.update((p) => { p.currencies.gems += 5000; p.currencies.gold += 200000; for (const it of game.db.items.values()) p.inventory[it.id] = (p.inventory[it.id] ?? 0) + (it.kind === 'consumable' ? 20 : 60); }); game.toast('Granted gems, gold and materials', 'good'); } }, 'Grant resources'),
+      h('button.btn', { onclick: () => { game.update((p) => { p.currencies.gems += 5000; p.currencies.gold += 200000; addEnergy(p, 100); for (const it of game.db.items.values()) p.inventory[it.id] = (p.inventory[it.id] ?? 0) + (it.kind === 'consumable' ? 20 : 60); }); game.toast('Granted gems, gold and materials', 'good'); } }, 'Grant resources'),
       h('button.btn', { onclick: () => { game.update((p) => { for (const hero of p.heroes) hero.level = game.db.heroTier(hero.heroId, hero.tier).maxLevel; }); game.toast('All heroes at max level', 'good'); } }, 'Max levels'),
       h('button.btn', { onclick: () => { game.update((p) => { for (const def of game.db.heroes.values()) { const owned = p.heroes.find((x) => x.heroId === def.id); if (owned) owned.tier = TIER_COUNT as 8; } }); game.toast('Owned heroes set to tier 8', 'good'); } }, 'Tier 8 preview'),
     ),

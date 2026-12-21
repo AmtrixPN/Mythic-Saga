@@ -1,5 +1,14 @@
 # Changelog
 
+## 2026-12-21: Game feel pass, quest map, energy and auto-repeat (Claude)
+- The whole game now renders on a fixed 420-wide portrait stage scaled as one piece (`src/ui/stage.ts`), like a game engine design resolution, so nothing stretches on tablets. Extra space is letterboxed. Modals, toasts and tap effects live inside the stage. The APK is locked to portrait.
+- Bundled fonts (Cinzel for titles, Nunito for UI), outlined game text, chunky bevelled buttons, framed segmented HP bars with a damage trail and green/yellow/red states, bigger dock icons, bigger battle cards with End turn in the card grid.
+- Main menu carousel rewritten as a transform-driven swipe (no scroll-snap), fixing the jumping and jitter in Zane's recording.
+- Quest is now a chapter map (`data/world/chapters.json`, `map` positions on stages): camps with name plates, energy cost and CLEAR/NEW/BOSS tags, opening in order. Tapping a camp opens mission prep: enemies, rewards, team (Change), auto-repeat (Off, x3, x5, until out of energy) and Depart.
+- Energy: `src/systems/energy.ts`, 30 max, +1 every 3 minutes, also while closed. Battles spend it on start. Save version 3 (migration adds full energy). Tests in `tests/energy.test.ts`.
+- New art requests AR-192 to AR-196 (quest map, camp markers, name plate, energy icon).
+- Android 0.3.3.
+
 ## 2026-12-21: Integrated ChatGPT's batch 3 and starter art (Claude)
 - Merged art/android-polish (ChatGPT's consolidated delivery): all 81 delivered assets set to `integrated`, `approved` stays false until Zane signs off. Every file checked against its registry size.
 - In game now: app icon (APK launcher), loading screen, tap sparkle, UI skin frames, mode banners, Team icon, village/expeditions/forge backgrounds, building art, resource/gear/expedition icons, Amtrix T1 and all six starters at T1 (splash, portrait, idle), Aurelle T2.

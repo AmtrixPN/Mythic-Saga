@@ -30,6 +30,8 @@ export interface PlayerState {
   expeditions: { active: ActiveExpedition[]; completed: number };
   /** Crafted equipment counts, equipped copies included. */
   gear: Record<string, number>;
+  /** Quest energy, settled lazily: see systems/energy.ts. */
+  energy: { value: number; at: number };
 }
 
 /** Buildings a new settlement starts with. Others start at level 0 (an empty plot). */
@@ -71,5 +73,6 @@ export function newPlayer(name = 'Summoner', starterId?: string): PlayerState {
     village: newVillage(),
     expeditions: { active: [], completed: 0 },
     gear: {},
+    energy: { value: 30, at: Date.now() },
   };
 }
