@@ -1034,3 +1034,29 @@ h2 { font-size: 1.35rem; font-weight: 900; } h3 { font-weight: 900; }
 .skin-m-dock .hub-screen { padding-bottom: calc(122px + var(--safe-bottom)); }
 /* Zoom further into the face so it clears the frame's top crest (Zane wants a face crop). */
 .skin-m-card .team-card .bust-img { --z: 6.2; top: min(0px, calc(30cqh - var(--fy) * var(--z) * var(--ar) * 100cqw)); }
+
+/* ---- P3: HD title key art + first-launch intro story (0.4.1) ---- */
+.title-screen.has-key-art .screen-bg { background-position: 38% 50%; }
+.title-screen.has-key-art .title-vignette { background: linear-gradient(#05101acc, #05101a33 24%, transparent 40%, transparent 72%, #05101add); }
+.intro-screen { position: relative; overflow: hidden; background: #05080e; cursor: pointer; user-select: none; }
+.intro-stage, .intro-slide { position: absolute; inset: 0; }
+.intro-slide { opacity: 0; transition: opacity 1.1s ease; overflow: hidden; }
+.intro-slide.on { opacity: 1; }
+/* Oversized layer that only translates: composited once, never re-rasterised (see 0.3.6 stutter fix). */
+.intro-img.screen-bg { position: absolute; inset: -6%; background-size: cover; background-position: center; filter: none; will-change: transform; transform: translate3d(0, 0, 0); }
+.intro-slide.on .intro-img { animation: intro-drift 9s linear forwards; }
+.intro-img.drift-up { --dx: 0; --dy: -4%; }
+.intro-img.drift-down { --dx: 0; --dy: 4%; }
+.intro-img.drift-left { --dx: -4%; --dy: 0; }
+.intro-img.drift-right { --dx: 4%; --dy: 0; }
+@keyframes intro-drift { from { transform: translate3d(calc(var(--dx) * -1), calc(var(--dy) * -1), 0); } to { transform: translate3d(var(--dx), var(--dy), 0); } }
+.intro-shade { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(#05080e99, transparent 16%, transparent 58%, #05080ef0 88%); }
+.intro-skip { position: absolute; z-index: 2; top: calc(14px + var(--safe-top)); right: 14px; padding: 6px 14px; border-radius: 999px; border: 1px solid #f3d98a88; background: #05080eaa; color: #f3d98a; font: 700 13px var(--font-display); letter-spacing: 0.08em; text-transform: uppercase; cursor: pointer; }
+.intro-bottom { position: absolute; z-index: 1; left: 0; right: 0; bottom: 0; display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 0 26px calc(26px + var(--safe-bottom)); }
+.intro-caption { margin: 0; min-height: 4.2em; text-align: center; font: 600 19px/1.4 var(--font-display); color: #fff6e0; text-shadow: 0 2px 6px #000, 0 0 18px #000c; opacity: 0; transform: translateY(8px); }
+.intro-caption.in { opacity: 1; transform: none; transition: opacity 0.9s ease 0.35s, transform 0.9s ease 0.35s; }
+.intro-dots { display: flex; gap: 8px; }
+.intro-dots span { width: 8px; height: 8px; border-radius: 50%; background: #f3d98a44; border: 1px solid #f3d98a88; transition: background 0.3s, transform 0.3s; }
+.intro-dots span.on { background: #f3d98a; transform: scale(1.25); }
+.intro-next { min-width: 180px; }
+@media (prefers-reduced-motion: reduce) { .intro-slide.on .intro-img { animation: none; } }

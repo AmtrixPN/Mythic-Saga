@@ -4450,7 +4450,7 @@
       "pixelArt": false,
       "priority": "P0",
       "batch": 6,
-      "status": "delivered",
+      "status": "integrated",
       "approved": false,
       "notes": "Zane work order P3 (title and intro). Code already reads this id (src/ui/screens/title.ts). The old bg.title file stays."
     },
@@ -4468,7 +4468,7 @@
       "pixelArt": false,
       "priority": "P1",
       "batch": 6,
-      "status": "delivered",
+      "status": "integrated",
       "approved": false,
       "notes": "Zane work order P3 (title and intro). "
     },
@@ -4486,7 +4486,7 @@
       "pixelArt": false,
       "priority": "P1",
       "batch": 6,
-      "status": "delivered",
+      "status": "integrated",
       "approved": false,
       "notes": "Zane work order P3 (title and intro). "
     },
@@ -4504,7 +4504,7 @@
       "pixelArt": false,
       "priority": "P1",
       "batch": 6,
-      "status": "delivered",
+      "status": "integrated",
       "approved": false,
       "notes": "Zane work order P3 (title and intro). "
     },
@@ -4522,7 +4522,7 @@
       "pixelArt": false,
       "priority": "P1",
       "batch": 6,
-      "status": "delivered",
+      "status": "integrated",
       "approved": false,
       "notes": "Zane work order P3 (title and intro). "
     },

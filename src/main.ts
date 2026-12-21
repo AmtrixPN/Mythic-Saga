@@ -18,6 +18,7 @@ import { campaignScreen } from './ui/screens/campaign';
 import { battleScreen } from './ui/screens/battle';
 import { titleScreen } from './ui/screens/title';
 import { starterScreen } from './ui/screens/starter';
+import { introScreen } from './ui/screens/intro';
 import { villageScreen } from './ui/screens/village';
 import { expeditionsScreen } from './ui/screens/expeditions';
 import { forgeScreen } from './ui/screens/forge';
@@ -34,6 +35,7 @@ initTapEffects();
 const loading = showLoadingScreen();
 const router = new Router(root, 'title')
   .register('title', titleScreen)
+  .register('intro', introScreen)
   .register('starter', starterScreen)
   .register('menu', menuScreen)
   .register('heroes', heroesScreen)

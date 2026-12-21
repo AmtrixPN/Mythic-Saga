@@ -33,7 +33,7 @@ Work strictly top to bottom. Finish a group before starting the next. Sizes are 
 | `icon.nav.forge` (new, AR-271) and HD redo of `icon.nav.village`, `.units`, `.summon`, `.team` | 192×192 | dock icons. The four redos replace existing pixel ids: wait until Claude updates their registry entries to HD before delivering. |
 
 ### P3 · Title screen and intro (spec D)
-**Delivered on `art/hd-title-intro` (5/5, AR-224–228).** Owner review and integration pending. Next: P4.
+**Delivered on `art/hd-title-intro` (5/5, AR-224–228) and integrated by Claude in 0.4.1.** Owner approval pending. Next: P4.
 | Asset ids | Size | Where it shows |
 | --- | --- | --- |
 | `bg.title_hd` | 1080×1920 | title screen key art (logo top 20 %, START button bottom 15 %) |
@@ -46,6 +46,7 @@ Work strictly top to bottom. Finish a group before starting the next. Sizes are 
 | `icon.map.camp_cleared`, `icon.map.camp_locked` | 144×144 | camp states on the quest map |
 | `map.world` | 1080×1920 | world map: kingdom at the bottom, orc frontier and warlord fortress at the top |
 | `bg.prep` | 1080×1920 | mission prep screen (team, items, boosters, auto-repeat) |
+| `font.display` (Zane, new) | .woff2 (+ .ttf) | custom display font for titles, buttons and captions; replaces Cinzel via `--font-display`. Include its licence, or state it is original. |
 
 ### P5 · Loading screens (spec F)
 Loading screens are built in code from HD splash art, so:

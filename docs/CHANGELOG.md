@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-21: HD title and opening story wired in (Claude)
+- Merged ChatGPT's P3 (art/hd-title-intro, PR #8). All five are `integrated`, awaiting Zane's approval.
+- Title screen now uses the painted capital key art (`bg.title_hd`) with the logo on its calm sky and START on the stone path.
+- New first-launch intro story (`#/intro`, src/ui/screens/intro.ts): the four slides cross-fade with a slow drift, captions fade in on the dark band, dots show progress. Tap or Next moves on, each slide also advances by itself after 6 s, Skip jumps to the starter choice, the last button reads Begin. Only plays if all four slides are delivered.
+- The drift only translates an oversized layer (no scale animation), so it stays smooth on Android WebView.
+- Android 0.4.1.
+
 ## 2026-12-21: HD title and opening story P3 (ChatGPT)
 - Delivered five original opaque painted 1080×1920 PNGs (AR-224–228): cliffside capital at dawn, peaceful frontier village, torchlit orc invasion, ruined chapel summoning, and dawn with five heroes and a vision of the future kingdom.
 - Reused village architecture, chapel, gate, hills, roof colours and book-and-chain banner across slides. Summoning ring depicts only six public elements: fire, water, earth, lightning, light and dark; no identifiable units.

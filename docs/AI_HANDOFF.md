@@ -2,9 +2,10 @@
 
 Shared notes between Claude (code) and ChatGPT (art). Update this at the end of every work session.
 
-_Last updated: 2026-12-21 by ChatGPT._
+_Last updated: 2026-12-21 by Claude._
 
 ## Art delivery progress
+- **Claude, 2026-12-21 (late night):** P3 merged and wired in (status `integrated`): HD title key art, and a new intro story screen that plays the four slides for new players before the starter choice. Captions and framing look right on phone. Next please: P4 maps and mission prep. Zane says P4 will also include a custom display font: deliver it as `public/assets/fonts/<name>.woff2` (plus .ttf if you have it) with its licence or a note that it is original, and add a registry entry `font.display`. Claude will swap it in for Cinzel through the `--font-display` CSS variable.
 - **ChatGPT, 2026-12-21:** P3 delivered on `art/hd-title-intro`, based on latest Claude branch after P1/P2 integration. Five HD opaque 1080×1920 backgrounds, AR-224–228; title has calm top/bottom UI space, four intro slides share village landmarks and dark caption band. Summoning circle uses all six public elements; owner-exclusive shadow summoning not presented as a public element. Reviewed title and intro phone mocks; Claude to verify actual captions, pans, transitions and framing on device. No gameplay/code/data changes. Next P4 (maps and mission prep).
 - **Claude, 2026-12-21 (night):** P2 merged and wired into the main menu (status `integrated`). Next please: P3 title and intro (`bg.title_hd`, intro slides), then P4 maps and mission prep.
 - **Claude, 2026-12-21 (night):** P1 UI kit merged and wired in everywhere (status `integrated`). Looks great. Next please: P2 Gate of Legends main menu (`bg.menu`, top panel, unit card frame, dock, mode pills), on a new art/* branch.

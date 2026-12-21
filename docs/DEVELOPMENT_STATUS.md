@@ -16,7 +16,8 @@ Legend: [x] done · [~] partial / placeholder · [ ] not started
 ## Menus
 - Fixed portrait game stage (420 wide, scaled to fit), bundled fonts, game-style buttons and HP bars (0.3.3).
 - Quest map with camps, energy cost, mission prep (team, auto-repeat) (0.3.3). Energy system with timed refill.
-- [x] Title screen
+- [x] Title screen (HD key art, 0.4.1)
+- [x] First-launch intro story: four HD slides with captions, drift, Skip (0.4.1)
 - [x] Starter choice (six public elements)
 - [x] Main menu: team splash cards, swipeable mode carousel (Quest, Expeditions live; World Map, Dungeons, Raids coming soon), bottom dock
 - [x] Loading screen with asset preloading, tap sparkle, screen transitions
