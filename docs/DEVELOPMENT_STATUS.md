@@ -1,5 +1,7 @@
 # Development status
 
+> 2026-12-21 design update: the checklist below records Claude's existing vertical slice, not approval of prototype balance or content. [GAME_DESIGN.md](GAME_DESIGN.md) defines the expanded target. No new gameplay was implemented in this update.
+
 Legend: [x] done · [~] partial / placeholder · [ ] not started
 
 ## Foundation
@@ -46,3 +48,13 @@ Legend: [x] done · [~] partial / placeholder · [ ] not started
 ## Art (see ASSET_REQUESTS.md)
 - [x] Batch 1 requested: 84 assets
 - [ ] Batch 1 delivered: 0 / 84
+
+## Expanded target (not implemented by this documentation update)
+- [ ] Six-way public starter choice and securely owner-only Amtrix / Shadow Summoning
+- [ ] Variable evolution caps (5–8); approximately 100 distinct units over content milestones
+- [ ] Rebalance to 5 gems per summon and 1 gem per first clear
+- [ ] Orc Frontier opening and 25-stage zones
+- [ ] Four distinct attack levels, independent sprite/VFX timing, all-five red-energy team ultimate
+- [ ] World map and roaming expeditions / repeatable resource regions
+- [ ] Village upgrades and resource gathering assignments
+- [ ] Equipment crafting and massive boss raids
