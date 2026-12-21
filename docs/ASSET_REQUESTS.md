@@ -59,9 +59,9 @@ Full per-asset descriptions are in the registry entries below (`description` and
 | AR-231 | `icon.map.camp_locked` | 144×144 | `assets/icons/map_camp_locked.png` | Map marker: locked camp | integrated |
 | AR-232 | `bg.prep` | 1080×1920 | `assets/backgrounds/prep.png` | Mission prep backdrop | integrated |
 | P0 font | `font.display` | woff | `assets/fonts/mythic_saga_display.woff` | Mythic Saga Display custom font (docs/MYTHIC_SAGA_FONT.md) | integrated |
-| AR-234 | `ui.loading.name_banner` | 900×180 | `assets/ui/loading/name_banner.png` | Loading name banner | requested |
-| AR-235 | `ui.loading.star` | 96×96 | `assets/ui/loading/star.png` | Rarity star | requested |
-| AR-236 | `ui.loading.tip_panel` | 960×420 | `assets/ui/loading/tip_panel.png` | Loading tip panel | requested |
+| AR-234 | `ui.loading.name_banner` | 900×180 | `assets/ui/loading/name_banner.png` | Loading name banner | delivered |
+| AR-235 | `ui.loading.star` | 96×96 | `assets/ui/loading/star.png` | Rarity star | delivered |
+| AR-236 | `ui.loading.tip_panel` | 960×420 | `assets/ui/loading/tip_panel.png` | Loading tip panel | delivered |
 | AR-237 | `ui.battle.start_banner` | 1024×384 | `assets/ui/battle/start_banner.png` | BATTLE START banner | requested |
 | AR-238 | `ui.battle.down_stamp` | 256×128 | `assets/ui/battle/down_stamp.png` | DOWN stamp | requested |
 | AR-239 | `ui.cutin.fire` | 1080×1920 | `assets/ui/cutin/fire.png` | Saga Burst cut-in background: fire | requested |
@@ -102,38 +102,38 @@ Full per-asset descriptions are in the registry entries below (`description` and
 
 Monsters now drop **soul stones** in their element's colour: Fire red, Water blue, Earth green, Thunder yellow, Light white, Dark (shadow) purple. Five sizes: Soul Mote, Soul Shard, Soul Stone, Soul Crystal, Soul Heart. Paint 30 icons (6 colours × 5 sizes) as one family, HD painted, not pixel art. The game adds the Cracked and Radiant looks on top, so paint only the clean stone. Work these in after P5 of CHATGPT_PRIORITIES.md.
 
-| Request | Asset id | Size | Path | What |
-| --- | --- | --- | --- | --- |
-| AR-272 | `icon.soul.fire.1` | 128×128 | `assets/icons/soul/fire_1.png` | Soul stone icon: Ember Soul Mote (fire, size 1) |
-| AR-273 | `icon.soul.fire.2` | 128×128 | `assets/icons/soul/fire_2.png` | Soul stone icon: Ember Soul Shard (fire, size 2) |
-| AR-274 | `icon.soul.fire.3` | 128×128 | `assets/icons/soul/fire_3.png` | Soul stone icon: Ember Soul Stone (fire, size 3) |
-| AR-275 | `icon.soul.fire.4` | 128×128 | `assets/icons/soul/fire_4.png` | Soul stone icon: Ember Soul Crystal (fire, size 4) |
-| AR-276 | `icon.soul.fire.5` | 128×128 | `assets/icons/soul/fire_5.png` | Soul stone icon: Ember Soul Heart (fire, size 5) |
-| AR-277 | `icon.soul.water.1` | 128×128 | `assets/icons/soul/water_1.png` | Soul stone icon: Tide Soul Mote (water, size 1) |
-| AR-278 | `icon.soul.water.2` | 128×128 | `assets/icons/soul/water_2.png` | Soul stone icon: Tide Soul Shard (water, size 2) |
-| AR-279 | `icon.soul.water.3` | 128×128 | `assets/icons/soul/water_3.png` | Soul stone icon: Tide Soul Stone (water, size 3) |
-| AR-280 | `icon.soul.water.4` | 128×128 | `assets/icons/soul/water_4.png` | Soul stone icon: Tide Soul Crystal (water, size 4) |
-| AR-281 | `icon.soul.water.5` | 128×128 | `assets/icons/soul/water_5.png` | Soul stone icon: Tide Soul Heart (water, size 5) |
-| AR-282 | `icon.soul.earth.1` | 128×128 | `assets/icons/soul/earth_1.png` | Soul stone icon: Verdant Soul Mote (earth, size 1) |
-| AR-283 | `icon.soul.earth.2` | 128×128 | `assets/icons/soul/earth_2.png` | Soul stone icon: Verdant Soul Shard (earth, size 2) |
-| AR-284 | `icon.soul.earth.3` | 128×128 | `assets/icons/soul/earth_3.png` | Soul stone icon: Verdant Soul Stone (earth, size 3) |
-| AR-285 | `icon.soul.earth.4` | 128×128 | `assets/icons/soul/earth_4.png` | Soul stone icon: Verdant Soul Crystal (earth, size 4) |
-| AR-286 | `icon.soul.earth.5` | 128×128 | `assets/icons/soul/earth_5.png` | Soul stone icon: Verdant Soul Heart (earth, size 5) |
-| AR-287 | `icon.soul.thunder.1` | 128×128 | `assets/icons/soul/thunder_1.png` | Soul stone icon: Storm Soul Mote (thunder, size 1) |
-| AR-288 | `icon.soul.thunder.2` | 128×128 | `assets/icons/soul/thunder_2.png` | Soul stone icon: Storm Soul Shard (thunder, size 2) |
-| AR-289 | `icon.soul.thunder.3` | 128×128 | `assets/icons/soul/thunder_3.png` | Soul stone icon: Storm Soul Stone (thunder, size 3) |
-| AR-290 | `icon.soul.thunder.4` | 128×128 | `assets/icons/soul/thunder_4.png` | Soul stone icon: Storm Soul Crystal (thunder, size 4) |
-| AR-291 | `icon.soul.thunder.5` | 128×128 | `assets/icons/soul/thunder_5.png` | Soul stone icon: Storm Soul Heart (thunder, size 5) |
-| AR-292 | `icon.soul.light.1` | 128×128 | `assets/icons/soul/light_1.png` | Soul stone icon: Dawn Soul Mote (light, size 1) |
-| AR-293 | `icon.soul.light.2` | 128×128 | `assets/icons/soul/light_2.png` | Soul stone icon: Dawn Soul Shard (light, size 2) |
-| AR-294 | `icon.soul.light.3` | 128×128 | `assets/icons/soul/light_3.png` | Soul stone icon: Dawn Soul Stone (light, size 3) |
-| AR-295 | `icon.soul.light.4` | 128×128 | `assets/icons/soul/light_4.png` | Soul stone icon: Dawn Soul Crystal (light, size 4) |
-| AR-296 | `icon.soul.light.5` | 128×128 | `assets/icons/soul/light_5.png` | Soul stone icon: Dawn Soul Heart (light, size 5) |
-| AR-297 | `icon.soul.dark.1` | 128×128 | `assets/icons/soul/dark_1.png` | Soul stone icon: Shadow Soul Mote (dark, size 1) |
-| AR-298 | `icon.soul.dark.2` | 128×128 | `assets/icons/soul/dark_2.png` | Soul stone icon: Shadow Soul Shard (dark, size 2) |
-| AR-299 | `icon.soul.dark.3` | 128×128 | `assets/icons/soul/dark_3.png` | Soul stone icon: Shadow Soul Stone (dark, size 3) |
-| AR-300 | `icon.soul.dark.4` | 128×128 | `assets/icons/soul/dark_4.png` | Soul stone icon: Shadow Soul Crystal (dark, size 4) |
-| AR-301 | `icon.soul.dark.5` | 128×128 | `assets/icons/soul/dark_5.png` | Soul stone icon: Shadow Soul Heart (dark, size 5) |
+| Request | Asset id | Size | Path | What | Status |
+| --- | --- | --- | --- | --- | --- |
+| AR-272 | `icon.soul.fire.1` | 128×128 | `assets/icons/soul/fire_1.png` | Soul stone icon: Ember Soul Mote (fire, size 1) | delivered |
+| AR-273 | `icon.soul.fire.2` | 128×128 | `assets/icons/soul/fire_2.png` | Soul stone icon: Ember Soul Shard (fire, size 2) | delivered |
+| AR-274 | `icon.soul.fire.3` | 128×128 | `assets/icons/soul/fire_3.png` | Soul stone icon: Ember Soul Stone (fire, size 3) | delivered |
+| AR-275 | `icon.soul.fire.4` | 128×128 | `assets/icons/soul/fire_4.png` | Soul stone icon: Ember Soul Crystal (fire, size 4) | delivered |
+| AR-276 | `icon.soul.fire.5` | 128×128 | `assets/icons/soul/fire_5.png` | Soul stone icon: Ember Soul Heart (fire, size 5) | delivered |
+| AR-277 | `icon.soul.water.1` | 128×128 | `assets/icons/soul/water_1.png` | Soul stone icon: Tide Soul Mote (water, size 1) | delivered |
+| AR-278 | `icon.soul.water.2` | 128×128 | `assets/icons/soul/water_2.png` | Soul stone icon: Tide Soul Shard (water, size 2) | delivered |
+| AR-279 | `icon.soul.water.3` | 128×128 | `assets/icons/soul/water_3.png` | Soul stone icon: Tide Soul Stone (water, size 3) | delivered |
+| AR-280 | `icon.soul.water.4` | 128×128 | `assets/icons/soul/water_4.png` | Soul stone icon: Tide Soul Crystal (water, size 4) | delivered |
+| AR-281 | `icon.soul.water.5` | 128×128 | `assets/icons/soul/water_5.png` | Soul stone icon: Tide Soul Heart (water, size 5) | delivered |
+| AR-282 | `icon.soul.earth.1` | 128×128 | `assets/icons/soul/earth_1.png` | Soul stone icon: Verdant Soul Mote (earth, size 1) | delivered |
+| AR-283 | `icon.soul.earth.2` | 128×128 | `assets/icons/soul/earth_2.png` | Soul stone icon: Verdant Soul Shard (earth, size 2) | delivered |
+| AR-284 | `icon.soul.earth.3` | 128×128 | `assets/icons/soul/earth_3.png` | Soul stone icon: Verdant Soul Stone (earth, size 3) | delivered |
+| AR-285 | `icon.soul.earth.4` | 128×128 | `assets/icons/soul/earth_4.png` | Soul stone icon: Verdant Soul Crystal (earth, size 4) | delivered |
+| AR-286 | `icon.soul.earth.5` | 128×128 | `assets/icons/soul/earth_5.png` | Soul stone icon: Verdant Soul Heart (earth, size 5) | delivered |
+| AR-287 | `icon.soul.thunder.1` | 128×128 | `assets/icons/soul/thunder_1.png` | Soul stone icon: Storm Soul Mote (thunder, size 1) | delivered |
+| AR-288 | `icon.soul.thunder.2` | 128×128 | `assets/icons/soul/thunder_2.png` | Soul stone icon: Storm Soul Shard (thunder, size 2) | delivered |
+| AR-289 | `icon.soul.thunder.3` | 128×128 | `assets/icons/soul/thunder_3.png` | Soul stone icon: Storm Soul Stone (thunder, size 3) | delivered |
+| AR-290 | `icon.soul.thunder.4` | 128×128 | `assets/icons/soul/thunder_4.png` | Soul stone icon: Storm Soul Crystal (thunder, size 4) | delivered |
+| AR-291 | `icon.soul.thunder.5` | 128×128 | `assets/icons/soul/thunder_5.png` | Soul stone icon: Storm Soul Heart (thunder, size 5) | delivered |
+| AR-292 | `icon.soul.light.1` | 128×128 | `assets/icons/soul/light_1.png` | Soul stone icon: Dawn Soul Mote (light, size 1) | delivered |
+| AR-293 | `icon.soul.light.2` | 128×128 | `assets/icons/soul/light_2.png` | Soul stone icon: Dawn Soul Shard (light, size 2) | delivered |
+| AR-294 | `icon.soul.light.3` | 128×128 | `assets/icons/soul/light_3.png` | Soul stone icon: Dawn Soul Stone (light, size 3) | delivered |
+| AR-295 | `icon.soul.light.4` | 128×128 | `assets/icons/soul/light_4.png` | Soul stone icon: Dawn Soul Crystal (light, size 4) | delivered |
+| AR-296 | `icon.soul.light.5` | 128×128 | `assets/icons/soul/light_5.png` | Soul stone icon: Dawn Soul Heart (light, size 5) | delivered |
+| AR-297 | `icon.soul.dark.1` | 128×128 | `assets/icons/soul/dark_1.png` | Soul stone icon: Shadow Soul Mote (dark, size 1) | delivered |
+| AR-298 | `icon.soul.dark.2` | 128×128 | `assets/icons/soul/dark_2.png` | Soul stone icon: Shadow Soul Shard (dark, size 2) | delivered |
+| AR-299 | `icon.soul.dark.3` | 128×128 | `assets/icons/soul/dark_3.png` | Soul stone icon: Shadow Soul Stone (dark, size 3) | delivered |
+| AR-300 | `icon.soul.dark.4` | 128×128 | `assets/icons/soul/dark_4.png` | Soul stone icon: Shadow Soul Crystal (dark, size 4) | delivered |
+| AR-301 | `icon.soul.dark.5` | 128×128 | `assets/icons/soul/dark_5.png` | Soul stone icon: Shadow Soul Heart (dark, size 5) | delivered |
 
 ## Batch 5, main menu scene (requested by Zane 2026-12-21)
 
