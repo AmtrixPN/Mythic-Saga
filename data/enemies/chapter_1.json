@@ -1,0 +1,142 @@
+[
+  {
+    "id": "moss_slime",
+    "name": "Moss Slime",
+    "element": "earth",
+    "boss": false,
+    "description": "A wobbling green slime covered in moss and tiny mushrooms.",
+    "stats": {
+      "hp": 280,
+      "atk": 48,
+      "def": 30,
+      "rec": 0
+    },
+    "abilities": [
+      "enemy_strike",
+      "enemy_spore_burst"
+    ],
+    "pattern": "random",
+    "palette": {
+      "primary": "#5f9d3c",
+      "secondary": "#2f5a24",
+      "accent": "#d9e66b"
+    }
+  },
+  {
+    "id": "ember_imp",
+    "name": "Ember Imp",
+    "element": "fire",
+    "boss": false,
+    "description": "A small horned imp with a burning tail and a mischievous grin.",
+    "stats": {
+      "hp": 260,
+      "atk": 58,
+      "def": 28,
+      "rec": 0
+    },
+    "abilities": [
+      "enemy_strike",
+      "enemy_flurry"
+    ],
+    "pattern": "random",
+    "palette": {
+      "primary": "#c0442a",
+      "secondary": "#5a1d14",
+      "accent": "#ffb347"
+    }
+  },
+  {
+    "id": "brook_crab",
+    "name": "Brook Crab",
+    "element": "water",
+    "boss": false,
+    "description": "A river crab with a mossy blue shell and oversized claws.",
+    "stats": {
+      "hp": 700,
+      "atk": 85,
+      "def": 80,
+      "rec": 0
+    },
+    "abilities": [
+      "enemy_strike",
+      "enemy_flurry"
+    ],
+    "pattern": "random",
+    "palette": {
+      "primary": "#3d7fb6",
+      "secondary": "#1f3e63",
+      "accent": "#a5e4ff"
+    }
+  },
+  {
+    "id": "storm_wisp",
+    "name": "Storm Wisp",
+    "element": "thunder",
+    "boss": false,
+    "description": "A crackling yellow orb of living lightning with a tiny face.",
+    "stats": {
+      "hp": 450,
+      "atk": 105,
+      "def": 40,
+      "rec": 0
+    },
+    "abilities": [
+      "enemy_strike",
+      "enemy_static"
+    ],
+    "pattern": "random",
+    "palette": {
+      "primary": "#e8d24a",
+      "secondary": "#6b5bbf",
+      "accent": "#ffffff"
+    }
+  },
+  {
+    "id": "grave_thrall",
+    "name": "Grave Thrall",
+    "element": "dark",
+    "boss": false,
+    "description": "A hunched skeletal servant wrapped in tattered violet cloth.",
+    "stats": {
+      "hp": 650,
+      "atk": 100,
+      "def": 60,
+      "rec": 0
+    },
+    "abilities": [
+      "enemy_strike",
+      "enemy_flurry"
+    ],
+    "pattern": "random",
+    "palette": {
+      "primary": "#4a3a5e",
+      "secondary": "#1e1828",
+      "accent": "#b07cff"
+    }
+  },
+  {
+    "id": "cindermaw",
+    "name": "Cindermaw, the Ashen Drake",
+    "element": "fire",
+    "boss": true,
+    "description": "A hulking wingless drake of cracked obsidian scales with magma glowing between them, horns like a broken crown and a jaw full of embers.",
+    "stats": {
+      "hp": 20000,
+      "atk": 230,
+      "def": 110,
+      "rec": 0
+    },
+    "abilities": [
+      "boss_rending_claw",
+      "boss_ashen_roar",
+      "boss_cinder_breath",
+      "boss_rending_claw"
+    ],
+    "pattern": "cycle",
+    "palette": {
+      "primary": "#3a2a2a",
+      "secondary": "#1a1212",
+      "accent": "#ff6a1f"
+    }
+  }
+]

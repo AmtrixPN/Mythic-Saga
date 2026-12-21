@@ -1,0 +1,86 @@
+[
+  {
+    "id": "cassian_attack",
+    "name": "Sunmace Bash",
+    "kind": "attack",
+    "description": "Strikes one enemy 1 time(s).",
+    "target": "single_enemy",
+    "power": 1,
+    "hits": 1,
+    "effects": []
+  },
+  {
+    "id": "cassian_skill",
+    "name": "Bulwark of Dawn",
+    "description": "Raises all allies' DEF by 30% for 2 turns.",
+    "target": "all_allies",
+    "power": 0,
+    "hits": 0,
+    "cooldown": 3,
+    "effects": [
+      {
+        "type": "buff",
+        "stat": "def",
+        "amount": 0.3,
+        "turns": 2,
+        "target": "all_allies"
+      }
+    ],
+    "kind": "skill"
+  },
+  {
+    "id": "cassian_ult_1",
+    "name": "Radiant Smite",
+    "description": "Smites one enemy 4 times and heals all allies.",
+    "target": "single_enemy",
+    "power": 2.2,
+    "hits": 4,
+    "effects": [
+      {
+        "type": "heal",
+        "power": 0.8,
+        "target": "all_allies"
+      }
+    ],
+    "kind": "ultimate"
+  },
+  {
+    "id": "cassian_ult_2",
+    "name": "Aurora Judgement",
+    "description": "Hits all enemies 6 times and raises all allies' DEF by 40% for 3 turns.",
+    "target": "all_enemies",
+    "power": 2.6,
+    "hits": 6,
+    "effects": [
+      {
+        "type": "buff",
+        "stat": "def",
+        "amount": 0.4,
+        "turns": 3,
+        "target": "all_allies"
+      }
+    ],
+    "kind": "ultimate"
+  },
+  {
+    "id": "cassian_leader",
+    "name": "Dawn's Shelter",
+    "description": "All allies gain 20% DEF and 15% HP.",
+    "effects": [
+      {
+        "type": "stat_boost",
+        "stat": "def",
+        "amount": 0.2
+      },
+      {
+        "type": "stat_boost",
+        "stat": "hp",
+        "amount": 0.15
+      }
+    ],
+    "kind": "leader",
+    "target": "all_allies",
+    "power": 0,
+    "hits": 0
+  }
+]

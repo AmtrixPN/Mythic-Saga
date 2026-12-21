@@ -1,0 +1,21 @@
+{
+  "name": "mythic-saga",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Mythic Saga: a fantasy hero-collecting RPG.",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "validate:data": "vitest run tests/data.test.ts"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.5",
+    "vitest": "^5.1.2"
+  }
+}

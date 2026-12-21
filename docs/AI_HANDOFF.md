@@ -1,0 +1,42 @@
+# AI handoff
+
+Shared notes between Claude (code) and ChatGPT (art). Update this at the end of every work session.
+
+_Last updated: 2026-12-21 by Claude._
+
+## Current development task
+Playable vertical slice is in place with placeholder art. Next: integrate batch 1 art as it arrives, then add equipment and a dungeon mode.
+
+## Recently completed
+- Repository structure, docs and the asset pipeline (registry + placeholders).
+- Game systems: summoning, levelling, evolution, combat, rewards, saving.
+- Screens: menu, heroes, team, hero detail, evolution, summon, campaign, battle.
+- Aurelle defined across all 8 tiers with per-tier art briefs.
+
+## Assets required from ChatGPT
+Batch 1 is in [ASSET_REQUESTS.md](ASSET_REQUESTS.md) (84 assets). Please start with the **P0** items, in this order:
+1. Aurelle tier 1: idle sprite (AR-001), portrait (AR-003), splash (AR-004)
+2. Logo (`ui.logo`), main menu, forest battle and summon altar backgrounds
+3. Chapter 1 enemies and the boss Cindermaw (idle sheets)
+4. Aurelle tiers 2-3, currency and element icons
+
+Deliver by saving the PNG at the listed path and setting its registry status to `delivered`; see AGENTS.md.
+
+## Outstanding decisions (for Zane)
+- **First hero's name**: "Aurelle" is a working name. Rename freely; it only appears in `data/` and docs.
+- **Aurelle's element**: set to Earth to match the forest-green palette. Light or a new "Nature" element are alternatives.
+- **Splash style**: high-detail illustration (current plan) or large high-resolution pixel art?
+- **Orientation**: layouts support portrait phones and landscape tablets/desktop. Is portrait-first right for the mobile release?
+- **Monetisation**: none planned in the slice; gems are earned in-game only.
+
+## Known problems
+- All art is placeholder.
+- The five starter heroes reuse generic ability sets and tier names; they need their own identity and tier briefs.
+- Balance is tuned only for chapter 1.
+- No audio.
+
+## Recommended next steps
+1. ChatGPT: deliver P0 art; refine Aurelle's tier briefs if the designs evolve.
+2. Claude: integrate delivered art, tune sprite sizes, add sprite VFX playback for abilities.
+3. Claude: equipment system and inventory screen; dungeon mode with energy.
+4. Both: design the starter roster's unique tiers and the chapter 2 setting.

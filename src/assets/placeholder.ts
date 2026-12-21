@@ -1,0 +1,161 @@
+import { content } from '../data/content';
+import type { Element } from '../data/types';
+
+/**
+ * Procedural pixel-art placeholders, drawn on tiny canvases and scaled up with nearest-neighbour.
+ * They use each hero's palette from data so the game is readable before final art arrives.
+ */
+export type PlaceholderSpec =
+  | { kind: 'hero'; heroId: string; tier: number; pose?: 'idle' | 'portrait' }
+  | { kind: 'companion'; heroId: string; companionId: string }
+  | { kind: 'enemy'; enemyId: string }
+  | { kind: 'splash'; heroId: string; tier: number }
+  | { kind: 'background'; id: string }
+  | { kind: 'icon'; label: string; color: string; shape?: 'gem' | 'coin' | 'circle' | 'square' };
+
+export const ELEMENT_COLORS: Record<Element, string> = {
+  fire: '#e8572a', water: '#3b8fd9', earth: '#5fae4a', thunder: '#e8c93a', light: '#f3ecc4', dark: '#8a52c9',
+};
+
+const cache = new Map<string, string>();
+
+function canvas(w: number, h: number) {
+  const c = document.createElement('canvas');
+  c.width = w;
+  c.height = h;
+  const ctx = c.getContext('2d')!;
+  ctx.imageSmoothingEnabled = false;
+  return { c, ctx };
+}
+
+function shade(hex: string, amt: number): string {
+  const n = parseInt(hex.slice(1), 16);
+  const ch = (s: number) => Math.max(0, Math.min(255, Math.round(((n >> s) & 255) * (1 + amt))));
+  return `#${((ch(16) << 16) | (ch(8) << 8) | ch(0)).toString(16).padStart(6, '0')}`;
+}
+
+/** Draws a 32x32 chibi caster/fighter. Higher tiers add trim, chains, aura and a crown. */
+function drawHero(ctx: CanvasRenderingContext2D, heroId: string, tier: number, portrait: boolean) {
+  const hero = content.heroes.get(heroId);
+  const p = hero?.palette ?? { hair: '#ccc', primary: '#556', secondary: '#334', accent: '#bb9', skin: '#dcb' };
+  const px = (x: number, y: number, w: number, h: number, col: string) => { ctx.fillStyle = col; ctx.fillRect(x, y, w, h); };
+  const oy = portrait ? 8 : 0;
+  if (tier >= 5) { ctx.globalAlpha = 0.25 + tier * 0.04; px(4, 4 + oy, 24, 28, hero ? ELEMENT_COLORS[hero.element] : '#fff'); ctx.globalAlpha = 1; }
+  // robe / body
+  px(10, 15 + oy, 12, 14, p.primary);
+  px(9, 25 + oy, 14, 5, p.primary);
+  px(10, 15 + oy, 2, 15, shade(p.primary, -0.3));
+  px(15, 15 + oy, 2, 14, p.secondary);
+  if (tier >= 3) px(9, 28 + oy, 14, 2, p.accent);
+  if (tier >= 4) px(10, 15 + oy, 12, 2, p.accent);
+  // head
+  px(12, 7 + oy, 8, 8, p.skin);
+  px(11, 5 + oy, 10, 4, p.hair);
+  px(11, 8 + oy, 2, 6, p.hair);
+  px(19, 8 + oy, 2, 4, p.hair);
+  px(14, 10 + oy, 1, 2, '#1b1b26');
+  px(17, 10 + oy, 1, 2, '#1b1b26');
+  // hood from tier 2
+  if (tier >= 2) { px(10, 4 + oy, 12, 2, p.secondary); px(10, 5 + oy, 2, 8, p.secondary); px(20, 5 + oy, 2, 8, p.secondary); }
+  if (tier >= 7) { px(12, 2 + oy, 8, 2, p.accent); px(15, 1 + oy, 2, 1, '#fff'); }
+  // held item: book for summoners, otherwise a weapon
+  if (hero?.heroClass === 'summoner') {
+    px(21, 17 + oy, 6, 7, '#6b4a2b'); px(22, 18 + oy, 4, 5, '#e9dcb5'); px(23, 19 + oy, 2, 3, p.accent);
+    for (let i = 0; i < Math.min(tier, 6); i++) px(4 + ((i * 7) % 24), 30 - ((i * 5) % 18) + (portrait ? 0 : 0), 2, 1, '#7dffb0');
+  } else {
+    px(23, 10 + oy, 2, 16, '#c7ccd6'); px(22, 22 + oy, 4, 2, p.accent);
+  }
+  if (!portrait) { px(11, 30, 4, 2, '#2a1e18'); px(17, 30, 4, 2, '#2a1e18'); }
+  // tier pips
+  for (let i = 0; i < tier; i++) px(1 + i * 4, portrait ? 1 : 31, 3, 1, p.accent);
+}
+
+function drawCompanion(ctx: CanvasRenderingContext2D, companionId: string) {
+  const px = (x: number, y: number, w: number, h: number, col: string) => { ctx.fillStyle = col; ctx.fillRect(x, y, w, h); };
+  if (companionId === 'thornfang') {
+    px(6, 14, 18, 8, '#3f7d3a'); px(20, 9, 8, 8, '#4f9a44'); px(26, 12, 4, 3, '#4f9a44');
+    px(22, 7, 2, 3, '#2f5a24'); px(25, 7, 2, 3, '#2f5a24'); px(24, 11, 2, 1, '#7dffb0');
+    px(7, 22, 3, 6, '#2f5a24'); px(19, 22, 3, 6, '#2f5a24'); px(2, 13, 5, 2, '#6a4a2b'); px(20, 17, 8, 1, '#c9a54a');
+  } else {
+    px(8, 14, 16, 10, '#6c7a5a'); px(20, 8, 7, 8, '#7d8c66'); px(8, 24, 3, 7, '#4b5640'); px(20, 24, 3, 7, '#4b5640');
+    px(19, 2, 2, 7, '#8a6b3c'); px(26, 2, 2, 7, '#8a6b3c'); px(17, 2, 4, 2, '#5fae4a'); px(25, 1, 4, 2, '#5fae4a'); px(24, 11, 2, 1, '#7dffb0');
+  }
+}
+
+function drawEnemy(ctx: CanvasRenderingContext2D, enemyId: string) {
+  const e = content.enemies.get(enemyId);
+  const p = e?.palette ?? { primary: '#777', secondary: '#333', accent: '#f00' };
+  const px = (x: number, y: number, w: number, h: number, col: string) => { ctx.fillStyle = col; ctx.fillRect(x, y, w, h); };
+  if (e?.boss) {
+    px(4, 12, 24, 14, p.primary); px(2, 8, 12, 10, p.primary); px(3, 6, 3, 3, p.secondary); px(10, 5, 3, 4, p.secondary);
+    px(4, 11, 2, 2, p.accent); px(1, 15, 6, 2, p.accent); px(8, 16, 18, 1, p.accent); px(10, 20, 14, 1, p.accent);
+    px(6, 26, 4, 5, p.secondary); px(20, 26, 4, 5, p.secondary); px(26, 14, 5, 3, p.primary); px(29, 11, 3, 4, p.accent);
+    return;
+  }
+  px(8, 12, 16, 16, p.primary); px(6, 18, 20, 10, p.primary); px(8, 26, 16, 3, p.secondary);
+  px(11, 16, 3, 3, '#fff'); px(18, 16, 3, 3, '#fff'); px(11, 17, 2, 2, '#111'); px(18, 17, 2, 2, '#111');
+  px(13, 22, 6, 1, p.secondary); px(10, 10, 4, 3, p.accent); px(19, 9, 3, 3, p.accent);
+}
+
+function drawBackground(ctx: CanvasRenderingContext2D, id: string, w: number, h: number) {
+  const themes: Record<string, [string, string, string, string]> = {
+    'bg.main_menu': ['#0d1b2e', '#1d3b47', '#173323', '#c9a54a'],
+    'bg.summon_altar': ['#0a0f24', '#24305e', '#2b2b3a', '#58e0c8'],
+    'bg.battle.forest': ['#1b3a2c', '#3f6b45', '#2e4a26', '#a8d86a'],
+    'bg.battle.ruins': ['#1b2f45', '#3d6688', '#4b5a4f', '#8fd3ff'],
+    'bg.battle.boss': ['#1a0f0f', '#4a1e14', '#2a1a16', '#ff6a1f'],
+  };
+  const [sky, mid, ground, accent] = themes[id] ?? themes['bg.battle.forest'];
+  const g = ctx.createLinearGradient(0, 0, 0, h);
+  g.addColorStop(0, sky); g.addColorStop(0.6, mid); g.addColorStop(1, ground);
+  ctx.fillStyle = g; ctx.fillRect(0, 0, w, h);
+  // distant silhouettes
+  ctx.fillStyle = shade(mid, -0.35);
+  for (let x = 0; x < w; x += 8) { const hh = 20 + ((x * 37) % 23); ctx.fillRect(x, h * 0.58 - hh, 7, hh); }
+  ctx.fillStyle = ground; ctx.fillRect(0, h * 0.62, w, h * 0.38);
+  ctx.fillStyle = shade(ground, 0.2);
+  for (let i = 0; i < 60; i++) ctx.fillRect((i * 53) % w, h * 0.64 + ((i * 29) % (h * 0.34)), 2, 1);
+  ctx.fillStyle = accent; ctx.globalAlpha = 0.6;
+  for (let i = 0; i < 25; i++) ctx.fillRect((i * 71) % w, (i * 43) % (h * 0.55), 1, 1);
+  ctx.globalAlpha = 1;
+}
+
+function drawIcon(ctx: CanvasRenderingContext2D, label: string, color: string, shape: string) {
+  ctx.fillStyle = '#0b0f17';
+  if (shape === 'gem') { ctx.beginPath(); ctx.moveTo(8, 1); ctx.lineTo(15, 6); ctx.lineTo(8, 15); ctx.lineTo(1, 6); ctx.closePath(); ctx.fill(); ctx.fillStyle = color; ctx.beginPath(); ctx.moveTo(8, 2); ctx.lineTo(14, 6); ctx.lineTo(8, 13); ctx.lineTo(2, 6); ctx.closePath(); ctx.fill(); ctx.fillStyle = '#ffffffaa'; ctx.fillRect(6, 4, 2, 2); return; }
+  if (shape === 'square') { ctx.fillRect(1, 1, 14, 14); ctx.fillStyle = color; ctx.fillRect(2, 2, 12, 12); }
+  else { ctx.beginPath(); ctx.arc(8, 8, 7, 0, Math.PI * 2); ctx.fill(); ctx.fillStyle = color; ctx.beginPath(); ctx.arc(8, 8, 6, 0, Math.PI * 2); ctx.fill(); }
+  ctx.fillStyle = '#0b0f17';
+  ctx.font = 'bold 9px monospace';
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.fillText(label.slice(0, 2), 8, 8.5);
+}
+
+function drawSplash(ctx: CanvasRenderingContext2D, heroId: string, tier: number) {
+  const hero = content.heroes.get(heroId);
+  const col = hero ? ELEMENT_COLORS[hero.element] : '#888';
+  const g = ctx.createRadialGradient(32, 40, 4, 32, 48, 60);
+  g.addColorStop(0, shade(col, 0.2)); g.addColorStop(1, '#0b1420');
+  ctx.fillStyle = g; ctx.fillRect(0, 0, 64, 96);
+  ctx.save(); ctx.translate(0, 24); ctx.scale(2, 2); drawHero(ctx, heroId, tier, false); ctx.restore();
+}
+
+/** Returns a data URL for the placeholder, cached. */
+export function placeholderUrl(spec: PlaceholderSpec): string {
+  const key = JSON.stringify(spec);
+  const hit = cache.get(key);
+  if (hit) return hit;
+  let c: HTMLCanvasElement;
+  switch (spec.kind) {
+    case 'hero': { const r = canvas(32, 32); drawHero(r.ctx, spec.heroId, spec.tier, spec.pose === 'portrait'); c = r.c; break; }
+    case 'companion': { const r = canvas(32, 32); drawCompanion(r.ctx, spec.companionId); c = r.c; break; }
+    case 'enemy': { const r = canvas(32, 32); drawEnemy(r.ctx, spec.enemyId); c = r.c; break; }
+    case 'splash': { const r = canvas(64, 96); drawSplash(r.ctx, spec.heroId, spec.tier); c = r.c; break; }
+    case 'background': { const r = canvas(320, 180); drawBackground(r.ctx, spec.id, 320, 180); c = r.c; break; }
+    case 'icon': { const r = canvas(16, 16); drawIcon(r.ctx, spec.label, spec.color, spec.shape ?? 'circle'); c = r.c; break; }
+  }
+  const url = c.toDataURL();
+  cache.set(key, url);
+  return url;
+}

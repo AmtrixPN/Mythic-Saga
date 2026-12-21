@@ -1,0 +1,68 @@
+[
+  {
+    "id": "brann_attack",
+    "name": "Cinder Cleave",
+    "kind": "attack",
+    "description": "Strikes one enemy 2 time(s).",
+    "target": "single_enemy",
+    "power": 1,
+    "hits": 2,
+    "effects": []
+  },
+  {
+    "id": "brann_skill",
+    "name": "Molten Sweep",
+    "description": "Sweeps all enemies 3 times with a molten blade.",
+    "target": "all_enemies",
+    "power": 1.1,
+    "hits": 3,
+    "cooldown": 3,
+    "effects": [],
+    "kind": "skill"
+  },
+  {
+    "id": "brann_ult_1",
+    "name": "Forgefall",
+    "description": "Slams one enemy 6 times with a flaming greatsword.",
+    "target": "single_enemy",
+    "power": 2.6,
+    "hits": 6,
+    "effects": [],
+    "kind": "ultimate"
+  },
+  {
+    "id": "brann_ult_2",
+    "name": "Pyre of Kings",
+    "description": "Engulfs all enemies 8 times and raises own ATK by 30% for 2 turns.",
+    "target": "all_enemies",
+    "power": 3,
+    "hits": 8,
+    "effects": [
+      {
+        "type": "buff",
+        "stat": "atk",
+        "amount": 0.3,
+        "turns": 2,
+        "target": "self"
+      }
+    ],
+    "kind": "ultimate"
+  },
+  {
+    "id": "brann_leader",
+    "name": "Forge Spirit",
+    "description": "Fire allies gain 25% ATK.",
+    "effects": [
+      {
+        "type": "stat_boost",
+        "stat": "atk",
+        "amount": 0.25,
+        "element": "fire"
+      }
+    ],
+    "kind": "leader",
+    "target": "all_allies",
+    "power": 0,
+    "hits": 0
+  }
+]

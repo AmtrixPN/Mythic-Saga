@@ -1,0 +1,349 @@
+{
+  "id": "aurelle",
+  "name": "Aurelle",
+  "epithet": "Keeper of the Verdant Grimoire",
+  "element": "earth",
+  "heroClass": "summoner",
+  "lore": "Raised in a forgotten library deep in the Whispering Wilds, Aurelle found an ancient grimoire bound in living chains. Each page holds a sleeping spirit; each evolution wakes another.",
+  "palette": {
+    "hair": "#f2cf63",
+    "primary": "#1d5552",
+    "secondary": "#2f6b3a",
+    "accent": "#c9a54a",
+    "skin": "#f1c9a5"
+  },
+  "companions": [
+    {
+      "id": "thornfang",
+      "name": "Thornfang",
+      "description": "A spirit wolf woven from moss, bark and briar, with glowing green eyes and a chain collar.",
+      "bonusHits": 2
+    },
+    {
+      "id": "bramblehorn",
+      "name": "Bramblehorn",
+      "description": "A towering stag spirit of mossy stone and antlers wreathed in vines and floating chain links.",
+      "bonusHits": 3
+    }
+  ],
+  "tiers": [
+    {
+      "tier": 1,
+      "name": "Apprentice Summoner",
+      "maxLevel": 10,
+      "baseStats": {
+        "hp": 420,
+        "atk": 118,
+        "def": 92,
+        "rec": 104
+      },
+      "maxStats": {
+        "hp": 609,
+        "atk": 171,
+        "def": 133,
+        "rec": 151
+      },
+      "abilities": {
+        "attack": "aurelle_attack",
+        "skill": "aurelle_skill_binding_verse",
+        "ultimate": "aurelle_ult_spark",
+        "leader": null,
+        "passives": []
+      },
+      "companions": [],
+      "evolution": {
+        "gold": 500,
+        "materials": [
+          {
+            "itemId": "sigil_earth",
+            "qty": 3
+          }
+        ]
+      },
+      "visual": "Young apprentice. Messy shoulder-length blonde hair. Plain dark-teal hooded robe with simple forest-green trim, hood down. Holds a small worn brown leather summoning book against the chest. One thin, faintly glowing green chain loop around the left wrist. Simple boots. Curious, determined expression. No companions."
+    },
+    {
+      "tier": 2,
+      "name": "Chainbound Novice",
+      "maxLevel": 20,
+      "baseStats": {
+        "hp": 596,
+        "atk": 168,
+        "def": 131,
+        "rec": 148
+      },
+      "maxStats": {
+        "hp": 865,
+        "atk": 243,
+        "def": 189,
+        "rec": 214
+      },
+      "abilities": {
+        "attack": "aurelle_attack",
+        "skill": "aurelle_skill_binding_verse",
+        "ultimate": "aurelle_ult_verdant_summons",
+        "leader": null,
+        "passives": []
+      },
+      "companions": [],
+      "evolution": {
+        "gold": 1500,
+        "materials": [
+          {
+            "itemId": "sigil_earth",
+            "qty": 6
+          }
+        ]
+      },
+      "visual": "Same apprentice, slightly more confident. Hood up with forest-green lining. Book now has brass corner clasps and a faint green rune on the cover. Two short spectral chains orbit the book. A leather satchel strap across the chest."
+    },
+    {
+      "tier": 3,
+      "name": "Grimoire Adept",
+      "maxLevel": 30,
+      "baseStats": {
+        "hp": 847,
+        "atk": 238,
+        "def": 186,
+        "rec": 210
+      },
+      "maxStats": {
+        "hp": 1228,
+        "atk": 345,
+        "def": 269,
+        "rec": 304
+      },
+      "abilities": {
+        "attack": "aurelle_attack",
+        "skill": "aurelle_skill_binding_verse",
+        "ultimate": "aurelle_ult_verdant_summons",
+        "leader": "aurelle_leader_wardens_pact",
+        "passives": []
+      },
+      "companions": [],
+      "evolution": {
+        "gold": 4000,
+        "materials": [
+          {
+            "itemId": "sigil_earth",
+            "qty": 10
+          },
+          {
+            "itemId": "saga_crystal",
+            "qty": 1
+          }
+        ]
+      },
+      "visual": "Layered teal robe with a short forest-green mantle, rune-stitched hem glowing softly. Larger tome with a glowing green sigil, held open in one hand. Glowing chains wrap both forearms. Small gold clasp at the collar."
+    },
+    {
+      "tier": 4,
+      "name": "Verdant Binder",
+      "maxLevel": 40,
+      "baseStats": {
+        "hp": 1203,
+        "atk": 338,
+        "def": 263,
+        "rec": 298
+      },
+      "maxStats": {
+        "hp": 1744,
+        "atk": 490,
+        "def": 382,
+        "rec": 432
+      },
+      "abilities": {
+        "attack": "aurelle_attack",
+        "skill": "aurelle_skill_binding_verse",
+        "ultimate": "aurelle_ult_verdant_summons",
+        "leader": "aurelle_leader_wardens_pact",
+        "passives": []
+      },
+      "companions": [],
+      "evolution": {
+        "gold": 9000,
+        "materials": [
+          {
+            "itemId": "sigil_earth",
+            "qty": 15
+          },
+          {
+            "itemId": "saga_crystal",
+            "qty": 2
+          }
+        ]
+      },
+      "visual": "Longer flowing robes with leather belts hung with chain links. The tome floats open beside the hand, pages fluttering. Two glowing chains extend from the sleeves like whips. Hair longer, tied back loosely. Leaf-shaped gold accents."
+    },
+    {
+      "tier": 5,
+      "name": "Warden of Chains",
+      "maxLevel": 50,
+      "baseStats": {
+        "hp": 1708,
+        "atk": 480,
+        "def": 374,
+        "rec": 423
+      },
+      "maxStats": {
+        "hp": 2476,
+        "atk": 696,
+        "def": 542,
+        "rec": 613
+      },
+      "abilities": {
+        "attack": "aurelle_attack",
+        "skill": "aurelle_skill_grimoire_chains",
+        "ultimate": "aurelle_ult_verdant_summons",
+        "leader": "aurelle_leader_wardens_pact",
+        "passives": [
+          "aurelle_passive_chainward"
+        ]
+      },
+      "companions": [],
+      "evolution": {
+        "gold": 18000,
+        "materials": [
+          {
+            "itemId": "sigil_earth",
+            "qty": 20
+          },
+          {
+            "itemId": "saga_crystal",
+            "qty": 4
+          }
+        ]
+      },
+      "visual": "Ornate dark-teal robe with gold filigree, forest-green shoulder mantle and high collar. Many glowing chains circle the body in rings. Ancient tome with metal-capped corners and a lock. Faint green spirit outlines of a wolf and a stag drift behind (ghostly, not solid)."
+    },
+    {
+      "tier": 6,
+      "name": "Twin-Pact Summoner",
+      "maxLevel": 60,
+      "baseStats": {
+        "hp": 2425,
+        "atk": 681,
+        "def": 531,
+        "rec": 600
+      },
+      "maxStats": {
+        "hp": 3516,
+        "atk": 988,
+        "def": 770,
+        "rec": 871
+      },
+      "abilities": {
+        "attack": "aurelle_attack",
+        "skill": "aurelle_skill_grimoire_chains",
+        "ultimate": "aurelle_ult_twin_pact",
+        "leader": "aurelle_leader_sovereign_pact",
+        "passives": [
+          "aurelle_passive_chainward"
+        ]
+      },
+      "companions": [
+        "thornfang"
+      ],
+      "evolution": {
+        "gold": 35000,
+        "materials": [
+          {
+            "itemId": "sigil_earth",
+            "qty": 30
+          },
+          {
+            "itemId": "saga_crystal",
+            "qty": 6
+          },
+          {
+            "itemId": "mythic_core",
+            "qty": 1
+          }
+        ]
+      },
+      "visual": "Twin-Pact Summoner. Regal teal and forest-green robes with a long split tail, gold chain ornaments. Grimoire chained to the wrist. FIRST COMPANION Thornfang, a solid spirit wolf of moss and briar with a glowing chain collar, stands at the hero's side. The stag Bramblehorn appears only as a faint silhouette."
+    },
+    {
+      "tier": 7,
+      "name": "Archsummoner",
+      "maxLevel": 80,
+      "baseStats": {
+        "hp": 3443,
+        "atk": 967,
+        "def": 754,
+        "rec": 853
+      },
+      "maxStats": {
+        "hp": 4993,
+        "atk": 1403,
+        "def": 1094,
+        "rec": 1236
+      },
+      "abilities": {
+        "attack": "aurelle_attack",
+        "skill": "aurelle_skill_grimoire_chains",
+        "ultimate": "aurelle_ult_twin_pact",
+        "leader": "aurelle_leader_sovereign_pact",
+        "passives": [
+          "aurelle_passive_chainward",
+          "aurelle_passive_endless_pages"
+        ]
+      },
+      "companions": [
+        "thornfang",
+        "bramblehorn"
+      ],
+      "evolution": {
+        "gold": 60000,
+        "materials": [
+          {
+            "itemId": "sigil_earth",
+            "qty": 40
+          },
+          {
+            "itemId": "saga_crystal",
+            "qty": 10
+          },
+          {
+            "itemId": "mythic_core",
+            "qty": 3
+          }
+        ]
+      },
+      "visual": "Archsummoner. Grand robes with layered mantles, gold-trimmed hood with a leaf circlet. Floating grimoire larger than a shield, wrapped in radiant chains. BOTH COMPANIONS fully manifest: Thornfang the moss wolf and Bramblehorn the stone stag with vine-wreathed antlers."
+    },
+    {
+      "tier": 8,
+      "name": "Sovereign of the Eternal Grimoire",
+      "maxLevel": 100,
+      "baseStats": {
+        "hp": 4890,
+        "atk": 1374,
+        "def": 1071,
+        "rec": 1211
+      },
+      "maxStats": {
+        "hp": 7090,
+        "atk": 1992,
+        "def": 1553,
+        "rec": 1756
+      },
+      "abilities": {
+        "attack": "aurelle_attack",
+        "skill": "aurelle_skill_grimoire_chains",
+        "ultimate": "aurelle_ult_eternal_grimoire",
+        "leader": "aurelle_leader_sovereign_pact",
+        "passives": [
+          "aurelle_passive_chainward",
+          "aurelle_passive_endless_pages"
+        ]
+      },
+      "companions": [
+        "thornfang",
+        "bramblehorn"
+      ],
+      "evolution": null,
+      "visual": "Sovereign of the Eternal Grimoire. Ultimate form: flowing teal, emerald and gold robes that dissolve into leaves and light at the edges, hood crowned by a halo of floating gold chain links and runes. The ancient grimoire hovers open, pages radiating green light, bound by chains that spiral into the sky. Ascended Thornfang (larger, crystal-thorned) and ascended Bramblehorn (antlers of living gold-green crystal) flank the hero. Powerful, serene expression."
+    }
+  ]
+}

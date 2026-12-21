@@ -1,0 +1,67 @@
+# Game design
+
+Mythic Saga is a fantasy hero-collecting RPG. It draws on the character progression, detailed pixel art and evolution systems of classic mobile hero collectors, with its own world, heroes and identity.
+
+## Core loop
+Summon heroes → build a team of 5 → clear campaign stages → earn gold, XP, gems and materials → level and evolve heroes → take on harder stages, dungeons and bosses.
+
+## Heroes
+- Defined in `data/heroes/<id>.json` (schema: `src/data/types.ts` → `HeroDef`).
+- Each hero has an **element**, a **class**, a placeholder **palette**, optional **companions** and exactly **8 tiers**.
+- Each tier has: name, max level, base/max stats (HP, ATK, DEF, REC), abilities (attack, skill, ultimate, leader skill, passives), active companions, evolution cost to the next tier and an art brief (`visual`).
+- Stats scale linearly with level inside a tier. Evolving resets the hero to level 1 of the next tier, whose base stats are higher.
+
+| Tier | Max level |
+| --- | --- |
+| 1 / 2 / 3 / 4 | 10 / 20 / 30 / 40 |
+| 5 / 6 / 7 / 8 | 50 / 60 / 80 / 100 |
+
+### First hero: Aurelle, Keeper of the Verdant Grimoire (Earth summoner)
+Blonde summoning mage in dark-teal and forest-green hooded robes, with magical chains and an ancient summoning book.
+
+| Tier | Name | Key change |
+| --- | --- | --- |
+| 1 | Apprentice Summoner | Small worn book, one chain loop |
+| 2 | Chainbound Novice | Hood up, book with clasps, orbiting chains. Ultimate: Verdant Summons |
+| 3 | Grimoire Adept | Glowing tome, chains on forearms. Leader skill unlocks |
+| 4 | Verdant Binder | Floating tome, chain whips |
+| 5 | Warden of Chains | Ornate robes, ghostly companions. Skill becomes AoE Grimoire of Chains, passive Chainward |
+| 6 | Twin-Pact Summoner | **Companion 1: Thornfang** (moss spirit wolf) |
+| 7 | Archsummoner | **Companion 2: Bramblehorn** (stone stag spirit) |
+| 8 | Sovereign of the Eternal Grimoire | Ascended form and companions. Ultimate: Eternal Grimoire |
+
+Companions add bonus hits (and power) to the hero's skill and ultimate and are drawn beside the hero in battle.
+
+### Starter roster
+Brann (Fire warrior), Nerissa (Water cleric/healer), Talon (Thunder ranger), Cassian (Light guardian), Nyx (Dark rogue). One per element, so every element matchup is available from the start.
+
+## Elements
+Fire > Earth > Thunder > Water > Fire. Light and Dark are each strong against the other.
+Advantage ×1.5 damage, disadvantage ×0.75.
+
+## Combat (turn-based, `src/combat/battle.ts`)
+- Player turn: every living hero acts once, in any order: **Attack** (tap the hero), **Skill** (cooldown in turns) or **Burst** (ultimate, needs a full Burst gauge).
+- Tap an enemy to choose the target. Auto-battle picks Burst > Skill > Attack and prefers enemies weak to the hero's element.
+- Burst gauge: +8 per hit dealt with attacks and skills, +4 per hit taken, some abilities and passives add more.
+- Damage = ATK × power × 300 / (300 + DEF) × element × crit (10%, ×1.5) × variance (±8%). Multi-hit moves split power across hits.
+- Buffs/debuffs modify a stat by a percentage for N turns; same stat and direction refreshes.
+- Enemy turn: each enemy uses its basic attack (70%) or a special. Bosses cycle a fixed pattern.
+- Stages have waves; clearing the last wave wins. Leader skill comes from the first hero in the team.
+
+## Summoning (`src/systems/gacha.ts`, `data/summon/banners.json`)
+- Banner: 50 gems single, 450 gems for 10.
+- A summon rolls a **starting tier** (T1 70%, T2 25%, T3 5%), then a hero. 40% of each tier's rate goes to the featured hero.
+- Pity: the 30th summon without the featured hero is the featured hero at tier 3.
+- Duplicates: if the new copy's tier is higher than the owned copy, the owned copy is raised to that tier (level 1). Otherwise it becomes materials (sigils of its element ×3 per tier, Saga Crystals ×(tier − 1)).
+
+## Evolution (`src/systems/progression.ts`)
+Requires max level for the current tier, gold, element sigils, then Saga Crystals (T3+) and Mythic Cores (T6+). Costs are in each tier's `evolution` block.
+
+## Economy (slice values)
+New players: 500 gems, 2,000 gold, Aurelle T1, 5 minor tomes, 3 earth sigils. Stages give gold, hero XP, drops and a one-time first-clear bonus with gems.
+
+## Campaign
+Chapter 1, The Whispering Wilds: 1-1 Mossy Trail, 1-2 Brookside Ruins, 1-3 Shadowed Grove, 1-4 Ashen Hollow (boss: Cindermaw, the Ashen Drake, Fire). Balance targets are enforced by tests: the starter hero alone clears 1-1, a fresh tier-1 team loses to the boss, a levelled tier-2 team beats it.
+
+## Planned (not in the slice)
+Equipment, dungeons with energy, more chapters, daily quests, accounts and cloud saves, audio.

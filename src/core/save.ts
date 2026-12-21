@@ -1,0 +1,75 @@
+import { newPlayer, type PlayerState } from '../systems/player';
+
+/**
+ * Local save system. Saves are versioned; add a migration whenever PlayerState changes shape.
+ * A cloud account backend can later implement the same SaveStore interface.
+ */
+export const SAVE_VERSION = 1;
+const KEY = 'mythic-saga.save';
+
+export interface SaveFile {
+  version: number;
+  savedAt: number;
+  player: PlayerState;
+}
+
+export interface SaveStore {
+  read(): string | null;
+  write(data: string): void;
+  backup(data: string): void;
+}
+
+export const localStore: SaveStore = {
+  read: () => globalThis.localStorage?.getItem(KEY) ?? null,
+  write: (d) => globalThis.localStorage?.setItem(KEY, d),
+  backup: (d) => globalThis.localStorage?.setItem(`${KEY}.corrupt.${Date.now()}`, d),
+};
+
+/** migrations[n] upgrades a save from version n to n + 1. */
+const migrations: Record<number, (save: SaveFile) => SaveFile> = {};
+
+export function serialize(player: PlayerState): string {
+  const file: SaveFile = { version: SAVE_VERSION, savedAt: Date.now(), player };
+  return JSON.stringify(file);
+}
+
+export function deserialize(raw: string): PlayerState {
+  let file = JSON.parse(raw) as SaveFile;
+  if (typeof file?.version !== 'number' || !file.player) throw new Error('Not a Mythic Saga save');
+  if (file.version > SAVE_VERSION) throw new Error(`Save is from a newer version (${file.version})`);
+  while (file.version < SAVE_VERSION) {
+    const m = migrations[file.version];
+    if (!m) throw new Error(`No migration from save version ${file.version}`);
+    file = m(file);
+  }
+  // Fill in any fields added since the save was written.
+  const fresh = newPlayer(file.player.profile?.name);
+  return {
+    ...fresh,
+    ...file.player,
+    currencies: { ...fresh.currencies, ...file.player.currencies },
+    progress: { ...fresh.progress, ...file.player.progress },
+    summon: { ...fresh.summon, ...file.player.summon },
+    settings: { ...fresh.settings, ...file.player.settings },
+  };
+}
+
+export function loadPlayer(store: SaveStore = localStore): { player: PlayerState; isNew: boolean } {
+  const raw = store.read();
+  if (!raw) return { player: newPlayer(), isNew: true };
+  try {
+    return { player: deserialize(raw), isNew: false };
+  } catch (err) {
+    console.warn('[save] could not load save, starting fresh', err);
+    store.backup(raw);
+    return { player: newPlayer(), isNew: true };
+  }
+}
+
+export function savePlayer(player: PlayerState, store: SaveStore = localStore): void {
+  try {
+    store.write(serialize(player));
+  } catch (err) {
+    console.warn('[save] write failed', err);
+  }
+}

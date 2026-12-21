@@ -1,0 +1,286 @@
+[
+  {
+    "id": "c1_s1",
+    "chapter": 1,
+    "order": 1,
+    "name": "Mossy Trail",
+    "description": "Slimes and imps have overrun the path to the old library.",
+    "background": "bg.battle.forest",
+    "energyCost": 3,
+    "requires": null,
+    "waves": [
+      {
+        "enemies": [
+          {
+            "enemyId": "moss_slime",
+            "level": 1
+          }
+        ]
+      },
+      {
+        "enemies": [
+          {
+            "enemyId": "moss_slime",
+            "level": 1
+          },
+          {
+            "enemyId": "moss_slime",
+            "level": 1
+          }
+        ]
+      }
+    ],
+    "rewards": {
+      "gold": 600,
+      "heroXp": 260,
+      "drops": [
+        {
+          "itemId": "sigil_earth",
+          "qty": 2,
+          "chance": 0.8
+        },
+        {
+          "itemId": "sigil_fire",
+          "qty": 1,
+          "chance": 0.5
+        },
+        {
+          "itemId": "tome_minor",
+          "qty": 1,
+          "chance": 0.5
+        }
+      ],
+      "firstClear": {
+        "gems": 50,
+        "items": [
+          {
+            "itemId": "sigil_earth",
+            "qty": 3
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "c1_s2",
+    "chapter": 1,
+    "order": 2,
+    "name": "Brookside Ruins",
+    "description": "Crabs nest among the fallen stones while storm wisps dance above the water.",
+    "background": "bg.battle.ruins",
+    "energyCost": 4,
+    "requires": "c1_s1",
+    "waves": [
+      {
+        "enemies": [
+          {
+            "enemyId": "brook_crab",
+            "level": 2
+          },
+          {
+            "enemyId": "storm_wisp",
+            "level": 2
+          }
+        ]
+      },
+      {
+        "enemies": [
+          {
+            "enemyId": "storm_wisp",
+            "level": 3
+          },
+          {
+            "enemyId": "brook_crab",
+            "level": 3
+          },
+          {
+            "enemyId": "storm_wisp",
+            "level": 3
+          }
+        ]
+      }
+    ],
+    "rewards": {
+      "gold": 900,
+      "heroXp": 420,
+      "drops": [
+        {
+          "itemId": "sigil_water",
+          "qty": 2,
+          "chance": 0.7
+        },
+        {
+          "itemId": "sigil_thunder",
+          "qty": 2,
+          "chance": 0.7
+        },
+        {
+          "itemId": "tome_minor",
+          "qty": 2,
+          "chance": 0.5
+        }
+      ],
+      "firstClear": {
+        "gems": 50,
+        "items": [
+          {
+            "itemId": "saga_crystal",
+            "qty": 1
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "c1_s3",
+    "chapter": 1,
+    "order": 3,
+    "name": "Shadowed Grove",
+    "description": "Grave thralls stir beneath the twisted roots.",
+    "background": "bg.battle.forest",
+    "energyCost": 5,
+    "requires": "c1_s2",
+    "waves": [
+      {
+        "enemies": [
+          {
+            "enemyId": "grave_thrall",
+            "level": 4
+          },
+          {
+            "enemyId": "moss_slime",
+            "level": 4
+          }
+        ]
+      },
+      {
+        "enemies": [
+          {
+            "enemyId": "grave_thrall",
+            "level": 5
+          },
+          {
+            "enemyId": "storm_wisp",
+            "level": 5
+          },
+          {
+            "enemyId": "grave_thrall",
+            "level": 5
+          }
+        ]
+      },
+      {
+        "enemies": [
+          {
+            "enemyId": "ember_imp",
+            "level": 6
+          },
+          {
+            "enemyId": "grave_thrall",
+            "level": 6
+          },
+          {
+            "enemyId": "ember_imp",
+            "level": 6
+          }
+        ]
+      }
+    ],
+    "rewards": {
+      "gold": 1400,
+      "heroXp": 700,
+      "drops": [
+        {
+          "itemId": "sigil_dark",
+          "qty": 2,
+          "chance": 0.7
+        },
+        {
+          "itemId": "sigil_earth",
+          "qty": 3,
+          "chance": 0.6
+        },
+        {
+          "itemId": "tome_greater",
+          "qty": 1,
+          "chance": 0.3
+        }
+      ],
+      "firstClear": {
+        "gems": 80,
+        "items": [
+          {
+            "itemId": "saga_crystal",
+            "qty": 1
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "c1_s4",
+    "chapter": 1,
+    "order": 4,
+    "name": "Ashen Hollow",
+    "description": "BOSS: Cindermaw, the Ashen Drake, guards the gate to the library.",
+    "background": "bg.battle.boss",
+    "energyCost": 8,
+    "requires": "c1_s3",
+    "waves": [
+      {
+        "enemies": [
+          {
+            "enemyId": "ember_imp",
+            "level": 7
+          },
+          {
+            "enemyId": "ember_imp",
+            "level": 7
+          },
+          {
+            "enemyId": "storm_wisp",
+            "level": 7
+          }
+        ]
+      },
+      {
+        "enemies": [
+          {
+            "enemyId": "cindermaw",
+            "level": 1
+          }
+        ]
+      }
+    ],
+    "rewards": {
+      "gold": 3000,
+      "heroXp": 1500,
+      "drops": [
+        {
+          "itemId": "sigil_fire",
+          "qty": 4,
+          "chance": 1
+        },
+        {
+          "itemId": "saga_crystal",
+          "qty": 1,
+          "chance": 0.5
+        },
+        {
+          "itemId": "mythic_core",
+          "qty": 1,
+          "chance": 0.1
+        }
+      ],
+      "firstClear": {
+        "gems": 150,
+        "items": [
+          {
+            "itemId": "mythic_core",
+            "qty": 1
+          }
+        ]
+      }
+    }
+  }
+]

@@ -1,0 +1,68 @@
+[
+  {
+    "id": "nyx_attack",
+    "name": "Twin Fang",
+    "kind": "attack",
+    "description": "Strikes one enemy 3 time(s).",
+    "target": "single_enemy",
+    "power": 1,
+    "hits": 3,
+    "effects": []
+  },
+  {
+    "id": "nyx_skill",
+    "name": "Shadow Mark",
+    "description": "Strikes one enemy 4 times and lowers its DEF by 25% for 2 turns.",
+    "target": "single_enemy",
+    "power": 1.5,
+    "hits": 4,
+    "cooldown": 3,
+    "effects": [
+      {
+        "type": "debuff",
+        "stat": "def",
+        "amount": 0.25,
+        "turns": 2,
+        "target": "target"
+      }
+    ],
+    "kind": "skill"
+  },
+  {
+    "id": "nyx_ult_1",
+    "name": "Nightfall",
+    "description": "Strikes one enemy 8 times.",
+    "target": "single_enemy",
+    "power": 3,
+    "hits": 8,
+    "effects": [],
+    "kind": "ultimate"
+  },
+  {
+    "id": "nyx_ult_2",
+    "name": "Eclipse Requiem",
+    "description": "Strikes all enemies 10 times.",
+    "target": "all_enemies",
+    "power": 3.3,
+    "hits": 10,
+    "effects": [],
+    "kind": "ultimate"
+  },
+  {
+    "id": "nyx_leader",
+    "name": "Veil of Night",
+    "description": "Dark allies gain 30% ATK.",
+    "effects": [
+      {
+        "type": "stat_boost",
+        "stat": "atk",
+        "amount": 0.3,
+        "element": "dark"
+      }
+    ],
+    "kind": "leader",
+    "target": "all_allies",
+    "power": 0,
+    "hits": 0
+  }
+]

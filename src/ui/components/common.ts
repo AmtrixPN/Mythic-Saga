@@ -1,0 +1,102 @@
+import { game } from '../../core/game';
+import { assetIds } from '../../assets/registry';
+import { spriteEl } from '../../assets/sprite';
+import { ELEMENT_COLORS } from '../../assets/placeholder';
+import type { Element, ItemStack } from '../../data/types';
+import type { OwnedHero } from '../../systems/player';
+import { fmt, h } from '../dom';
+
+export function elementIcon(el: Element, size = 18): HTMLElement {
+  return spriteEl(assetIds.element(el), { kind: 'icon', label: el[0].toUpperCase(), color: ELEMENT_COLORS[el], shape: 'circle' }, { height: size, className: 'icon', alt: el });
+}
+
+export function currencyIcon(c: 'gems' | 'gold', size = 18): HTMLElement {
+  return spriteEl(assetIds.currency(c), c === 'gems' ? { kind: 'icon', label: '', color: '#36d6b0', shape: 'gem' } : { kind: 'icon', label: 'G', color: '#e8c24a', shape: 'coin' }, { height: size, className: 'icon', alt: c });
+}
+
+export function itemIcon(itemId: string, size = 28): HTMLElement {
+  const item = game.db.items.get(itemId);
+  const color = item?.element ? ELEMENT_COLORS[item.element] : item?.id === 'mythic_core' ? '#ff5ad1' : item?.id === 'saga_crystal' ? '#7fe3ff' : '#d8c38a';
+  return spriteEl(assetIds.item(itemId), { kind: 'icon', label: item?.name[0] ?? '?', color, shape: item?.kind === 'consumable' ? 'square' : 'gem' }, { height: size, className: 'icon', alt: item?.name ?? itemId });
+}
+
+export function itemStack(stack: ItemStack, have?: number): HTMLElement {
+  const item = game.db.items.get(stack.itemId);
+  const short = have !== undefined && have < stack.qty;
+  return h('div.item-stack', { title: item?.name ?? stack.itemId, class: short ? 'short' : '' },
+    itemIcon(stack.itemId),
+    h('span.qty', null, have !== undefined ? `${fmt(have)}/${fmt(stack.qty)}` : `×${fmt(stack.qty)}`));
+}
+
+export function tierStars(tier: number, max = 8): HTMLElement {
+  return h('div.tier-stars', { 'aria-label': `Tier ${tier} of ${max}` }, ...Array.from({ length: max }, (_, i) => h('span', { class: i < tier ? 'on' : 'off' }, '★')));
+}
+
+export function heroPortrait(heroId: string, tier: number, size = 64): HTMLElement {
+  return spriteEl(assetIds.heroPortrait(heroId, tier), { kind: 'hero', heroId, tier, pose: 'portrait' }, { height: size, className: 'portrait' });
+}
+
+export function heroIdleSprite(heroId: string, tier: number, size = 96): HTMLElement {
+  return spriteEl(assetIds.heroIdle(heroId, tier), { kind: 'hero', heroId, tier }, { height: size, className: 'unit-sprite' });
+}
+
+/** Square hero tile used in collection, team and summon results. */
+export function heroTile(owned: Pick<OwnedHero, 'heroId' | 'tier' | 'level'> | { heroId: string; tier: number; level?: number }, opts: { onClick?: () => void; badge?: string; dim?: boolean; selected?: boolean } = {}): HTMLElement {
+  const def = game.db.hero(owned.heroId);
+  return h('button.hero-tile', {
+    class: [`el-${def.element}`, opts.dim ? 'dim' : '', opts.selected ? 'selected' : ''].join(' '),
+    onclick: opts.onClick, disabled: !opts.onClick,
+    style: { '--el': ELEMENT_COLORS[def.element] } as unknown as CSSStyleDeclaration,
+  },
+    h('div.tile-art', null, heroPortrait(owned.heroId, owned.tier, 72)),
+    h('div.tile-el', null, elementIcon(def.element, 16)),
+    opts.badge ? h('div.tile-badge', null, opts.badge) : null,
+    h('div.tile-name', null, def.name),
+    h('div.tile-meta', null, `T${owned.tier}`, owned.level ? ` · Lv ${owned.level}` : ''),
+  );
+}
+
+/** Live currency readout that updates on every game change. */
+export function currencyBar(): { el: HTMLElement; dispose: () => void } {
+  const gems = h('span.amount');
+  const gold = h('span.amount');
+  const render = () => { gems.textContent = fmt(game.player.currencies.gems); gold.textContent = fmt(game.player.currencies.gold); };
+  render();
+  const off = game.events.on('change', render);
+  return { el: h('div.currencies', null, h('div.currency', null, currencyIcon('gems'), gems), h('div.currency', null, currencyIcon('gold'), gold)), dispose: off };
+}
+
+export function topBar(title: string, back?: () => void): { el: HTMLElement; dispose: () => void } {
+  const cur = currencyBar();
+  const el = h('header.topbar', null,
+    back ? h('button.btn.btn-icon.back', { onclick: back, 'aria-label': 'Back' }, '‹') : h('span.spacer'),
+    h('h1.title', null, title),
+    cur.el);
+  return { el, dispose: cur.dispose };
+}
+
+export function statBar(value: number, max: number, cls: string): HTMLElement {
+  const fill = h('div.fill');
+  fill.style.width = `${Math.max(0, Math.min(100, (value / Math.max(1, max)) * 100))}%`;
+  return h('div.bar', { class: cls }, fill);
+}
+
+export function modal(content: HTMLElement, opts: { onClose?: () => void; dismissable?: boolean } = {}): { close: () => void } {
+  const backdrop = h('div.modal-backdrop');
+  const close = () => { backdrop.remove(); opts.onClose?.(); };
+  if (opts.dismissable !== false) backdrop.addEventListener('click', (e) => { if (e.target === backdrop) close(); });
+  backdrop.append(h('div.modal.panel', null, content));
+  document.body.append(backdrop);
+  return { close };
+}
+
+export function initToasts() {
+  const host = h('div.toast-host', { 'aria-live': 'polite' });
+  document.body.append(host);
+  game.events.on('toast', ({ text, kind }) => {
+    const t = h('div.toast', { class: kind ?? 'info' }, text);
+    host.append(t);
+    setTimeout(() => t.classList.add('out'), 2200);
+    setTimeout(() => t.remove(), 2700);
+  });
+}

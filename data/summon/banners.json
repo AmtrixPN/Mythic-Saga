@@ -1,0 +1,29 @@
+[
+  {
+    "id": "banner_verdant_grimoire",
+    "name": "The Verdant Grimoire",
+    "description": "Featured: Aurelle, Keeper of the Verdant Grimoire. Higher chance to summon Aurelle. A featured hero is guaranteed at tier 3 within 30 summons.",
+    "costSingle": 50,
+    "costMulti": 450,
+    "multiCount": 10,
+    "featured": [
+      "aurelle"
+    ],
+    "pity": 30,
+    "tierRates": {
+      "1": 70,
+      "2": 25,
+      "3": 5
+    },
+    "featuredShare": 0.4,
+    "pool": [
+      "aurelle",
+      "brann",
+      "nerissa",
+      "talon",
+      "cassian",
+      "nyx"
+    ],
+    "background": "bg.summon_altar"
+  }
+]

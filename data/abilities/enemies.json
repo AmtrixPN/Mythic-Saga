@@ -1,0 +1,89 @@
+[
+  {
+    "id": "enemy_strike",
+    "name": "Strike",
+    "kind": "attack",
+    "description": "A basic attack on one hero.",
+    "target": "single_enemy",
+    "power": 1,
+    "hits": 1,
+    "effects": []
+  },
+  {
+    "id": "enemy_flurry",
+    "name": "Flurry",
+    "kind": "skill",
+    "description": "Two quick hits on one hero.",
+    "target": "single_enemy",
+    "power": 0.65,
+    "hits": 2,
+    "effects": []
+  },
+  {
+    "id": "enemy_spore_burst",
+    "name": "Spore Burst",
+    "kind": "skill",
+    "description": "Hits all heroes once and lowers their ATK.",
+    "target": "all_enemies",
+    "power": 0.5,
+    "hits": 1,
+    "effects": [
+      {
+        "type": "debuff",
+        "stat": "atk",
+        "amount": 0.1,
+        "turns": 2,
+        "target": "all_enemies"
+      }
+    ]
+  },
+  {
+    "id": "enemy_static",
+    "name": "Static Shock",
+    "kind": "skill",
+    "description": "Shocks random heroes 3 times.",
+    "target": "random_enemies",
+    "power": 0.45,
+    "hits": 3,
+    "effects": []
+  },
+  {
+    "id": "boss_cinder_breath",
+    "name": "Cinder Breath",
+    "kind": "ultimate",
+    "description": "Breathes a wave of embers over all heroes 3 times.",
+    "target": "all_enemies",
+    "power": 0.75,
+    "hits": 3,
+    "effects": [],
+    "vfx": "vfx.boss.cinder_breath"
+  },
+  {
+    "id": "boss_rending_claw",
+    "name": "Rending Claw",
+    "kind": "skill",
+    "description": "Rakes one hero twice with molten claws.",
+    "target": "single_enemy",
+    "power": 1.5,
+    "hits": 2,
+    "effects": []
+  },
+  {
+    "id": "boss_ashen_roar",
+    "name": "Ashen Roar",
+    "kind": "skill",
+    "description": "Roars, raising its ATK by 25% for 2 turns.",
+    "target": "self",
+    "power": 0,
+    "hits": 0,
+    "effects": [
+      {
+        "type": "buff",
+        "stat": "atk",
+        "amount": 0.25,
+        "turns": 2,
+        "target": "self"
+      }
+    ]
+  }
+]

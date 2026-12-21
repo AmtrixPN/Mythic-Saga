@@ -1,0 +1,93 @@
+import registryJson from '../../docs/ASSET_REGISTRY.json';
+
+/**
+ * Central asset registry. The game refers to art ONLY by asset id (e.g. "hero.aurelle.t1.idle").
+ * docs/ASSET_REGISTRY.json maps ids to files and tracks request status, so ChatGPT can deliver
+ * art by dropping a PNG at the listed path and flipping its status, with no code changes.
+ */
+export type AssetStatus = 'requested' | 'in_progress' | 'delivered' | 'approved' | 'integrated' | 'rejected';
+
+export interface AssetAnimation { frames: number; frameWidth: number; frameHeight: number; fps: number; loop: boolean }
+
+export interface AssetEntry {
+  id: string;
+  request?: string;
+  name: string;
+  category: string;
+  description?: string;
+  path: string;
+  format: string;
+  width: number;
+  height: number;
+  transparent: boolean;
+  pixelArt: boolean;
+  animation?: AssetAnimation;
+  slice?: number;
+  priority: string;
+  batch?: number;
+  status: AssetStatus;
+  approved: boolean;
+  notes?: string;
+}
+
+interface RegistryFile { schemaVersion: number; assets: AssetEntry[] }
+
+const USABLE: AssetStatus[] = ['delivered', 'approved', 'integrated'];
+
+export class AssetRegistry {
+  private readonly entries = new Map<string, AssetEntry>();
+  /** Files that failed to load at runtime: we fall back to placeholders for them. */
+  private readonly broken = new Set<string>();
+  private readonly warned = new Set<string>();
+
+  constructor(file: RegistryFile, private readonly baseUrl = '') {
+    for (const a of file.assets) this.entries.set(a.id, a);
+  }
+
+  get(id: string): AssetEntry | undefined {
+    return this.entries.get(id);
+  }
+
+  all(): AssetEntry[] {
+    return [...this.entries.values()];
+  }
+
+  /** URL of the delivered file, or null when the game should draw a placeholder. */
+  url(id: string): string | null {
+    const e = this.entries.get(id);
+    if (!e) {
+      if (!this.warned.has(id)) { this.warned.add(id); console.debug(`[assets] "${id}" is not in the registry, using placeholder`); }
+      return null;
+    }
+    if (!USABLE.includes(e.status) || this.broken.has(id)) return null;
+    return `${this.baseUrl}${e.path}`;
+  }
+
+  markBroken(id: string) {
+    if (!this.broken.has(id)) console.warn(`[assets] failed to load "${id}", using placeholder`);
+    this.broken.add(id);
+  }
+
+  stats() {
+    const out: Record<string, number> = {};
+    for (const e of this.entries.values()) out[e.status] = (out[e.status] ?? 0) + 1;
+    return out;
+  }
+}
+
+export const assets = new AssetRegistry(registryJson as RegistryFile, import.meta.env?.BASE_URL ?? '');
+
+/** Asset id conventions. Keep in sync with docs/ART_DIRECTION.md. */
+export const assetIds = {
+  heroIdle: (heroId: string, tier: number) => `hero.${heroId}.t${tier}.idle`,
+  heroAttack: (heroId: string, tier: number) => `hero.${heroId}.t${tier}.attack`,
+  heroPortrait: (heroId: string, tier: number) => `hero.${heroId}.t${tier}.portrait`,
+  heroSplash: (heroId: string, tier: number) => `hero.${heroId}.t${tier}.splash`,
+  companion: (heroId: string, companionId: string) => `hero.${heroId}.companion.${companionId}.idle`,
+  enemyIdle: (enemyId: string) => `enemy.${enemyId}.idle`,
+  enemyAttack: (enemyId: string) => `enemy.${enemyId}.attack`,
+  element: (el: string) => `icon.element.${el}`,
+  item: (itemId: string) => `icon.item.${itemId}`,
+  currency: (c: 'gems' | 'gold') => `icon.currency.${c}`,
+  hitVfx: (el: string) => `vfx.hit.${el}`,
+};

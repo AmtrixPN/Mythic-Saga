@@ -1,0 +1,172 @@
+/**
+ * Content schema for Mythic Saga.
+ *
+ * Everything the designers tune lives in /data as JSON and is described by these types.
+ * Gameplay code reads content only through `ContentDB` (src/data/content.ts) and art only
+ * through the asset registry (src/assets/registry.ts), never by hardcoded paths.
+ */
+
+export const ELEMENTS = ['fire', 'water', 'earth', 'thunder', 'light', 'dark'] as const;
+export type Element = (typeof ELEMENTS)[number];
+
+export const HERO_CLASSES = ['summoner', 'warrior', 'guardian', 'ranger', 'cleric', 'rogue', 'sorcerer'] as const;
+export type HeroClass = (typeof HERO_CLASSES)[number];
+
+export const STAT_KEYS = ['hp', 'atk', 'def', 'rec'] as const;
+export type StatKey = (typeof STAT_KEYS)[number];
+export type Stats = Record<StatKey, number>;
+
+export const TIER_COUNT = 8;
+export type TierNumber = 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8;
+
+/** Item quantity pair used by costs and rewards. */
+export interface ItemStack {
+  itemId: string;
+  qty: number;
+}
+
+export interface EvolutionCost {
+  gold: number;
+  materials: ItemStack[];
+}
+
+/** A summoned familiar that fights beside a hero from a given tier upward (visual + bonus hits). */
+export interface CompanionDef {
+  id: string;
+  name: string;
+  description: string;
+  /** Extra hits the companion adds to the owner's skill and ultimate. */
+  bonusHits: number;
+}
+
+export interface HeroTierDef {
+  tier: TierNumber;
+  /** Evolution name, e.g. "Apprentice Summoner". */
+  name: string;
+  maxLevel: number;
+  /** Stats at level 1 of this tier. */
+  baseStats: Stats;
+  /** Stats at max level of this tier. */
+  maxStats: Stats;
+  abilities: {
+    attack: string;
+    skill: string | null;
+    ultimate: string | null;
+    leader: string | null;
+    passives: string[];
+  };
+  /** Companions active at this tier (ids from the hero's `companions`). */
+  companions: string[];
+  /** Cost to evolve from this tier into the next. null on the final tier. */
+  evolution: EvolutionCost | null;
+  /** Art brief for this tier; mirrored in docs/ASSET_REQUESTS.md. */
+  visual: string;
+}
+
+export interface HeroDef {
+  id: string;
+  name: string;
+  /** Short epithet shown under the name. */
+  epithet: string;
+  element: Element;
+  heroClass: HeroClass;
+  lore: string;
+  /** Colours used by the placeholder renderer until final art lands. */
+  palette: { hair: string; primary: string; secondary: string; accent: string; skin: string };
+  companions: CompanionDef[];
+  tiers: HeroTierDef[];
+}
+
+export type TargetKind = 'single_enemy' | 'all_enemies' | 'random_enemies' | 'self' | 'single_ally' | 'all_allies';
+export type AbilityKind = 'attack' | 'skill' | 'ultimate' | 'leader' | 'passive';
+
+export type AbilityEffect =
+  | { type: 'buff'; stat: StatKey; amount: number; turns: number; target: 'self' | 'all_allies' }
+  | { type: 'debuff'; stat: StatKey; amount: number; turns: number; target: 'target' | 'all_enemies' }
+  | { type: 'heal'; power: number; target: 'self' | 'all_allies' | 'lowest_ally' }
+  | { type: 'gauge'; amount: number; target: 'self' | 'all_allies' }
+  | { type: 'stat_boost'; stat: StatKey; amount: number; element?: Element }
+  | { type: 'element_damage_boost'; amount: number; element?: Element };
+
+export interface AbilityDef {
+  id: string;
+  name: string;
+  kind: AbilityKind;
+  description: string;
+  target: TargetKind;
+  /** Damage multiplier against ATK. 0 for pure support moves. */
+  power: number;
+  hits: number;
+  /** Skill cooldown in turns (skills only). */
+  cooldown?: number;
+  effects: AbilityEffect[];
+  /** Asset registry key of the visual effect played on use. */
+  vfx?: string;
+}
+
+export interface EnemyDef {
+  id: string;
+  name: string;
+  element: Element;
+  boss: boolean;
+  description: string;
+  stats: Stats;
+  /** Ability ids the AI picks from; boss patterns cycle in order. */
+  abilities: string[];
+  /** Boss pattern: cycle abilities in order instead of picking randomly. */
+  pattern?: 'cycle' | 'random';
+  palette: { primary: string; secondary: string; accent: string };
+}
+
+export interface StageWave {
+  enemies: { enemyId: string; level: number }[];
+}
+
+export interface StageDef {
+  id: string;
+  chapter: number;
+  order: number;
+  name: string;
+  description: string;
+  background: string;
+  energyCost: number;
+  /** Stage that must be cleared first, or null. */
+  requires: string | null;
+  waves: StageWave[];
+  rewards: {
+    gold: number;
+    heroXp: number;
+    drops: (ItemStack & { chance: number })[];
+    firstClear: { gems: number; items: ItemStack[] };
+  };
+}
+
+export interface ItemDef {
+  id: string;
+  name: string;
+  kind: 'material' | 'consumable' | 'currency';
+  rarity: 1 | 2 | 3 | 4 | 5;
+  description: string;
+  /** For XP consumables. */
+  xp?: number;
+  element?: Element;
+}
+
+export interface BannerDef {
+  id: string;
+  name: string;
+  description: string;
+  costSingle: number;
+  costMulti: number;
+  multiCount: number;
+  /** Hero ids that are featured (rate-up). */
+  featured: string[];
+  /** Guarantee a featured hero after this many pulls without one. */
+  pity: number;
+  /** Relative weights by summon tier. */
+  tierRates: Partial<Record<`${TierNumber}`, number>>;
+  /** Share of a tier's rate that goes to featured heroes of that tier (0-1). */
+  featuredShare: number;
+  pool: string[];
+  background: string;
+}
