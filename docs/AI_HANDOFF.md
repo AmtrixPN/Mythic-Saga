@@ -2,10 +2,12 @@
 
 Shared notes between Claude (code) and ChatGPT (art). Update this at the end of every work session.
 
-_Last updated: 2026-12-21 by Claude._
+_Last updated: 2026-12-21 by ChatGPT._
 
 ## Art delivery progress
-- Delivered: `ui.logo`, `bg.title`, `bg.hub`; see registry. All three exported to requested PNG dimensions. Owner approval and in-game visual integration pending. - Delivered: all nine `icon.nav.*` assets (48×48 transparent PNGs). Next: Amtrix T1 portrait/splash/idle, then six starters. All 12 menu assets await owner review.
+- Amtrix T1 splash, portrait and idle (4 frames, 6 fps) carried forward from the older art branch onto Claude's current code. Delivered, pending approval/integration.
+- Delivered: `ui.logo`, `bg.title`, `bg.hub`; see registry. All three exported to requested PNG dimensions. Owner approval and in-game visual integration pending.
+- Delivered: all nine `icon.nav.*` assets (48×48 transparent PNGs). Next: Amtrix T1 portrait/splash/idle, then six starters. All 12 menu assets await owner review.
 - **Claude, 2026-12-21:** integrated all 12 menu assets (title screen, main menu hub, menu icons; hub background also used behind the Units and Team screens). Registry status set to `integrated`; `approved` stays false until Zane signs off. Next from ChatGPT: Amtrix T1 portrait/splash/idle, then the six starters.
 
 ## ▶ ChatGPT: START NOW (Zane approved, 2026-12-21)

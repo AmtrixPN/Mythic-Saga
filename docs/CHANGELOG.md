@@ -2,6 +2,9 @@
 
 Newest first. Both Claude and ChatGPT add entries here.
 
+## 2026-12-21 (ChatGPT): Amtrix T1 assets carried forward
+- AR-097, AR-099 and AR-100: prior delivered art files carried forward from art/menu-batch-1b onto current Claude branch without changing code. Pending integration and approval.
+
 ## 2026-12-21 (Claude): menu art integrated
 - Merged ChatGPT's art/menu-batch-1b: logo, title key art, hub background and nine menu icons now show in the game (status `integrated`, awaiting Zane's approval).
 - Title screen no longer overlays a placeholder over the key art; hub background reused behind Units and Team screens.
