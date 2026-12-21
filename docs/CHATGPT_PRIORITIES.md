@@ -43,7 +43,7 @@ Work strictly top to bottom. Finish a group before starting the next. Sizes are 
 | `bg.intro.1` to `bg.intro.4` | 1080×1920 each | four-slide first-launch story: village, orc raid, the grimoire summons heroes, dawn and the promise of a kingdom |
 
 ### P4 · Quest map, world map and mission prep (spec E)
-**Delivered on `art/hd-maps-mission-prep` (9/9).** Owner review and in-game map marker placement pending. Next: P5 loading screen art.
+**Delivered on `art/hd-maps-mission-prep` (9/9).** Owner review and in-game map marker placement pending. Next: see P5/P5b delivery below.
 | Asset ids | Size | Where it shows |
 | --- | --- | --- |
 | `map.chapter.1`, `icon.map.camp`, `icon.map.camp_boss`, `ui.map.plate`, `icon.energy` (AR-192 to AR-196, already requested) | 1080×1920, 144×144, 192×192, 240×72, 64×64 | chapter quest map with orc camps, plates and energy cost |
@@ -53,7 +53,7 @@ Work strictly top to bottom. Finish a group before starting the next. Sizes are 
 | `font.display` (Zane, new) | .woff2 (+ .ttf) | custom display font for titles, buttons and captions; replaces Cinzel via `--font-display`. Include its licence, or state it is original. |
 
 ### P5 · Loading screens (spec F)
-Loading screens are built in code from HD splash art, so:
+**Delivered on `art/hd-loading-soul-stones` (3/3 new UI assets AR-234–236).** Starter T1 splashes and sigil already integrated; owner review and runtime loading-card QA pending.
 | Asset ids | Size | Where it shows |
 | --- | --- | --- |
 | HD splash `hero.<id>.t1.splash` for Brann, Nerissa, Talon, Cassian, Nyx, Aurelle (meeting the crop rule `ui.loading.card_guide`) | 1024×1536 | featured unit on loading cards and in Saga Burst cut-ins |
@@ -61,6 +61,7 @@ Loading screens are built in code from HD splash art, so:
 | optional after the above: `ui.loading.name_banner`, `ui.loading.star`, `ui.loading.tip_panel` | 900×180, 96×96, 960×420 | name banner with rarity stars, tip panel |
 
 ### P5b · Soul stone icons (batch 7, AR-272 to AR-301)
+**Delivered on `art/hd-loading-soul-stones` (30/30).** Six elements × five sizes; owner review and runtime QA pending. Next: P6.
 | Asset ids | Size | Where it shows |
 | --- | --- | --- |
 | `icon.soul.<fire\|water\|earth\|thunder\|light\|dark>.<1-5>` | 128×128 | soul stones dropped by monsters: bag, unit infusion, forge Temper, victory rewards. One family; red/blue/green/yellow/white/purple; sizes Mote, Shard, Stone, Crystal, Heart |

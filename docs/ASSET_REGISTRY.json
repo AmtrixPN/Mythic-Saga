@@ -4612,7 +4612,7 @@
       "pixelArt": false,
       "priority": "P2",
       "batch": 6,
-      "status": "requested",
+      "status": "delivered",
       "approved": false,
       "notes": "Zane work order P5 (loading, optional frame piece after starter splashes and ui.sigil). "
     },
@@ -4630,7 +4630,7 @@
       "pixelArt": false,
       "priority": "P2",
       "batch": 6,
-      "status": "requested",
+      "status": "delivered",
       "approved": false,
       "notes": "Zane work order P5 (loading, optional). "
     },
@@ -4649,7 +4649,7 @@
       "slice": 96,
       "priority": "P2",
       "batch": 6,
-      "status": "requested",
+      "status": "delivered",
       "approved": false,
       "notes": "Zane work order P5 (loading, optional). "
     },
@@ -5416,7 +5416,7 @@
       "pixelArt": false,
       "priority": "P2",
       "batch": 7,
-      "status": "requested",
+      "status": "delivered",
       "approved": false,
       "notes": "Soul stones (Zane, 2026-12-21). Id format icon.soul.<element>.<size> (assetIds.soul). Shown in the bag, unit infusion panel, forge Temper tab and victory rewards."
     },
@@ -5434,7 +5434,7 @@
       "pixelArt": false,
       "priority": "P2",
       "batch": 7,
-      "status": "requested",
+      "status": "delivered",
       "approved": false,
       "notes": "Soul stones (Zane, 2026-12-21). Id format icon.soul.<element>.<size> (assetIds.soul). Shown in the bag, unit infusion panel, forge Temper tab and victory rewards."
     },
@@ -5452,7 +5452,7 @@
       "pixelArt": false,
       "priority": "P2",
       "batch": 7,
-      "status": "requested",
+      "status": "delivered",
       "approved": false,
       "notes": "Soul stones (Zane, 2026-12-21). Id format icon.soul.<element>.<size> (assetIds.soul). Shown in the bag, unit infusion panel, forge Temper tab and victory rewards."
     },
@@ -5470,7 +5470,7 @@
       "pixelArt": false,
       "priority": "P2",
       "batch": 7,
-      "status": "requested",
+      "status": "delivered",
       "approved": false,
       "notes": "Soul stones (Zane, 2026-12-21). Id format icon.soul.<element>.<size> (assetIds.soul). Shown in the bag, unit infusion panel, forge Temper tab and victory rewards."
     },
@@ -5488,7 +5488,7 @@
       "pixelArt": false,
       "priority": "P2",
       "batch": 7,
-      "status": "requested",
+      "status": "delivered",
       "approved": false,
       "notes": "Soul stones (Zane, 2026-12-21). Id format icon.soul.<element>.<size> (assetIds.soul). Shown in the bag, unit infusion panel, forge Temper tab and victory rewards."
     },
@@ -5506,7 +5506,7 @@
       "pixelArt": false,
       "priority": "P2",
       "batch": 7,
-      "status": "requested",
+      "status": "delivered",
       "approved": false,
       "notes": "Soul stones (Zane, 2026-12-21). Id format icon.soul.<element>.<size> (assetIds.soul). Shown in the bag, unit infusion panel, forge Temper tab and victory rewards."
     },
@@ -5524,7 +5524,7 @@
       "pixelArt": false,
       "priority": "P2",
       "batch": 7,
-      "status": "requested",
+      "status": "delivered",
       "approved": false,
       "notes": "Soul stones (Zane, 2026-12-21). Id format icon.soul.<element>.<size> (assetIds.soul). Shown in the bag, unit infusion panel, forge Temper tab and victory rewards."
     },
@@ -5542,7 +5542,7 @@
       "pixelArt": false,
       "priority": "P2",
       "batch": 7,
-      "status": "requested",
+      "status": "delivered",
       "approved": false,
       "notes": "Soul stones (Zane, 2026-12-21). Id format icon.soul.<element>.<size> (assetIds.soul). Shown in the bag, unit infusion panel, forge Temper tab and victory rewards."
     },
@@ -5560,7 +5560,7 @@
       "pixelArt": false,
       "priority": "P2",
       "batch": 7,
-      "status": "requested",
+      "status": "delivered",
       "approved": false,
       "notes": "Soul stones (Zane, 2026-12-21). Id format icon.soul.<element>.<size> (assetIds.soul). Shown in the bag, unit infusion panel, forge Temper tab and victory rewards."
     },
@@ -5578,7 +5578,7 @@
       "pixelArt": false,
       "priority": "P2",
       "batch": 7,
-      "status": "requested",
+      "status": "delivered",
       "approved": false,
       "notes": "Soul stones (Zane, 2026-12-21). Id format icon.soul.<element>.<size> (assetIds.soul). Shown in the bag, unit infusion panel, forge Temper tab and victory rewards."
     },
@@ -5596,7 +5596,7 @@
       "pixelArt": false,
       "priority": "P2",
       "batch": 7,
-      "status": "requested",
+      "status": "delivered",
       "approved": false,
       "notes": "Soul stones (Zane, 2026-12-21). Id format icon.soul.<element>.<size> (assetIds.soul). Shown in the bag, unit infusion panel, forge Temper tab and victory rewards."
     },
@@ -5614,7 +5614,7 @@
       "pixelArt": false,
       "priority": "P2",
       "batch": 7,
-      "status": "requested",
+      "status": "delivered",
       "approved": false,
       "notes": "Soul stones (Zane, 2026-12-21). Id format icon.soul.<element>.<size> (assetIds.soul). Shown in the bag, unit infusion panel, forge Temper tab and victory rewards."
     },
@@ -5632,7 +5632,7 @@
       "pixelArt": false,
       "priority": "P2",
       "batch": 7,
-      "status": "requested",
+      "status": "delivered",
       "approved": false,
       "notes": "Soul stones (Zane, 2026-12-21). Id format icon.soul.<element>.<size> (assetIds.soul). Shown in the bag, unit infusion panel, forge Temper tab and victory rewards."
     },
@@ -5650,7 +5650,7 @@
       "pixelArt": false,
       "priority": "P2",
       "batch": 7,
-      "status": "requested",
+      "status": "delivered",
       "approved": false,
       "notes": "Soul stones (Zane, 2026-12-21). Id format icon.soul.<element>.<size> (assetIds.soul). Shown in the bag, unit infusion panel, forge Temper tab and victory rewards."
     },
@@ -5668,7 +5668,7 @@
       "pixelArt": false,
       "priority": "P2",
       "batch": 7,
-      "status": "requested",
+      "status": "delivered",
       "approved": false,
       "notes": "Soul stones (Zane, 2026-12-21). Id format icon.soul.<element>.<size> (assetIds.soul). Shown in the bag, unit infusion panel, forge Temper tab and victory rewards."
     },
@@ -5686,7 +5686,7 @@
       "pixelArt": false,
       "priority": "P2",
       "batch": 7,
-      "status": "requested",
+      "status": "delivered",
       "approved": false,
       "notes": "Soul stones (Zane, 2026-12-21). Id format icon.soul.<element>.<size> (assetIds.soul). Shown in the bag, unit infusion panel, forge Temper tab and victory rewards."
     },
@@ -5704,7 +5704,7 @@
       "pixelArt": false,
       "priority": "P2",
       "batch": 7,
-      "status": "requested",
+      "status": "delivered",
       "approved": false,
       "notes": "Soul stones (Zane, 2026-12-21). Id format icon.soul.<element>.<size> (assetIds.soul). Shown in the bag, unit infusion panel, forge Temper tab and victory rewards."
     },
@@ -5722,7 +5722,7 @@
       "pixelArt": false,
       "priority": "P2",
       "batch": 7,
-      "status": "requested",
+      "status": "delivered",
       "approved": false,
       "notes": "Soul stones (Zane, 2026-12-21). Id format icon.soul.<element>.<size> (assetIds.soul). Shown in the bag, unit infusion panel, forge Temper tab and victory rewards."
     },
@@ -5740,7 +5740,7 @@
       "pixelArt": false,
       "priority": "P2",
       "batch": 7,
-      "status": "requested",
+      "status": "delivered",
       "approved": false,
       "notes": "Soul stones (Zane, 2026-12-21). Id format icon.soul.<element>.<size> (assetIds.soul). Shown in the bag, unit infusion panel, forge Temper tab and victory rewards."
     },
@@ -5758,7 +5758,7 @@
       "pixelArt": false,
       "priority": "P2",
       "batch": 7,
-      "status": "requested",
+      "status": "delivered",
       "approved": false,
       "notes": "Soul stones (Zane, 2026-12-21). Id format icon.soul.<element>.<size> (assetIds.soul). Shown in the bag, unit infusion panel, forge Temper tab and victory rewards."
     },
@@ -5776,7 +5776,7 @@
       "pixelArt": false,
       "priority": "P2",
       "batch": 7,
-      "status": "requested",
+      "status": "delivered",
       "approved": false,
       "notes": "Soul stones (Zane, 2026-12-21). Id format icon.soul.<element>.<size> (assetIds.soul). Shown in the bag, unit infusion panel, forge Temper tab and victory rewards."
     },
@@ -5794,7 +5794,7 @@
       "pixelArt": false,
       "priority": "P2",
       "batch": 7,
-      "status": "requested",
+      "status": "delivered",
       "approved": false,
       "notes": "Soul stones (Zane, 2026-12-21). Id format icon.soul.<element>.<size> (assetIds.soul). Shown in the bag, unit infusion panel, forge Temper tab and victory rewards."
     },
@@ -5812,7 +5812,7 @@
       "pixelArt": false,
       "priority": "P2",
       "batch": 7,
-      "status": "requested",
+      "status": "delivered",
       "approved": false,
       "notes": "Soul stones (Zane, 2026-12-21). Id format icon.soul.<element>.<size> (assetIds.soul). Shown in the bag, unit infusion panel, forge Temper tab and victory rewards."
     },
@@ -5830,7 +5830,7 @@
       "pixelArt": false,
       "priority": "P2",
       "batch": 7,
-      "status": "requested",
+      "status": "delivered",
       "approved": false,
       "notes": "Soul stones (Zane, 2026-12-21). Id format icon.soul.<element>.<size> (assetIds.soul). Shown in the bag, unit infusion panel, forge Temper tab and victory rewards."
     },
@@ -5848,7 +5848,7 @@
       "pixelArt": false,
       "priority": "P2",
       "batch": 7,
-      "status": "requested",
+      "status": "delivered",
       "approved": false,
       "notes": "Soul stones (Zane, 2026-12-21). Id format icon.soul.<element>.<size> (assetIds.soul). Shown in the bag, unit infusion panel, forge Temper tab and victory rewards."
     },
@@ -5866,7 +5866,7 @@
       "pixelArt": false,
       "priority": "P2",
       "batch": 7,
-      "status": "requested",
+      "status": "delivered",
       "approved": false,
       "notes": "Soul stones (Zane, 2026-12-21). Id format icon.soul.<element>.<size> (assetIds.soul). Shown in the bag, unit infusion panel, forge Temper tab and victory rewards."
     },
@@ -5884,7 +5884,7 @@
       "pixelArt": false,
       "priority": "P2",
       "batch": 7,
-      "status": "requested",
+      "status": "delivered",
       "approved": false,
       "notes": "Soul stones (Zane, 2026-12-21). Id format icon.soul.<element>.<size> (assetIds.soul). Shown in the bag, unit infusion panel, forge Temper tab and victory rewards."
     },
@@ -5902,7 +5902,7 @@
       "pixelArt": false,
       "priority": "P2",
       "batch": 7,
-      "status": "requested",
+      "status": "delivered",
       "approved": false,
       "notes": "Soul stones (Zane, 2026-12-21). Id format icon.soul.<element>.<size> (assetIds.soul). Shown in the bag, unit infusion panel, forge Temper tab and victory rewards."
     },
@@ -5920,7 +5920,7 @@
       "pixelArt": false,
       "priority": "P2",
       "batch": 7,
-      "status": "requested",
+      "status": "delivered",
       "approved": false,
       "notes": "Soul stones (Zane, 2026-12-21). Id format icon.soul.<element>.<size> (assetIds.soul). Shown in the bag, unit infusion panel, forge Temper tab and victory rewards."
     },
@@ -5938,7 +5938,7 @@
       "pixelArt": false,
       "priority": "P2",
       "batch": 7,
-      "status": "requested",
+      "status": "delivered",
       "approved": false,
       "notes": "Soul stones (Zane, 2026-12-21). Id format icon.soul.<element>.<size> (assetIds.soul). Shown in the bag, unit infusion panel, forge Temper tab and victory rewards."
     }

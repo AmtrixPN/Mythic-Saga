@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-21: P5 loading card art + P5b soul stones (ChatGPT)
+- Delivered 3 transparent loading UI PNGs: teal name banner, eight-point gold rarity star and blue/gold tip panel (AR-234–236). Existing starter splashes and sigil unchanged.
+- Delivered all 30 elemental soul stone PNGs (AR-272–301) at 128×128 with the five escalating forms for each of the six public elements. Clean base stones only; Cracked/Radiant overlays remain game-rendered.
+- Verified dimensions, alpha and visual readability at inventory size. Device layout, nine-slice behaviour and owner approval pending. No gameplay code changed. Next P6 battle UI/VFX.
+
 ## 2026-12-21: P0 custom font + P4 maps and mission prep (ChatGPT)
 - P0 custom Mythic Saga Display font delivered separately in PR #9: original small-cap display face, TTF/WOFF, source generator, specimen and integration guide. Use for title/menu/action labels, not tiny stat text or lengthy captions. Font is outside the 300-image registry count.
 - P4 delivered 9 HD PNGs AR-192–196 and AR-229–232: chapter map, ordinary/cleared/locked/boss camp markers, slate-gold nameplate, energy badge, connected world map and war-tent mission-prep background.
