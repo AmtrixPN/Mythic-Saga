@@ -33,9 +33,9 @@
       },
       "priority": "P0",
       "batch": 1,
-      "status": "requested",
+      "status": "delivered",
       "approved": false,
-      "notes": ""
+      "notes": "Matched to T1 splash artwork; extracted from pixel atlas using nearest-neighbour. Dimensions, alpha, direction and visible baseline checked. Pending approval and runtime verification."
     },
     {
       "id": "hero.aurelle.t1.attack",
@@ -76,9 +76,9 @@
       "pixelArt": true,
       "priority": "P0",
       "batch": 1,
-      "status": "requested",
+      "status": "delivered",
       "approved": false,
-      "notes": ""
+      "notes": "Matched to T1 splash artwork; extracted from pixel atlas using nearest-neighbour. Dimensions, alpha, direction and visible baseline checked. Pending approval and runtime verification."
     },
     {
       "id": "hero.aurelle.t1.splash",
@@ -94,9 +94,9 @@
       "pixelArt": false,
       "priority": "P0",
       "batch": 1,
-      "status": "requested",
+      "status": "delivered",
       "approved": false,
-      "notes": ""
+      "notes": "Original T1 splash generated with requested visual brief; exact dimensions and alpha checked. Pending approval."
     },
     {
       "id": "hero.aurelle.t2.idle",
@@ -2044,9 +2044,9 @@
       },
       "priority": "P0",
       "batch": 2,
-      "status": "requested",
+      "status": "delivered",
       "approved": false,
-      "notes": ""
+      "notes": "Original approved Amtrix reference used. PNG dimensions/alpha checked; awaiting owner review and runtime animation test."
     },
     {
       "id": "hero.amtrix.t1.attack",
@@ -2087,9 +2087,9 @@
       "pixelArt": true,
       "priority": "P0",
       "batch": 2,
-      "status": "requested",
+      "status": "delivered",
       "approved": false,
-      "notes": ""
+      "notes": "Original approved Amtrix reference used. PNG dimensions/alpha checked; awaiting owner review and runtime animation test."
     },
     {
       "id": "hero.amtrix.t1.splash",
@@ -2105,9 +2105,9 @@
       "pixelArt": false,
       "priority": "P0",
       "batch": 2,
-      "status": "requested",
+      "status": "delivered",
       "approved": false,
-      "notes": ""
+      "notes": "Original approved Amtrix reference used. PNG dimensions/alpha checked; awaiting owner review and runtime animation test."
     },
     {
       "id": "hero.brann.t1.idle",
@@ -2130,9 +2130,9 @@
       },
       "priority": "P0",
       "batch": 2,
-      "status": "requested",
+      "status": "delivered",
       "approved": false,
-      "notes": ""
+      "notes": "Matched to T1 splash artwork; extracted from pixel atlas using nearest-neighbour. Dimensions, alpha, direction and visible baseline checked. Pending approval and runtime verification."
     },
     {
       "id": "hero.brann.t1.portrait",
@@ -2148,9 +2148,9 @@
       "pixelArt": true,
       "priority": "P0",
       "batch": 2,
-      "status": "requested",
+      "status": "delivered",
       "approved": false,
-      "notes": ""
+      "notes": "Matched to T1 splash artwork; extracted from pixel atlas using nearest-neighbour. Dimensions, alpha, direction and visible baseline checked. Pending approval and runtime verification."
     },
     {
       "id": "hero.brann.t1.splash",
@@ -2166,9 +2166,9 @@
       "pixelArt": false,
       "priority": "P0",
       "batch": 2,
-      "status": "requested",
+      "status": "delivered",
       "approved": false,
-      "notes": ""
+      "notes": "Original T1 splash generated with requested visual brief; exact dimensions and alpha checked. Pending approval."
     },
     {
       "id": "hero.nerissa.t1.idle",
@@ -2191,9 +2191,9 @@
       },
       "priority": "P0",
       "batch": 2,
-      "status": "requested",
+      "status": "delivered",
       "approved": false,
-      "notes": ""
+      "notes": "Matched to T1 splash artwork; extracted from pixel atlas using nearest-neighbour. Dimensions, alpha, direction and visible baseline checked. Pending approval and runtime verification."
     },
     {
       "id": "hero.nerissa.t1.portrait",
@@ -2209,9 +2209,9 @@
       "pixelArt": true,
       "priority": "P0",
       "batch": 2,
-      "status": "requested",
+      "status": "delivered",
       "approved": false,
-      "notes": ""
+      "notes": "Matched to T1 splash artwork; extracted from pixel atlas using nearest-neighbour. Dimensions, alpha, direction and visible baseline checked. Pending approval and runtime verification."
     },
     {
       "id": "hero.nerissa.t1.splash",
@@ -2227,9 +2227,9 @@
       "pixelArt": false,
       "priority": "P0",
       "batch": 2,
-      "status": "requested",
+      "status": "delivered",
       "approved": false,
-      "notes": ""
+      "notes": "Original T1 splash generated with requested visual brief; exact dimensions and alpha checked. Pending approval."
     },
     {
       "id": "hero.talon.t1.idle",
