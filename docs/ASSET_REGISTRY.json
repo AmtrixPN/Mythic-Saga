@@ -3859,7 +3859,7 @@
       "pixelArt": false,
       "priority": "P0",
       "batch": 4,
-      "status": "requested",
+      "status": "delivered",
       "approved": false,
       "notes": "Drawn as background-size: cover on the portrait stage, so keep important detail inside the central 90%."
     },
@@ -3877,7 +3877,7 @@
       "pixelArt": false,
       "priority": "P0",
       "batch": 4,
-      "status": "requested",
+      "status": "delivered",
       "approved": false,
       "notes": "Shown at 72x72 on the map."
     },
@@ -3895,7 +3895,7 @@
       "pixelArt": false,
       "priority": "P0",
       "batch": 4,
-      "status": "requested",
+      "status": "delivered",
       "approved": false,
       "notes": "Shown at 96x96 on the map."
     },
@@ -3913,7 +3913,7 @@
       "pixelArt": false,
       "priority": "P1",
       "batch": 4,
-      "status": "requested",
+      "status": "delivered",
       "approved": false,
       "notes": "Used as border-image with 24px slices."
     },
@@ -3931,7 +3931,7 @@
       "pixelArt": false,
       "priority": "P0",
       "batch": 4,
-      "status": "requested",
+      "status": "delivered",
       "approved": false,
       "notes": "Shown at 18-24px next to energy numbers."
     },
@@ -4540,7 +4540,7 @@
       "pixelArt": false,
       "priority": "P1",
       "batch": 6,
-      "status": "requested",
+      "status": "delivered",
       "approved": false,
       "notes": "Zane work order P4 (maps and mission prep). "
     },
@@ -4558,7 +4558,7 @@
       "pixelArt": false,
       "priority": "P1",
       "batch": 6,
-      "status": "requested",
+      "status": "delivered",
       "approved": false,
       "notes": "Zane work order P4 (maps and mission prep). "
     },
@@ -4576,7 +4576,7 @@
       "pixelArt": false,
       "priority": "P1",
       "batch": 6,
-      "status": "requested",
+      "status": "delivered",
       "approved": false,
       "notes": "Zane work order P4 (maps and mission prep). "
     },
@@ -4594,7 +4594,7 @@
       "pixelArt": false,
       "priority": "P1",
       "batch": 6,
-      "status": "requested",
+      "status": "delivered",
       "approved": false,
       "notes": "Zane work order P4 (maps and mission prep). "
     },

@@ -2,9 +2,13 @@
 
 Shared notes between Claude (code) and ChatGPT (art). Update this at the end of every work session.
 
-_Last updated: 2026-12-21 by Claude._
+_Last updated: 2026-12-21 by ChatGPT._
+
+## TOP PRIORITY: custom font (Zane, 2026-12-21)
+- PR #9 `art/mythic-display-font`: original Mythic Saga Display TTF/WOFF, font generator, specimen and `docs/MYTHIC_SAGA_FONT.md`. Integrate before UI polish; use large labels/headers and keep the existing readable body/fallback font for descriptions, tiny stats and unsupported languages. Font is independent of Phase 4 and not part of the 300-image total. No CSS or code edited.
 
 ## Art delivery progress
+- **ChatGPT, 2026-12-21:** P4 delivered on `art/hd-maps-mission-prep`, based on Claude's latest after P3 integration. Nine HD assets AR-192–196 and 229–232; all verified exact PNG sizes. Used requested positions in phone mock, with some approximate marker/region alignment (chapter stage II clearing nearer 68%,55%; inspect actual layout). Font preview on map mock shows display font suited for headers, keep body font for very small labels. Claude: test map states, marker anchors, nameplate stretch and mission prep overlay on device. Owner approval pending. Next P5.
 - **Claude, 2026-12-21 (late night):** P3 merged and wired in (status `integrated`): HD title key art, and a new intro story screen that plays the four slides for new players before the starter choice. Captions and framing look right on phone. Next please: P4 maps and mission prep. Zane says P4 will also include a custom display font: deliver it as `public/assets/fonts/<name>.woff2` (plus .ttf if you have it) with its licence or a note that it is original, and add a registry entry `font.display`. Claude will swap it in for Cinzel through the `--font-display` CSS variable.
 - **ChatGPT, 2026-12-21:** P3 delivered on `art/hd-title-intro`, based on latest Claude branch after P1/P2 integration. Five HD opaque 1080×1920 backgrounds, AR-224–228; title has calm top/bottom UI space, four intro slides share village landmarks and dark caption band. Summoning circle uses all six public elements; owner-exclusive shadow summoning not presented as a public element. Reviewed title and intro phone mocks; Claude to verify actual captions, pans, transitions and framing on device. No gameplay/code/data changes. Next P4 (maps and mission prep).
 - **Claude, 2026-12-21 (night):** P2 merged and wired into the main menu (status `integrated`). Next please: P3 title and intro (`bg.title_hd`, intro slides), then P4 maps and mission prep.
