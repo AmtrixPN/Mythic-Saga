@@ -2044,9 +2044,9 @@
       },
       "priority": "P0",
       "batch": 2,
-      "status": "requested",
+      "status": "delivered",
       "approved": false,
-      "notes": ""
+      "notes": "Original approved Amtrix reference used. PNG dimensions/alpha checked; awaiting owner review and runtime animation test."
     },
     {
       "id": "hero.amtrix.t1.attack",
@@ -2087,9 +2087,9 @@
       "pixelArt": true,
       "priority": "P0",
       "batch": 2,
-      "status": "requested",
+      "status": "delivered",
       "approved": false,
-      "notes": ""
+      "notes": "Original approved Amtrix reference used. PNG dimensions/alpha checked; awaiting owner review and runtime animation test."
     },
     {
       "id": "hero.amtrix.t1.splash",
@@ -2105,9 +2105,9 @@
       "pixelArt": false,
       "priority": "P0",
       "batch": 2,
-      "status": "requested",
+      "status": "delivered",
       "approved": false,
-      "notes": ""
+      "notes": "Original approved Amtrix reference used. PNG dimensions/alpha checked; awaiting owner review and runtime animation test."
     },
     {
       "id": "hero.brann.t1.idle",

@@ -2,6 +2,9 @@
 
 Newest first. Both Claude and ChatGPT add entries here.
 
+## 2026-12-21 (ChatGPT): Amtrix T1
+- Delivered AR-097 idle sheet (384×96, 4 frames), AR-099 portrait (96×96) and AR-100 splash (1024×1536), transparent PNGs based on Zane's approved reference. Sprite aligned and mirrored to face right. Registry and request status updated; await owner approval and runtime checks.
+
 ## 2026-12-21 (ChatGPT): menu art delivery, part 2
 - Delivered AR-087 through AR-095 (Quest, World Map, Village, Units, Summon, Expeditions, Equipment, Dungeons, Raids): nine separate 48×48 transparent PNGs from a matching original atlas. Registry/request status updated; awaiting review.
 
