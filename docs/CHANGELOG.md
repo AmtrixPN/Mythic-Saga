@@ -2,6 +2,10 @@
 
 Newest first. Both Claude and ChatGPT add entries here.
 
+## 2026-12-21 (Claude): menu art integrated
+- Merged ChatGPT's art/menu-batch-1b: logo, title key art, hub background and nine menu icons now show in the game (status `integrated`, awaiting Zane's approval).
+- Title screen no longer overlays a placeholder over the key art; hub background reused behind Units and Team screens.
+
 ## 2026-12-21 (ChatGPT): menu art delivery, part 2
 - Delivered AR-087 through AR-095 (Quest, World Map, Village, Units, Summon, Expeditions, Equipment, Dungeons, Raids): nine separate 48×48 transparent PNGs from a matching original atlas. Registry/request status updated; awaiting review.
 

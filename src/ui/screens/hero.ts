@@ -80,7 +80,7 @@ export const heroScreen: Screen = ({ navigate, params }) => {
     );
   }
   render();
-  const el = h('main.screen', null, backgroundEl('bg.main_menu'), bar.el, body);
+  const el = h('main.screen', null, backgroundEl('bg.hub'), bar.el, body);
   return { el, dispose: bar.dispose };
 };
 

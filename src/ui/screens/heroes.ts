@@ -40,7 +40,7 @@ export const heroesScreen: Screen = ({ navigate }) => {
   const codexTitle = h('h2.section-title', null, 'Not yet summoned');
   render();
 
-  const el = h('main.screen', null, backgroundEl('bg.main_menu'), bar.el,
+  const el = h('main.screen', null, backgroundEl('bg.hub'), bar.el,
     h('div.content', null,
       h('div.toolbar', null, filters, sortSel, h('button.btn', { onclick: () => navigate('team') }, 'Edit team')),
       h('h2.section-title', null, `Collection (${game.player.heroes.length}/${game.db.heroes.size})`),

@@ -45,7 +45,7 @@ export const teamScreen: Screen = ({ navigate, params }) => {
   }
 
   render();
-  const el = h('main.screen', null, backgroundEl('bg.main_menu'), bar.el,
+  const el = h('main.screen', null, backgroundEl('bg.hub'), bar.el,
     h('div.content', null,
       h('h2.section-title', null, 'Your team'), slots, leaderInfo,
       h('h2.section-title', null, 'Tap a hero to add or remove'), roster,

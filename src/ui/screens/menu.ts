@@ -35,7 +35,7 @@ export const menuScreen: Screen = ({ navigate }) => {
     style: { '--tile': n.color } as unknown as CSSStyleDeclaration,
     onclick: () => (n.route ? navigate(n.route) : game.toast(`${n.label} is coming soon`)),
   },
-    spriteEl(`icon.nav.${n.key}`, { kind: 'icon', label: n.label[0], color: n.color, shape: 'square' }, { height: 40, className: 'icon', alt: '' }),
+    spriteEl(`icon.nav.${n.key}`, { kind: 'icon', label: n.label[0], color: n.color, shape: 'square' }, { height: 48, className: 'icon', alt: '' }),
     h('span.label', null, n.label),
     h('span.sub', null, n.route ? n.sub : 'Coming soon'));
 
