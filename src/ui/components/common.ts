@@ -90,6 +90,14 @@ export function modal(content: HTMLElement, opts: { onClose?: () => void; dismis
   return { close };
 }
 
+/** In-game yes/no dialog (native confirm() is blocked in some web views and app wrappers). */
+export function confirmDialog(text: string, yes: string, onYes: () => void) {
+  const m = modal(h('div.result', null, h('p', null, text),
+    h('div.row.center', null,
+      h('button.btn', { onclick: () => m.close() }, 'Cancel'),
+      h('button.btn.danger', { onclick: () => { m.close(); onYes(); } }, yes))));
+}
+
 export function initToasts() {
   const host = h('div.toast-host', { 'aria-live': 'polite' });
   document.body.append(host);

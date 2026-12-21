@@ -111,6 +111,7 @@ select.input { min-height: 40px; }
 /* ------------------------------------------------------------ team */
 .team-slots, .team-row { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; }
 .team-slot { display: flex; flex-direction: column; gap: 4px; }
+.team-slot .hero-tile, .team-row .hero-tile { width: 100%; }
 .team-slot.empty { border: 2px dashed #ffffff30; border-radius: 10px; min-height: 120px; display: flex; align-items: center; justify-content: center; color: var(--muted); font-size: 0.8rem; }
 .leader-info { text-align: center; font-size: 0.85rem; color: var(--good); }
 

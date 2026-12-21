@@ -3,7 +3,7 @@ import { assets } from '../../assets/registry';
 import { backgroundEl, spriteEl } from '../../assets/sprite';
 import { serialize, deserialize } from '../../core/save';
 import { TIER_COUNT } from '../../data/types';
-import { currencyBar, heroIdleSprite, modal } from '../components/common';
+import { confirmDialog, currencyBar, heroIdleSprite, modal } from '../components/common';
 import { h } from '../dom';
 import type { Screen } from '../router';
 
@@ -53,7 +53,7 @@ function openSettings(navigate: (p: string) => void) {
     h('div.row', null,
       h('button.btn', { onclick: () => { io.value = serialize(game.player); io.select(); void navigator.clipboard?.writeText(io.value).catch(() => {}); game.toast('Save exported (copied if allowed)'); } }, 'Export'),
       h('button.btn', { onclick: () => { try { const p = deserialize(io.value.trim()); game.update((cur) => Object.assign(cur, p)); game.toast('Save imported', 'good'); m.close(); navigate('menu'); } catch (e) { game.toast(`Import failed: ${(e as Error).message}`, 'bad'); } } }, 'Import'),
-      h('button.btn.danger', { onclick: () => { if (confirm('Erase all progress on this device?')) { game.reset(); m.close(); navigate('menu'); } } }, 'Reset'),
+      h('button.btn.danger', { onclick: () => confirmDialog('Erase all progress on this device?', 'Erase', () => { game.reset(); m.close(); navigate('menu'); }) }, 'Reset'),
     ),
     h('h3', null, 'Developer tools (playtest only)'),
     h('p.small', null, `Art registry: ${Object.entries(stats).map(([k, v]) => `${v} ${k}`).join(', ')}.`),

@@ -19,10 +19,15 @@ export interface SaveStore {
   backup(data: string): void;
 }
 
+/** localStorage can be missing or throw (private mode, sandboxed web views): never let that crash the game. */
+function storage(): Storage | null {
+  try { return globalThis.localStorage ?? null; } catch { return null; }
+}
+
 export const localStore: SaveStore = {
-  read: () => globalThis.localStorage?.getItem(KEY) ?? null,
-  write: (d) => globalThis.localStorage?.setItem(KEY, d),
-  backup: (d) => globalThis.localStorage?.setItem(`${KEY}.corrupt.${Date.now()}`, d),
+  read: () => { try { return storage()?.getItem(KEY) ?? null; } catch { return null; } },
+  write: (d) => storage()?.setItem(KEY, d),
+  backup: (d) => { try { storage()?.setItem(`${KEY}.corrupt.${Date.now()}`, d); } catch { /* ignore */ } },
 };
 
 /** migrations[n] upgrades a save from version n to n + 1. */

@@ -4,7 +4,7 @@ import { backgroundEl, spriteEl } from '../../assets/sprite';
 import { ELEMENT_COLORS } from '../../assets/placeholder';
 import { Battle, GAUGE_MAX, type ActionKind, type BattleEvent, type Unit } from '../../combat/battle';
 import { grantStageRewards, isStageUnlocked } from '../../systems/rewards';
-import { currencyIcon, elementIcon, heroPortrait, itemStack, modal } from '../components/common';
+import { confirmDialog, currencyIcon, elementIcon, heroPortrait, itemStack, modal } from '../components/common';
 import { fmt, h, sleep } from '../dom';
 import type { Screen } from '../router';
 
@@ -295,7 +295,7 @@ export const battleScreen: Screen = ({ navigate, params }) => {
 
   const el = h('main.screen.battle-screen', null,
     h('header.battle-hud', null,
-      h('button.btn.btn-small', { onclick: () => { if (confirm('Retreat? You will lose this battle\'s progress.')) navigate('campaign'); } }, 'Retreat'),
+      h('button.btn.btn-small', { onclick: () => confirmDialog('Retreat? You will lose this battle\'s progress.', 'Retreat', () => navigate('campaign')) }, 'Retreat'),
       h('div.hud-mid', null, h('b', null, stage.name), waveLabel, turnLabel),
       h('div.hud-right', null, speedBtn, autoBtn)),
     h('div.battlefield', null, backgroundEl(stage.background), heroSide, enemySide, callout),
