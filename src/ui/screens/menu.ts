@@ -3,57 +3,142 @@ import { assets } from '../../assets/registry';
 import { backgroundEl, spriteEl } from '../../assets/sprite';
 import { serialize, deserialize } from '../../core/save';
 import { TIER_COUNT } from '../../data/types';
-import { confirmDialog, currencyBar, heroIdleSprite, modal } from '../components/common';
+import { confirmDialog, currencyBar, elementIcon, itemIcon, modal } from '../components/common';
+import { assetIds } from '../../assets/registry';
+import { ELEMENT_COLORS } from '../../assets/placeholder';
+import { TEAM_SIZE, type OwnedHero } from '../../systems/player';
 import { logoEl } from './title';
-import { h } from '../dom';
+import { fmt, h } from '../dom';
 import type { Screen } from '../router';
 
-interface NavItem { key: string; label: string; sub: string; route?: string; color: string }
+interface Mode { key: string; label: string; sub: string; route?: string; color: string }
 
-/** Main menu hub. Modes without a route yet show as "coming soon" so the layout is final. */
-const NAV: NavItem[] = [
-  { key: 'quest', label: 'Quest', sub: 'Story campaign', route: 'campaign', color: '#c9a54a' },
-  { key: 'world_map', label: 'World Map', sub: 'Roam the regions', color: '#5fae4a' },
-  { key: 'village', label: 'Village', sub: 'Build and upgrade', route: 'village', color: '#b07a4a' },
-  { key: 'units', label: 'Units', sub: '', route: 'heroes', color: '#3b8fd9' },
-  { key: 'summon', label: 'Summon', sub: 'The Verdant Grimoire', route: 'summon', color: '#8a52c9' },
-  { key: 'expeditions', label: 'Expeditions', sub: 'Gather resources', route: 'expeditions', color: '#2f9a6a' },
-  { key: 'equipment', label: 'Equipment', sub: 'Craft and equip', route: 'forge', color: '#9fb0c0' },
-  { key: 'dungeons', label: 'Dungeons', sub: 'Farm materials', color: '#6b5bbf' },
-  { key: 'raids', label: 'Raids', sub: 'Massive bosses', color: '#e8572a' },
+/** Swipeable game modes in the centre of the hub. Modes without a route show as "coming soon". */
+const MODES: Mode[] = [
+  { key: 'quest', label: 'Quest', sub: 'Story campaign through the Orc Frontier', route: 'campaign', color: '#c96a2a' },
+  { key: 'expeditions', label: 'Expeditions', sub: 'Send units out to gather resources', route: 'expeditions', color: '#2f9a6a' },
+  { key: 'world_map', label: 'World Map', sub: 'Roam the regions and hunt for loot', color: '#3b8fd9' },
+  { key: 'dungeons', label: 'Dungeons', sub: 'Farm evolution materials', color: '#6b5bbf' },
+  { key: 'raids', label: 'Raids', sub: 'Massive bosses, huge rewards', color: '#c92a3a' },
 ];
+
+/** Bottom navigation bar. */
+const DOCK: { key: string; label: string; route: string; color: string }[] = [
+  { key: 'village', label: 'Village', route: 'village', color: '#b07a4a' },
+  { key: 'units', label: 'Units', route: 'heroes', color: '#3b8fd9' },
+  { key: 'summon', label: 'Summon', route: 'summon', color: '#8a52c9' },
+  { key: 'equipment', label: 'Forge', route: 'forge', color: '#9fb0c0' },
+  { key: 'team', label: 'Team', route: 'team', color: '#c9a54a' },
+];
+
+const CAROUSEL_KEY = 'mythic-saga.hub-mode';
+
+function navIcon(key: string, label: string, color: string, height: number) {
+  return spriteEl(`icon.nav.${key}`, { kind: 'icon', label: label[0], color, shape: 'square' }, { height, className: 'icon', alt: '' });
+}
+
+/** A mode banner: ChatGPT's `ui.mode.<key>` art when delivered, otherwise a gradient with the mode's icon. */
+function modeArt(m: Mode): HTMLElement {
+  const url = assets.url(`ui.mode.${m.key}`);
+  const art = h('div.mode-art', { style: { '--mode': m.color } as unknown as CSSStyleDeclaration });
+  if (url) art.style.backgroundImage = `url(${url})`;
+  else art.append(h('div.mode-rune'), navIcon(m.key, m.label, m.color, 88));
+  return art;
+}
+
+/** Tall team card showing the unit's splash art, leader ribbon and element badge. */
+function teamCard(o: OwnedHero | undefined, index: number, navigate: (p: string) => void): HTMLElement {
+  if (!o) return h('button.team-card.empty', { onclick: () => navigate('team'), 'aria-label': 'Add a unit to the team' }, h('span.plus', null, '+'), h('span.small', null, 'Add unit'));
+  const def = game.db.hero(o.heroId);
+  return h('button.team-card', {
+    class: `el-${def.element}`, style: { '--el': ELEMENT_COLORS[def.element] } as unknown as CSSStyleDeclaration,
+    onclick: () => navigate(`hero/${o.uid}`), 'aria-label': `${def.name}, tier ${o.tier}`,
+  },
+    h('div.card-splash', null, spriteEl(assetIds.heroSplash(o.heroId, o.tier), { kind: 'splash', heroId: o.heroId, tier: o.tier }, { height: 200, className: 'splash' })),
+    index === 0 ? h('span.leader-ribbon', null, 'Leader') : null,
+    h('div.card-foot', null, h('b', null, def.name), h('span', null, `T${o.tier} · Lv ${o.level}`)),
+    h('span.card-el', null, elementIcon(def.element, 20)));
+}
 
 export const menuScreen: Screen = ({ navigate }) => {
   if (!game.player.heroes.length) { navigate('starter'); return { el: h('main.screen') }; }
+  const p = game.player;
   const cur = currencyBar();
-  const leader = game.teamHeroes()[0];
-  const ldef = leader ? game.db.hero(leader.heroId) : null;
-  NAV.find((n) => n.key === 'units')!.sub = `${game.player.heroes.length} collected · team ${game.player.team.length}/5`;
+  const team = game.teamHeroes();
+  const cleared = p.progress.clearedStages.length;
+  const totalStages = game.db.stages.size;
 
-  const tile = (n: NavItem) => h('button.nav-tile', {
-    class: n.route ? '' : 'soon',
-    style: { '--tile': n.color } as unknown as CSSStyleDeclaration,
-    onclick: () => (n.route ? navigate(n.route) : game.toast(`${n.label} is coming soon`)),
-  },
-    spriteEl(`icon.nav.${n.key}`, { kind: 'icon', label: n.label[0], color: n.color, shape: 'square' }, { height: 48, className: 'icon', alt: '' }),
-    h('span.label', null, n.label),
-    h('span.sub', null, n.route ? n.sub : 'Coming soon'));
+  // Mode carousel: native horizontal scroll with snap, so swiping feels right on touch screens.
+  const dots = h('div.mode-dots', null, ...MODES.map(() => h('span')));
+  const caption = h('p.mode-caption');
+  let active = Math.min(MODES.length - 1, Math.max(0, Number(sessionStorage.getItem(CAROUSEL_KEY) ?? 0) || 0));
+  const cards = MODES.map((m, i) => h('button.mode-card', {
+    class: m.route ? '' : 'soon',
+    onclick: () => {
+      if (i !== active) { scrollTo(i); return; }
+      if (m.route) navigate(m.route); else game.toast(`${m.label} is coming soon`);
+    },
+  }, modeArt(m), h('span.mode-title', null, m.label), m.route ? null : h('span.mode-soon', null, 'Coming soon')));
+  const track = h('div.mode-track', null, ...cards);
+  const setActive = (i: number) => {
+    active = i;
+    cards.forEach((c, k) => c.classList.toggle('active', k === i));
+    [...dots.children].forEach((d, k) => d.classList.toggle('on', k === i));
+    caption.textContent = MODES[i].sub;
+    try { sessionStorage.setItem(CAROUSEL_KEY, String(i)); } catch { /* ignore */ }
+  };
+  const scrollTo = (i: number, smooth = true) => {
+    const c = cards[Math.max(0, Math.min(MODES.length - 1, i))];
+    track.scrollTo({ left: c.offsetLeft - (track.clientWidth - c.clientWidth) / 2, behavior: smooth ? 'smooth' : 'auto' });
+  };
+  let raf = 0;
+  track.addEventListener('scroll', () => {
+    cancelAnimationFrame(raf);
+    raf = requestAnimationFrame(() => {
+      const mid = track.scrollLeft + track.clientWidth / 2;
+      let best = 0, dist = Infinity;
+      cards.forEach((c, k) => { const d = Math.abs(c.offsetLeft + c.clientWidth / 2 - mid); if (d < dist) { dist = d; best = k; } });
+      if (best !== active) setActive(best);
+    });
+  }, { passive: true });
+  setActive(active);
+  requestAnimationFrame(() => scrollTo(active, false));
 
   const el = h('main.screen.hub-screen', null,
     backgroundEl('bg.hub'),
+    h('div.hub-motes', { 'aria-hidden': 'true' }, ...Array.from({ length: 14 }, (_, i) => h('span', { style: { left: `${(i * 37) % 100}%`, animationDelay: `${(i * 0.9) % 7}s`, animationDuration: `${7 + (i % 5)}s` } }))),
     h('header.hub-top', null,
-      h('div.profile', null, h('span.player-name', null, game.player.profile.name), h('span.small', null, `${game.player.progress.clearedStages.length} stages cleared`)),
-      cur.el,
-      h('button.btn.btn-icon', { onclick: () => openSettings(navigate), 'aria-label': 'Settings' }, '⚙')),
-    h('section.hub-hero', null,
-      h('div.hub-logo', null, logoEl(72)),
-      leader && ldef ? h('button.hub-leader', { onclick: () => navigate(`hero/${leader.uid}`), 'aria-label': `Leader ${ldef.name}` },
-        heroIdleSprite(leader.heroId, leader.tier, 128), h('div.pedestal'),
-        h('div.leader-tag', null, h('b', null, ldef.name), h('span', null, ` ${ldef.epithet} · T${leader.tier} Lv ${leader.level}`))) : null),
-    h('nav.nav-grid', null, ...NAV.map(tile)),
+      h('div.profile-panel', null,
+        h('span.player-name', null, p.profile.name),
+        h('div.rank-row', null, h('span.rank', null, `Chapter 1`), h('span.small', null, `${cleared}/${totalStages} stages`)),
+        h('div.bar.rank-bar', null, h('div.fill', { style: { width: `${(cleared / Math.max(1, totalStages)) * 100}%` } }))),
+      h('div.hub-logo', null, logoEl(64)),
+      h('div.hub-wallet', null, cur.el, h('button.btn.btn-icon', { onclick: () => openSettings(navigate), 'aria-label': 'Settings' }, '⚙'))),
+    h('section.team-strip', { 'aria-label': 'Your team' }, ...Array.from({ length: TEAM_SIZE }, (_, i) => teamCard(team[i], i, navigate))),
+    h('div.hub-shortcuts', null,
+      h('button.chip', { onclick: () => navigate('team') }, 'Edit team'),
+      h('button.chip', { onclick: openBag }, 'Bag'),
+      h('button.chip', { onclick: () => navigate('heroes') }, `${p.heroes.length} units`)),
+    h('section.mode-carousel', null,
+      h('div.mode-ring', { 'aria-hidden': 'true' }),
+      h('button.mode-arrow.left', { onclick: () => scrollTo(active - 1), 'aria-label': 'Previous mode' }, '‹'),
+      track,
+      h('button.mode-arrow.right', { onclick: () => scrollTo(active + 1), 'aria-label': 'Next mode' }, '›'),
+      dots),
+    caption,
+    h('nav.dock', null, ...DOCK.map((d) => h('button.dock-btn', { onclick: () => navigate(d.route) }, navIcon(d.key, d.label, d.color, 40), h('span', null, d.label)))),
   );
-  return { el, dispose: cur.dispose };
+  return { el, dispose: () => { cur.dispose(); cancelAnimationFrame(raf); } };
 };
+
+/** Quick look at materials and resources. */
+function openBag() {
+  const items = [...game.db.items.values()].filter((it) => (game.player.inventory[it.id] ?? 0) > 0);
+  const m = modal(h('div.bag', null, h('h2', null, 'Bag'),
+    items.length ? h('div.bag-grid', null, ...items.map((it) => h('div.bag-item', { title: it.description }, itemIcon(it.id, 32), h('b', null, fmt(game.player.inventory[it.id] ?? 0)), h('span.small', null, it.name))))
+      : h('p.small', null, 'Your bag is empty. Clear quests and send out expeditions to find materials.'),
+    h('button.btn.primary', { onclick: () => m.close() }, 'Close')));
+}
 
 function openSettings(navigate: (p: string) => void) {
   const name = h('input.input', { value: game.player.profile.name, maxLength: 16, 'aria-label': 'Player name' }) as HTMLInputElement;

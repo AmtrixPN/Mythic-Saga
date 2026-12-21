@@ -69,6 +69,76 @@ For the app icon, Zane asked for an M in the teal and gold style. Claude regener
 - **Status:** requested
 - **Description:** A small sparkle burst played wherever the player taps the screen. A gold four-point star flash that opens into a ring with a few teal and gold sparks flying out, then fades. 8 frames of 64x64 in one row, transparent, centred, quick (plays in about half a second). Subtle, not distracting, it plays on every tap.
 
+### Main menu mode banners and Team icon (new main menu, Zane 2026-12-21)
+
+The main menu now has a team strip of tall splash cards on top, a swipeable mode carousel in the middle and a bottom dock. The team cards use each unit's splash art (batch 1b). The carousel needs these banners.
+
+#### AR-186 · Main menu mode banner: Quest
+
+- **Asset ID:** `ui.mode.quest`
+- **Path:** `public/assets/ui/modes/quest.png`
+- **Size:** 340x220 px
+- **Format:** PNG, opaque, pixel art (hard edges, no anti-aliasing blur)
+- **Animation:** Static image
+- **Priority:** P0
+- **Status:** requested
+- **Description:** Banner art for the swipeable mode carousel in the middle of the main menu: a gate of carved wood and iron with a glowing doorway and crossed swords, the Orc Frontier road beyond. The mode name is drawn by the game in large gold letters below the banner, so do not paint text. Painterly pixel art, framed by the game, keep the subject centred. Match the logo and menu art: teal and forest green with gold trim.
+
+#### AR-187 · Main menu mode banner: Expeditions
+
+- **Asset ID:** `ui.mode.expeditions`
+- **Path:** `public/assets/ui/modes/expeditions.png`
+- **Size:** 340x220 px
+- **Format:** PNG, opaque, pixel art (hard edges, no anti-aliasing blur)
+- **Animation:** Static image
+- **Priority:** P0
+- **Status:** requested
+- **Description:** Banner art for the swipeable mode carousel in the middle of the main menu: a pack mule, lanterns and a winding trail into misty frontier hills, with a pickaxe and map. The mode name is drawn by the game in large gold letters below the banner, so do not paint text. Painterly pixel art, framed by the game, keep the subject centred. Match the logo and menu art: teal and forest green with gold trim.
+
+#### AR-188 · Main menu mode banner: World Map
+
+- **Asset ID:** `ui.mode.world_map`
+- **Path:** `public/assets/ui/modes/world_map.png`
+- **Size:** 340x220 px
+- **Format:** PNG, opaque, pixel art (hard edges, no anti-aliasing blur)
+- **Animation:** Static image
+- **Priority:** P0
+- **Status:** requested
+- **Description:** Banner art for the swipeable mode carousel in the middle of the main menu: an unrolled painted map of the regions with a compass and pins, mountains and forest in the background. The mode name is drawn by the game in large gold letters below the banner, so do not paint text. Painterly pixel art, framed by the game, keep the subject centred. Match the logo and menu art: teal and forest green with gold trim.
+
+#### AR-189 · Main menu mode banner: Dungeons
+
+- **Asset ID:** `ui.mode.dungeons`
+- **Path:** `public/assets/ui/modes/dungeons.png`
+- **Size:** 340x220 px
+- **Format:** PNG, opaque, pixel art (hard edges, no anti-aliasing blur)
+- **Animation:** Static image
+- **Priority:** P0
+- **Status:** requested
+- **Description:** Banner art for the swipeable mode carousel in the middle of the main menu: a dark stone stairway leading under a ruined keep, torches and glowing crystals. The mode name is drawn by the game in large gold letters below the banner, so do not paint text. Painterly pixel art, framed by the game, keep the subject centred. Match the logo and menu art: teal and forest green with gold trim.
+
+#### AR-190 · Main menu mode banner: Raids
+
+- **Asset ID:** `ui.mode.raids`
+- **Path:** `public/assets/ui/modes/raids.png`
+- **Size:** 340x220 px
+- **Format:** PNG, opaque, pixel art (hard edges, no anti-aliasing blur)
+- **Animation:** Static image
+- **Priority:** P0
+- **Status:** requested
+- **Description:** Banner art for the swipeable mode carousel in the middle of the main menu: a massive orc warlord silhouette with a huge axe looming over a burning war camp, red sky. The mode name is drawn by the game in large gold letters below the banner, so do not paint text. Painterly pixel art, framed by the game, keep the subject centred. Match the logo and menu art: teal and forest green with gold trim.
+
+#### AR-191 · Menu icon: Team
+
+- **Asset ID:** `icon.nav.team`
+- **Path:** `public/assets/icons/nav_team.png`
+- **Size:** 48x48 px
+- **Format:** PNG, transparent background, pixel art (hard edges, no anti-aliasing blur)
+- **Animation:** Static image
+- **Priority:** P0
+- **Status:** requested
+- **Description:** Bottom menu icon for Team: three small banners or shields side by side with a gold crown above the middle one. 48x48 pixel art, transparent, same style as the other icon.nav.* icons.
+
 ### UI skin (nine-slice frames)
 
 #### AR-120 · UI skin: Panel frame

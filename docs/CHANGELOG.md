@@ -2,6 +2,12 @@
 
 Newest first. Both Claude and ChatGPT add entries here.
 
+## 2026-12-21: New main menu and battle cards (Claude)
+- Main menu rebuilt from Zane's references, with an original look: player panel, five tall team cards showing unit splash art (Leader ribbon, element badge), a swipeable mode carousel (Quest, Expeditions, World Map, Dungeons, Raids) on a spinning rune ring, floating motes, and a bottom dock (Village, Units, Summon, Forge, Team). New Bag pop-up.
+- Battle: two-column unit cards with portrait, HP numbers and a Saga Burst gauge; swipe a card up for the Saga Burst; enemy target bar above the cards.
+- Fix: CSS custom properties passed through h() (element colours on cards and tiles) were silently dropped.
+- Asset requests AR-186 to AR-191: five mode banners and the Team icon.
+
 ## 2026-12-21: Village, expeditions, crafting, polish and Android app (Claude)
 - Village with 7 buildings and 5 levels, Town Hall level caps, producers that keep working offline (6 to 24 hours of storage).
 - Expeditions: 6 Orc Frontier destinations from 5 minutes to 8 hours; element and tier bonuses; claim-once rewards; recall.

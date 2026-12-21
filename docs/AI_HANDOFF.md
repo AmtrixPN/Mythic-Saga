@@ -14,6 +14,7 @@ Zane is now testing Mythic Saga as an **Android app** on his phone and wants it 
 Claude has built every screen as a **template with placeholder blocks**; your art replaces them with no code changes.
 Start with **"START HERE: Batch 3"** at the top of [ASSET_REQUESTS.md](ASSET_REQUESTS.md) (AR-116 to AR-185):
 
+0. **New main menu (Zane, 2026-12-21):** the five mode banners `ui.mode.*` and `icon.nav.team` (AR-186 to AR-191). The menu's team cards show splash art, so the starters' splash art (batch 1b) matters a lot now.
 1. **App icon** `ui.app_icon` + `ui.app_icon_foreground`: Zane asked for an **M in the teal and gold style**, clean at phone size.
 2. **Loading screen** background `bg.loading` and the **tap sparkle** `vfx.tap` (8-frame sheet, plays on every tap).
 3. **UI skin**: nine-slice frames `ui.skin.*` for panels, pop-ups, buttons, menu tiles, top bar, unit frames and the loading bar.
