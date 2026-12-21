@@ -5,15 +5,15 @@ import { ELEMENT_COLORS } from '../../assets/placeholder';
 import { ELEMENT_LABEL, STAT_KEYS, TIER_COUNT, type HeroTierDef } from '../../data/types';
 import type { OwnedHero } from '../../systems/player';
 import { canEvolve, evolve, heroStats, useTomes, xpToNext } from '../../systems/progression';
-import { elementIcon, heroPortrait, itemIcon, itemStack, modal, statBar, tierStars, topBar } from '../components/common';
+import { elementIcon, heroPortrait, heroSplashEl, itemIcon, itemStack, modal, statBar, tierStars, topBar } from '../components/common';
 import { fmt, h, sleep } from '../dom';
 import type { Screen } from '../router';
 import { gearSlots } from '../components/gear';
 
 const STAT_LABEL = { hp: 'HP', atk: 'ATK', def: 'DEF', rec: 'REC' } as const;
 
-function splash(heroId: string, tier: number, height: number) {
-  return spriteEl(assetIds.heroSplash(heroId, tier), { kind: 'splash', heroId, tier }, { height, className: 'splash' });
+function splash(heroId: string, tier: number, height: number, exact = false) {
+  return heroSplashEl(heroId, tier, height, exact);
 }
 
 function abilityList(tier: HeroTierDef, heroId: string) {
@@ -99,7 +99,7 @@ export const evolveScreen: Screen = ({ navigate, params }) => {
     const track = h('div.tier-track', null, ...def.tiers.map((t) => h('button.tier-node', {
       class: [t.tier <= o!.tier ? 'unlocked' : 'locked', t.tier === o!.tier ? 'current' : '', t.tier === preview ? 'previewing' : ''].join(' '),
       onclick: () => { preview = t.tier; render(); }, 'aria-label': `Preview tier ${t.tier}`,
-    }, heroPortrait(o!.heroId, t.tier, 44), h('span', null, t.tier))));
+    }, heroPortrait(o!.heroId, t.tier, 44, true), h('span', null, t.tier))));
 
     const pt = game.db.heroTier(o!.heroId, preview);
     const cur = game.db.heroTier(o!.heroId, o!.tier);
@@ -118,7 +118,7 @@ export const evolveScreen: Screen = ({ navigate, params }) => {
     body.replaceChildren(
       h('section.panel', null, h('h3', null, `${def.name}'s evolution path`), track),
       h('section.panel.evo-preview', null,
-        h('div.splash-wrap', null, splash(o!.heroId, preview, 260)),
+        h('div.splash-wrap', null, splash(o!.heroId, preview, 260, true)),
         h('div', null,
           h('h3', null, `Tier ${preview}: ${pt.name}`), tierStars(preview),
           h('p.small', null, preview > o!.tier ? 'Not yet unlocked' : preview === o!.tier ? 'Current form' : 'Past form'),
@@ -133,11 +133,11 @@ export const evolveScreen: Screen = ({ navigate, params }) => {
     if (!result.ok) { game.toast('Cannot evolve yet', 'bad'); return; }
     const stage = h('div.evo-stage');
     const m = modal(h('div.evo-sequence', null, stage), { dismissable: false });
-    stage.append(splash(o!.heroId, fromTier, 300));
+    stage.append(splash(o!.heroId, fromTier, 300, true));
     await sleep(700);
     stage.classList.add('flash');
     await sleep(900);
-    stage.replaceChildren(splash(o!.heroId, o!.tier, 300));
+    stage.replaceChildren(splash(o!.heroId, o!.tier, 300, true));
     stage.classList.remove('flash');
     stage.classList.add('reveal');
     const t = game.db.heroTier(o!.heroId, o!.tier);

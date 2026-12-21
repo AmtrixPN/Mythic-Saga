@@ -1,5 +1,5 @@
 import { game } from '../../core/game';
-import { assets, assetIds } from '../../assets/registry';
+import { assets, assetIds, bestTierAsset } from '../../assets/registry';
 import { backgroundEl, spriteEl } from '../../assets/sprite';
 import { ELEMENT_COLORS } from '../../assets/placeholder';
 import { Battle, GAUGE_MAX, type ActionKind, type BattleEvent, type Unit } from '../../combat/battle';
@@ -54,7 +54,7 @@ export const battleScreen: Screen = ({ navigate, params }) => {
     const compact = window.innerWidth < 600 || window.innerHeight < 560;
     const size = u.boss ? (compact ? 140 : 200) : isHero ? (compact ? 64 : 96) : compact ? 60 : 88;
     const sprite = isHero
-      ? spriteEl(assetIds.heroIdle(u.defId, u.tier!), { kind: 'hero', heroId: u.defId, tier: u.tier! }, { height: size, className: 'unit-sprite' })
+      ? spriteEl(bestTierAsset(assetIds.heroIdle, u.defId, u.tier!), { kind: 'hero', heroId: u.defId, tier: u.tier! }, { height: size, className: 'unit-sprite' })
       : spriteEl(assetIds.enemyIdle(u.defId), { kind: 'enemy', enemyId: u.defId }, { height: size, className: 'unit-sprite' });
     const companions = isHero ? game.db.heroTier(u.defId, u.tier!).companions.map((c) =>
       spriteEl(assetIds.companion(u.defId, c), { kind: 'companion', heroId: u.defId, companionId: c }, { height: (c === 'bramblehorn' ? 72 : 52) * (size / 96), className: `companion c-${c}` })) : [];

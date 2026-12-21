@@ -75,6 +75,15 @@ export class AssetRegistry {
   }
 }
 
+/**
+ * For a unit's art: the asset for this tier if delivered, else the nearest lower tier that has art,
+ * else this tier's id (which draws a placeholder). Evolution previews pass exact ids instead.
+ */
+export function bestTierAsset(make: (heroId: string, tier: number) => string, heroId: string, tier: number): string {
+  for (let t = tier; t >= 1; t--) if (assets.url(make(heroId, t))) return make(heroId, t);
+  return make(heroId, tier);
+}
+
 export const assets = new AssetRegistry(registryJson as RegistryFile, import.meta.env?.BASE_URL ?? '');
 
 /** Asset id conventions. Keep in sync with docs/ART_DIRECTION.md. */

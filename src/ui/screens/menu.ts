@@ -3,8 +3,7 @@ import { assets } from '../../assets/registry';
 import { backgroundEl, spriteEl } from '../../assets/sprite';
 import { serialize, deserialize } from '../../core/save';
 import { TIER_COUNT } from '../../data/types';
-import { confirmDialog, currencyBar, elementIcon, itemIcon, modal } from '../components/common';
-import { assetIds } from '../../assets/registry';
+import { confirmDialog, currencyBar, elementIcon, heroSplashEl, itemIcon, modal } from '../components/common';
 import { ELEMENT_COLORS } from '../../assets/placeholder';
 import { TEAM_SIZE, type OwnedHero } from '../../systems/player';
 import { logoEl } from './title';
@@ -54,7 +53,7 @@ function teamCard(o: OwnedHero | undefined, index: number, navigate: (p: string)
     class: `el-${def.element}`, style: { '--el': ELEMENT_COLORS[def.element] } as unknown as CSSStyleDeclaration,
     onclick: () => navigate(`hero/${o.uid}`), 'aria-label': `${def.name}, tier ${o.tier}`,
   },
-    h('div.card-splash', null, spriteEl(assetIds.heroSplash(o.heroId, o.tier), { kind: 'splash', heroId: o.heroId, tier: o.tier }, { height: 200, className: 'splash' })),
+    h('div.card-splash', null, heroSplashEl(o.heroId, o.tier, 200)),
     index === 0 ? h('span.leader-ribbon', null, 'Leader') : null,
     h('div.card-foot', null, h('b', null, def.name), h('span', null, `T${o.tier} · Lv ${o.level}`)),
     h('span.card-el', null, elementIcon(def.element, 20)));

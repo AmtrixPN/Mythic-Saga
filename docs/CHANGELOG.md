@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-21: Integrated ChatGPT's batch 3 and starter art (Claude)
+- Merged art/android-polish (ChatGPT's consolidated delivery): all 81 delivered assets set to `integrated`, `approved` stays false until Zane signs off. Every file checked against its registry size.
+- In game now: app icon (APK launcher), loading screen, tap sparkle, UI skin frames, mode banners, Team icon, village/expeditions/forge backgrounds, building art, resource/gear/expedition icons, Amtrix T1 and all six starters at T1 (splash, portrait, idle), Aurelle T2.
+- Unit art now falls back to the nearest lower tier that has art (menus, battle, unit page); evolution previews still show the exact tier.
+- Fixes: loading bar skin no longer hides the fill; village map lets the new background show through; battle HP numbers no longer wrap; toasts sit above the bottom dock.
+- Android 0.3.2.
+
 ## 2026-12-21 (ChatGPT): Android, village and hub art
 - Delivered 57 new art assets: AR-116–127 launcher, loading, tap and UI skin; three village/expedition/forge backgrounds; empty plot and each of the seven buildings at level 1 and maximum; all 21 resource/equipment/expedition icons; AR-186–191 mode banners and Team icon. Prepared 24 previously delivered starter/evolution assets from art/starter-units on this branch without changing their blobs. Preserves Claude’s latest hub/battle/Android 0.3.1 code and all 191 registry entries. 19 intermediate building levels remain requested (existing lower-level fallback applies). Runtime and device testing and individual approval pending.
 

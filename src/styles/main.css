@@ -448,14 +448,16 @@ select.input { min-height: 40px; }
 .loading-screen.out { opacity: 0; pointer-events: none; }
 .load-center { display: flex; flex-direction: column; align-items: center; gap: 14px; width: min(420px, 84vw); animation: load-in 0.6s ease-out; }
 @keyframes load-in { from { opacity: 0; transform: scale(0.96); } to { opacity: 1; transform: none; } }
-.load-bar { position: relative; width: 100%; height: 14px; border-radius: 8px; background: #06101a; border: 2px solid var(--gold); overflow: hidden; box-shadow: 0 0 18px #58e0c833; }
+.load-bar { position: relative; width: 100%; height: 18px; border-radius: 8px; background: #06101a; border: 2px solid var(--gold); overflow: hidden; box-shadow: 0 0 18px #58e0c833; }
 .load-fill { height: 100%; width: 0; background: linear-gradient(90deg, #1d5552, #2fae7c, #f3d98a); box-shadow: 0 0 12px #58e0c8; transition: width 0.25s ease-out; }
 .load-fill::after { content: ''; position: absolute; inset: 0; background: linear-gradient(100deg, transparent 30%, #ffffff55 50%, transparent 70%); animation: load-shine 1.4s linear infinite; }
 @keyframes load-shine { from { transform: translateX(-100%); } to { transform: translateX(100%); } }
 .load-row { display: flex; justify-content: space-between; width: 100%; font-family: var(--font-display); color: var(--gold-hi); font-size: 0.9rem; letter-spacing: 0.06em; }
 .load-tip { color: var(--muted); font-size: 0.85rem; text-align: center; min-height: 2.6em; }
 .load-foot { position: absolute; bottom: calc(14px + var(--safe-bottom)); color: #9fb0c088; font-size: 0.75rem; letter-spacing: 0.1em; }
-.skin-loading-bar .load-frame { position: absolute; inset: -2px; border-image: var(--skin-loading-bar) 6 fill / 6px stretch; }
+.skin-loading-bar .load-frame { position: absolute; inset: -2px; border-image: var(--skin-loading-bar) 6 / 6px stretch; pointer-events: none; }
+.skin-loading-bar .load-bar { border-color: transparent; overflow: visible; }
+.skin-loading-bar .load-fill { border-radius: 6px; }
 
 /* ---------------------------------------------------------------- Tap sparkle */
 .tap-fx { position: fixed; z-index: 2000; pointer-events: none; width: 0; height: 0; }
@@ -480,7 +482,7 @@ select.input { min-height: 40px; }
 .village-tools { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin: 8px 0; }
 .resource-strip { display: flex; flex-wrap: wrap; gap: 6px; }
 .resource-strip .res { display: flex; align-items: center; gap: 4px; padding: 3px 8px; border-radius: 999px; background: #0b1420cc; border: 1px solid #c9a54a66; font-weight: 700; font-size: 0.85rem; }
-.village-map { padding: 14px 10px; border-radius: 16px; background: linear-gradient(#5f8f45cc, #3f6b2ecc); border: 3px solid #3a2e1c; box-shadow: inset 0 0 40px #0006, 0 8px 24px #0008; }
+.village-map { padding: 14px 10px; border-radius: 16px; background: linear-gradient(#5f8f4555, #3f6b2e66); border: 3px solid #3a2e1c; box-shadow: inset 0 0 40px #0006, 0 8px 24px #0008; }
 .village-grid { display: grid; grid-template-columns: repeat(5, 1fr); grid-template-rows: repeat(3, auto); gap: 10px 6px; }
 .plot { position: relative; font: inherit; color: var(--text); display: flex; flex-direction: column; align-items: center; gap: 1px; padding: 6px 2px; background: #0b142055; border: 2px solid #00000033; border-radius: 10px; cursor: pointer; min-width: 0; transition: transform 0.1s, background 0.15s; }
 .plot:hover { background: #0b142088; }
@@ -535,3 +537,11 @@ select.input { min-height: 40px; }
 .gear-row { font: inherit; color: var(--text); display: grid; grid-template-columns: 36px 1fr auto; gap: 10px; align-items: center; text-align: left; padding: 8px; background: #0b1420aa; border: 2px solid #c9a54a55; border-radius: 8px; cursor: pointer; }
 .gear-row:hover { border-color: var(--gold); }
 .card-portrait .portrait { height: 100% !important; width: 100% !important; }
+
+/* Fixes after the UI skin landed. */
+.hero-card .hp-row { white-space: nowrap; }
+.hero-card .hp-num { font-size: 0.9em; }
+.skin-button .card-actions .btn { padding: 0 6px; }
+.skin-button .btn-icon { padding: 0; display: grid; place-items: center; }
+.hub-screen ~ .toast-host, body:has(.dock) .toast-host { bottom: calc(96px + var(--safe-bottom)); }
+.mode-caption { margin-bottom: 6px; }

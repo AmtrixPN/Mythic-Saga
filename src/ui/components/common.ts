@@ -1,5 +1,5 @@
 import { game } from '../../core/game';
-import { assetIds } from '../../assets/registry';
+import { assetIds, bestTierAsset } from '../../assets/registry';
 import { spriteEl } from '../../assets/sprite';
 import { ELEMENT_COLORS } from '../../assets/placeholder';
 import type { Element, ItemStack } from '../../data/types';
@@ -38,12 +38,12 @@ export function tierStars(tier: number, max = 8): HTMLElement {
   return h('div.tier-stars', { 'aria-label': `Tier ${tier} of ${max}` }, ...Array.from({ length: max }, (_, i) => h('span', { class: i < tier ? 'on' : 'off' }, '★')));
 }
 
-export function heroPortrait(heroId: string, tier: number, size = 64): HTMLElement {
-  return spriteEl(assetIds.heroPortrait(heroId, tier), { kind: 'hero', heroId, tier, pose: 'portrait' }, { height: size, className: 'portrait' });
+export function heroPortrait(heroId: string, tier: number, size = 64, exact = false): HTMLElement {
+  return spriteEl(exact ? assetIds.heroPortrait(heroId, tier) : bestTierAsset(assetIds.heroPortrait, heroId, tier), { kind: 'hero', heroId, tier, pose: 'portrait' }, { height: size, className: 'portrait' });
 }
 
 export function heroIdleSprite(heroId: string, tier: number, size = 96): HTMLElement {
-  return spriteEl(assetIds.heroIdle(heroId, tier), { kind: 'hero', heroId, tier }, { height: size, className: 'unit-sprite' });
+  return spriteEl(bestTierAsset(assetIds.heroIdle, heroId, tier), { kind: 'hero', heroId, tier }, { height: size, className: 'unit-sprite' });
 }
 
 /** Square hero tile used in collection, team and summon results. */
@@ -113,4 +113,9 @@ export function initToasts() {
     setTimeout(() => t.classList.add('out'), 2200);
     setTimeout(() => t.remove(), 2700);
   });
+}
+
+/** Splash art; falls back to the nearest lower tier's art unless `exact` (evolution previews). */
+export function heroSplashEl(heroId: string, tier: number, height: number, exact = false): HTMLElement {
+  return spriteEl(exact ? assetIds.heroSplash(heroId, tier) : bestTierAsset(assetIds.heroSplash, heroId, tier), { kind: 'splash', heroId, tier }, { height, className: 'splash' });
 }

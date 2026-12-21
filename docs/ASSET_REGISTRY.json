@@ -33,9 +33,9 @@
       },
       "priority": "P0",
       "batch": 1,
-      "status": "delivered",
+      "status": "integrated",
       "approved": false,
-      "notes": "Matched to T1 splash artwork; extracted from pixel atlas using nearest-neighbour. Dimensions, alpha, direction and visible baseline checked. Pending approval and runtime verification."
+      "notes": "Matched to T1 splash artwork; extracted from pixel atlas using nearest-neighbour. Dimensions, alpha, direction and visible baseline checked. Pending approval and runtime verification. Integrated by Claude 2026-12-21; awaiting Zane approval."
     },
     {
       "id": "hero.aurelle.t1.attack",
@@ -76,9 +76,9 @@
       "pixelArt": true,
       "priority": "P0",
       "batch": 1,
-      "status": "delivered",
+      "status": "integrated",
       "approved": false,
-      "notes": "Matched to T1 splash artwork; extracted from pixel atlas using nearest-neighbour. Dimensions, alpha, direction and visible baseline checked. Pending approval and runtime verification."
+      "notes": "Matched to T1 splash artwork; extracted from pixel atlas using nearest-neighbour. Dimensions, alpha, direction and visible baseline checked. Pending approval and runtime verification. Integrated by Claude 2026-12-21; awaiting Zane approval."
     },
     {
       "id": "hero.aurelle.t1.splash",
@@ -94,9 +94,9 @@
       "pixelArt": false,
       "priority": "P0",
       "batch": 1,
-      "status": "delivered",
+      "status": "integrated",
       "approved": false,
-      "notes": "Restyled existing character in Zane-approved outline/cel-shading style; 1024×1536 transparent PNG checked; pending integration and specific artwork approval."
+      "notes": "Restyled existing character in Zane-approved outline/cel-shading style; 1024×1536 transparent PNG checked; pending integration and specific artwork approval. Integrated by Claude 2026-12-21; awaiting Zane approval."
     },
     {
       "id": "hero.aurelle.t2.idle",
@@ -119,9 +119,9 @@
       },
       "priority": "P0",
       "batch": 1,
-      "status": "delivered",
+      "status": "integrated",
       "approved": false,
-      "notes": "Matched Tier 2 flower-druid splash. Dimensions, alpha and cell layout checked; in-game animation and owner approval pending."
+      "notes": "Matched Tier 2 flower-druid splash. Dimensions, alpha and cell layout checked; in-game animation and owner approval pending. Integrated by Claude 2026-12-21; awaiting Zane approval."
     },
     {
       "id": "hero.aurelle.t2.attack",
@@ -162,9 +162,9 @@
       "pixelArt": true,
       "priority": "P0",
       "batch": 1,
-      "status": "delivered",
+      "status": "integrated",
       "approved": false,
-      "notes": "Matched Tier 2 flower-druid splash. Dimensions, alpha and cell layout checked; in-game animation and owner approval pending."
+      "notes": "Matched Tier 2 flower-druid splash. Dimensions, alpha and cell layout checked; in-game animation and owner approval pending. Integrated by Claude 2026-12-21; awaiting Zane approval."
     },
     {
       "id": "hero.aurelle.t2.splash",
@@ -180,9 +180,9 @@
       "pixelArt": false,
       "priority": "P1",
       "batch": 1,
-      "status": "delivered",
+      "status": "integrated",
       "approved": false,
-      "notes": "Tier 2 flower-druid evolution in approved bold anime direction; fuller flower crown, embroidered green shawl, living vines, flowering staff. 1024×1536 transparent PNG checked; individual approval and runtime integration pending."
+      "notes": "Tier 2 flower-druid evolution in approved bold anime direction; fuller flower crown, embroidered green shawl, living vines, flowering staff. 1024×1536 transparent PNG checked; individual approval and runtime integration pending. Integrated by Claude 2026-12-21; awaiting Zane approval."
     },
     {
       "id": "hero.aurelle.t3.idle",
@@ -2044,9 +2044,9 @@
       },
       "priority": "P0",
       "batch": 2,
-      "status": "delivered",
+      "status": "integrated",
       "approved": false,
-      "notes": "Original approved Amtrix reference used. PNG dimensions/alpha checked; awaiting owner review and runtime animation test."
+      "notes": "Original approved Amtrix reference used. PNG dimensions/alpha checked; awaiting owner review and runtime animation test. Integrated by Claude 2026-12-21; awaiting Zane approval."
     },
     {
       "id": "hero.amtrix.t1.attack",
@@ -2087,9 +2087,9 @@
       "pixelArt": true,
       "priority": "P0",
       "batch": 2,
-      "status": "delivered",
+      "status": "integrated",
       "approved": false,
-      "notes": "Original approved Amtrix reference used. PNG dimensions/alpha checked; awaiting owner review and runtime animation test."
+      "notes": "Original approved Amtrix reference used. PNG dimensions/alpha checked; awaiting owner review and runtime animation test. Integrated by Claude 2026-12-21; awaiting Zane approval."
     },
     {
       "id": "hero.amtrix.t1.splash",
@@ -2105,9 +2105,9 @@
       "pixelArt": false,
       "priority": "P0",
       "batch": 2,
-      "status": "delivered",
+      "status": "integrated",
       "approved": false,
-      "notes": "Restyled existing character in Zane-approved outline/cel-shading style; 1024×1536 transparent PNG checked; pending integration and specific artwork approval."
+      "notes": "Restyled existing character in Zane-approved outline/cel-shading style; 1024×1536 transparent PNG checked; pending integration and specific artwork approval. Integrated by Claude 2026-12-21; awaiting Zane approval."
     },
     {
       "id": "hero.brann.t1.idle",
@@ -2130,9 +2130,9 @@
       },
       "priority": "P0",
       "batch": 2,
-      "status": "delivered",
+      "status": "integrated",
       "approved": false,
-      "notes": "Matched to T1 splash artwork; extracted from pixel atlas using nearest-neighbour. Dimensions, alpha, direction and visible baseline checked. Pending approval and runtime verification."
+      "notes": "Matched to T1 splash artwork; extracted from pixel atlas using nearest-neighbour. Dimensions, alpha, direction and visible baseline checked. Pending approval and runtime verification. Integrated by Claude 2026-12-21; awaiting Zane approval."
     },
     {
       "id": "hero.brann.t1.portrait",
@@ -2148,9 +2148,9 @@
       "pixelArt": true,
       "priority": "P0",
       "batch": 2,
-      "status": "delivered",
+      "status": "integrated",
       "approved": false,
-      "notes": "Matched to T1 splash artwork; extracted from pixel atlas using nearest-neighbour. Dimensions, alpha, direction and visible baseline checked. Pending approval and runtime verification."
+      "notes": "Matched to T1 splash artwork; extracted from pixel atlas using nearest-neighbour. Dimensions, alpha, direction and visible baseline checked. Pending approval and runtime verification. Integrated by Claude 2026-12-21; awaiting Zane approval."
     },
     {
       "id": "hero.brann.t1.splash",
@@ -2166,9 +2166,9 @@
       "pixelArt": false,
       "priority": "P0",
       "batch": 2,
-      "status": "delivered",
+      "status": "integrated",
       "approved": false,
-      "notes": "Revised splash in Zane-approved outline/cel-shading style (2026-12-21); same identity/weapon. 1024×1536 transparent PNG checked; runtime integration pending."
+      "notes": "Revised splash in Zane-approved outline/cel-shading style (2026-12-21); same identity/weapon. 1024×1536 transparent PNG checked; runtime integration pending. Integrated by Claude 2026-12-21; awaiting Zane approval."
     },
     {
       "id": "hero.nerissa.t1.idle",
@@ -2191,9 +2191,9 @@
       },
       "priority": "P0",
       "batch": 2,
-      "status": "delivered",
+      "status": "integrated",
       "approved": false,
-      "notes": "Matched to T1 splash artwork; extracted from pixel atlas using nearest-neighbour. Dimensions, alpha, direction and visible baseline checked. Pending approval and runtime verification."
+      "notes": "Matched to T1 splash artwork; extracted from pixel atlas using nearest-neighbour. Dimensions, alpha, direction and visible baseline checked. Pending approval and runtime verification. Integrated by Claude 2026-12-21; awaiting Zane approval."
     },
     {
       "id": "hero.nerissa.t1.portrait",
@@ -2209,9 +2209,9 @@
       "pixelArt": true,
       "priority": "P0",
       "batch": 2,
-      "status": "delivered",
+      "status": "integrated",
       "approved": false,
-      "notes": "Matched to T1 splash artwork; extracted from pixel atlas using nearest-neighbour. Dimensions, alpha, direction and visible baseline checked. Pending approval and runtime verification."
+      "notes": "Matched to T1 splash artwork; extracted from pixel atlas using nearest-neighbour. Dimensions, alpha, direction and visible baseline checked. Pending approval and runtime verification. Integrated by Claude 2026-12-21; awaiting Zane approval."
     },
     {
       "id": "hero.nerissa.t1.splash",
@@ -2227,9 +2227,9 @@
       "pixelArt": false,
       "priority": "P0",
       "batch": 2,
-      "status": "delivered",
+      "status": "integrated",
       "approved": false,
-      "notes": "Restyled existing character in Zane-approved outline/cel-shading style; 1024×1536 transparent PNG checked; pending integration and specific artwork approval."
+      "notes": "Restyled existing character in Zane-approved outline/cel-shading style; 1024×1536 transparent PNG checked; pending integration and specific artwork approval. Integrated by Claude 2026-12-21; awaiting Zane approval."
     },
     {
       "id": "hero.talon.t1.idle",
@@ -2252,9 +2252,9 @@
       },
       "priority": "P0",
       "batch": 2,
-      "status": "delivered",
+      "status": "integrated",
       "approved": false,
-      "notes": "Matching T1 pixel artwork exported to registry dimensions with alpha; four-frame idle timing/visuals require runtime check; pending integration and owner approval."
+      "notes": "Matching T1 pixel artwork exported to registry dimensions with alpha; four-frame idle timing/visuals require runtime check; pending integration and owner approval. Integrated by Claude 2026-12-21; awaiting Zane approval."
     },
     {
       "id": "hero.talon.t1.portrait",
@@ -2270,9 +2270,9 @@
       "pixelArt": true,
       "priority": "P0",
       "batch": 2,
-      "status": "delivered",
+      "status": "integrated",
       "approved": false,
-      "notes": "Matching T1 pixel artwork exported to registry dimensions with alpha; four-frame idle timing/visuals require runtime check; pending integration and owner approval."
+      "notes": "Matching T1 pixel artwork exported to registry dimensions with alpha; four-frame idle timing/visuals require runtime check; pending integration and owner approval. Integrated by Claude 2026-12-21; awaiting Zane approval."
     },
     {
       "id": "hero.talon.t1.splash",
@@ -2288,9 +2288,9 @@
       "pixelArt": false,
       "priority": "P0",
       "batch": 2,
-      "status": "delivered",
+      "status": "integrated",
       "approved": false,
-      "notes": "New starter illustration in Zane-approved outline/cel-shading style; 1024×1536 transparent PNG checked; pending integration and specific artwork approval."
+      "notes": "New starter illustration in Zane-approved outline/cel-shading style; 1024×1536 transparent PNG checked; pending integration and specific artwork approval. Integrated by Claude 2026-12-21; awaiting Zane approval."
     },
     {
       "id": "hero.cassian.t1.idle",
@@ -2313,9 +2313,9 @@
       },
       "priority": "P0",
       "batch": 2,
-      "status": "delivered",
+      "status": "integrated",
       "approved": false,
-      "notes": "Matching T1 pixel artwork exported to registry dimensions with alpha; four-frame idle timing/visuals require runtime check; pending integration and owner approval."
+      "notes": "Matching T1 pixel artwork exported to registry dimensions with alpha; four-frame idle timing/visuals require runtime check; pending integration and owner approval. Integrated by Claude 2026-12-21; awaiting Zane approval."
     },
     {
       "id": "hero.cassian.t1.portrait",
@@ -2331,9 +2331,9 @@
       "pixelArt": true,
       "priority": "P0",
       "batch": 2,
-      "status": "delivered",
+      "status": "integrated",
       "approved": false,
-      "notes": "Matching T1 pixel artwork exported to registry dimensions with alpha; four-frame idle timing/visuals require runtime check; pending integration and owner approval."
+      "notes": "Matching T1 pixel artwork exported to registry dimensions with alpha; four-frame idle timing/visuals require runtime check; pending integration and owner approval. Integrated by Claude 2026-12-21; awaiting Zane approval."
     },
     {
       "id": "hero.cassian.t1.splash",
@@ -2349,9 +2349,9 @@
       "pixelArt": false,
       "priority": "P0",
       "batch": 2,
-      "status": "delivered",
+      "status": "integrated",
       "approved": false,
-      "notes": "Revised distinct Light guardian concept in Zane-approved outline/cel shading style. Transparent 1024×1536, checked; pending integration and specific artwork approval."
+      "notes": "Revised distinct Light guardian concept in Zane-approved outline/cel shading style. Transparent 1024×1536, checked; pending integration and specific artwork approval. Integrated by Claude 2026-12-21; awaiting Zane approval."
     },
     {
       "id": "hero.nyx.t1.idle",
@@ -2374,9 +2374,9 @@
       },
       "priority": "P0",
       "batch": 2,
-      "status": "delivered",
+      "status": "integrated",
       "approved": false,
-      "notes": "Matching T1 pixel artwork exported to registry dimensions with alpha; four-frame idle timing/visuals require runtime check; pending integration and owner approval."
+      "notes": "Matching T1 pixel artwork exported to registry dimensions with alpha; four-frame idle timing/visuals require runtime check; pending integration and owner approval. Integrated by Claude 2026-12-21; awaiting Zane approval."
     },
     {
       "id": "hero.nyx.t1.portrait",
@@ -2392,9 +2392,9 @@
       "pixelArt": true,
       "priority": "P0",
       "batch": 2,
-      "status": "delivered",
+      "status": "integrated",
       "approved": false,
-      "notes": "Matching T1 pixel artwork exported to registry dimensions with alpha; four-frame idle timing/visuals require runtime check; pending integration and owner approval."
+      "notes": "Matching T1 pixel artwork exported to registry dimensions with alpha; four-frame idle timing/visuals require runtime check; pending integration and owner approval. Integrated by Claude 2026-12-21; awaiting Zane approval."
     },
     {
       "id": "hero.nyx.t1.splash",
@@ -2410,9 +2410,9 @@
       "pixelArt": false,
       "priority": "P0",
       "batch": 2,
-      "status": "delivered",
+      "status": "integrated",
       "approved": false,
-      "notes": "New starter illustration in Zane-approved outline/cel-shading style; 1024×1536 transparent PNG checked; pending integration and specific artwork approval."
+      "notes": "New starter illustration in Zane-approved outline/cel-shading style; 1024×1536 transparent PNG checked; pending integration and specific artwork approval. Integrated by Claude 2026-12-21; awaiting Zane approval."
     },
     {
       "id": "ui.app_icon",
@@ -2428,9 +2428,9 @@
       "pixelArt": false,
       "priority": "P0",
       "batch": 3,
-      "status": "delivered",
+      "status": "integrated",
       "approved": false,
-      "notes": "Original batch 3 art, exact registered size and opacity checked. Pending owner approval and on-device integration test."
+      "notes": "Original batch 3 art, exact registered size and opacity checked. Pending owner approval and on-device integration test. Integrated by Claude 2026-12-21; awaiting Zane approval."
     },
     {
       "id": "ui.app_icon_foreground",
@@ -2446,9 +2446,9 @@
       "pixelArt": false,
       "priority": "P0",
       "batch": 3,
-      "status": "delivered",
+      "status": "integrated",
       "approved": false,
-      "notes": "Original batch 3 art, exact registered size and opacity checked. Pending owner approval and on-device integration test."
+      "notes": "Original batch 3 art, exact registered size and opacity checked. Pending owner approval and on-device integration test. Integrated by Claude 2026-12-21; awaiting Zane approval."
     },
     {
       "id": "bg.loading",
@@ -2464,9 +2464,9 @@
       "pixelArt": true,
       "priority": "P0",
       "batch": 3,
-      "status": "delivered",
+      "status": "integrated",
       "approved": false,
-      "notes": "Original batch 3 art, exact registered size and opacity checked. Pending owner approval and on-device integration test."
+      "notes": "Original batch 3 art, exact registered size and opacity checked. Pending owner approval and on-device integration test. Integrated by Claude 2026-12-21; awaiting Zane approval."
     },
     {
       "id": "vfx.tap",
@@ -2489,9 +2489,9 @@
       },
       "priority": "P0",
       "batch": 3,
-      "status": "delivered",
+      "status": "integrated",
       "approved": false,
-      "notes": "Original batch 3 art, exact registered size and opacity checked. Pending owner approval and on-device integration test."
+      "notes": "Original batch 3 art, exact registered size and opacity checked. Pending owner approval and on-device integration test. Integrated by Claude 2026-12-21; awaiting Zane approval."
     },
     {
       "id": "ui.skin.panel",
@@ -2507,9 +2507,9 @@
       "pixelArt": true,
       "priority": "P1",
       "batch": 3,
-      "status": "delivered",
+      "status": "integrated",
       "approved": false,
-      "notes": "Original batch 3 art, exact registered size and opacity checked. Pending owner approval and on-device integration test."
+      "notes": "Original batch 3 art, exact registered size and opacity checked. Pending owner approval and on-device integration test. Integrated by Claude 2026-12-21; awaiting Zane approval."
     },
     {
       "id": "ui.skin.modal",
@@ -2525,9 +2525,9 @@
       "pixelArt": true,
       "priority": "P1",
       "batch": 3,
-      "status": "delivered",
+      "status": "integrated",
       "approved": false,
-      "notes": "Original batch 3 art, exact registered size and opacity checked. Pending owner approval and on-device integration test."
+      "notes": "Original batch 3 art, exact registered size and opacity checked. Pending owner approval and on-device integration test. Integrated by Claude 2026-12-21; awaiting Zane approval."
     },
     {
       "id": "ui.skin.button",
@@ -2543,9 +2543,9 @@
       "pixelArt": true,
       "priority": "P1",
       "batch": 3,
-      "status": "delivered",
+      "status": "integrated",
       "approved": false,
-      "notes": "Original batch 3 art, exact registered size and opacity checked. Pending owner approval and on-device integration test."
+      "notes": "Original batch 3 art, exact registered size and opacity checked. Pending owner approval and on-device integration test. Integrated by Claude 2026-12-21; awaiting Zane approval."
     },
     {
       "id": "ui.skin.button_primary",
@@ -2561,9 +2561,9 @@
       "pixelArt": true,
       "priority": "P1",
       "batch": 3,
-      "status": "delivered",
+      "status": "integrated",
       "approved": false,
-      "notes": "Original batch 3 art, exact registered size and opacity checked. Pending owner approval and on-device integration test."
+      "notes": "Original batch 3 art, exact registered size and opacity checked. Pending owner approval and on-device integration test. Integrated by Claude 2026-12-21; awaiting Zane approval."
     },
     {
       "id": "ui.skin.nav_tile",
@@ -2579,9 +2579,9 @@
       "pixelArt": true,
       "priority": "P1",
       "batch": 3,
-      "status": "delivered",
+      "status": "integrated",
       "approved": false,
-      "notes": "Original batch 3 art, exact registered size and opacity checked. Pending owner approval and on-device integration test."
+      "notes": "Original batch 3 art, exact registered size and opacity checked. Pending owner approval and on-device integration test. Integrated by Claude 2026-12-21; awaiting Zane approval."
     },
     {
       "id": "ui.skin.topbar",
@@ -2597,9 +2597,9 @@
       "pixelArt": true,
       "priority": "P1",
       "batch": 3,
-      "status": "delivered",
+      "status": "integrated",
       "approved": false,
-      "notes": "Original batch 3 art, exact registered size and opacity checked. Pending owner approval and on-device integration test."
+      "notes": "Original batch 3 art, exact registered size and opacity checked. Pending owner approval and on-device integration test. Integrated by Claude 2026-12-21; awaiting Zane approval."
     },
     {
       "id": "ui.skin.unit_frame",
@@ -2615,9 +2615,9 @@
       "pixelArt": true,
       "priority": "P1",
       "batch": 3,
-      "status": "delivered",
+      "status": "integrated",
       "approved": false,
-      "notes": "Original batch 3 art, exact registered size and opacity checked. Pending owner approval and on-device integration test."
+      "notes": "Original batch 3 art, exact registered size and opacity checked. Pending owner approval and on-device integration test. Integrated by Claude 2026-12-21; awaiting Zane approval."
     },
     {
       "id": "ui.skin.loading_bar",
@@ -2633,9 +2633,9 @@
       "pixelArt": true,
       "priority": "P1",
       "batch": 3,
-      "status": "delivered",
+      "status": "integrated",
       "approved": false,
-      "notes": "Original batch 3 art, exact registered size and opacity checked. Pending owner approval and on-device integration test."
+      "notes": "Original batch 3 art, exact registered size and opacity checked. Pending owner approval and on-device integration test. Integrated by Claude 2026-12-21; awaiting Zane approval."
     },
     {
       "id": "bg.village",
@@ -2651,9 +2651,9 @@
       "pixelArt": true,
       "priority": "P1",
       "batch": 3,
-      "status": "delivered",
+      "status": "integrated",
       "approved": false,
-      "notes": "Original batch 3 art, exact registered size and opacity checked. Pending owner approval and on-device integration test."
+      "notes": "Original batch 3 art, exact registered size and opacity checked. Pending owner approval and on-device integration test. Integrated by Claude 2026-12-21; awaiting Zane approval."
     },
     {
       "id": "bg.expeditions",
@@ -2669,9 +2669,9 @@
       "pixelArt": true,
       "priority": "P1",
       "batch": 3,
-      "status": "delivered",
+      "status": "integrated",
       "approved": false,
-      "notes": "Original batch 3 art, exact registered size and opacity checked. Pending owner approval and on-device integration test."
+      "notes": "Original batch 3 art, exact registered size and opacity checked. Pending owner approval and on-device integration test. Integrated by Claude 2026-12-21; awaiting Zane approval."
     },
     {
       "id": "bg.forge",
@@ -2687,9 +2687,9 @@
       "pixelArt": true,
       "priority": "P1",
       "batch": 3,
-      "status": "delivered",
+      "status": "integrated",
       "approved": false,
-      "notes": "Original batch 3 art, exact registered size and opacity checked. Pending owner approval and on-device integration test."
+      "notes": "Original batch 3 art, exact registered size and opacity checked. Pending owner approval and on-device integration test. Integrated by Claude 2026-12-21; awaiting Zane approval."
     },
     {
       "id": "building.empty_plot",
@@ -2705,9 +2705,9 @@
       "pixelArt": true,
       "priority": "P1",
       "batch": 3,
-      "status": "delivered",
+      "status": "integrated",
       "approved": false,
-      "notes": "Original pixel art, exported to 64×64 with alpha; level 1 and maximum visuals now supplied, intermediate levels use Claude's fallback. Pending owner review and runtime checks."
+      "notes": "Original pixel art, exported to 64×64 with alpha; level 1 and maximum visuals now supplied, intermediate levels use Claude's fallback. Pending owner review and runtime checks. Integrated by Claude 2026-12-21; awaiting Zane approval."
     },
     {
       "id": "building.town_hall.l1",
@@ -2723,9 +2723,9 @@
       "pixelArt": true,
       "priority": "P1",
       "batch": 3,
-      "status": "delivered",
+      "status": "integrated",
       "approved": false,
-      "notes": "Original pixel art, exported to 64×64 with alpha; level 1 and maximum visuals now supplied, intermediate levels use Claude's fallback. Pending owner review and runtime checks."
+      "notes": "Original pixel art, exported to 64×64 with alpha; level 1 and maximum visuals now supplied, intermediate levels use Claude's fallback. Pending owner review and runtime checks. Integrated by Claude 2026-12-21; awaiting Zane approval."
     },
     {
       "id": "building.town_hall.l2",
@@ -2795,9 +2795,9 @@
       "pixelArt": true,
       "priority": "P1",
       "batch": 3,
-      "status": "delivered",
+      "status": "integrated",
       "approved": false,
-      "notes": "Original pixel art, exported to 64×64 with alpha; level 1 and maximum visuals now supplied, intermediate levels use Claude's fallback. Pending owner review and runtime checks."
+      "notes": "Original pixel art, exported to 64×64 with alpha; level 1 and maximum visuals now supplied, intermediate levels use Claude's fallback. Pending owner review and runtime checks. Integrated by Claude 2026-12-21; awaiting Zane approval."
     },
     {
       "id": "building.gold_mine.l1",
@@ -2813,9 +2813,9 @@
       "pixelArt": true,
       "priority": "P1",
       "batch": 3,
-      "status": "delivered",
+      "status": "integrated",
       "approved": false,
-      "notes": "Original pixel art, exported to 64×64 with alpha; level 1 and maximum visuals now supplied, intermediate levels use Claude's fallback. Pending owner review and runtime checks."
+      "notes": "Original pixel art, exported to 64×64 with alpha; level 1 and maximum visuals now supplied, intermediate levels use Claude's fallback. Pending owner review and runtime checks. Integrated by Claude 2026-12-21; awaiting Zane approval."
     },
     {
       "id": "building.gold_mine.l2",
@@ -2885,9 +2885,9 @@
       "pixelArt": true,
       "priority": "P1",
       "batch": 3,
-      "status": "delivered",
+      "status": "integrated",
       "approved": false,
-      "notes": "Original pixel art, exported to 64×64 with alpha; level 1 and maximum visuals now supplied, intermediate levels use Claude's fallback. Pending owner review and runtime checks."
+      "notes": "Original pixel art, exported to 64×64 with alpha; level 1 and maximum visuals now supplied, intermediate levels use Claude's fallback. Pending owner review and runtime checks. Integrated by Claude 2026-12-21; awaiting Zane approval."
     },
     {
       "id": "building.lumber_mill.l1",
@@ -2903,9 +2903,9 @@
       "pixelArt": true,
       "priority": "P1",
       "batch": 3,
-      "status": "delivered",
+      "status": "integrated",
       "approved": false,
-      "notes": "Original pixel art, exported to 64×64 with alpha; level 1 and maximum visuals now supplied, intermediate levels use Claude's fallback. Pending owner review and runtime checks."
+      "notes": "Original pixel art, exported to 64×64 with alpha; level 1 and maximum visuals now supplied, intermediate levels use Claude's fallback. Pending owner review and runtime checks. Integrated by Claude 2026-12-21; awaiting Zane approval."
     },
     {
       "id": "building.lumber_mill.l2",
@@ -2975,9 +2975,9 @@
       "pixelArt": true,
       "priority": "P1",
       "batch": 3,
-      "status": "delivered",
+      "status": "integrated",
       "approved": false,
-      "notes": "Original pixel art, exported to 64×64 with alpha; level 1 and maximum visuals now supplied, intermediate levels use Claude's fallback. Pending owner review and runtime checks."
+      "notes": "Original pixel art, exported to 64×64 with alpha; level 1 and maximum visuals now supplied, intermediate levels use Claude's fallback. Pending owner review and runtime checks. Integrated by Claude 2026-12-21; awaiting Zane approval."
     },
     {
       "id": "building.quarry.l1",
@@ -2993,9 +2993,9 @@
       "pixelArt": true,
       "priority": "P1",
       "batch": 3,
-      "status": "delivered",
+      "status": "integrated",
       "approved": false,
-      "notes": "Original pixel art, exported to 64×64 with alpha; level 1 and maximum visuals now supplied, intermediate levels use Claude's fallback. Pending owner review and runtime checks."
+      "notes": "Original pixel art, exported to 64×64 with alpha; level 1 and maximum visuals now supplied, intermediate levels use Claude's fallback. Pending owner review and runtime checks. Integrated by Claude 2026-12-21; awaiting Zane approval."
     },
     {
       "id": "building.quarry.l2",
@@ -3065,9 +3065,9 @@
       "pixelArt": true,
       "priority": "P1",
       "batch": 3,
-      "status": "delivered",
+      "status": "integrated",
       "approved": false,
-      "notes": "Original pixel art, exported to 64×64 with alpha; level 1 and maximum visuals now supplied, intermediate levels use Claude's fallback. Pending owner review and runtime checks."
+      "notes": "Original pixel art, exported to 64×64 with alpha; level 1 and maximum visuals now supplied, intermediate levels use Claude's fallback. Pending owner review and runtime checks. Integrated by Claude 2026-12-21; awaiting Zane approval."
     },
     {
       "id": "building.expedition_hall.l1",
@@ -3083,9 +3083,9 @@
       "pixelArt": true,
       "priority": "P1",
       "batch": 3,
-      "status": "delivered",
+      "status": "integrated",
       "approved": false,
-      "notes": "Original pixel art, exported to 64×64 with alpha; level 1 and maximum visuals now supplied, intermediate levels use Claude's fallback. Pending owner review and runtime checks."
+      "notes": "Original pixel art, exported to 64×64 with alpha; level 1 and maximum visuals now supplied, intermediate levels use Claude's fallback. Pending owner review and runtime checks. Integrated by Claude 2026-12-21; awaiting Zane approval."
     },
     {
       "id": "building.expedition_hall.l2",
@@ -3137,9 +3137,9 @@
       "pixelArt": true,
       "priority": "P1",
       "batch": 3,
-      "status": "delivered",
+      "status": "integrated",
       "approved": false,
-      "notes": "Original pixel art, exported to 64×64 with alpha; level 1 and maximum visuals now supplied, intermediate levels use Claude's fallback. Pending owner review and runtime checks."
+      "notes": "Original pixel art, exported to 64×64 with alpha; level 1 and maximum visuals now supplied, intermediate levels use Claude's fallback. Pending owner review and runtime checks. Integrated by Claude 2026-12-21; awaiting Zane approval."
     },
     {
       "id": "building.blacksmith.l1",
@@ -3155,9 +3155,9 @@
       "pixelArt": true,
       "priority": "P1",
       "batch": 3,
-      "status": "delivered",
+      "status": "integrated",
       "approved": false,
-      "notes": "Original pixel art, exported to 64×64 with alpha; level 1 and maximum visuals now supplied, intermediate levels use Claude's fallback. Pending owner review and runtime checks."
+      "notes": "Original pixel art, exported to 64×64 with alpha; level 1 and maximum visuals now supplied, intermediate levels use Claude's fallback. Pending owner review and runtime checks. Integrated by Claude 2026-12-21; awaiting Zane approval."
     },
     {
       "id": "building.blacksmith.l2",
@@ -3209,9 +3209,9 @@
       "pixelArt": true,
       "priority": "P1",
       "batch": 3,
-      "status": "delivered",
+      "status": "integrated",
       "approved": false,
-      "notes": "Original pixel art, exported to 64×64 with alpha; level 1 and maximum visuals now supplied, intermediate levels use Claude's fallback. Pending owner review and runtime checks."
+      "notes": "Original pixel art, exported to 64×64 with alpha; level 1 and maximum visuals now supplied, intermediate levels use Claude's fallback. Pending owner review and runtime checks. Integrated by Claude 2026-12-21; awaiting Zane approval."
     },
     {
       "id": "building.storehouse.l1",
@@ -3227,9 +3227,9 @@
       "pixelArt": true,
       "priority": "P1",
       "batch": 3,
-      "status": "delivered",
+      "status": "integrated",
       "approved": false,
-      "notes": "Original pixel art, exported to 64×64 with alpha; level 1 and maximum visuals now supplied, intermediate levels use Claude's fallback. Pending owner review and runtime checks."
+      "notes": "Original pixel art, exported to 64×64 with alpha; level 1 and maximum visuals now supplied, intermediate levels use Claude's fallback. Pending owner review and runtime checks. Integrated by Claude 2026-12-21; awaiting Zane approval."
     },
     {
       "id": "building.storehouse.l2",
@@ -3299,9 +3299,9 @@
       "pixelArt": true,
       "priority": "P1",
       "batch": 3,
-      "status": "delivered",
+      "status": "integrated",
       "approved": false,
-      "notes": "Original pixel art, exported to 64×64 with alpha; level 1 and maximum visuals now supplied, intermediate levels use Claude's fallback. Pending owner review and runtime checks."
+      "notes": "Original pixel art, exported to 64×64 with alpha; level 1 and maximum visuals now supplied, intermediate levels use Claude's fallback. Pending owner review and runtime checks. Integrated by Claude 2026-12-21; awaiting Zane approval."
     },
     {
       "id": "icon.item.wood",
@@ -3317,9 +3317,9 @@
       "pixelArt": true,
       "priority": "P1",
       "batch": 3,
-      "status": "delivered",
+      "status": "integrated",
       "approved": false,
-      "notes": "Original batch 3 art, exact registered size and opacity checked. Pending owner approval and on-device integration test."
+      "notes": "Original batch 3 art, exact registered size and opacity checked. Pending owner approval and on-device integration test. Integrated by Claude 2026-12-21; awaiting Zane approval."
     },
     {
       "id": "icon.item.stone",
@@ -3335,9 +3335,9 @@
       "pixelArt": true,
       "priority": "P1",
       "batch": 3,
-      "status": "delivered",
+      "status": "integrated",
       "approved": false,
-      "notes": "Original batch 3 art, exact registered size and opacity checked. Pending owner approval and on-device integration test."
+      "notes": "Original batch 3 art, exact registered size and opacity checked. Pending owner approval and on-device integration test. Integrated by Claude 2026-12-21; awaiting Zane approval."
     },
     {
       "id": "icon.item.iron_ore",
@@ -3353,9 +3353,9 @@
       "pixelArt": true,
       "priority": "P1",
       "batch": 3,
-      "status": "delivered",
+      "status": "integrated",
       "approved": false,
-      "notes": "Original batch 3 art, exact registered size and opacity checked. Pending owner approval and on-device integration test."
+      "notes": "Original batch 3 art, exact registered size and opacity checked. Pending owner approval and on-device integration test. Integrated by Claude 2026-12-21; awaiting Zane approval."
     },
     {
       "id": "icon.item.leather",
@@ -3371,9 +3371,9 @@
       "pixelArt": true,
       "priority": "P1",
       "batch": 3,
-      "status": "delivered",
+      "status": "integrated",
       "approved": false,
-      "notes": "Original batch 3 art, exact registered size and opacity checked. Pending owner approval and on-device integration test."
+      "notes": "Original batch 3 art, exact registered size and opacity checked. Pending owner approval and on-device integration test. Integrated by Claude 2026-12-21; awaiting Zane approval."
     },
     {
       "id": "icon.item.herbs",
@@ -3389,9 +3389,9 @@
       "pixelArt": true,
       "priority": "P1",
       "batch": 3,
-      "status": "delivered",
+      "status": "integrated",
       "approved": false,
-      "notes": "Original batch 3 art, exact registered size and opacity checked. Pending owner approval and on-device integration test."
+      "notes": "Original batch 3 art, exact registered size and opacity checked. Pending owner approval and on-device integration test. Integrated by Claude 2026-12-21; awaiting Zane approval."
     },
     {
       "id": "icon.item.crystal",
@@ -3407,9 +3407,9 @@
       "pixelArt": true,
       "priority": "P1",
       "batch": 3,
-      "status": "delivered",
+      "status": "integrated",
       "approved": false,
-      "notes": "Original batch 3 art, exact registered size and opacity checked. Pending owner approval and on-device integration test."
+      "notes": "Original batch 3 art, exact registered size and opacity checked. Pending owner approval and on-device integration test. Integrated by Claude 2026-12-21; awaiting Zane approval."
     },
     {
       "id": "icon.gear.frontier_axe",
@@ -3425,9 +3425,9 @@
       "pixelArt": true,
       "priority": "P2",
       "batch": 3,
-      "status": "delivered",
+      "status": "integrated",
       "approved": false,
-      "notes": "Original batch 3 art, exact registered size and opacity checked. Pending owner approval and on-device integration test."
+      "notes": "Original batch 3 art, exact registered size and opacity checked. Pending owner approval and on-device integration test. Integrated by Claude 2026-12-21; awaiting Zane approval."
     },
     {
       "id": "icon.gear.oak_staff",
@@ -3443,9 +3443,9 @@
       "pixelArt": true,
       "priority": "P2",
       "batch": 3,
-      "status": "delivered",
+      "status": "integrated",
       "approved": false,
-      "notes": "Original batch 3 art, exact registered size and opacity checked. Pending owner approval and on-device integration test."
+      "notes": "Original batch 3 art, exact registered size and opacity checked. Pending owner approval and on-device integration test. Integrated by Claude 2026-12-21; awaiting Zane approval."
     },
     {
       "id": "icon.gear.leather_vest",
@@ -3461,9 +3461,9 @@
       "pixelArt": true,
       "priority": "P2",
       "batch": 3,
-      "status": "delivered",
+      "status": "integrated",
       "approved": false,
-      "notes": "Original batch 3 art, exact registered size and opacity checked. Pending owner approval and on-device integration test."
+      "notes": "Original batch 3 art, exact registered size and opacity checked. Pending owner approval and on-device integration test. Integrated by Claude 2026-12-21; awaiting Zane approval."
     },
     {
       "id": "icon.gear.herb_charm",
@@ -3479,9 +3479,9 @@
       "pixelArt": true,
       "priority": "P2",
       "batch": 3,
-      "status": "delivered",
+      "status": "integrated",
       "approved": false,
-      "notes": "Original batch 3 art, exact registered size and opacity checked. Pending owner approval and on-device integration test."
+      "notes": "Original batch 3 art, exact registered size and opacity checked. Pending owner approval and on-device integration test. Integrated by Claude 2026-12-21; awaiting Zane approval."
     },
     {
       "id": "icon.gear.iron_sword",
@@ -3497,9 +3497,9 @@
       "pixelArt": true,
       "priority": "P2",
       "batch": 3,
-      "status": "delivered",
+      "status": "integrated",
       "approved": false,
-      "notes": "Original batch 3 art, exact registered size and opacity checked. Pending owner approval and on-device integration test."
+      "notes": "Original batch 3 art, exact registered size and opacity checked. Pending owner approval and on-device integration test. Integrated by Claude 2026-12-21; awaiting Zane approval."
     },
     {
       "id": "icon.gear.iron_mail",
@@ -3515,9 +3515,9 @@
       "pixelArt": true,
       "priority": "P2",
       "batch": 3,
-      "status": "delivered",
+      "status": "integrated",
       "approved": false,
-      "notes": "Original batch 3 art, exact registered size and opacity checked. Pending owner approval and on-device integration test."
+      "notes": "Original batch 3 art, exact registered size and opacity checked. Pending owner approval and on-device integration test. Integrated by Claude 2026-12-21; awaiting Zane approval."
     },
     {
       "id": "icon.gear.runed_spear",
@@ -3533,9 +3533,9 @@
       "pixelArt": true,
       "priority": "P2",
       "batch": 3,
-      "status": "delivered",
+      "status": "integrated",
       "approved": false,
-      "notes": "Original batch 3 art, exact registered size and opacity checked. Pending owner approval and on-device integration test."
+      "notes": "Original batch 3 art, exact registered size and opacity checked. Pending owner approval and on-device integration test. Integrated by Claude 2026-12-21; awaiting Zane approval."
     },
     {
       "id": "icon.gear.crystal_pendant",
@@ -3551,9 +3551,9 @@
       "pixelArt": true,
       "priority": "P2",
       "batch": 3,
-      "status": "delivered",
+      "status": "integrated",
       "approved": false,
-      "notes": "Original batch 3 art, exact registered size and opacity checked. Pending owner approval and on-device integration test."
+      "notes": "Original batch 3 art, exact registered size and opacity checked. Pending owner approval and on-device integration test. Integrated by Claude 2026-12-21; awaiting Zane approval."
     },
     {
       "id": "icon.gear.warden_plate",
@@ -3569,9 +3569,9 @@
       "pixelArt": true,
       "priority": "P2",
       "batch": 3,
-      "status": "delivered",
+      "status": "integrated",
       "approved": false,
-      "notes": "Original batch 3 art, exact registered size and opacity checked. Pending owner approval and on-device integration test."
+      "notes": "Original batch 3 art, exact registered size and opacity checked. Pending owner approval and on-device integration test. Integrated by Claude 2026-12-21; awaiting Zane approval."
     },
     {
       "id": "icon.expedition.frontier_woods",
@@ -3587,9 +3587,9 @@
       "pixelArt": true,
       "priority": "P2",
       "batch": 3,
-      "status": "delivered",
+      "status": "integrated",
       "approved": false,
-      "notes": "Original batch 3 art, exact registered size and opacity checked. Pending owner approval and on-device integration test."
+      "notes": "Original batch 3 art, exact registered size and opacity checked. Pending owner approval and on-device integration test. Integrated by Claude 2026-12-21; awaiting Zane approval."
     },
     {
       "id": "icon.expedition.boar_hunt",
@@ -3605,9 +3605,9 @@
       "pixelArt": true,
       "priority": "P2",
       "batch": 3,
-      "status": "delivered",
+      "status": "integrated",
       "approved": false,
-      "notes": "Original batch 3 art, exact registered size and opacity checked. Pending owner approval and on-device integration test."
+      "notes": "Original batch 3 art, exact registered size and opacity checked. Pending owner approval and on-device integration test. Integrated by Claude 2026-12-21; awaiting Zane approval."
     },
     {
       "id": "icon.expedition.old_iron_mine",
@@ -3623,9 +3623,9 @@
       "pixelArt": true,
       "priority": "P2",
       "batch": 3,
-      "status": "delivered",
+      "status": "integrated",
       "approved": false,
-      "notes": "Original batch 3 art, exact registered size and opacity checked. Pending owner approval and on-device integration test."
+      "notes": "Original batch 3 art, exact registered size and opacity checked. Pending owner approval and on-device integration test. Integrated by Claude 2026-12-21; awaiting Zane approval."
     },
     {
       "id": "icon.expedition.sunleaf_meadow",
@@ -3641,9 +3641,9 @@
       "pixelArt": true,
       "priority": "P2",
       "batch": 3,
-      "status": "delivered",
+      "status": "integrated",
       "approved": false,
-      "notes": "Original batch 3 art, exact registered size and opacity checked. Pending owner approval and on-device integration test."
+      "notes": "Original batch 3 art, exact registered size and opacity checked. Pending owner approval and on-device integration test. Integrated by Claude 2026-12-21; awaiting Zane approval."
     },
     {
       "id": "icon.expedition.riverbank_crystals",
@@ -3659,9 +3659,9 @@
       "pixelArt": true,
       "priority": "P2",
       "batch": 3,
-      "status": "delivered",
+      "status": "integrated",
       "approved": false,
-      "notes": "Original batch 3 art, exact registered size and opacity checked. Pending owner approval and on-device integration test."
+      "notes": "Original batch 3 art, exact registered size and opacity checked. Pending owner approval and on-device integration test. Integrated by Claude 2026-12-21; awaiting Zane approval."
     },
     {
       "id": "icon.expedition.warlord_ruins",
@@ -3677,9 +3677,9 @@
       "pixelArt": true,
       "priority": "P2",
       "batch": 3,
-      "status": "delivered",
+      "status": "integrated",
       "approved": false,
-      "notes": "Original batch 3 art, exact registered size and opacity checked. Pending owner approval and on-device integration test."
+      "notes": "Original batch 3 art, exact registered size and opacity checked. Pending owner approval and on-device integration test. Integrated by Claude 2026-12-21; awaiting Zane approval."
     },
     {
       "id": "ui.mode.quest",
@@ -3695,9 +3695,9 @@
       "pixelArt": true,
       "priority": "P0",
       "batch": 3,
-      "status": "delivered",
+      "status": "integrated",
       "approved": false,
-      "notes": "Original batch 3 art, exact registered size and opacity checked. Pending owner approval and on-device integration test."
+      "notes": "Original batch 3 art, exact registered size and opacity checked. Pending owner approval and on-device integration test. Integrated by Claude 2026-12-21; awaiting Zane approval."
     },
     {
       "id": "ui.mode.expeditions",
@@ -3713,9 +3713,9 @@
       "pixelArt": true,
       "priority": "P0",
       "batch": 3,
-      "status": "delivered",
+      "status": "integrated",
       "approved": false,
-      "notes": "Original batch 3 art, exact registered size and opacity checked. Pending owner approval and on-device integration test."
+      "notes": "Original batch 3 art, exact registered size and opacity checked. Pending owner approval and on-device integration test. Integrated by Claude 2026-12-21; awaiting Zane approval."
     },
     {
       "id": "ui.mode.world_map",
@@ -3731,9 +3731,9 @@
       "pixelArt": true,
       "priority": "P0",
       "batch": 3,
-      "status": "delivered",
+      "status": "integrated",
       "approved": false,
-      "notes": "Original batch 3 art, exact registered size and opacity checked. Pending owner approval and on-device integration test."
+      "notes": "Original batch 3 art, exact registered size and opacity checked. Pending owner approval and on-device integration test. Integrated by Claude 2026-12-21; awaiting Zane approval."
     },
     {
       "id": "ui.mode.dungeons",
@@ -3749,9 +3749,9 @@
       "pixelArt": true,
       "priority": "P0",
       "batch": 3,
-      "status": "delivered",
+      "status": "integrated",
       "approved": false,
-      "notes": "Original batch 3 art, exact registered size and opacity checked. Pending owner approval and on-device integration test."
+      "notes": "Original batch 3 art, exact registered size and opacity checked. Pending owner approval and on-device integration test. Integrated by Claude 2026-12-21; awaiting Zane approval."
     },
     {
       "id": "ui.mode.raids",
@@ -3767,9 +3767,9 @@
       "pixelArt": true,
       "priority": "P0",
       "batch": 3,
-      "status": "delivered",
+      "status": "integrated",
       "approved": false,
-      "notes": "Original batch 3 art, exact registered size and opacity checked. Pending owner approval and on-device integration test."
+      "notes": "Original batch 3 art, exact registered size and opacity checked. Pending owner approval and on-device integration test. Integrated by Claude 2026-12-21; awaiting Zane approval."
     },
     {
       "id": "icon.nav.team",
@@ -3785,9 +3785,9 @@
       "pixelArt": true,
       "priority": "P0",
       "batch": 3,
-      "status": "delivered",
+      "status": "integrated",
       "approved": false,
-      "notes": "Original batch 3 art, exact registered size and opacity checked. Pending owner approval and on-device integration test."
+      "notes": "Original batch 3 art, exact registered size and opacity checked. Pending owner approval and on-device integration test. Integrated by Claude 2026-12-21; awaiting Zane approval."
     }
   ]
 }

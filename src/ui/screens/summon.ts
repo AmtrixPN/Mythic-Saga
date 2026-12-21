@@ -1,8 +1,7 @@
 import { game } from '../../core/game';
-import { assetIds } from '../../assets/registry';
 import { backgroundEl, spriteEl } from '../../assets/sprite';
 import { summon, type SummonResult } from '../../systems/gacha';
-import { currencyIcon, heroTile, itemStack, modal, topBar } from '../components/common';
+import { currencyIcon, heroSplashEl, heroTile, itemStack, modal, topBar } from '../components/common';
 import { h, sleep } from '../dom';
 import type { Screen } from '../router';
 
@@ -84,7 +83,7 @@ export const summonScreen: Screen = ({ navigate }) => {
   const el = h('main.screen.summon-screen', null, backgroundEl(banner.background), bar.el,
     h('div.content', null,
       h('section.banner.panel', null,
-        h('div.banner-art', null, spriteEl(assetIds.heroSplash(featured, 3), { kind: 'splash', heroId: featured, tier: 3 }, { height: 280, className: 'splash' })),
+        h('div.banner-art', null, heroSplashEl(featured, 3, 280)),
         h('div.banner-info', null,
           h('p.kicker', null, 'Featured summon'),
           h('h2', null, banner.name),

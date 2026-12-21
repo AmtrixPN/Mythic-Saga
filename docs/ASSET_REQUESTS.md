@@ -33,7 +33,7 @@ For the app icon, Zane asked for an M in the teal and gold style. Claude regener
 - **Format:** PNG, opaque, painted, smooth
 - **Animation:** Static image
 - **Priority:** P0
-- **Status:** delivered
+- **Status:** integrated (awaiting Zane approval)
 - **Description:** The Mythic Saga phone app icon. A bold, clean letter M in gold (#f3d98a to #c9a54a gradient, slight bevel) on a deep teal (#1d5552 to #0b1420) rounded-square field, with a faint magic-chain or rune ring behind the M and a small teal glow. Must read clearly at 48x48 on a phone home screen: no small text, no thin lines. Painted (smooth) style is fine, it does not have to be pixel art. Opaque, full square (Android masks the corners).
 
 #### AR-117 · App icon foreground layer (adaptive)
@@ -44,7 +44,7 @@ For the app icon, Zane asked for an M in the teal and gold style. Claude regener
 - **Format:** PNG, transparent background, painted, smooth
 - **Animation:** Static image
 - **Priority:** P0
-- **Status:** delivered
+- **Status:** integrated (awaiting Zane approval)
 - **Description:** The same gold M as ui.app_icon but alone on a transparent background, for Android adaptive icons. Keep the M inside the centre 66% (about 676x676) because launchers crop the edges. Claude puts it over the teal background automatically.
 
 #### AR-118 · Loading screen background
@@ -55,7 +55,7 @@ For the app icon, Zane asked for an M in the teal and gold style. Claude regener
 - **Format:** PNG, opaque, pixel art (hard edges, no anti-aliasing blur)
 - **Animation:** Static image
 - **Priority:** P0
-- **Status:** delivered
+- **Status:** integrated (awaiting Zane approval)
 - **Description:** Loading screen scene shown for 1 to 3 seconds when the game opens. Night sky over the Orc Frontier with a glowing teal summoning circle and floating golden runes, very dark at the edges. The centre must stay calm and dark: the logo and a progress bar sit on top of it. Pixel art. Match the existing logo and menu art: dark teal (#1d5552) and forest green with gold (#c9a54a / #f3d98a) trim, fantasy frontier feel.
 
 #### AR-119 · Tap sparkle
@@ -66,7 +66,7 @@ For the app icon, Zane asked for an M in the teal and gold style. Claude regener
 - **Format:** PNG, transparent background, pixel art (hard edges, no anti-aliasing blur)
 - **Animation:** 8 frames of 64x64 in one row, 16 fps, plays once
 - **Priority:** P0
-- **Status:** delivered
+- **Status:** integrated (awaiting Zane approval)
 - **Description:** A small sparkle burst played wherever the player taps the screen. A gold four-point star flash that opens into a ring with a few teal and gold sparks flying out, then fades. 8 frames of 64x64 in one row, transparent, centred, quick (plays in about half a second). Subtle, not distracting, it plays on every tap.
 
 ### Main menu mode banners and Team icon (new main menu, Zane 2026-12-21)
@@ -81,7 +81,7 @@ The main menu now has a team strip of tall splash cards on top, a swipeable mode
 - **Format:** PNG, opaque, pixel art (hard edges, no anti-aliasing blur)
 - **Animation:** Static image
 - **Priority:** P0
-- **Status:** delivered
+- **Status:** integrated (awaiting Zane approval)
 - **Description:** Banner art for the swipeable mode carousel in the middle of the main menu: a gate of carved wood and iron with a glowing doorway and crossed swords, the Orc Frontier road beyond. The mode name is drawn by the game in large gold letters below the banner, so do not paint text. Painterly pixel art, framed by the game, keep the subject centred. Match the logo and menu art: teal and forest green with gold trim.
 
 #### AR-187 · Main menu mode banner: Expeditions
@@ -92,7 +92,7 @@ The main menu now has a team strip of tall splash cards on top, a swipeable mode
 - **Format:** PNG, opaque, pixel art (hard edges, no anti-aliasing blur)
 - **Animation:** Static image
 - **Priority:** P0
-- **Status:** delivered
+- **Status:** integrated (awaiting Zane approval)
 - **Description:** Banner art for the swipeable mode carousel in the middle of the main menu: a pack mule, lanterns and a winding trail into misty frontier hills, with a pickaxe and map. The mode name is drawn by the game in large gold letters below the banner, so do not paint text. Painterly pixel art, framed by the game, keep the subject centred. Match the logo and menu art: teal and forest green with gold trim.
 
 #### AR-188 · Main menu mode banner: World Map
@@ -103,7 +103,7 @@ The main menu now has a team strip of tall splash cards on top, a swipeable mode
 - **Format:** PNG, opaque, pixel art (hard edges, no anti-aliasing blur)
 - **Animation:** Static image
 - **Priority:** P0
-- **Status:** delivered
+- **Status:** integrated (awaiting Zane approval)
 - **Description:** Banner art for the swipeable mode carousel in the middle of the main menu: an unrolled painted map of the regions with a compass and pins, mountains and forest in the background. The mode name is drawn by the game in large gold letters below the banner, so do not paint text. Painterly pixel art, framed by the game, keep the subject centred. Match the logo and menu art: teal and forest green with gold trim.
 
 #### AR-189 · Main menu mode banner: Dungeons
@@ -114,7 +114,7 @@ The main menu now has a team strip of tall splash cards on top, a swipeable mode
 - **Format:** PNG, opaque, pixel art (hard edges, no anti-aliasing blur)
 - **Animation:** Static image
 - **Priority:** P0
-- **Status:** delivered
+- **Status:** integrated (awaiting Zane approval)
 - **Description:** Banner art for the swipeable mode carousel in the middle of the main menu: a dark stone stairway leading under a ruined keep, torches and glowing crystals. The mode name is drawn by the game in large gold letters below the banner, so do not paint text. Painterly pixel art, framed by the game, keep the subject centred. Match the logo and menu art: teal and forest green with gold trim.
 
 #### AR-190 · Main menu mode banner: Raids
@@ -125,7 +125,7 @@ The main menu now has a team strip of tall splash cards on top, a swipeable mode
 - **Format:** PNG, opaque, pixel art (hard edges, no anti-aliasing blur)
 - **Animation:** Static image
 - **Priority:** P0
-- **Status:** delivered
+- **Status:** integrated (awaiting Zane approval)
 - **Description:** Banner art for the swipeable mode carousel in the middle of the main menu: a massive orc warlord silhouette with a huge axe looming over a burning war camp, red sky. The mode name is drawn by the game in large gold letters below the banner, so do not paint text. Painterly pixel art, framed by the game, keep the subject centred. Match the logo and menu art: teal and forest green with gold trim.
 
 #### AR-191 · Menu icon: Team
@@ -136,7 +136,7 @@ The main menu now has a team strip of tall splash cards on top, a swipeable mode
 - **Format:** PNG, transparent background, pixel art (hard edges, no anti-aliasing blur)
 - **Animation:** Static image
 - **Priority:** P0
-- **Status:** delivered
+- **Status:** integrated (awaiting Zane approval)
 - **Description:** Bottom menu icon for Team: three small banners or shields side by side with a gold crown above the middle one. 48x48 pixel art, transparent, same style as the other icon.nav.* icons.
 
 ### UI skin (nine-slice frames)
@@ -149,7 +149,7 @@ The main menu now has a team strip of tall splash cards on top, a swipeable mode
 - **Format:** PNG, transparent background, pixel art (hard edges, no anti-aliasing blur)
 - **Animation:** Static image
 - **Priority:** P1
-- **Status:** delivered
+- **Status:** integrated (awaiting Zane approval)
 - **Description:** Frame art for the main content panel used on every screen (cards with lists, unit details, village panels). Nine-slice: the outer 24px on each side are the corners and edges, the centre stretches, so keep the middle plain. Pixel art, transparent outside the frame. Match the existing logo and menu art: dark teal (#1d5552) and forest green with gold (#c9a54a / #f3d98a) trim, fantasy frontier feel.
 
 #### AR-121 · UI skin: Pop-up window frame
@@ -160,7 +160,7 @@ The main menu now has a team strip of tall splash cards on top, a swipeable mode
 - **Format:** PNG, transparent background, pixel art (hard edges, no anti-aliasing blur)
 - **Animation:** Static image
 - **Priority:** P1
-- **Status:** delivered
+- **Status:** integrated (awaiting Zane approval)
 - **Description:** Frame art for pop-up dialogs (building upgrade, summon results, settings). A little more ornate than the panel. Nine-slice: the outer 24px on each side are the corners and edges, the centre stretches, so keep the middle plain. Pixel art, transparent outside the frame. Match the existing logo and menu art: dark teal (#1d5552) and forest green with gold (#c9a54a / #f3d98a) trim, fantasy frontier feel.
 
 #### AR-122 · UI skin: Button
@@ -171,7 +171,7 @@ The main menu now has a team strip of tall splash cards on top, a swipeable mode
 - **Format:** PNG, transparent background, pixel art (hard edges, no anti-aliasing blur)
 - **Animation:** Static image
 - **Priority:** P1
-- **Status:** delivered
+- **Status:** integrated (awaiting Zane approval)
 - **Description:** Frame art for normal buttons (Cancel, Recall, Team). Dark slate-blue with a thin gold rim. Nine-slice: the outer 16px on each side are the corners and edges, the centre stretches, so keep the middle plain. Pixel art, transparent outside the frame. Match the existing logo and menu art: dark teal (#1d5552) and forest green with gold (#c9a54a / #f3d98a) trim, fantasy frontier feel.
 
 #### AR-123 · UI skin: Primary button
@@ -182,7 +182,7 @@ The main menu now has a team strip of tall splash cards on top, a swipeable mode
 - **Format:** PNG, transparent background, pixel art (hard edges, no anti-aliasing blur)
 - **Animation:** Static image
 - **Priority:** P1
-- **Status:** delivered
+- **Status:** integrated (awaiting Zane approval)
 - **Description:** Frame art for main action buttons (Summon, Build, Claim, Craft). Teal-green with a bright gold rim. Nine-slice: the outer 16px on each side are the corners and edges, the centre stretches, so keep the middle plain. Pixel art, transparent outside the frame. Match the existing logo and menu art: dark teal (#1d5552) and forest green with gold (#c9a54a / #f3d98a) trim, fantasy frontier feel.
 
 #### AR-124 · UI skin: Main menu tile
@@ -193,7 +193,7 @@ The main menu now has a team strip of tall splash cards on top, a swipeable mode
 - **Format:** PNG, transparent background, pixel art (hard edges, no anti-aliasing blur)
 - **Animation:** Static image
 - **Priority:** P1
-- **Status:** delivered
+- **Status:** integrated (awaiting Zane approval)
 - **Description:** Frame art for the nine main menu tiles behind each nav icon. Nine-slice: the outer 24px on each side are the corners and edges, the centre stretches, so keep the middle plain. Pixel art, transparent outside the frame. Match the existing logo and menu art: dark teal (#1d5552) and forest green with gold (#c9a54a / #f3d98a) trim, fantasy frontier feel.
 
 #### AR-125 · UI skin: Top bar
@@ -204,7 +204,7 @@ The main menu now has a team strip of tall splash cards on top, a swipeable mode
 - **Format:** PNG, transparent background, pixel art (hard edges, no anti-aliasing blur)
 - **Animation:** Static image
 - **Priority:** P1
-- **Status:** delivered
+- **Status:** integrated (awaiting Zane approval)
 - **Description:** Frame art for the header bar at the top of every screen with the Back button, screen title and gem and gold counters. Stretched to the full screen width, so keep detail at the ends. The image is stretched to the screen width. Pixel art, transparent outside the frame. Match the existing logo and menu art: dark teal (#1d5552) and forest green with gold (#c9a54a / #f3d98a) trim, fantasy frontier feel.
 
 #### AR-126 · UI skin: Unit tile frame
@@ -215,7 +215,7 @@ The main menu now has a team strip of tall splash cards on top, a swipeable mode
 - **Format:** PNG, transparent background, pixel art (hard edges, no anti-aliasing blur)
 - **Animation:** Static image
 - **Priority:** P1
-- **Status:** delivered
+- **Status:** integrated (awaiting Zane approval)
 - **Description:** Frame art for the square frame around unit portraits in lists. Neutral gold so the element colour can show inside. Nine-slice: the outer 16px on each side are the corners and edges, the centre stretches, so keep the middle plain. Pixel art, transparent outside the frame. Match the existing logo and menu art: dark teal (#1d5552) and forest green with gold (#c9a54a / #f3d98a) trim, fantasy frontier feel.
 
 #### AR-127 · UI skin: Loading bar frame
@@ -226,7 +226,7 @@ The main menu now has a team strip of tall splash cards on top, a swipeable mode
 - **Format:** PNG, transparent background, pixel art (hard edges, no anti-aliasing blur)
 - **Animation:** Static image
 - **Priority:** P1
-- **Status:** delivered
+- **Status:** integrated (awaiting Zane approval)
 - **Description:** Frame art for the frame around the loading progress bar. Thin gold frame with small rune caps at both ends; the inside is transparent because the fill draws under it. Nine-slice: the outer 6px on each side are the corners and edges, the centre stretches, so keep the middle plain. Pixel art, transparent outside the frame. Match the existing logo and menu art: dark teal (#1d5552) and forest green with gold (#c9a54a / #f3d98a) trim, fantasy frontier feel.
 
 ### Village, expedition and forge backgrounds
@@ -250,7 +250,7 @@ The main menu now has a team strip of tall splash cards on top, a swipeable mode
 - **Format:** PNG, opaque, pixel art (hard edges, no anti-aliasing blur)
 - **Animation:** Static image
 - **Priority:** P1
-- **Status:** delivered
+- **Status:** integrated (awaiting Zane approval)
 - **Description:** Village screen background: a grassy frontier valley seen from above, a river at one side, forest edges, warm daylight. Mostly calm open grass in the middle: buildings are drawn on top in a 5x3 grid. Pixel art, dark enough for panels on top.
 
 #### AR-129 · Expeditions background
@@ -261,7 +261,7 @@ The main menu now has a team strip of tall splash cards on top, a swipeable mode
 - **Format:** PNG, opaque, pixel art (hard edges, no anti-aliasing blur)
 - **Animation:** Static image
 - **Priority:** P1
-- **Status:** delivered
+- **Status:** integrated (awaiting Zane approval)
 - **Description:** Expeditions screen background: a map table in the Expedition Hall with a frontier map, compass and candles, dim and warm. Pixel art, dark enough for panels on top.
 
 #### AR-130 · Forge background
@@ -272,7 +272,7 @@ The main menu now has a team strip of tall splash cards on top, a swipeable mode
 - **Format:** PNG, opaque, pixel art (hard edges, no anti-aliasing blur)
 - **Animation:** Static image
 - **Priority:** P1
-- **Status:** delivered
+- **Status:** integrated (awaiting Zane approval)
 - **Description:** Blacksmith forge background: anvil, glowing furnace, racks of weapons, dark with orange firelight. Pixel art, dark enough for panels on top.
 
 ### Village buildings
@@ -285,7 +285,7 @@ The main menu now has a team strip of tall splash cards on top, a swipeable mode
 - **Format:** PNG, transparent background, pixel art (hard edges, no anti-aliasing blur)
 - **Animation:** Static image
 - **Priority:** P1
-- **Status:** delivered
+- **Status:** integrated (awaiting Zane approval)
 - **Description:** An empty building plot on grass: a square of packed dirt with wooden stakes, a rope and a small wooden sign. Seen from a 3/4 top-down angle like the buildings. 64x64 pixel art, transparent.
 
 #### AR-132 · Village: Town Hall level 1
@@ -296,7 +296,7 @@ The main menu now has a team strip of tall splash cards on top, a swipeable mode
 - **Format:** PNG, transparent background, pixel art (hard edges, no anti-aliasing blur)
 - **Animation:** Static image
 - **Priority:** P1
-- **Status:** delivered
+- **Status:** integrated (awaiting Zane approval)
 - **Description:** Town Hall at level 1 of 5: a timber longhouse with a banner (level 1) growing into a stone keep with towers and gold roofs (level 5). Each level should look a little bigger and richer than the last. Seen from a 3/4 top-down angle, sitting on a small patch of ground. 64x64 pixel art, transparent background. Levels without art reuse the nearest lower level, so levels 1 and 5 matter most.
 
 #### AR-133 · Village: Town Hall level 2
@@ -340,7 +340,7 @@ The main menu now has a team strip of tall splash cards on top, a swipeable mode
 - **Format:** PNG, transparent background, pixel art (hard edges, no anti-aliasing blur)
 - **Animation:** Static image
 - **Priority:** P1
-- **Status:** delivered
+- **Status:** integrated (awaiting Zane approval)
 - **Description:** Town Hall at level 5 of 5: a timber longhouse with a banner (level 1) growing into a stone keep with towers and gold roofs (level 5). Each level should look a little bigger and richer than the last. Seen from a 3/4 top-down angle, sitting on a small patch of ground. 64x64 pixel art, transparent background. Levels without art reuse the nearest lower level, so levels 1 and 5 matter most.
 
 #### AR-137 · Village: Gold Mine level 1
@@ -351,7 +351,7 @@ The main menu now has a team strip of tall splash cards on top, a swipeable mode
 - **Format:** PNG, transparent background, pixel art (hard edges, no anti-aliasing blur)
 - **Animation:** Static image
 - **Priority:** P1
-- **Status:** delivered
+- **Status:** integrated (awaiting Zane approval)
 - **Description:** Gold Mine at level 1 of 5: a mine entrance in a rocky hill with a cart of gold nuggets; higher levels add rails, a crane and more gold. Each level should look a little bigger and richer than the last. Seen from a 3/4 top-down angle, sitting on a small patch of ground. 64x64 pixel art, transparent background. Levels without art reuse the nearest lower level, so levels 1 and 5 matter most.
 
 #### AR-138 · Village: Gold Mine level 2
@@ -395,7 +395,7 @@ The main menu now has a team strip of tall splash cards on top, a swipeable mode
 - **Format:** PNG, transparent background, pixel art (hard edges, no anti-aliasing blur)
 - **Animation:** Static image
 - **Priority:** P1
-- **Status:** delivered
+- **Status:** integrated (awaiting Zane approval)
 - **Description:** Gold Mine at level 5 of 5: a mine entrance in a rocky hill with a cart of gold nuggets; higher levels add rails, a crane and more gold. Each level should look a little bigger and richer than the last. Seen from a 3/4 top-down angle, sitting on a small patch of ground. 64x64 pixel art, transparent background. Levels without art reuse the nearest lower level, so levels 1 and 5 matter most.
 
 #### AR-142 · Village: Lumber Mill level 1
@@ -406,7 +406,7 @@ The main menu now has a team strip of tall splash cards on top, a swipeable mode
 - **Format:** PNG, transparent background, pixel art (hard edges, no anti-aliasing blur)
 - **Animation:** Static image
 - **Priority:** P1
-- **Status:** delivered
+- **Status:** integrated (awaiting Zane approval)
 - **Description:** Lumber Mill at level 1 of 5: a sawmill with a log pile and a water wheel; higher levels get bigger saws and stacked planks. Each level should look a little bigger and richer than the last. Seen from a 3/4 top-down angle, sitting on a small patch of ground. 64x64 pixel art, transparent background. Levels without art reuse the nearest lower level, so levels 1 and 5 matter most.
 
 #### AR-143 · Village: Lumber Mill level 2
@@ -450,7 +450,7 @@ The main menu now has a team strip of tall splash cards on top, a swipeable mode
 - **Format:** PNG, transparent background, pixel art (hard edges, no anti-aliasing blur)
 - **Animation:** Static image
 - **Priority:** P1
-- **Status:** delivered
+- **Status:** integrated (awaiting Zane approval)
 - **Description:** Lumber Mill at level 5 of 5: a sawmill with a log pile and a water wheel; higher levels get bigger saws and stacked planks. Each level should look a little bigger and richer than the last. Seen from a 3/4 top-down angle, sitting on a small patch of ground. 64x64 pixel art, transparent background. Levels without art reuse the nearest lower level, so levels 1 and 5 matter most.
 
 #### AR-147 · Village: Quarry level 1
@@ -461,7 +461,7 @@ The main menu now has a team strip of tall splash cards on top, a swipeable mode
 - **Format:** PNG, transparent background, pixel art (hard edges, no anti-aliasing blur)
 - **Animation:** Static image
 - **Priority:** P1
-- **Status:** delivered
+- **Status:** integrated (awaiting Zane approval)
 - **Description:** Quarry at level 1 of 5: a stone cutting pit with blocks and a pulley; higher levels have deeper terraces and a crane. Each level should look a little bigger and richer than the last. Seen from a 3/4 top-down angle, sitting on a small patch of ground. 64x64 pixel art, transparent background. Levels without art reuse the nearest lower level, so levels 1 and 5 matter most.
 
 #### AR-148 · Village: Quarry level 2
@@ -505,7 +505,7 @@ The main menu now has a team strip of tall splash cards on top, a swipeable mode
 - **Format:** PNG, transparent background, pixel art (hard edges, no anti-aliasing blur)
 - **Animation:** Static image
 - **Priority:** P1
-- **Status:** delivered
+- **Status:** integrated (awaiting Zane approval)
 - **Description:** Quarry at level 5 of 5: a stone cutting pit with blocks and a pulley; higher levels have deeper terraces and a crane. Each level should look a little bigger and richer than the last. Seen from a 3/4 top-down angle, sitting on a small patch of ground. 64x64 pixel art, transparent background. Levels without art reuse the nearest lower level, so levels 1 and 5 matter most.
 
 #### AR-152 · Village: Expedition Hall level 1
@@ -516,7 +516,7 @@ The main menu now has a team strip of tall splash cards on top, a swipeable mode
 - **Format:** PNG, transparent background, pixel art (hard edges, no anti-aliasing blur)
 - **Animation:** Static image
 - **Priority:** P1
-- **Status:** delivered
+- **Status:** integrated (awaiting Zane approval)
 - **Description:** Expedition Hall at level 1 of 4: a hall with a large map board and banners outside; higher levels add a watchtower and a stable. Each level should look a little bigger and richer than the last. Seen from a 3/4 top-down angle, sitting on a small patch of ground. 64x64 pixel art, transparent background. Levels without art reuse the nearest lower level, so levels 1 and 4 matter most.
 
 #### AR-153 · Village: Expedition Hall level 2
@@ -549,7 +549,7 @@ The main menu now has a team strip of tall splash cards on top, a swipeable mode
 - **Format:** PNG, transparent background, pixel art (hard edges, no anti-aliasing blur)
 - **Animation:** Static image
 - **Priority:** P1
-- **Status:** delivered
+- **Status:** integrated (awaiting Zane approval)
 - **Description:** Expedition Hall at level 4 of 4: a hall with a large map board and banners outside; higher levels add a watchtower and a stable. Each level should look a little bigger and richer than the last. Seen from a 3/4 top-down angle, sitting on a small patch of ground. 64x64 pixel art, transparent background. Levels without art reuse the nearest lower level, so levels 1 and 4 matter most.
 
 #### AR-156 · Village: Blacksmith level 1
@@ -560,7 +560,7 @@ The main menu now has a team strip of tall splash cards on top, a swipeable mode
 - **Format:** PNG, transparent background, pixel art (hard edges, no anti-aliasing blur)
 - **Animation:** Static image
 - **Priority:** P1
-- **Status:** delivered
+- **Status:** integrated (awaiting Zane approval)
 - **Description:** Blacksmith at level 1 of 4: a forge with an anvil, chimney smoke and weapon racks; higher levels glow with mana-crystal fire. Each level should look a little bigger and richer than the last. Seen from a 3/4 top-down angle, sitting on a small patch of ground. 64x64 pixel art, transparent background. Levels without art reuse the nearest lower level, so levels 1 and 4 matter most.
 
 #### AR-157 · Village: Blacksmith level 2
@@ -593,7 +593,7 @@ The main menu now has a team strip of tall splash cards on top, a swipeable mode
 - **Format:** PNG, transparent background, pixel art (hard edges, no anti-aliasing blur)
 - **Animation:** Static image
 - **Priority:** P1
-- **Status:** delivered
+- **Status:** integrated (awaiting Zane approval)
 - **Description:** Blacksmith at level 4 of 4: a forge with an anvil, chimney smoke and weapon racks; higher levels glow with mana-crystal fire. Each level should look a little bigger and richer than the last. Seen from a 3/4 top-down angle, sitting on a small patch of ground. 64x64 pixel art, transparent background. Levels without art reuse the nearest lower level, so levels 1 and 4 matter most.
 
 #### AR-160 · Village: Storehouse level 1
@@ -604,7 +604,7 @@ The main menu now has a team strip of tall splash cards on top, a swipeable mode
 - **Format:** PNG, transparent background, pixel art (hard edges, no anti-aliasing blur)
 - **Animation:** Static image
 - **Priority:** P1
-- **Status:** delivered
+- **Status:** integrated (awaiting Zane approval)
 - **Description:** Storehouse at level 1 of 5: a barn with crates and barrels; higher levels become a fortified stone warehouse. Each level should look a little bigger and richer than the last. Seen from a 3/4 top-down angle, sitting on a small patch of ground. 64x64 pixel art, transparent background. Levels without art reuse the nearest lower level, so levels 1 and 5 matter most.
 
 #### AR-161 · Village: Storehouse level 2
@@ -648,7 +648,7 @@ The main menu now has a team strip of tall splash cards on top, a swipeable mode
 - **Format:** PNG, transparent background, pixel art (hard edges, no anti-aliasing blur)
 - **Animation:** Static image
 - **Priority:** P1
-- **Status:** delivered
+- **Status:** integrated (awaiting Zane approval)
 - **Description:** Storehouse at level 5 of 5: a barn with crates and barrels; higher levels become a fortified stone warehouse. Each level should look a little bigger and richer than the last. Seen from a 3/4 top-down angle, sitting on a small patch of ground. 64x64 pixel art, transparent background. Levels without art reuse the nearest lower level, so levels 1 and 5 matter most.
 
 ### Resource, gear and expedition icons
@@ -661,7 +661,7 @@ The main menu now has a team strip of tall splash cards on top, a swipeable mode
 - **Format:** PNG, transparent background, pixel art (hard edges, no anti-aliasing blur)
 - **Animation:** Static image
 - **Priority:** P1
-- **Status:** delivered
+- **Status:** integrated (awaiting Zane approval)
 - **Description:** Inventory icon for Frontier Timber: Sturdy pine from the Orc Frontier. Used for building and crafting. 32x32 pixel art, transparent, 1px dark outline, readable at 16px.
 
 #### AR-166 · Item icon: Quarry Stone
@@ -672,7 +672,7 @@ The main menu now has a team strip of tall splash cards on top, a swipeable mode
 - **Format:** PNG, transparent background, pixel art (hard edges, no anti-aliasing blur)
 - **Animation:** Static image
 - **Priority:** P1
-- **Status:** delivered
+- **Status:** integrated (awaiting Zane approval)
 - **Description:** Inventory icon for Quarry Stone: Cut grey stone for walls, halls and forges. 32x32 pixel art, transparent, 1px dark outline, readable at 16px.
 
 #### AR-167 · Item icon: Iron Ore
@@ -683,7 +683,7 @@ The main menu now has a team strip of tall splash cards on top, a swipeable mode
 - **Format:** PNG, transparent background, pixel art (hard edges, no anti-aliasing blur)
 - **Animation:** Static image
 - **Priority:** P1
-- **Status:** delivered
+- **Status:** integrated (awaiting Zane approval)
 - **Description:** Inventory icon for Iron Ore: Raw ore the blacksmith smelts into blades and armour. 32x32 pixel art, transparent, 1px dark outline, readable at 16px.
 
 #### AR-168 · Item icon: Boar Leather
@@ -694,7 +694,7 @@ The main menu now has a team strip of tall splash cards on top, a swipeable mode
 - **Format:** PNG, transparent background, pixel art (hard edges, no anti-aliasing blur)
 - **Animation:** Static image
 - **Priority:** P1
-- **Status:** delivered
+- **Status:** integrated (awaiting Zane approval)
 - **Description:** Inventory icon for Boar Leather: Tough hide from frontier boars. Used for light armour. 32x32 pixel art, transparent, 1px dark outline, readable at 16px.
 
 #### AR-169 · Item icon: Sunleaf Herbs
@@ -705,7 +705,7 @@ The main menu now has a team strip of tall splash cards on top, a swipeable mode
 - **Format:** PNG, transparent background, pixel art (hard edges, no anti-aliasing blur)
 - **Animation:** Static image
 - **Priority:** P1
-- **Status:** delivered
+- **Status:** integrated (awaiting Zane approval)
 - **Description:** Inventory icon for Sunleaf Herbs: Healing herbs gathered from bright meadows. 32x32 pixel art, transparent, 1px dark outline, readable at 16px.
 
 #### AR-170 · Item icon: Raw Mana Crystal
@@ -716,7 +716,7 @@ The main menu now has a team strip of tall splash cards on top, a swipeable mode
 - **Format:** PNG, transparent background, pixel art (hard edges, no anti-aliasing blur)
 - **Animation:** Static image
 - **Priority:** P1
-- **Status:** delivered
+- **Status:** integrated (awaiting Zane approval)
 - **Description:** Inventory icon for Raw Mana Crystal: A glowing crystal shard used in charms and high-level buildings. 32x32 pixel art, transparent, 1px dark outline, readable at 16px.
 
 #### AR-171 · Gear icon: Frontier Axe
@@ -727,7 +727,7 @@ The main menu now has a team strip of tall splash cards on top, a swipeable mode
 - **Format:** PNG, transparent background, pixel art (hard edges, no anti-aliasing blur)
 - **Animation:** Static image
 - **Priority:** P2
-- **Status:** delivered
+- **Status:** integrated (awaiting Zane approval)
 - **Description:** Equipment icon for Frontier Axe (weapon, rarity 1 of 5): A woodcutter's axe that bites just as well into orc shields. 32x32 pixel art, transparent, 1px dark outline. Higher rarity looks more ornate.
 
 #### AR-172 · Gear icon: Oak Staff
@@ -738,7 +738,7 @@ The main menu now has a team strip of tall splash cards on top, a swipeable mode
 - **Format:** PNG, transparent background, pixel art (hard edges, no anti-aliasing blur)
 - **Animation:** Static image
 - **Priority:** P2
-- **Status:** delivered
+- **Status:** integrated (awaiting Zane approval)
 - **Description:** Equipment icon for Oak Staff (weapon, rarity 1 of 5): A carved staff that steadies a caster's focus. 32x32 pixel art, transparent, 1px dark outline. Higher rarity looks more ornate.
 
 #### AR-173 · Gear icon: Leather Vest
@@ -749,7 +749,7 @@ The main menu now has a team strip of tall splash cards on top, a swipeable mode
 - **Format:** PNG, transparent background, pixel art (hard edges, no anti-aliasing blur)
 - **Animation:** Static image
 - **Priority:** P2
-- **Status:** delivered
+- **Status:** integrated (awaiting Zane approval)
 - **Description:** Equipment icon for Leather Vest (armor, rarity 1 of 5): Light boar-hide armour for scouts and rangers. 32x32 pixel art, transparent, 1px dark outline. Higher rarity looks more ornate.
 
 #### AR-174 · Gear icon: Herb Charm
@@ -760,7 +760,7 @@ The main menu now has a team strip of tall splash cards on top, a swipeable mode
 - **Format:** PNG, transparent background, pixel art (hard edges, no anti-aliasing blur)
 - **Animation:** Static image
 - **Priority:** P2
-- **Status:** delivered
+- **Status:** integrated (awaiting Zane approval)
 - **Description:** Equipment icon for Herb Charm (accessory, rarity 1 of 5): A pouch of sunleaf that speeds recovery. 32x32 pixel art, transparent, 1px dark outline. Higher rarity looks more ornate.
 
 #### AR-175 · Gear icon: Iron Longsword
@@ -771,7 +771,7 @@ The main menu now has a team strip of tall splash cards on top, a swipeable mode
 - **Format:** PNG, transparent background, pixel art (hard edges, no anti-aliasing blur)
 - **Animation:** Static image
 - **Priority:** P2
-- **Status:** delivered
+- **Status:** integrated (awaiting Zane approval)
 - **Description:** Equipment icon for Iron Longsword (weapon, rarity 2 of 5): A well-balanced frontier blade. 32x32 pixel art, transparent, 1px dark outline. Higher rarity looks more ornate.
 
 #### AR-176 · Gear icon: Iron Mail
@@ -782,7 +782,7 @@ The main menu now has a team strip of tall splash cards on top, a swipeable mode
 - **Format:** PNG, transparent background, pixel art (hard edges, no anti-aliasing blur)
 - **Animation:** Static image
 - **Priority:** P2
-- **Status:** delivered
+- **Status:** integrated (awaiting Zane approval)
 - **Description:** Equipment icon for Iron Mail (armor, rarity 2 of 5): Riveted mail that turns aside orc cleavers. 32x32 pixel art, transparent, 1px dark outline. Higher rarity looks more ornate.
 
 #### AR-177 · Gear icon: Runed Spear
@@ -793,7 +793,7 @@ The main menu now has a team strip of tall splash cards on top, a swipeable mode
 - **Format:** PNG, transparent background, pixel art (hard edges, no anti-aliasing blur)
 - **Animation:** Static image
 - **Priority:** P2
-- **Status:** delivered
+- **Status:** integrated (awaiting Zane approval)
 - **Description:** Equipment icon for Runed Spear (weapon, rarity 3 of 5): A spear etched with glowing frontier runes. 32x32 pixel art, transparent, 1px dark outline. Higher rarity looks more ornate.
 
 #### AR-178 · Gear icon: Crystal Pendant
@@ -804,7 +804,7 @@ The main menu now has a team strip of tall splash cards on top, a swipeable mode
 - **Format:** PNG, transparent background, pixel art (hard edges, no anti-aliasing blur)
 - **Animation:** Static image
 - **Priority:** P2
-- **Status:** delivered
+- **Status:** integrated (awaiting Zane approval)
 - **Description:** Equipment icon for Crystal Pendant (accessory, rarity 3 of 5): A mana crystal set in iron that hums with power. 32x32 pixel art, transparent, 1px dark outline. Higher rarity looks more ornate.
 
 #### AR-179 · Gear icon: Warden Plate
@@ -815,7 +815,7 @@ The main menu now has a team strip of tall splash cards on top, a swipeable mode
 - **Format:** PNG, transparent background, pixel art (hard edges, no anti-aliasing blur)
 - **Animation:** Static image
 - **Priority:** P2
-- **Status:** delivered
+- **Status:** integrated (awaiting Zane approval)
 - **Description:** Equipment icon for Warden Plate (armor, rarity 4 of 5): Heavy plate worn by the wardens of the old frontier forts. 32x32 pixel art, transparent, 1px dark outline. Higher rarity looks more ornate.
 
 #### AR-180 · Expedition icon: Frontier Woods
@@ -826,7 +826,7 @@ The main menu now has a team strip of tall splash cards on top, a swipeable mode
 - **Format:** PNG, transparent background, pixel art (hard edges, no anti-aliasing blur)
 - **Animation:** Static image
 - **Priority:** P2
-- **Status:** delivered
+- **Status:** integrated (awaiting Zane approval)
 - **Description:** Destination icon for the Frontier Woods expedition: Fell pines at the edge of orc country. A tiny scene in a rounded square, 40x40 pixel art, transparent corners.
 
 #### AR-181 · Expedition icon: Boar Hunt
@@ -837,7 +837,7 @@ The main menu now has a team strip of tall splash cards on top, a swipeable mode
 - **Format:** PNG, transparent background, pixel art (hard edges, no anti-aliasing blur)
 - **Animation:** Static image
 - **Priority:** P2
-- **Status:** delivered
+- **Status:** integrated (awaiting Zane approval)
 - **Description:** Destination icon for the Boar Hunt expedition: Track wild boars across the plains for their hides. A tiny scene in a rounded square, 40x40 pixel art, transparent corners.
 
 #### AR-182 · Expedition icon: Old Iron Mine
@@ -848,7 +848,7 @@ The main menu now has a team strip of tall splash cards on top, a swipeable mode
 - **Format:** PNG, transparent background, pixel art (hard edges, no anti-aliasing blur)
 - **Animation:** Static image
 - **Priority:** P2
-- **Status:** delivered
+- **Status:** integrated (awaiting Zane approval)
 - **Description:** Destination icon for the Old Iron Mine expedition: Dig through an abandoned dwarf mine for ore and stone. A tiny scene in a rounded square, 40x40 pixel art, transparent corners.
 
 #### AR-183 · Expedition icon: Sunleaf Meadow
@@ -859,7 +859,7 @@ The main menu now has a team strip of tall splash cards on top, a swipeable mode
 - **Format:** PNG, transparent background, pixel art (hard edges, no anti-aliasing blur)
 - **Animation:** Static image
 - **Priority:** P2
-- **Status:** delivered
+- **Status:** integrated (awaiting Zane approval)
 - **Description:** Destination icon for the Sunleaf Meadow expedition: Gather healing herbs from sunlit hills. A tiny scene in a rounded square, 40x40 pixel art, transparent corners.
 
 #### AR-184 · Expedition icon: Riverbank Crystals
@@ -870,7 +870,7 @@ The main menu now has a team strip of tall splash cards on top, a swipeable mode
 - **Format:** PNG, transparent background, pixel art (hard edges, no anti-aliasing blur)
 - **Animation:** Static image
 - **Priority:** P2
-- **Status:** delivered
+- **Status:** integrated (awaiting Zane approval)
 - **Description:** Destination icon for the Riverbank Crystals expedition: Pan the cold river for mana crystal shards. A tiny scene in a rounded square, 40x40 pixel art, transparent corners.
 
 #### AR-185 · Expedition icon: Warlord Ruins
@@ -881,7 +881,7 @@ The main menu now has a team strip of tall splash cards on top, a swipeable mode
 - **Format:** PNG, transparent background, pixel art (hard edges, no anti-aliasing blur)
 - **Animation:** Static image
 - **Priority:** P2
-- **Status:** delivered
+- **Status:** integrated (awaiting Zane approval)
 - **Description:** Destination icon for the Warlord Ruins expedition: Search a burned orc war camp for relics and iron. A tiny scene in a rounded square, 40x40 pixel art, transparent corners.
 
 ## Batch 1b, main menu, starter choice and Amtrix (approved by Zane 2026-12-21)
@@ -903,7 +903,7 @@ Work through this batch first, in this order:
 - **Format:** PNG, transparent background, pixel art (hard edges, no anti-aliasing blur)
 - **Animation:** 4 frames of 96x96, 6 fps, looping
 - **Priority:** P0
-- **Status:** delivered
+- **Status:** integrated (awaiting Zane approval)
 - **Description:** Amtrix the Unchained, tier 1. Use Zane's approved reference: blonde hair, blue eyes, dark teal and forest-green hooded robes with restrained gold trim, enchanted glowing chains wrapped around the forearms and an ancient summoning grimoire. A young wandering mage, determined expression. Palette: blonde #f2cf63, teal #1d5552, forest green #2f6b3a, gold #c9a54a, shadow-summon glow teal #58e0c8 with black wisps. Full-body combat sprite, 3/4 view FACING RIGHT, idle loop with robe sway and chains gently swinging. Spirit wolves are NOT in this sheet.
 
 #### AR-098 · Amtrix T1: combat attack (normal)
@@ -925,7 +925,7 @@ Work through this batch first, in this order:
 - **Format:** PNG, transparent background, pixel art (hard edges, no anti-aliasing blur)
 - **Animation:** 4 frames of 96x96, 6 fps, looping
 - **Priority:** P0
-- **Status:** delivered
+- **Status:** integrated (awaiting Zane approval)
 - **Description:** Brann the Ashforged. Male warrior of the Fire element. Hair: short spiky auburn hair. Outfit: crimson tabard over dark iron plate. Weapon: flaming greatsword. Colours: crimson, ember orange and gold. Effects: flames, embers and heat shimmer. Tier 1 look: Rookie warrior: plain, slightly worn version of the outfit (crimson tabard over dark iron plate); simple flaming greatsword; no aura. Starter unit shown on the new-player starter choice screen. Full-body combat sprite FACING RIGHT, idle loop.
 
 #### AR-104 · Nerissa T1: combat idle
@@ -936,7 +936,7 @@ Work through this batch first, in this order:
 - **Format:** PNG, transparent background, pixel art (hard edges, no anti-aliasing blur)
 - **Animation:** 4 frames of 96x96, 6 fps, looping
 - **Priority:** P0
-- **Status:** delivered
+- **Status:** integrated (awaiting Zane approval)
 - **Description:** Nerissa the Tidecaller. Female cleric of the Water element. Hair: flowing deep-blue hair. Outfit: white and sea-blue vestments. Weapon: coral staff topped with a glowing pearl. Colours: ocean blue, aqua and pearl white. Effects: water, bubbles, frost and mist. Tier 1 look: Rookie cleric: plain, slightly worn version of the outfit (white and sea-blue vestments); simple coral staff topped with a glowing pearl; no aura. Starter unit shown on the new-player starter choice screen. Full-body combat sprite FACING RIGHT, idle loop.
 
 #### AR-107 · Talon T1: combat idle
@@ -947,7 +947,7 @@ Work through this batch first, in this order:
 - **Format:** PNG, transparent background, pixel art (hard edges, no anti-aliasing blur)
 - **Animation:** 4 frames of 96x96, 6 fps, looping
 - **Priority:** P0
-- **Status:** delivered
+- **Status:** integrated (awaiting Zane approval)
 - **Description:** Talon the Stormquill. Male ranger of the Lightning element. Hair: short dark hair. Outfit: yellow and violet leathers with a short dark cape. Weapon: lightning-charged longbow. Colours: electric yellow, violet and white. Effects: crackling sparks and forked lightning. Tier 1 look: Rookie ranger: plain, slightly worn version of the outfit (yellow and violet leathers with a short dark cape); simple lightning-charged longbow; no aura. Starter unit shown on the new-player starter choice screen. Full-body combat sprite FACING RIGHT, idle loop.
 
 #### AR-110 · Cassian T1: combat idle
@@ -958,7 +958,7 @@ Work through this batch first, in this order:
 - **Format:** PNG, transparent background, pixel art (hard edges, no anti-aliasing blur)
 - **Animation:** 4 frames of 96x96, 6 fps, looping
 - **Priority:** P0
-- **Status:** delivered
+- **Status:** integrated (awaiting Zane approval)
 - **Description:** Cassian the Dawnward. Male guardian of the Light Magic element. Hair: platinum hair. Outfit: white and gold plate. Weapon: sun-emblazoned tower shield and radiant mace. Colours: white, gold and soft sky blue. Effects: radiant light, halos and sparkles. Tier 1 look: Rookie guardian: plain, slightly worn version of the outfit (white and gold plate); simple sun-emblazoned tower shield and radiant mace; no aura. Starter unit shown on the new-player starter choice screen. Full-body combat sprite FACING RIGHT, idle loop.
 
 #### AR-113 · Nyx T1: combat idle
@@ -969,7 +969,7 @@ Work through this batch first, in this order:
 - **Format:** PNG, transparent background, pixel art (hard edges, no anti-aliasing blur)
 - **Animation:** 4 frames of 96x96, 6 fps, looping
 - **Priority:** P0
-- **Status:** delivered
+- **Status:** integrated (awaiting Zane approval)
 - **Description:** Nyx the Veilthorn. Female rogue of the Dark Magic element. Hair: silver hair. Outfit: deep-violet hooded cloak and half mask. Weapon: twin curved daggers trailing purple shadow. Colours: deep violet, black and crimson. Effects: shadow smoke, dark runes and purple flame. Tier 1 look: Rookie rogue: plain, slightly worn version of the outfit (deep-violet hooded cloak and half mask); simple twin curved daggers trailing purple shadow; no aura. Starter unit shown on the new-player starter choice screen. Full-body combat sprite FACING RIGHT, idle loop.
 
 ### Hero portraits
@@ -982,7 +982,7 @@ Work through this batch first, in this order:
 - **Format:** PNG, transparent background, pixel art (hard edges, no anti-aliasing blur)
 - **Animation:** Static image
 - **Priority:** P0
-- **Status:** delivered
+- **Status:** integrated (awaiting Zane approval)
 - **Description:** Amtrix the Unchained, tier 1. Use Zane's approved reference: blonde hair, blue eyes, dark teal and forest-green hooded robes with restrained gold trim, enchanted glowing chains wrapped around the forearms and an ancient summoning grimoire. A young wandering mage, determined expression. Palette: blonde #f2cf63, teal #1d5552, forest green #2f6b3a, gold #c9a54a, shadow-summon glow teal #58e0c8 with black wisps. Head-and-shoulders pixel portrait facing slightly right, transparent background.
 
 #### AR-102 · Brann T1: portrait
@@ -993,7 +993,7 @@ Work through this batch first, in this order:
 - **Format:** PNG, transparent background, pixel art (hard edges, no anti-aliasing blur)
 - **Animation:** Static image
 - **Priority:** P0
-- **Status:** delivered
+- **Status:** integrated (awaiting Zane approval)
 - **Description:** Brann the Ashforged. Male warrior of the Fire element. Hair: short spiky auburn hair. Outfit: crimson tabard over dark iron plate. Weapon: flaming greatsword. Colours: crimson, ember orange and gold. Effects: flames, embers and heat shimmer. Tier 1 look: Rookie warrior: plain, slightly worn version of the outfit (crimson tabard over dark iron plate); simple flaming greatsword; no aura. Starter unit shown on the new-player starter choice screen. Head-and-shoulders pixel portrait facing slightly right, transparent background.
 
 #### AR-105 · Nerissa T1: portrait
@@ -1004,7 +1004,7 @@ Work through this batch first, in this order:
 - **Format:** PNG, transparent background, pixel art (hard edges, no anti-aliasing blur)
 - **Animation:** Static image
 - **Priority:** P0
-- **Status:** delivered
+- **Status:** integrated (awaiting Zane approval)
 - **Description:** Nerissa the Tidecaller. Female cleric of the Water element. Hair: flowing deep-blue hair. Outfit: white and sea-blue vestments. Weapon: coral staff topped with a glowing pearl. Colours: ocean blue, aqua and pearl white. Effects: water, bubbles, frost and mist. Tier 1 look: Rookie cleric: plain, slightly worn version of the outfit (white and sea-blue vestments); simple coral staff topped with a glowing pearl; no aura. Starter unit shown on the new-player starter choice screen. Head-and-shoulders pixel portrait facing slightly right, transparent background.
 
 #### AR-108 · Talon T1: portrait
@@ -1015,7 +1015,7 @@ Work through this batch first, in this order:
 - **Format:** PNG, transparent background, pixel art (hard edges, no anti-aliasing blur)
 - **Animation:** Static image
 - **Priority:** P0
-- **Status:** delivered
+- **Status:** integrated (awaiting Zane approval)
 - **Description:** Talon the Stormquill. Male ranger of the Lightning element. Hair: short dark hair. Outfit: yellow and violet leathers with a short dark cape. Weapon: lightning-charged longbow. Colours: electric yellow, violet and white. Effects: crackling sparks and forked lightning. Tier 1 look: Rookie ranger: plain, slightly worn version of the outfit (yellow and violet leathers with a short dark cape); simple lightning-charged longbow; no aura. Starter unit shown on the new-player starter choice screen. Head-and-shoulders pixel portrait facing slightly right, transparent background.
 
 #### AR-111 · Cassian T1: portrait
@@ -1026,7 +1026,7 @@ Work through this batch first, in this order:
 - **Format:** PNG, transparent background, pixel art (hard edges, no anti-aliasing blur)
 - **Animation:** Static image
 - **Priority:** P0
-- **Status:** delivered
+- **Status:** integrated (awaiting Zane approval)
 - **Description:** Cassian the Dawnward. Male guardian of the Light Magic element. Hair: platinum hair. Outfit: white and gold plate. Weapon: sun-emblazoned tower shield and radiant mace. Colours: white, gold and soft sky blue. Effects: radiant light, halos and sparkles. Tier 1 look: Rookie guardian: plain, slightly worn version of the outfit (white and gold plate); simple sun-emblazoned tower shield and radiant mace; no aura. Starter unit shown on the new-player starter choice screen. Head-and-shoulders pixel portrait facing slightly right, transparent background.
 
 #### AR-114 · Nyx T1: portrait
@@ -1037,7 +1037,7 @@ Work through this batch first, in this order:
 - **Format:** PNG, transparent background, pixel art (hard edges, no anti-aliasing blur)
 - **Animation:** Static image
 - **Priority:** P0
-- **Status:** delivered
+- **Status:** integrated (awaiting Zane approval)
 - **Description:** Nyx the Veilthorn. Female rogue of the Dark Magic element. Hair: silver hair. Outfit: deep-violet hooded cloak and half mask. Weapon: twin curved daggers trailing purple shadow. Colours: deep violet, black and crimson. Effects: shadow smoke, dark runes and purple flame. Tier 1 look: Rookie rogue: plain, slightly worn version of the outfit (deep-violet hooded cloak and half mask); simple twin curved daggers trailing purple shadow; no aura. Starter unit shown on the new-player starter choice screen. Head-and-shoulders pixel portrait facing slightly right, transparent background.
 
 ### Hero splash art
@@ -1050,7 +1050,7 @@ Work through this batch first, in this order:
 - **Format:** PNG, transparent background, high-detail illustration
 - **Animation:** Static image
 - **Priority:** P0
-- **Status:** delivered
+- **Status:** integrated (awaiting Zane approval)
 - **Description:** Amtrix the Unchained, tier 1. Use Zane's approved reference: blonde hair, blue eyes, dark teal and forest-green hooded robes with restrained gold trim, enchanted glowing chains wrapped around the forearms and an ancient summoning grimoire. A young wandering mage, determined expression. Palette: blonde #f2cf63, teal #1d5552, forest green #2f6b3a, gold #c9a54a, shadow-summon glow teal #58e0c8 with black wisps. High-detail splash illustration, dynamic casting pose, chains and teal shadow sigils swirling, transparent background. Also used on the title and main menu.
 
 #### AR-103 · Brann T1: splash art
@@ -1061,7 +1061,7 @@ Work through this batch first, in this order:
 - **Format:** PNG, transparent background, high-detail illustration
 - **Animation:** Static image
 - **Priority:** P0
-- **Status:** delivered
+- **Status:** integrated (awaiting Zane approval)
 - **Description:** Brann the Ashforged. Male warrior of the Fire element. Hair: short spiky auburn hair. Outfit: crimson tabard over dark iron plate. Weapon: flaming greatsword. Colours: crimson, ember orange and gold. Effects: flames, embers and heat shimmer. Tier 1 look: Rookie warrior: plain, slightly worn version of the outfit (crimson tabard over dark iron plate); simple flaming greatsword; no aura. Starter unit shown on the new-player starter choice screen. High-detail splash illustration, transparent background.
 
 #### AR-106 · Nerissa T1: splash art
@@ -1072,7 +1072,7 @@ Work through this batch first, in this order:
 - **Format:** PNG, transparent background, high-detail illustration
 - **Animation:** Static image
 - **Priority:** P0
-- **Status:** delivered
+- **Status:** integrated (awaiting Zane approval)
 - **Description:** Nerissa the Tidecaller. Female cleric of the Water element. Hair: flowing deep-blue hair. Outfit: white and sea-blue vestments. Weapon: coral staff topped with a glowing pearl. Colours: ocean blue, aqua and pearl white. Effects: water, bubbles, frost and mist. Tier 1 look: Rookie cleric: plain, slightly worn version of the outfit (white and sea-blue vestments); simple coral staff topped with a glowing pearl; no aura. Starter unit shown on the new-player starter choice screen. High-detail splash illustration, transparent background.
 
 #### AR-109 · Talon T1: splash art
@@ -1083,7 +1083,7 @@ Work through this batch first, in this order:
 - **Format:** PNG, transparent background, high-detail illustration
 - **Animation:** Static image
 - **Priority:** P0
-- **Status:** delivered
+- **Status:** integrated (awaiting Zane approval)
 - **Description:** Talon the Stormquill. Male ranger of the Lightning element. Hair: short dark hair. Outfit: yellow and violet leathers with a short dark cape. Weapon: lightning-charged longbow. Colours: electric yellow, violet and white. Effects: crackling sparks and forked lightning. Tier 1 look: Rookie ranger: plain, slightly worn version of the outfit (yellow and violet leathers with a short dark cape); simple lightning-charged longbow; no aura. Starter unit shown on the new-player starter choice screen. High-detail splash illustration, transparent background.
 
 #### AR-112 · Cassian T1: splash art
@@ -1094,7 +1094,7 @@ Work through this batch first, in this order:
 - **Format:** PNG, transparent background, high-detail illustration
 - **Animation:** Static image
 - **Priority:** P0
-- **Status:** delivered
+- **Status:** integrated (awaiting Zane approval)
 - **Description:** Cassian the Dawnward. Male guardian of the Light Magic element. Hair: platinum hair. Outfit: white and gold plate. Weapon: sun-emblazoned tower shield and radiant mace. Colours: white, gold and soft sky blue. Effects: radiant light, halos and sparkles. Tier 1 look: Rookie guardian: plain, slightly worn version of the outfit (white and gold plate); simple sun-emblazoned tower shield and radiant mace; no aura. Starter unit shown on the new-player starter choice screen. High-detail splash illustration, transparent background.
 
 #### AR-115 · Nyx T1: splash art
@@ -1105,7 +1105,7 @@ Work through this batch first, in this order:
 - **Format:** PNG, transparent background, high-detail illustration
 - **Animation:** Static image
 - **Priority:** P0
-- **Status:** delivered
+- **Status:** integrated (awaiting Zane approval)
 - **Description:** Nyx the Veilthorn. Female rogue of the Dark Magic element. Hair: silver hair. Outfit: deep-violet hooded cloak and half mask. Weapon: twin curved daggers trailing purple shadow. Colours: deep violet, black and crimson. Effects: shadow smoke, dark runes and purple flame. Tier 1 look: Rookie rogue: plain, slightly worn version of the outfit (deep-violet hooded cloak and half mask); simple twin curved daggers trailing purple shadow; no aura. Starter unit shown on the new-player starter choice screen. High-detail splash illustration, transparent background.
 
 ### Backgrounds
@@ -1258,7 +1258,7 @@ Summary: 84 assets. P0: 25, P1: 55, P2: 4.
 - **Format:** PNG, transparent background, pixel art (hard edges, no anti-aliasing blur)
 - **Animation:** 4 frames of 96x96, 6 fps, looping
 - **Priority:** P0
-- **Status:** delivered
+- **Status:** integrated (awaiting Zane approval)
 - **Description:** Aurelle, tier 1 "Apprentice Summoner". Young druid apprentice. Long chestnut braid crowned with a small wildflower crown. Plain cream and leaf-green robe, bare feet with leaf wraps. Holds a small book of pressed flowers. Gentle, curious expression. Palette: chestnut hair (#8a5a33), cream robe (#e8e0c4), leaf green (#4f8f3a), blossom pink (#e58fb0), magic green glow (#7dffb0). REDESIGNED 2026-12-21: Aurelle is now a flower druid and must NOT resemble Amtrix (no blonde hair, no teal hood, no chains). Full-body combat sprite, 3/4 view FACING RIGHT, feet on the bottom row, gentle breathing/robe-sway idle loop. Companions are NOT drawn in this sheet (they are separate sprites).
 
 #### AR-002 · Aurelle T1 Apprentice Summoner: combat attack
@@ -1280,7 +1280,7 @@ Summary: 84 assets. P0: 25, P1: 55, P2: 4.
 - **Format:** PNG, transparent background, pixel art (hard edges, no anti-aliasing blur)
 - **Animation:** 4 frames of 96x96, 6 fps, looping
 - **Priority:** P0
-- **Status:** delivered
+- **Status:** integrated (awaiting Zane approval)
 - **Description:** Aurelle, tier 2 "Chainbound Novice". Flower crown fuller, robe gains a green shawl stitched with leaves. The book sprouts a few living vines; petals drift around it. Palette: chestnut hair (#8a5a33), cream robe (#e8e0c4), leaf green (#4f8f3a), blossom pink (#e58fb0), magic green glow (#7dffb0). REDESIGNED 2026-12-21: Aurelle is now a flower druid and must NOT resemble Amtrix (no blonde hair, no teal hood, no chains). Full-body combat sprite, 3/4 view FACING RIGHT, feet on the bottom row, gentle breathing/robe-sway idle loop. Companions are NOT drawn in this sheet (they are separate sprites).
 
 #### AR-006 · Aurelle T2 Chainbound Novice: combat attack
@@ -1460,7 +1460,7 @@ Summary: 84 assets. P0: 25, P1: 55, P2: 4.
 - **Format:** PNG, transparent background, pixel art (hard edges, no anti-aliasing blur)
 - **Animation:** Static image
 - **Priority:** P0
-- **Status:** delivered
+- **Status:** integrated (awaiting Zane approval)
 - **Description:** Aurelle, tier 1 "Apprentice Summoner". Young druid apprentice. Long chestnut braid crowned with a small wildflower crown. Plain cream and leaf-green robe, bare feet with leaf wraps. Holds a small book of pressed flowers. Gentle, curious expression. Palette: chestnut hair (#8a5a33), cream robe (#e8e0c4), leaf green (#4f8f3a), blossom pink (#e58fb0), magic green glow (#7dffb0). REDESIGNED 2026-12-21: Aurelle is now a flower druid and must NOT resemble Amtrix (no blonde hair, no teal hood, no chains). Head-and-shoulders pixel-art portrait for hero lists and battle cards, facing slightly right. Transparent background, no frame (the UI draws the frame).
 
 #### AR-007 · Aurelle T2 Chainbound Novice: portrait icon
@@ -1471,7 +1471,7 @@ Summary: 84 assets. P0: 25, P1: 55, P2: 4.
 - **Format:** PNG, transparent background, pixel art (hard edges, no anti-aliasing blur)
 - **Animation:** Static image
 - **Priority:** P0
-- **Status:** delivered
+- **Status:** integrated (awaiting Zane approval)
 - **Description:** Aurelle, tier 2 "Chainbound Novice". Flower crown fuller, robe gains a green shawl stitched with leaves. The book sprouts a few living vines; petals drift around it. Palette: chestnut hair (#8a5a33), cream robe (#e8e0c4), leaf green (#4f8f3a), blossom pink (#e58fb0), magic green glow (#7dffb0). REDESIGNED 2026-12-21: Aurelle is now a flower druid and must NOT resemble Amtrix (no blonde hair, no teal hood, no chains). Head-and-shoulders pixel-art portrait for hero lists and battle cards, facing slightly right. Transparent background, no frame (the UI draws the frame).
 
 #### AR-011 · Aurelle T3 Grimoire Adept: portrait icon
@@ -1550,7 +1550,7 @@ Summary: 84 assets. P0: 25, P1: 55, P2: 4.
 - **Format:** PNG, transparent background, high-detail illustration
 - **Animation:** Static image
 - **Priority:** P0
-- **Status:** delivered
+- **Status:** integrated (awaiting Zane approval)
 - **Description:** Aurelle, tier 1 "Apprentice Summoner". Young druid apprentice. Long chestnut braid crowned with a small wildflower crown. Plain cream and leaf-green robe, bare feet with leaf wraps. Holds a small book of pressed flowers. Gentle, curious expression. Palette: chestnut hair (#8a5a33), cream robe (#e8e0c4), leaf green (#4f8f3a), blossom pink (#e58fb0), magic green glow (#7dffb0). REDESIGNED 2026-12-21: Aurelle is now a flower druid and must NOT resemble Amtrix (no blonde hair, no teal hood, no chains). High-detail full-body splash illustration for the hero detail, summon reveal and evolution screens. Dynamic pose, magic effects allowed, transparent background. Tiers 6-8 include the active companion(s) in the splash.
 
 #### AR-008 · Aurelle T2 Chainbound Novice: splash art
@@ -1561,7 +1561,7 @@ Summary: 84 assets. P0: 25, P1: 55, P2: 4.
 - **Format:** PNG, transparent background, high-detail illustration
 - **Animation:** Static image
 - **Priority:** P1
-- **Status:** delivered
+- **Status:** integrated (awaiting Zane approval)
 - **Description:** Aurelle, tier 2 "Chainbound Novice". Flower crown fuller, robe gains a green shawl stitched with leaves. The book sprouts a few living vines; petals drift around it. Palette: chestnut hair (#8a5a33), cream robe (#e8e0c4), leaf green (#4f8f3a), blossom pink (#e58fb0), magic green glow (#7dffb0). REDESIGNED 2026-12-21: Aurelle is now a flower druid and must NOT resemble Amtrix (no blonde hair, no teal hood, no chains). High-detail full-body splash illustration for the hero detail, summon reveal and evolution screens. Dynamic pose, magic effects allowed, transparent background. Tiers 6-8 include the active companion(s) in the splash.
 
 #### AR-012 · Aurelle T3 Grimoire Adept: splash art
