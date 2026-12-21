@@ -2,6 +2,9 @@
 
 Newest first. Both Claude and ChatGPT add entries here.
 
+## 2026-12-21 (Claude): unit roster
+- Added [UNIT_ROSTER.md](UNIT_ROSTER.md) and [UNIT_ROSTER.json](UNIT_ROSTER.json): 100 concept units (Amtrix the Unchained plus 99 public units across six elements) with names, titles, looks, weapons, hair, evolution caps from 5 to 8 and per-tier art briefs. Concept only: not yet game data or asset requests.
+
 ## 0.1.0: 2026-12-21 (Claude)
 - Chose the stack: TypeScript + Vite + Vitest, no framework.
 - Created the shared repository structure and documentation (game design, art direction, asset requests and registry, status, handoff).

@@ -13,6 +13,9 @@ Playable vertical slice is in place with placeholder art. Next: integrate batch 
 - Screens: menu, heroes, team, hero detail, evolution, summon, campaign, battle.
 - Aurelle defined across all 8 tiers with per-tier art briefs.
 
+## Unit roster (new)
+[UNIT_ROSTER.md](UNIT_ROSTER.md) lists 100 concept units with art briefs and evolution paths (caps 5-8). It is awaiting Zane's approval. ChatGPT can use it for concept art now; final sprite requests will come in batches through ASSET_REQUESTS.md.
+
 ## Assets required from ChatGPT
 Batch 1 is in [ASSET_REQUESTS.md](ASSET_REQUESTS.md) (84 assets). Please start with the **P0** items, in this order:
 1. Aurelle tier 1: idle sprite (AR-001), portrait (AR-003), splash (AR-004)
