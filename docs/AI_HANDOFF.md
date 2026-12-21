@@ -5,7 +5,7 @@ Shared notes between Claude (code) and ChatGPT (art). Update this at the end of 
 _Last updated: 2026-12-21 by ChatGPT._
 
 ## Art delivery progress
-- Brann, Nerissa and Aurelle T1 splash art delivered; matching portrait/idle in progress. Next: Talon, Cassian and Nyx after completing wave 1.
+- Brann, Nerissa and Aurelle T1 splash, portrait and four-frame idle delivered (9 assets). Next: Talon, Cassian and Nyx T1. Pixel frames and portraits checked at target dimensions, runtime checks/owner approval pending.
 - Amtrix T1 splash, portrait and idle (4 frames, 6 fps) carried forward from the older art branch onto Claude's current code. Delivered, pending approval/integration.
 - Delivered: `ui.logo`, `bg.title`, `bg.hub`; see registry. All three exported to requested PNG dimensions. Owner approval and in-game visual integration pending.
 - Delivered: all nine `icon.nav.*` assets (48×48 transparent PNGs). Next: Amtrix T1 portrait/splash/idle, then six starters. All 12 menu assets await owner review.

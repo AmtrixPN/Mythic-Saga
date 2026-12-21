@@ -33,9 +33,9 @@
       },
       "priority": "P0",
       "batch": 1,
-      "status": "requested",
+      "status": "delivered",
       "approved": false,
-      "notes": ""
+      "notes": "Matched to T1 splash artwork; extracted from pixel atlas using nearest-neighbour. Dimensions, alpha, direction and visible baseline checked. Pending approval and runtime verification."
     },
     {
       "id": "hero.aurelle.t1.attack",
@@ -76,9 +76,9 @@
       "pixelArt": true,
       "priority": "P0",
       "batch": 1,
-      "status": "requested",
+      "status": "delivered",
       "approved": false,
-      "notes": ""
+      "notes": "Matched to T1 splash artwork; extracted from pixel atlas using nearest-neighbour. Dimensions, alpha, direction and visible baseline checked. Pending approval and runtime verification."
     },
     {
       "id": "hero.aurelle.t1.splash",
@@ -2130,9 +2130,9 @@
       },
       "priority": "P0",
       "batch": 2,
-      "status": "requested",
+      "status": "delivered",
       "approved": false,
-      "notes": ""
+      "notes": "Matched to T1 splash artwork; extracted from pixel atlas using nearest-neighbour. Dimensions, alpha, direction and visible baseline checked. Pending approval and runtime verification."
     },
     {
       "id": "hero.brann.t1.portrait",
@@ -2148,9 +2148,9 @@
       "pixelArt": true,
       "priority": "P0",
       "batch": 2,
-      "status": "requested",
+      "status": "delivered",
       "approved": false,
-      "notes": ""
+      "notes": "Matched to T1 splash artwork; extracted from pixel atlas using nearest-neighbour. Dimensions, alpha, direction and visible baseline checked. Pending approval and runtime verification."
     },
     {
       "id": "hero.brann.t1.splash",
@@ -2191,9 +2191,9 @@
       },
       "priority": "P0",
       "batch": 2,
-      "status": "requested",
+      "status": "delivered",
       "approved": false,
-      "notes": ""
+      "notes": "Matched to T1 splash artwork; extracted from pixel atlas using nearest-neighbour. Dimensions, alpha, direction and visible baseline checked. Pending approval and runtime verification."
     },
     {
       "id": "hero.nerissa.t1.portrait",
@@ -2209,9 +2209,9 @@
       "pixelArt": true,
       "priority": "P0",
       "batch": 2,
-      "status": "requested",
+      "status": "delivered",
       "approved": false,
-      "notes": ""
+      "notes": "Matched to T1 splash artwork; extracted from pixel atlas using nearest-neighbour. Dimensions, alpha, direction and visible baseline checked. Pending approval and runtime verification."
     },
     {
       "id": "hero.nerissa.t1.splash",

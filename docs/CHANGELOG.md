@@ -2,6 +2,9 @@
 
 Newest first. Both Claude and ChatGPT add entries here.
 
+## 2026-12-21 (ChatGPT): public starter pixel assets, wave 1
+- Delivered Brann AR-101/102, Nerissa AR-104/105 and Aurelle AR-001/003: each one transparent 384×96 idle sheet (4 frames) and one 96×96 portrait, matched to their original splash art. Frames checked at native resolution; await runtime integration and owner approval.
+
 ## 2026-12-21 (ChatGPT): public starter art, wave 1
 - Delivered Brann, Nerissa and Aurelle tier 1 splash art (AR-103, AR-106, AR-004), 1024×1536 PNG with alpha. Portrait and idle sprites in progress. Aurelle splash includes a modest flower staff in addition to the required book; subject to owner review.
 
