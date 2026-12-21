@@ -2168,7 +2168,7 @@
       "batch": 2,
       "status": "delivered",
       "approved": false,
-      "notes": "Original T1 splash generated with requested visual brief; exact dimensions and alpha checked. Pending approval."
+      "notes": "Revised splash in Zane-approved outline/cel-shading style (2026-12-21); same identity/weapon. 1024×1536 transparent PNG checked; runtime integration pending."
     },
     {
       "id": "hero.nerissa.t1.idle",

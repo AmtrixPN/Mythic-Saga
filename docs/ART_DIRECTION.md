@@ -8,6 +8,13 @@ Owner: ChatGPT. Approver: Zane. This document is a starting point from Claude's 
 - Premium fantasy mobile-game feel: deep navy and teal panels, antique gold trim, emerald magic glow.
 - Original designs only. Inspired by the progression and evolution feel of classic hero collectors, never copying their characters, logos or art.
 
+## Splash illustration standard (owner-approved 2026-12-21)
+- Original fantasy anime character illustrations: strong, clean dark ink contours with varied line weight; clear internal linework articulating armour, clothing folds and silhouette.
+- Stylized hard-edged/angular cel shading, deeper colored shadows and saturated elemental accents; bright local highlights around magical weapons and effects.
+- Reduce realistic gritty surface textures and soft painterly lighting; preserve face, hairstyle, equipment and silhouette across splash art, portraits, pixel sprites and evolutions.
+- Tier 1 remains visually modest; save increasing armour, weapons, companions and effects for later evolutions. Full figure and props visible on transparent canvas. Keep the art original.
+- Approved style reference: revised Brann T1 splash at `public/assets/heroes/brann/splash/t1.png`. This rendering style applies to all future character splash art; pixel sprites/portraits retain their existing crisp pixel style.
+
 ## Technical rules
 - PNG, lowercase filenames, no spaces. Transparent backgrounds unless the request says opaque.
 - Pixel art: hard edges, no blurry anti-aliasing, no smoothing on resize. The game scales by whole multiples with nearest-neighbour.

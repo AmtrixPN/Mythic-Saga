@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-21 (ChatGPT): owner-approved splash style
+- Revised Brann T1 splash to bold anime contours, hard cel shading and saturated elemental highlights. Zane approved the new style and requested rollout to all existing splashes. Pixel assets unchanged.
+
 Newest first. Both Claude and ChatGPT add entries here.
 
 ## 2026-12-21 (ChatGPT): public starter pixel assets, wave 1
