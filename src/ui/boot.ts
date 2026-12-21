@@ -55,13 +55,23 @@ export async function showLoadingScreen(): Promise<void> {
     tipText.textContent = TIPS[tipAt];
   };
   const stars = hero ? Math.min(8, Math.max(3, hero.tiers.length)) : 0;
-  const el = h('div.loading-screen.v2', { role: 'progressbar', 'aria-label': 'Loading', style: { '--el': color } as unknown as CSSStyleDeclaration },
+  // ChatGPT's loading card pieces (P5): name banner, star and tip panel. CSS falls back to drawn frames without them.
+  const starArt = assets.url('ui.loading.star');
+  const bannerArt = assets.url('ui.loading.name_banner');
+  const tipArt = assets.url('ui.loading.tip_panel');
+  const artVars: Record<string, string> = {};
+  if (starArt) artVars['--l-star'] = `url("${starArt}")`;
+  if (bannerArt) artVars['--l-banner'] = `url("${bannerArt}")`;
+  if (tipArt) artVars['--l-tips'] = `url("${tipArt}")`;
+  const el = h('div.loading-screen.v2', { role: 'progressbar', 'aria-label': 'Loading', class: [bannerArt ? 'art-banner' : '', tipArt ? 'art-tips' : ''].join(' '), style: { '--el': color, ...artVars } as unknown as CSSStyleDeclaration },
     h('div.load-backdrop'),
     sigilEl('load-sigil'),
     hero ? h('div.load-art', null, spriteEl(assetIds.heroSplash(hero.id, 1), { kind: 'splash', heroId: hero.id, tier: 1 }, { height: 560, className: 'splash', alt: hero.name })) : null,
     h('div.load-logo', null, logoEl(64)),
     hero ? h('div.load-name', null,
-      h('div.ln-stars', { 'aria-label': `Tier 1 of ${stars}` }, h('span.on', null, '★'), h('span.off', null, '★'.repeat(stars - 1))),
+      h('div.ln-stars', { 'aria-label': `Tier 1 of ${stars}` }, ...(starArt
+        ? Array.from({ length: stars }, (_, i) => h('span.ln-star', { class: i === 0 ? 'on' : 'off' }))
+        : [h('span.on', null, '★'), h('span.off', null, '★'.repeat(stars - 1))])),
       h('div.ln-name', null, hero.name),
       h('div.ln-title', null, hero.epithet ?? '')) : null,
     h('div.load-bottom', null,

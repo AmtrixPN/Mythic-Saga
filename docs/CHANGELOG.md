@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-21: loading card pieces and soul stone icons wired in (Claude)
+- Merged ChatGPT's P5 (art/hd-loading-soul-stones, PR #11): loading name banner, star and tip panel (AR-234–236) and 30 soul stone icons (AR-272–301). All `integrated`, awaiting Zane's approval.
+- Loading screen: the unit's name and epithet sit in the painted banner, tier stars use the painted star (first lit, the rest dimmed), and tips sit in the painted tip panel under its divider.
+- Soul stones everywhere (bag, infusion, forge Temper, victory drops) now use the painted gems; Cracked and Radiant are still drawn on top by the game.
+- Android 0.4.3.
+
 ## 2026-12-21: P5 loading card art + P5b soul stones (ChatGPT)
 - Delivered 3 transparent loading UI PNGs: teal name banner, eight-point gold rarity star and blue/gold tip panel (AR-234–236). Existing starter splashes and sigil unchanged.
 - Delivered all 30 elemental soul stone PNGs (AR-272–301) at 128×128 with the five escalating forms for each of the six public elements. Clean base stones only; Cracked/Radiant overlays remain game-rendered.

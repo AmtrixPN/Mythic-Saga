@@ -1072,3 +1072,18 @@ html.font-mythic h1, html.font-mythic h2, html.font-mythic h3 { letter-spacing: 
 .world-node.locked .camp-marker { filter: drop-shadow(0 6px 6px #000c) saturate(0.6); }
 .modal-backdrop .modal-art.screen-bg { position: absolute; inset: 0; z-index: -1; filter: none; }
 .modal-backdrop.prep-backdrop { isolation: isolate; background: #05080e66; }
+
+/* ---- P5: painted loading card pieces (0.4.3) ---- */
+/* Name banner: crest on the left fifth, name and epithet in the teal bar. No skew; the art carries the angle. */
+.loading-screen.art-banner .load-name { left: 8px; bottom: 262px; width: 340px; height: 72px; padding: 0 30px 0 74px; display: flex; flex-direction: column; justify-content: center; background: var(--l-banner) center / 100% 100% no-repeat; border: 0; transform: none; overflow: visible; }
+.loading-screen.art-banner .load-name > * { transform: none; }
+.loading-screen.art-banner .ln-stars { position: absolute; left: 68px; top: -30px; }
+.loading-screen.art-banner .ln-name { font-size: 1.35rem; white-space: nowrap; }
+.loading-screen.art-banner .ln-title { font-size: 0.78rem; white-space: nowrap; line-height: 1.1; }
+.ln-star { display: inline-block; width: 26px; height: 26px; margin-right: 1px; background: var(--l-star) center / contain no-repeat; vertical-align: middle; filter: drop-shadow(0 1px 2px #000); }
+.ln-star.off { filter: grayscale(1) brightness(0.6) drop-shadow(0 1px 2px #000); opacity: 0.8; }
+/* Tip panel: painted frame, "Tip" sits above the divider line, text below it. */
+.loading-screen.art-tips .load-tips { min-height: 0; aspect-ratio: 960 / 420; padding: 14.5% 4% 4%; background: var(--l-tips) center / 100% 100% no-repeat; border: 0; border-radius: 0; box-shadow: none; align-items: start; }
+.loading-screen.art-tips .tip-body { display: flex; flex-direction: column; align-items: center; gap: 6px; padding-top: 0; }
+.loading-screen.art-tips .tip-label { margin: 2px 0 0; }
+.loading-screen.art-tips .tip-arrow { align-self: center; }
