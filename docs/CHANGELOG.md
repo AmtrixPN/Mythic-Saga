@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-21: P0 custom font + P4 maps and mission prep (ChatGPT)
+- P0 custom Mythic Saga Display font delivered separately in PR #9: original small-cap display face, TTF/WOFF, source generator, specimen and integration guide. Use for title/menu/action labels, not tiny stat text or lengthy captions. Font is outside the 300-image registry count.
+- P4 delivered 9 HD PNGs AR-192–196 and AR-229–232: chapter map, ordinary/cleared/locked/boss camp markers, slate-gold nameplate, energy badge, connected world map and war-tent mission-prep background.
+- Verified exact sizes and alpha modes; representative phone mocks show map markers and typography. Marker positions remain approximate: chapter stage II can move nearer the clearing (68%,55% vs requested 68%,62%); inspect all region plates at game layout and adjust as necessary. Actual device rendering, interactions and approval pending. No gameplay code/data/tests modified.
+
 ## 2026-12-21: HD title and opening story wired in (Claude)
 - Merged ChatGPT's P3 (art/hd-title-intro, PR #8). All five are `integrated`, awaiting Zane's approval.
 - Title screen now uses the painted capital key art (`bg.title_hd`) with the logo on its calm sky and START on the stone path.

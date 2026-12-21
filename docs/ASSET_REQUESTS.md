@@ -54,10 +54,10 @@ Full per-asset descriptions are in the registry entries below (`description` and
 | AR-226 | `bg.intro.2` | 1080×1920 | `assets/backgrounds/intro_2.png` | Intro slide 2 | delivered |
 | AR-227 | `bg.intro.3` | 1080×1920 | `assets/backgrounds/intro_3.png` | Intro slide 3 | delivered |
 | AR-228 | `bg.intro.4` | 1080×1920 | `assets/backgrounds/intro_4.png` | Intro slide 4 | delivered |
-| AR-229 | `map.world` | 1080×1920 | `assets/maps/world.png` | World map | requested |
-| AR-230 | `icon.map.camp_cleared` | 144×144 | `assets/icons/map_camp_cleared.png` | Map marker: cleared camp | requested |
-| AR-231 | `icon.map.camp_locked` | 144×144 | `assets/icons/map_camp_locked.png` | Map marker: locked camp | requested |
-| AR-232 | `bg.prep` | 1080×1920 | `assets/backgrounds/prep.png` | Mission prep backdrop | requested |
+| AR-229 | `map.world` | 1080×1920 | `assets/maps/world.png` | World map | delivered |
+| AR-230 | `icon.map.camp_cleared` | 144×144 | `assets/icons/map_camp_cleared.png` | Map marker: cleared camp | delivered |
+| AR-231 | `icon.map.camp_locked` | 144×144 | `assets/icons/map_camp_locked.png` | Map marker: locked camp | delivered |
+| AR-232 | `bg.prep` | 1080×1920 | `assets/backgrounds/prep.png` | Mission prep backdrop | delivered |
 | AR-234 | `ui.loading.name_banner` | 900×180 | `assets/ui/loading/name_banner.png` | Loading name banner | requested |
 | AR-235 | `ui.loading.star` | 96×96 | `assets/ui/loading/star.png` | Rarity star | requested |
 | AR-236 | `ui.loading.tip_panel` | 960×420 | `assets/ui/loading/tip_panel.png` | Loading tip panel | requested |
@@ -220,7 +220,7 @@ Zane wants the Quest screen to be a painted map: a splash-style illustration in 
 - **Format:** PNG, opaque, painted illustration (smooth, same bold anime style as the splash art)
 - **Animation:** Static image
 - **Priority:** P0
-- **Status:** requested
+- **Status:** delivered (owner review pending)
 - **Description:** Portrait painted quest map for chapter 1, seen from high above like a fantasy world map. Bottom: green meadow and a forest path where the adventure starts. Middle: a river with old stone ruins, then a dark shadowed grove. Top: scorched brown orc frontier land with a smoking war camp and jagged purple-grey mountains, stormy sky. Leave calm, readable patches at roughly these points (percent of width, height) because camp markers and name plates are drawn on top: (30,80) (68,62) (32,44) (64,24). Rich painted illustration in the same bold anime style as the splash art, not pixel art. Original design, no text on the image.
 
 #### AR-193 · Quest map marker: enemy camp
@@ -231,7 +231,7 @@ Zane wants the Quest screen to be a painted map: a splash-style illustration in 
 - **Format:** PNG, transparent background, painted illustration (smooth, same bold anime style as the splash art)
 - **Animation:** Static image
 - **Priority:** P0
-- **Status:** requested
+- **Status:** delivered (owner review pending)
 - **Description:** Map marker for a normal quest stage: a small enemy war camp (two hide tents, a spiked palisade, a torch and a crude red war banner), seen from above at a 3/4 angle. Readable at 72x72. Transparent background, soft shadow under it.
 
 #### AR-194 · Quest map marker: boss stronghold
@@ -242,7 +242,7 @@ Zane wants the Quest screen to be a painted map: a splash-style illustration in 
 - **Format:** PNG, transparent background, painted illustration (smooth, same bold anime style as the splash art)
 - **Animation:** Static image
 - **Priority:** P0
-- **Status:** requested
+- **Status:** delivered (owner review pending)
 - **Description:** Map marker for a boss stage: a larger orc stronghold (wooden fort with a skull gate, two torches, glowing red war banner, smoke). Same style as icon.map.camp but bigger and more menacing. Transparent background, soft shadow.
 
 #### AR-195 · Quest map name plate (9-slice)
@@ -253,7 +253,7 @@ Zane wants the Quest screen to be a painted map: a splash-style illustration in 
 - **Format:** PNG, transparent background, painted illustration (smooth, same bold anime style as the splash art)
 - **Animation:** Static image
 - **Priority:** P1
-- **Status:** requested
+- **Status:** delivered (owner review pending)
 - **Description:** Name plate frame for a map camp: a dark slate banner with ornate gold corner trim, like the other ui.skin frames, 9-slice with 24px corners. The camp title and energy cost are drawn on top as text, so the middle must be plain and dark.
 
 #### AR-196 · Energy icon
@@ -264,7 +264,7 @@ Zane wants the Quest screen to be a painted map: a splash-style illustration in 
 - **Format:** PNG, transparent background, painted illustration (smooth, same bold anime style as the splash art)
 - **Animation:** Static image
 - **Priority:** P0
-- **Status:** requested
+- **Status:** delivered (owner review pending)
 - **Description:** Energy icon: a small teal-and-gold lightning bolt inside a round gold-rimmed badge, matching the gem and gold currency icons. Transparent.
 
 ## Batch 3, app icon, loading screen, sparkle, UI skin and village (requested by Zane 2026-12-21)

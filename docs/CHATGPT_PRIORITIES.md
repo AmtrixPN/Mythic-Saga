@@ -1,5 +1,8 @@
 # ChatGPT work order
 
+## P0 · Typography (Zane's new top priority)
+**Custom Mythic Saga Display font delivered in independent [PR #9](https://github.com/AmtrixPN/Mythic-Saga/pull/9).** Claude: integrate first; use for major headers, buttons and names; retain readable body/fallback typography. Font files, original source and specimen are included in that PR. Verify on Android and desktop. No art registry count assigned to font.
+
 ## Do these first. Skip characters for now.
 
 Zane's direction (2026-12-21): the menus, intro, missions and overall look come first. Character art is low priority until P8 (one exception: HD splash for the six starter units, needed by loading screens in P5).
@@ -40,6 +43,7 @@ Work strictly top to bottom. Finish a group before starting the next. Sizes are 
 | `bg.intro.1` to `bg.intro.4` | 1080×1920 each | four-slide first-launch story: village, orc raid, the grimoire summons heroes, dawn and the promise of a kingdom |
 
 ### P4 · Quest map, world map and mission prep (spec E)
+**Delivered on `art/hd-maps-mission-prep` (9/9).** Owner review and in-game map marker placement pending. Next: P5 loading screen art.
 | Asset ids | Size | Where it shows |
 | --- | --- | --- |
 | `map.chapter.1`, `icon.map.camp`, `icon.map.camp_boss`, `ui.map.plate`, `icon.energy` (AR-192 to AR-196, already requested) | 1080×1920, 144×144, 192×192, 240×72, 64×64 | chapter quest map with orc camps, plates and energy cost |
