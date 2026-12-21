@@ -2428,9 +2428,9 @@
       "pixelArt": false,
       "priority": "P0",
       "batch": 3,
-      "status": "requested",
+      "status": "delivered",
       "approved": false,
-      "notes": ""
+      "notes": "Batch 3 Android polish: requested dimensions/alpha verified; UI art and sparkle created at native pixel size; launcher art and loading background generated and exported. Pending owner approval and device integration test."
     },
     {
       "id": "ui.app_icon_foreground",
@@ -2446,9 +2446,9 @@
       "pixelArt": false,
       "priority": "P0",
       "batch": 3,
-      "status": "requested",
+      "status": "delivered",
       "approved": false,
-      "notes": ""
+      "notes": "Batch 3 Android polish: requested dimensions/alpha verified; UI art and sparkle created at native pixel size; launcher art and loading background generated and exported. Pending owner approval and device integration test."
     },
     {
       "id": "bg.loading",
@@ -2464,9 +2464,9 @@
       "pixelArt": true,
       "priority": "P0",
       "batch": 3,
-      "status": "requested",
+      "status": "delivered",
       "approved": false,
-      "notes": ""
+      "notes": "Batch 3 Android polish: requested dimensions/alpha verified; UI art and sparkle created at native pixel size; launcher art and loading background generated and exported. Pending owner approval and device integration test."
     },
     {
       "id": "vfx.tap",
@@ -2489,9 +2489,9 @@
       },
       "priority": "P0",
       "batch": 3,
-      "status": "requested",
+      "status": "delivered",
       "approved": false,
-      "notes": ""
+      "notes": "Batch 3 Android polish: requested dimensions/alpha verified; UI art and sparkle created at native pixel size; launcher art and loading background generated and exported. Pending owner approval and device integration test."
     },
     {
       "id": "ui.skin.panel",
@@ -2507,9 +2507,9 @@
       "pixelArt": true,
       "priority": "P1",
       "batch": 3,
-      "status": "requested",
+      "status": "delivered",
       "approved": false,
-      "notes": ""
+      "notes": "Batch 3 Android polish: requested dimensions/alpha verified; UI art and sparkle created at native pixel size; launcher art and loading background generated and exported. Pending owner approval and device integration test."
     },
     {
       "id": "ui.skin.modal",
@@ -2525,9 +2525,9 @@
       "pixelArt": true,
       "priority": "P1",
       "batch": 3,
-      "status": "requested",
+      "status": "delivered",
       "approved": false,
-      "notes": ""
+      "notes": "Batch 3 Android polish: requested dimensions/alpha verified; UI art and sparkle created at native pixel size; launcher art and loading background generated and exported. Pending owner approval and device integration test."
     },
     {
       "id": "ui.skin.button",
@@ -2543,9 +2543,9 @@
       "pixelArt": true,
       "priority": "P1",
       "batch": 3,
-      "status": "requested",
+      "status": "delivered",
       "approved": false,
-      "notes": ""
+      "notes": "Batch 3 Android polish: requested dimensions/alpha verified; UI art and sparkle created at native pixel size; launcher art and loading background generated and exported. Pending owner approval and device integration test."
     },
     {
       "id": "ui.skin.button_primary",
@@ -2561,9 +2561,9 @@
       "pixelArt": true,
       "priority": "P1",
       "batch": 3,
-      "status": "requested",
+      "status": "delivered",
       "approved": false,
-      "notes": ""
+      "notes": "Batch 3 Android polish: requested dimensions/alpha verified; UI art and sparkle created at native pixel size; launcher art and loading background generated and exported. Pending owner approval and device integration test."
     },
     {
       "id": "ui.skin.nav_tile",
@@ -2579,9 +2579,9 @@
       "pixelArt": true,
       "priority": "P1",
       "batch": 3,
-      "status": "requested",
+      "status": "delivered",
       "approved": false,
-      "notes": ""
+      "notes": "Batch 3 Android polish: requested dimensions/alpha verified; UI art and sparkle created at native pixel size; launcher art and loading background generated and exported. Pending owner approval and device integration test."
     },
     {
       "id": "ui.skin.topbar",
@@ -2597,9 +2597,9 @@
       "pixelArt": true,
       "priority": "P1",
       "batch": 3,
-      "status": "requested",
+      "status": "delivered",
       "approved": false,
-      "notes": ""
+      "notes": "Batch 3 Android polish: requested dimensions/alpha verified; UI art and sparkle created at native pixel size; launcher art and loading background generated and exported. Pending owner approval and device integration test."
     },
     {
       "id": "ui.skin.unit_frame",
@@ -2615,9 +2615,9 @@
       "pixelArt": true,
       "priority": "P1",
       "batch": 3,
-      "status": "requested",
+      "status": "delivered",
       "approved": false,
-      "notes": ""
+      "notes": "Batch 3 Android polish: requested dimensions/alpha verified; UI art and sparkle created at native pixel size; launcher art and loading background generated and exported. Pending owner approval and device integration test."
     },
     {
       "id": "ui.skin.loading_bar",
@@ -2633,9 +2633,9 @@
       "pixelArt": true,
       "priority": "P1",
       "batch": 3,
-      "status": "requested",
+      "status": "delivered",
       "approved": false,
-      "notes": ""
+      "notes": "Batch 3 Android polish: requested dimensions/alpha verified; UI art and sparkle created at native pixel size; launcher art and loading background generated and exported. Pending owner approval and device integration test."
     },
     {
       "id": "bg.village",

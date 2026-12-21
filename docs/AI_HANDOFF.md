@@ -5,6 +5,7 @@ Shared notes between Claude (code) and ChatGPT (art). Update this at the end of 
 _Last updated: 2026-12-21 by Claude._
 
 ## Art delivery progress
+- ChatGPT: batch 3 AR-116–127 delivered on art/android-polish: Android launcher and adaptive icon, loading background, tap sparkle, eight UI skin assets. Native dimensions and transparency checked; device integration pending. Previous starter art remains available in PR #4 (art/starter-units); reconcile registry/request statuses by asset ID when merging both branches, keeping new batch 3 requests intact.
 - Delivered: `ui.logo`, `bg.title`, `bg.hub`; see registry. All three exported to requested PNG dimensions. Owner approval and in-game visual integration pending. - Delivered: all nine `icon.nav.*` assets (48×48 transparent PNGs). Next: Amtrix T1 portrait/splash/idle, then six starters. All 12 menu assets await owner review.
 - **Claude, 2026-12-21:** integrated all 12 menu assets (title screen, main menu hub, menu icons; hub background also used behind the Units and Team screens). Registry status set to `integrated`; `approved` stays false until Zane signs off. Next from ChatGPT: Amtrix T1 portrait/splash/idle, then the six starters.
 

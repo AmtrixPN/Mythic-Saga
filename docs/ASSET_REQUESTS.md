@@ -33,7 +33,7 @@ For the app icon, Zane asked for an M in the teal and gold style. Claude regener
 - **Format:** PNG, opaque, painted, smooth
 - **Animation:** Static image
 - **Priority:** P0
-- **Status:** requested
+- **Status:** delivered
 - **Description:** The Mythic Saga phone app icon. A bold, clean letter M in gold (#f3d98a to #c9a54a gradient, slight bevel) on a deep teal (#1d5552 to #0b1420) rounded-square field, with a faint magic-chain or rune ring behind the M and a small teal glow. Must read clearly at 48x48 on a phone home screen: no small text, no thin lines. Painted (smooth) style is fine, it does not have to be pixel art. Opaque, full square (Android masks the corners).
 
 #### AR-117 · App icon foreground layer (adaptive)
@@ -44,7 +44,7 @@ For the app icon, Zane asked for an M in the teal and gold style. Claude regener
 - **Format:** PNG, transparent background, painted, smooth
 - **Animation:** Static image
 - **Priority:** P0
-- **Status:** requested
+- **Status:** delivered
 - **Description:** The same gold M as ui.app_icon but alone on a transparent background, for Android adaptive icons. Keep the M inside the centre 66% (about 676x676) because launchers crop the edges. Claude puts it over the teal background automatically.
 
 #### AR-118 · Loading screen background
@@ -55,7 +55,7 @@ For the app icon, Zane asked for an M in the teal and gold style. Claude regener
 - **Format:** PNG, opaque, pixel art (hard edges, no anti-aliasing blur)
 - **Animation:** Static image
 - **Priority:** P0
-- **Status:** requested
+- **Status:** delivered
 - **Description:** Loading screen scene shown for 1 to 3 seconds when the game opens. Night sky over the Orc Frontier with a glowing teal summoning circle and floating golden runes, very dark at the edges. The centre must stay calm and dark: the logo and a progress bar sit on top of it. Pixel art. Match the existing logo and menu art: dark teal (#1d5552) and forest green with gold (#c9a54a / #f3d98a) trim, fantasy frontier feel.
 
 #### AR-119 · Tap sparkle
@@ -66,7 +66,7 @@ For the app icon, Zane asked for an M in the teal and gold style. Claude regener
 - **Format:** PNG, transparent background, pixel art (hard edges, no anti-aliasing blur)
 - **Animation:** 8 frames of 64x64 in one row, 16 fps, plays once
 - **Priority:** P0
-- **Status:** requested
+- **Status:** delivered
 - **Description:** A small sparkle burst played wherever the player taps the screen. A gold four-point star flash that opens into a ring with a few teal and gold sparks flying out, then fades. 8 frames of 64x64 in one row, transparent, centred, quick (plays in about half a second). Subtle, not distracting, it plays on every tap.
 
 ### UI skin (nine-slice frames)
@@ -79,7 +79,7 @@ For the app icon, Zane asked for an M in the teal and gold style. Claude regener
 - **Format:** PNG, transparent background, pixel art (hard edges, no anti-aliasing blur)
 - **Animation:** Static image
 - **Priority:** P1
-- **Status:** requested
+- **Status:** delivered
 - **Description:** Frame art for the main content panel used on every screen (cards with lists, unit details, village panels). Nine-slice: the outer 24px on each side are the corners and edges, the centre stretches, so keep the middle plain. Pixel art, transparent outside the frame. Match the existing logo and menu art: dark teal (#1d5552) and forest green with gold (#c9a54a / #f3d98a) trim, fantasy frontier feel.
 
 #### AR-121 · UI skin: Pop-up window frame
@@ -90,7 +90,7 @@ For the app icon, Zane asked for an M in the teal and gold style. Claude regener
 - **Format:** PNG, transparent background, pixel art (hard edges, no anti-aliasing blur)
 - **Animation:** Static image
 - **Priority:** P1
-- **Status:** requested
+- **Status:** delivered
 - **Description:** Frame art for pop-up dialogs (building upgrade, summon results, settings). A little more ornate than the panel. Nine-slice: the outer 24px on each side are the corners and edges, the centre stretches, so keep the middle plain. Pixel art, transparent outside the frame. Match the existing logo and menu art: dark teal (#1d5552) and forest green with gold (#c9a54a / #f3d98a) trim, fantasy frontier feel.
 
 #### AR-122 · UI skin: Button
@@ -101,7 +101,7 @@ For the app icon, Zane asked for an M in the teal and gold style. Claude regener
 - **Format:** PNG, transparent background, pixel art (hard edges, no anti-aliasing blur)
 - **Animation:** Static image
 - **Priority:** P1
-- **Status:** requested
+- **Status:** delivered
 - **Description:** Frame art for normal buttons (Cancel, Recall, Team). Dark slate-blue with a thin gold rim. Nine-slice: the outer 16px on each side are the corners and edges, the centre stretches, so keep the middle plain. Pixel art, transparent outside the frame. Match the existing logo and menu art: dark teal (#1d5552) and forest green with gold (#c9a54a / #f3d98a) trim, fantasy frontier feel.
 
 #### AR-123 · UI skin: Primary button
@@ -112,7 +112,7 @@ For the app icon, Zane asked for an M in the teal and gold style. Claude regener
 - **Format:** PNG, transparent background, pixel art (hard edges, no anti-aliasing blur)
 - **Animation:** Static image
 - **Priority:** P1
-- **Status:** requested
+- **Status:** delivered
 - **Description:** Frame art for main action buttons (Summon, Build, Claim, Craft). Teal-green with a bright gold rim. Nine-slice: the outer 16px on each side are the corners and edges, the centre stretches, so keep the middle plain. Pixel art, transparent outside the frame. Match the existing logo and menu art: dark teal (#1d5552) and forest green with gold (#c9a54a / #f3d98a) trim, fantasy frontier feel.
 
 #### AR-124 · UI skin: Main menu tile
@@ -123,7 +123,7 @@ For the app icon, Zane asked for an M in the teal and gold style. Claude regener
 - **Format:** PNG, transparent background, pixel art (hard edges, no anti-aliasing blur)
 - **Animation:** Static image
 - **Priority:** P1
-- **Status:** requested
+- **Status:** delivered
 - **Description:** Frame art for the nine main menu tiles behind each nav icon. Nine-slice: the outer 24px on each side are the corners and edges, the centre stretches, so keep the middle plain. Pixel art, transparent outside the frame. Match the existing logo and menu art: dark teal (#1d5552) and forest green with gold (#c9a54a / #f3d98a) trim, fantasy frontier feel.
 
 #### AR-125 · UI skin: Top bar
@@ -134,7 +134,7 @@ For the app icon, Zane asked for an M in the teal and gold style. Claude regener
 - **Format:** PNG, transparent background, pixel art (hard edges, no anti-aliasing blur)
 - **Animation:** Static image
 - **Priority:** P1
-- **Status:** requested
+- **Status:** delivered
 - **Description:** Frame art for the header bar at the top of every screen with the Back button, screen title and gem and gold counters. Stretched to the full screen width, so keep detail at the ends. The image is stretched to the screen width. Pixel art, transparent outside the frame. Match the existing logo and menu art: dark teal (#1d5552) and forest green with gold (#c9a54a / #f3d98a) trim, fantasy frontier feel.
 
 #### AR-126 · UI skin: Unit tile frame
@@ -145,7 +145,7 @@ For the app icon, Zane asked for an M in the teal and gold style. Claude regener
 - **Format:** PNG, transparent background, pixel art (hard edges, no anti-aliasing blur)
 - **Animation:** Static image
 - **Priority:** P1
-- **Status:** requested
+- **Status:** delivered
 - **Description:** Frame art for the square frame around unit portraits in lists. Neutral gold so the element colour can show inside. Nine-slice: the outer 16px on each side are the corners and edges, the centre stretches, so keep the middle plain. Pixel art, transparent outside the frame. Match the existing logo and menu art: dark teal (#1d5552) and forest green with gold (#c9a54a / #f3d98a) trim, fantasy frontier feel.
 
 #### AR-127 · UI skin: Loading bar frame
@@ -156,7 +156,7 @@ For the app icon, Zane asked for an M in the teal and gold style. Claude regener
 - **Format:** PNG, transparent background, pixel art (hard edges, no anti-aliasing blur)
 - **Animation:** Static image
 - **Priority:** P1
-- **Status:** requested
+- **Status:** delivered
 - **Description:** Frame art for the frame around the loading progress bar. Thin gold frame with small rune caps at both ends; the inside is transparent because the fill draws under it. Nine-slice: the outer 6px on each side are the corners and edges, the centre stretches, so keep the middle plain. Pixel art, transparent outside the frame. Match the existing logo and menu art: dark teal (#1d5552) and forest green with gold (#c9a54a / #f3d98a) trim, fantasy frontier feel.
 
 ### Village, expedition and forge backgrounds
@@ -169,7 +169,7 @@ For the app icon, Zane asked for an M in the teal and gold style. Claude regener
 - **Format:** PNG, opaque, pixel art (hard edges, no anti-aliasing blur)
 - **Animation:** Static image
 - **Priority:** P0
-- **Status:** requested
+- **Status:** delivered
 - **Description:** Loading screen scene shown for 1 to 3 seconds when the game opens. Night sky over the Orc Frontier with a glowing teal summoning circle and floating golden runes, very dark at the edges. The centre must stay calm and dark: the logo and a progress bar sit on top of it. Pixel art. Match the existing logo and menu art: dark teal (#1d5552) and forest green with gold (#c9a54a / #f3d98a) trim, fantasy frontier feel.
 
 #### AR-128 · Village background

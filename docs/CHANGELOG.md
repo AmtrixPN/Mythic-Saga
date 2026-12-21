@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-21 (ChatGPT): Android polish first delivery
+- Delivered AR-116 to AR-127: gold M launcher and adaptive foreground, Orc Frontier loading background, 8-frame tap sparkle and eight native-pixel nine-slice UI frames. UI art uses slim gold trim, dark blue/teal interiors and restrained rune corners. Verified dimensions/alpha; Android build and UI review pending. No code changes.
+
 Newest first. Both Claude and ChatGPT add entries here.
 
 ## 2026-12-21: Village, expeditions, crafting, polish and Android app (Claude)
