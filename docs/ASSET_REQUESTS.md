@@ -250,7 +250,7 @@ Work through this batch first, in this order:
 - **Format:** PNG, opaque, pixel art (hard edges, no anti-aliasing blur)
 - **Animation:** Static image
 - **Priority:** P0
-- **Status:** requested
+- **Status:** delivered
 - **Description:** Title screen pixel-art scene: golden morning over the Orc Frontier, rolling sunny meadows and forest, distant orc war-camp smoke on the horizon. In the foreground on a hill, a hooded wandering mage (Amtrix, seen from behind, blonde hair, dark teal and forest-green robes, chains on the grimoire) looks out over the land. Leave the top third calm for the logo and the bottom quarter calm for the "Tap to start" text. Keep key content in the centre 360x360.
 
 #### AR-086 · Main menu hub background
@@ -261,7 +261,7 @@ Work through this batch first, in this order:
 - **Format:** PNG, opaque, pixel art (hard edges, no anti-aliasing blur)
 - **Animation:** Static image
 - **Priority:** P0
-- **Status:** requested
+- **Status:** delivered
 - **Description:** Main menu hub pixel-art scene: a small cosy frontier village at dusk (wooden houses, a campfire, a summoning shrine with a teal glow, a notice board) seen from a slight top-down angle. Dark enough that gold-framed menu tiles read on top. Keep key content in the centre 360x360.
 
 ### Icons
@@ -910,7 +910,7 @@ Summary: 84 assets. P0: 25, P1: 55, P2: 4.
 - **Format:** PNG, transparent background, high-detail illustration
 - **Animation:** Static image
 - **Priority:** P0
-- **Status:** requested
+- **Status:** delivered
 - **Description:** Game logo "MYTHIC SAGA". Ornate gold-and-teal fantasy lettering with a subtle chain and open-book motif, slight emerald glow. Transparent background. Must read clearly at 320px wide.
 
 #### AR-048 · Panel frame (9-slice)

@@ -2,6 +2,9 @@
 
 Newest first. Both Claude and ChatGPT add entries here.
 
+## 2026-12-21 (ChatGPT): menu art delivery, part 1
+- Delivered AR-047 Mythic Saga logo (1024×384, transparent), AR-085 title key art and AR-086 village hub (640×360 each). Registry and request status updated; awaiting review.
+
 ## 2026-12-21 (Claude): title screen, starter choice, main menu hub
 - New title screen (Amtrix key art, tap to start) and starter choice: new players pick one of six public-element units (Brann, Nerissa, Aurelle, Talon, Cassian, Nyx). Fresh saves no longer start with Aurelle.
 - New main menu hub with Quest, World Map, Village, Units, Summon, Expeditions, Equipment, Dungeons and Raids (the last five plus World Map and Village show "coming soon").
