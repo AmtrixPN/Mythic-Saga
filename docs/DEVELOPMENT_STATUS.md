@@ -18,6 +18,9 @@ Legend: [x] done · [~] partial / placeholder · [ ] not started
 - Quest map with camps, energy cost, mission prep (team, auto-repeat) (0.3.3). Energy system with timed refill.
 - [x] Title screen (HD key art, 0.4.1)
 - [x] First-launch intro story: four HD slides with captions, drift, Skip (0.4.1)
+- [x] Custom display font (Mythic Saga Display) (0.4.2)
+- [x] World map screen with kingdom, Chapter 1 and fogged future chapters (0.4.2)
+- [x] Painted quest map with cleared and locked camp markers, painted mission prep backdrop (0.4.2)
 - [x] Starter choice (six public elements)
 - [x] Main menu: team splash cards, swipeable mode carousel (Quest, Expeditions live; World Map, Dungeons, Raids coming soon), bottom dock
 - [x] Loading screen with asset preloading, tap sparkle, screen transitions

@@ -49,15 +49,16 @@ Full per-asset descriptions are in the registry entries below (`description` and
 | AR-221 | `ui.menu.top_panel` | 1080×220 | `assets/ui/menu/top_panel.png` | Main menu top panel | delivered |
 | AR-222 | `ui.menu.unit_card` | 240×426 | `assets/ui/menu/unit_card.png` | Main menu unit card frame | delivered |
 | AR-223 | `ui.menu.dock` | 1080×300 | `assets/ui/menu/dock.png` | Main menu dock | delivered |
-| AR-224 | `bg.title_hd` | 1080×1920 | `assets/backgrounds/title_hd.png` | Title key art (HD) | delivered |
-| AR-225 | `bg.intro.1` | 1080×1920 | `assets/backgrounds/intro_1.png` | Intro slide 1 | delivered |
-| AR-226 | `bg.intro.2` | 1080×1920 | `assets/backgrounds/intro_2.png` | Intro slide 2 | delivered |
-| AR-227 | `bg.intro.3` | 1080×1920 | `assets/backgrounds/intro_3.png` | Intro slide 3 | delivered |
-| AR-228 | `bg.intro.4` | 1080×1920 | `assets/backgrounds/intro_4.png` | Intro slide 4 | delivered |
-| AR-229 | `map.world` | 1080×1920 | `assets/maps/world.png` | World map | delivered |
-| AR-230 | `icon.map.camp_cleared` | 144×144 | `assets/icons/map_camp_cleared.png` | Map marker: cleared camp | delivered |
-| AR-231 | `icon.map.camp_locked` | 144×144 | `assets/icons/map_camp_locked.png` | Map marker: locked camp | delivered |
-| AR-232 | `bg.prep` | 1080×1920 | `assets/backgrounds/prep.png` | Mission prep backdrop | delivered |
+| AR-224 | `bg.title_hd` | 1080×1920 | `assets/backgrounds/title_hd.png` | Title key art (HD) | integrated |
+| AR-225 | `bg.intro.1` | 1080×1920 | `assets/backgrounds/intro_1.png` | Intro slide 1 | integrated |
+| AR-226 | `bg.intro.2` | 1080×1920 | `assets/backgrounds/intro_2.png` | Intro slide 2 | integrated |
+| AR-227 | `bg.intro.3` | 1080×1920 | `assets/backgrounds/intro_3.png` | Intro slide 3 | integrated |
+| AR-228 | `bg.intro.4` | 1080×1920 | `assets/backgrounds/intro_4.png` | Intro slide 4 | integrated |
+| AR-229 | `map.world` | 1080×1920 | `assets/maps/world.png` | World map | integrated |
+| AR-230 | `icon.map.camp_cleared` | 144×144 | `assets/icons/map_camp_cleared.png` | Map marker: cleared camp | integrated |
+| AR-231 | `icon.map.camp_locked` | 144×144 | `assets/icons/map_camp_locked.png` | Map marker: locked camp | integrated |
+| AR-232 | `bg.prep` | 1080×1920 | `assets/backgrounds/prep.png` | Mission prep backdrop | integrated |
+| P0 font | `font.display` | woff | `assets/fonts/mythic_saga_display.woff` | Mythic Saga Display custom font (docs/MYTHIC_SAGA_FONT.md) | integrated |
 | AR-234 | `ui.loading.name_banner` | 900×180 | `assets/ui/loading/name_banner.png` | Loading name banner | requested |
 | AR-235 | `ui.loading.star` | 96×96 | `assets/ui/loading/star.png` | Rarity star | requested |
 | AR-236 | `ui.loading.tip_panel` | 960×420 | `assets/ui/loading/tip_panel.png` | Loading tip panel | requested |

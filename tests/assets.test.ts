@@ -14,9 +14,9 @@ describe('asset registry', () => {
     expect(new Set(paths).size).toBe(paths.length);
   });
 
-  it('uses lowercase png paths under assets/ and valid statuses', () => {
+  it('uses lowercase png paths (woff for fonts) under assets/ and valid statuses', () => {
     for (const a of registry.assets) {
-      expect(a.path, a.id).toMatch(/^assets\/[a-z0-9_/.-]+\.png$/);
+      expect(a.path, a.id).toMatch(a.category === 'font' ? /^assets\/fonts\/[a-z0-9_.-]+\.woff2?$/ : /^assets\/[a-z0-9_/.-]+\.png$/);
       expect(STATUSES, a.id).toContain(a.status);
     }
   });

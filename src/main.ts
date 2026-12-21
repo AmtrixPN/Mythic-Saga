@@ -19,10 +19,11 @@ import { battleScreen } from './ui/screens/battle';
 import { titleScreen } from './ui/screens/title';
 import { starterScreen } from './ui/screens/starter';
 import { introScreen } from './ui/screens/intro';
+import { worldScreen } from './ui/screens/world';
 import { villageScreen } from './ui/screens/village';
 import { expeditionsScreen } from './ui/screens/expeditions';
 import { forgeScreen } from './ui/screens/forge';
-import { applySkin, initNativeShell, initTapEffects, showLoadingScreen } from './ui/boot';
+import { applySkin, loadDisplayFont, initNativeShell, initTapEffects, showLoadingScreen } from './ui/boot';
 
 const problems = game.db.validate();
 if (problems.length) console.error('[content] data problems:\n' + problems.join('\n'));
@@ -31,6 +32,7 @@ initStage();
 const root = document.getElementById('app')!;
 initToasts();
 applySkin();
+loadDisplayFont();
 initTapEffects();
 const loading = showLoadingScreen();
 const router = new Router(root, 'title')
@@ -44,6 +46,7 @@ const router = new Router(root, 'title')
   .register('team', teamScreen)
   .register('summon', summonScreen)
   .register('campaign', campaignScreen)
+  .register('world', worldScreen)
   .register('battle', battleScreen)
   .register('village', villageScreen)
   .register('expeditions', expeditionsScreen)

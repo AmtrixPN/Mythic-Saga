@@ -19,7 +19,7 @@ interface Mode { key: string; label: string; sub: string; route?: string; color:
 const MODES: Mode[] = [
   { key: 'quest', label: 'Quest', sub: 'Story campaign through the Orc Frontier', route: 'campaign', color: '#c96a2a' },
   { key: 'expeditions', label: 'Expeditions', sub: 'Send units out to gather resources', route: 'expeditions', color: '#2f9a6a' },
-  { key: 'world_map', label: 'World Map', sub: 'Roam the regions and hunt for loot', color: '#3b8fd9' },
+  { key: 'world_map', label: 'World Map', sub: 'Roam the regions and hunt for loot', route: 'world', color: '#3b8fd9' },
   { key: 'dungeons', label: 'Dungeons', sub: 'Farm evolution materials', color: '#6b5bbf' },
   { key: 'raids', label: 'Raids', sub: 'Massive bosses, huge rewards', color: '#c92a3a' },
 ];

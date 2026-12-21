@@ -43,7 +43,7 @@ Work strictly top to bottom. Finish a group before starting the next. Sizes are 
 | `bg.intro.1` to `bg.intro.4` | 1080×1920 each | four-slide first-launch story: village, orc raid, the grimoire summons heroes, dawn and the promise of a kingdom |
 
 ### P4 · Quest map, world map and mission prep (spec E)
-**Delivered on `art/hd-maps-mission-prep` (9/9).** Owner review and in-game map marker placement pending. Next: P5 loading screen art.
+**Delivered on `art/hd-maps-mission-prep` (9/9) and integrated by Claude in 0.4.2, with the custom font.** Owner approval pending. Next: P5 loading screen art.
 | Asset ids | Size | Where it shows |
 | --- | --- | --- |
 | `map.chapter.1`, `icon.map.camp`, `icon.map.camp_boss`, `ui.map.plate`, `icon.energy` (AR-192 to AR-196, already requested) | 1080×1920, 144×144, 192×192, 240×72, 64×64 | chapter quest map with orc camps, plates and energy cost |

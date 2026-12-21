@@ -148,6 +148,18 @@ export const SKIN_SLOTS = {
   'ui.map.plate': 'map-plate',
 } as const;
 
+/**
+ * Custom display font (ChatGPT's Mythic Saga Display, registry id font.display). Loaded through the
+ * registry like any art; until it arrives (or if it fails) the --font-display stack falls back to Cinzel.
+ */
+export function loadDisplayFont() {
+  const url = assets.url('font.display');
+  if (!url || typeof FontFace === 'undefined') return;
+  const face = new FontFace('Mythic Saga Display', `url("${url}") format("woff")`, { display: 'swap' });
+  face.load().then((f) => { document.fonts.add(f); document.documentElement.classList.add('font-mythic'); })
+    .catch(() => assets.markBroken('font.display'));
+}
+
 export function applySkin() {
   const root = document.documentElement;
   for (const [id, name] of Object.entries(SKIN_SLOTS)) {

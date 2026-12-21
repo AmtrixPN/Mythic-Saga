@@ -36,6 +36,8 @@ export const campaignScreen: Screen = ({ navigate, params }) => {
   const inChapter = stages.filter((s) => s.chapter === chapterId);
   const cleared = new Set(game.player.progress.clearedStages);
   const visible = inChapter.filter((s) => isStageUnlocked(game.player, s));
+  // The next camp still to unlock shows as a locked, fogged marker so the player sees where the trail leads.
+  const nextLocked = inChapter.find((s) => !isStageUnlocked(game.player, s));
   const energy = energyChip();
 
   // Dotted trail between the camps that are open, drawn in map percent space.
@@ -59,7 +61,7 @@ export const campaignScreen: Screen = ({ navigate, params }) => {
       'aria-label': `${s.name}, energy cost ${s.energyCost}${done ? ', cleared' : ''}`,
     },
       h('span.camp-status', null, done ? 'CLEAR' : boss ? 'BOSS' : 'NEW'),
-      spriteEl(boss ? 'icon.map.camp_boss' : 'icon.map.camp', { kind: 'building', color: boss ? '#8a2a1a' : '#7a5a32', level: boss ? 5 : 2 }, { height: boss ? 88 : 68, className: 'camp-marker', alt: '' }),
+      spriteEl(boss ? 'icon.map.camp_boss' : done ? 'icon.map.camp_cleared' : 'icon.map.camp', { kind: 'building', color: boss ? '#8a2a1a' : '#7a5a32', level: boss ? 5 : 2 }, { height: boss ? 88 : 68, className: 'camp-marker', alt: '' }),
       h('span.camp-plate', null,
         h('b.camp-name', null, s.name),
         h('span.camp-cost', null, 'Energy ', energyIcon(14), ` ${s.energyCost}`)));
@@ -70,7 +72,10 @@ export const campaignScreen: Screen = ({ navigate, params }) => {
     h('header.map-top', null,
       h('button.btn.map-back', { onclick: () => navigate('menu'), 'aria-label': 'Back' }, '‹ Back'),
       energy.el),
-    h('section.map-field', null, trail, ...camps),
+    h('section.map-field', null, trail, ...camps,
+      nextLocked ? h('div.camp.locked', { style: { left: `${nextLocked.map.x}%`, top: `${nextLocked.map.y}%` }, 'aria-label': 'Locked camp' },
+        spriteEl('icon.map.camp_locked', { kind: 'building', color: '#555', level: 1 }, { height: 60, className: 'camp-marker', alt: '' }),
+        h('span.camp-plate', null, h('b.camp-name', null, 'Locked'), h('span.camp-cost', null, 'Clear the last camp'))) : null),
     h('footer.map-foot', null,
       h('span.map-region', null, chapter.region),
       h('b.map-chapter', null, `Chapter ${chapter.id} · ${chapter.name}`)));
@@ -151,7 +156,7 @@ export const campaignScreen: Screen = ({ navigate, params }) => {
       h('div.prep-block', null, h('h3', null, 'Auto-repeat'), repeatRow),
       startBtn,
       energyNote,
-      h('button.btn.btn-ghost.prep-close', { onclick: () => m.close() }, 'Close')));
+      h('button.btn.btn-ghost.prep-close', { onclick: () => m.close() }, 'Close')), { art: 'bg.prep', className: 'prep-backdrop' });
   }
 
   // Returning from the team screen reopens the prep sheet for that stage.

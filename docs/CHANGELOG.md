@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-12-21: custom font, maps and mission prep wired in (Claude)
+- Merged ChatGPT's P0 font (art/mythic-display-font, PR #9) and P4 (art/hd-maps-mission-prep, PR #10). All `integrated`, awaiting Zane's approval.
+- Mythic Saga Display is now the display font for titles, buttons, unit names, captions and quest labels. It loads through the registry (`font.display`, files renamed to lowercase `mythic_saga_display.woff/.ttf`) and falls back to Cinzel if it is missing. Body text stays Nunito.
+- Quest map uses the painted Whispering Wilds map, cleared camps use the cleared marker, and the next camp to unlock shows as a fogged locked marker.
+- New World Map screen (`#/world`, the World Map pill on the menu): the painted world with Your Kingdom (village), Chapter 1 (quest map) and two fogged chapters marked coming soon.
+- Mission prep sits on the painted war-tent backdrop (`bg.prep`), via a new `art` option on `modal()`.
+- Android 0.4.2.
+
 ## 2026-12-21: P0 custom font + P4 maps and mission prep (ChatGPT)
 - P0 custom Mythic Saga Display font delivered separately in PR #9: original small-cap display face, TTF/WOFF, source generator, specimen and integration guide. Use for title/menu/action labels, not tiny stat text or lengthy captions. Font is outside the 300-image registry count.
 - P4 delivered 9 HD PNGs AR-192–196 and AR-229–232: chapter map, ordinary/cleared/locked/boss camp markers, slate-gold nameplate, energy badge, connected world map and war-tent mission-prep background.

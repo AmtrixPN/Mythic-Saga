@@ -2,7 +2,7 @@ import { stageEl } from '../stage';
 import { currentEnergy, maxEnergy, nextEnergyIn } from '../../systems/energy';
 import { game } from '../../core/game';
 import { assetIds, assets, bestTierAsset } from '../../assets/registry';
-import { spriteEl } from '../../assets/sprite';
+import { backgroundEl, spriteEl } from '../../assets/sprite';
 import { ELEMENT_COLORS } from '../../assets/placeholder';
 import { soulConfig } from '../../data/content';
 import type { Element, ItemStack } from '../../data/types';
@@ -114,8 +114,10 @@ export function statBar(value: number, max: number, cls: string): HTMLElement {
   return h('div.bar', { class: cls }, fill);
 }
 
-export function modal(content: HTMLElement, opts: { onClose?: () => void; dismissable?: boolean } = {}): { close: () => void } {
-  const backdrop = h('div.modal-backdrop');
+export function modal(content: HTMLElement, opts: { onClose?: () => void; dismissable?: boolean; art?: string; className?: string } = {}): { close: () => void } {
+  const backdrop = h('div.modal-backdrop', { class: opts.className ?? '' });
+  // Optional full-screen painted scene behind the dialog (e.g. bg.prep for mission prep).
+  if (opts.art && assets.url(opts.art)) { const bg = backgroundEl(opts.art); bg.classList.add('modal-art'); backdrop.append(bg); }
   let closed = false;
   const close = () => {
     if (closed) return;

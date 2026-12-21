@@ -3859,7 +3859,7 @@
       "pixelArt": false,
       "priority": "P0",
       "batch": 4,
-      "status": "delivered",
+      "status": "integrated",
       "approved": false,
       "notes": "Drawn as background-size: cover on the portrait stage, so keep important detail inside the central 90%."
     },
@@ -3877,7 +3877,7 @@
       "pixelArt": false,
       "priority": "P0",
       "batch": 4,
-      "status": "delivered",
+      "status": "integrated",
       "approved": false,
       "notes": "Shown at 72x72 on the map."
     },
@@ -3895,7 +3895,7 @@
       "pixelArt": false,
       "priority": "P0",
       "batch": 4,
-      "status": "delivered",
+      "status": "integrated",
       "approved": false,
       "notes": "Shown at 96x96 on the map."
     },
@@ -3913,7 +3913,7 @@
       "pixelArt": false,
       "priority": "P1",
       "batch": 4,
-      "status": "delivered",
+      "status": "integrated",
       "approved": false,
       "notes": "Used as border-image with 24px slices."
     },
@@ -3931,7 +3931,7 @@
       "pixelArt": false,
       "priority": "P0",
       "batch": 4,
-      "status": "delivered",
+      "status": "integrated",
       "approved": false,
       "notes": "Shown at 18-24px next to energy numbers."
     },
@@ -4540,7 +4540,7 @@
       "pixelArt": false,
       "priority": "P1",
       "batch": 6,
-      "status": "delivered",
+      "status": "integrated",
       "approved": false,
       "notes": "Zane work order P4 (maps and mission prep). "
     },
@@ -4558,7 +4558,7 @@
       "pixelArt": false,
       "priority": "P1",
       "batch": 6,
-      "status": "delivered",
+      "status": "integrated",
       "approved": false,
       "notes": "Zane work order P4 (maps and mission prep). "
     },
@@ -4576,7 +4576,7 @@
       "pixelArt": false,
       "priority": "P1",
       "batch": 6,
-      "status": "delivered",
+      "status": "integrated",
       "approved": false,
       "notes": "Zane work order P4 (maps and mission prep). "
     },
@@ -4594,7 +4594,7 @@
       "pixelArt": false,
       "priority": "P1",
       "batch": 6,
-      "status": "delivered",
+      "status": "integrated",
       "approved": false,
       "notes": "Zane work order P4 (maps and mission prep). "
     },
@@ -5941,6 +5941,23 @@
       "status": "requested",
       "approved": false,
       "notes": "Soul stones (Zane, 2026-12-21). Id format icon.soul.<element>.<size> (assetIds.soul). Shown in the bag, unit infusion panel, forge Temper tab and victory rewards."
+    },
+    {
+      "id": "font.display",
+      "request": "P0 font",
+      "name": "Mythic Saga Display font",
+      "category": "font",
+      "description": "Original engraved small-cap display face by ChatGPT (docs/MYTHIC_SAGA_FONT.md). Used for titles, buttons, unit names, captions and quest labels through the --font-display CSS variable; Cinzel stays as the fallback. Body text keeps Nunito.",
+      "path": "assets/fonts/mythic_saga_display.woff",
+      "format": "woff",
+      "width": 0,
+      "height": 0,
+      "transparent": true,
+      "pixelArt": false,
+      "priority": "P0",
+      "batch": 6,
+      "status": "integrated",
+      "approved": false
     }
   ]
 }

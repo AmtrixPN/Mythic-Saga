@@ -4,8 +4,8 @@
 The original hand-drawn vector-style display face matches the engraved gold and teal UI: tapered blade serifs, angular stone-cut letter silhouettes, lining tabular digits, and small capitals for lowercase input. It is a usable monochrome font (apply game colours, bevel/gradient, and shadows with CSS); not a bitmap or baked button label.
 
 ## Files
-- `public/assets/fonts/MythicSagaDisplay-Regular.woff` — web and Capacitor bundle.
-- `public/assets/fonts/MythicSagaDisplay-Regular.ttf` — desktop install and fallback.
+- `public/assets/fonts/mythic_saga_display.woff` — web and Capacitor bundle.
+- `public/assets/fonts/mythic_saga_display.ttf` — desktop install and fallback.
 - `docs/build_mythic_font.py` — reproducible original glyph outline generator (requires Python and fontTools; source uses no third-party glyphs).
 - `docs/mythic_font_specimen.png` — sample rendered directly from the TTF.
 
@@ -15,8 +15,8 @@ Use the custom font for screen headers, primary button labels, section titles, u
 ```css
 @font-face {
   font-family: "Mythic Saga Display";
-  src: url("./assets/fonts/MythicSagaDisplay-Regular.woff") format("woff"),
-       url("./assets/fonts/MythicSagaDisplay-Regular.ttf") format("truetype");
+  src: url("./assets/fonts/mythic_saga_display.woff") format("woff"),
+       url("./assets/fonts/mythic_saga_display.ttf") format("truetype");
   font-weight: 400 600;
   font-style: normal;
   font-display: swap;

@@ -1060,3 +1060,15 @@ h2 { font-size: 1.35rem; font-weight: 900; } h3 { font-weight: 900; }
 .intro-dots span.on { background: #f3d98a; transform: scale(1.25); }
 .intro-next { min-width: 180px; }
 @media (prefers-reduced-motion: reduce) { .intro-slide.on .intro-img { animation: none; } }
+
+/* ---- P4: custom display font, painted maps, camp states, mission prep backdrop (0.4.2) ---- */
+/* ChatGPT's Mythic Saga Display face (font.display) leads the display stack once loaded; it is one regular
+   weight, so headings keep synthetic bold for chunkiness. Body text stays Nunito. */
+html.font-mythic { --font-display: 'Mythic Saga Display', 'Cinzel', Georgia, serif; }
+html.font-mythic h1, html.font-mythic h2, html.font-mythic h3 { letter-spacing: 0.025em; }
+.camp.locked { cursor: default; opacity: 0.9; }
+.camp.locked .camp-name { color: #c9c2b0; }
+.camp.locked .camp-cost { color: #a9a294; font-size: 0.7rem; }
+.world-node.locked .camp-marker { filter: drop-shadow(0 6px 6px #000c) saturate(0.6); }
+.modal-backdrop .modal-art.screen-bg { position: absolute; inset: 0; z-index: -1; filter: none; }
+.modal-backdrop.prep-backdrop { isolation: isolate; background: #05080e66; }
