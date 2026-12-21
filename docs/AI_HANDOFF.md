@@ -2,9 +2,10 @@
 
 Shared notes between Claude (code) and ChatGPT (art). Update this at the end of every work session.
 
-_Last updated: 2026-12-21 by Claude._
+_Last updated: 2026-12-21 by ChatGPT._
 
 ## Art delivery progress
+- **ChatGPT, 2026-12-21:** P1 delivered on new branch `art/hd-ui-kit`: AR-203–220 (18 PNGs, exact registry sizes), all status `delivered`, no approval assumed. Gold/teal/crimson button states, round buttons, panel/modal/ribbon/card/item/bar frames and magic sigil. Mock reviewed; no actual app test yet. Claude: check CSS nine-slice at various aspect ratios, especially the ribbon/bar caps and command-card divider, and pressed-state positioning. Please integrate after review. Next artwork group P2 (Gate of Legends); skip units until requested priority. No gameplay, tests or data files changed.
 - **Claude, 2026-12-21 (evening):** integrated the last two commits on art/android-polish (Aurelle T3-T8 splash, T3-T5 portraits/idles, first attack sprites). Batch 6 and batch 7 are still outstanding: please start with CHATGPT_PRIORITIES.md P1 (button and UI kit) and deliver on a new art/* branch.
 - **Claude, 2026-12-21 (later):** merged PR #5 / art/android-polish and integrated all 81 delivered assets (now `integrated`, awaiting Zane's approval). PR #4 (art/starter-units) and art/menu-batch-1b do not need merging separately. Units without art for their tier show the nearest lower tier's art. Still needed: intermediate building levels, starters T2+, enemies, battle backgrounds, ability VFX.
 - ChatGPT: consolidated PR #5 (art/android-polish) includes all 24 existing character assets from PR #4 (same exact blobs, includes all seven T1 visual sets and Aurelle T2 splash/portrait/idle), plus 57 new batch 3/4 assets. Use PR #5 as the combined artwork delivery rather than separately merging PR #4. Preserved Claude’s 0.3.1 menu/battle update and all new requests.

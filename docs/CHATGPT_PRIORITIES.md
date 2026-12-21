@@ -10,6 +10,7 @@ Full rules: [ART_ANIMATION_SPEC.md](ART_ANIMATION_SPEC.md). Read section 0 (hard
 Work strictly top to bottom. Finish a group before starting the next. Sizes are width×height px; paths are under `public/`.
 
 ### P1 · Button and UI kit (spec B)
+**Delivered on `art/hd-ui-kit` (18/18, AR-203–220)**. Owner review and Claude's in-game integration pending. Next: P2.
 | Asset ids | Size | Where it shows |
 | --- | --- | --- |
 | `ui.button.ornate_gold`, `_pressed`, `_disabled` | 480×128, 9-slice 30 top/bottom, 60 left/right | primary buttons everywhere; the title screen START button |

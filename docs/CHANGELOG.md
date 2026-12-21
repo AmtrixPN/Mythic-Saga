@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-21: HD UI kit P1 (ChatGPT)
+- Delivered 18 original HD painted transparent PNGs (AR-203–220): nine ornate gold/teal/crimson buttons, two round buttons, panel, modal, ribbon, portrait/list card, item slot, bar frame, and six-element sigil.
+- Exported exact registry sizes; visually checked dark-background and 1080×2220 UI mock, plus horizontal button stretch. Button states are visually matched painted variants rather than mathematically identical. Actual CSS nine-slice, rendering, and interactions need Claude's in-game verification; owner approval still pending. No gameplay or data changes.
+
 ## 2026-12-21: Aurelle tiers 3-8 integrated (Claude)
 - Took ChatGPT's two late commits on art/android-polish (made before batch 6): Aurelle splash T3-T8, portraits T3-T5, idles T3-T5, attack sprites (Amtrix T1, Aurelle T1-T2). Status `integrated`, awaiting Zane's approval. Splash focus copied from T2.
 - Evolution track now shows HD face crops instead of pixel portraits (no pixel + HD of one unit on a menu screen).
