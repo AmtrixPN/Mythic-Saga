@@ -2252,9 +2252,9 @@
       },
       "priority": "P0",
       "batch": 2,
-      "status": "requested",
+      "status": "delivered",
       "approved": false,
-      "notes": ""
+      "notes": "Matching T1 pixel artwork exported to registry dimensions with alpha; four-frame idle timing/visuals require runtime check; pending integration and owner approval."
     },
     {
       "id": "hero.talon.t1.portrait",
@@ -2270,9 +2270,9 @@
       "pixelArt": true,
       "priority": "P0",
       "batch": 2,
-      "status": "requested",
+      "status": "delivered",
       "approved": false,
-      "notes": ""
+      "notes": "Matching T1 pixel artwork exported to registry dimensions with alpha; four-frame idle timing/visuals require runtime check; pending integration and owner approval."
     },
     {
       "id": "hero.talon.t1.splash",
@@ -2313,9 +2313,9 @@
       },
       "priority": "P0",
       "batch": 2,
-      "status": "requested",
+      "status": "delivered",
       "approved": false,
-      "notes": ""
+      "notes": "Matching T1 pixel artwork exported to registry dimensions with alpha; four-frame idle timing/visuals require runtime check; pending integration and owner approval."
     },
     {
       "id": "hero.cassian.t1.portrait",
@@ -2331,9 +2331,9 @@
       "pixelArt": true,
       "priority": "P0",
       "batch": 2,
-      "status": "requested",
+      "status": "delivered",
       "approved": false,
-      "notes": ""
+      "notes": "Matching T1 pixel artwork exported to registry dimensions with alpha; four-frame idle timing/visuals require runtime check; pending integration and owner approval."
     },
     {
       "id": "hero.cassian.t1.splash",
@@ -2349,9 +2349,9 @@
       "pixelArt": false,
       "priority": "P0",
       "batch": 2,
-      "status": "requested",
+      "status": "delivered",
       "approved": false,
-      "notes": ""
+      "notes": "Revised distinct Light guardian concept in Zane-approved outline/cel shading style. Transparent 1024×1536, checked; pending integration and specific artwork approval."
     },
     {
       "id": "hero.nyx.t1.idle",
@@ -2374,9 +2374,9 @@
       },
       "priority": "P0",
       "batch": 2,
-      "status": "requested",
+      "status": "delivered",
       "approved": false,
-      "notes": ""
+      "notes": "Matching T1 pixel artwork exported to registry dimensions with alpha; four-frame idle timing/visuals require runtime check; pending integration and owner approval."
     },
     {
       "id": "hero.nyx.t1.portrait",
@@ -2392,9 +2392,9 @@
       "pixelArt": true,
       "priority": "P0",
       "batch": 2,
-      "status": "requested",
+      "status": "delivered",
       "approved": false,
-      "notes": ""
+      "notes": "Matching T1 pixel artwork exported to registry dimensions with alpha; four-frame idle timing/visuals require runtime check; pending integration and owner approval."
     },
     {
       "id": "hero.nyx.t1.splash",

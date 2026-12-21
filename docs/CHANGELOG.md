@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-21 (ChatGPT): all Tier 1 starter visuals delivered
+- Delivered Cassian T1 splash, portrait and four-frame idle, plus Talon and Nyx T1 portraits and idle sheets. All six public starter units and owner-only Amtrix have Tier 1 splash, portrait and idle assets at registry paths. Image dimensions and alpha checked, pending in-game testing and individual owner approval. No gameplay code changed.
+
 ## 2026-12-21 (ChatGPT): splash update and next starters
 - Updated Amtrix, Nerissa and Aurelle T1 splash art to the approved bold anime style while retaining their original designs. Delivered Talon and Nyx T1 splash art in the same style. Existing pixels unchanged.
 
