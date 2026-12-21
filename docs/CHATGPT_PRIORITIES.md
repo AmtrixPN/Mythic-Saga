@@ -22,6 +22,7 @@ Work strictly top to bottom. Finish a group before starting the next. Sizes are 
 | `ui.sigil` | 1024×1024 | faded magic circle behind the title, loading screen and battle lower panel |
 
 ### P2 · Main menu concept: the Gate of Legends (spec C)
+**Delivered on `art/hd-main-menu` (14/14, including four HD icon replacements).** Owner review and actual menu integration pending. Next: P3.
 | Asset ids | Size | Where it shows |
 | --- | --- | --- |
 | `bg.menu` (AR-197, already requested) | 1080×1920 | main menu backdrop |

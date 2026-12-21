@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-21: Gate of Legends main menu kit P2 (ChatGPT)
+- Delivered 14 original HD painted PNGs: AR-197–202, AR-221–223, AR-271, and HD replacements AR-089–091/191. Fortress backdrop, top player/currency plate, transparent hero card frame, five-well dock, five mode banners and matching five nav icons.
+- Four prior unapproved pixel dock icons replaced using Claude's updated 192×192 HD registry specifications. Prior versions remain in Git history. Registry/request docs synchronized and P1 status table formatting corrected.
+- Checked exact export sizes and composited representative 1080×2220 menu mock using two sample hero splashes (other card slots empty). Actual portrait crops, header pocket alignment, nav wells, animation layering and device rendering need Claude's integration QA. No code, tests or gameplay data edited.
+
 ## 2026-12-21: HD UI kit P1 (ChatGPT)
 - Delivered 18 original HD painted transparent PNGs (AR-203–220): nine ornate gold/teal/crimson buttons, two round buttons, panel, modal, ribbon, portrait/list card, item slot, bar frame, and six-element sigil.
 - Exported exact registry sizes; visually checked dark-background and 1080×2220 UI mock, plus horizontal button stretch. Button states are visually matched painted variants rather than mathematically identical. Actual CSS nine-slice, rendering, and interactions need Claude's in-game verification; owner approval still pending. No gameplay or data changes.

@@ -1916,7 +1916,7 @@
       "request": "AR-089",
       "name": "Menu icon: Village",
       "category": "icon",
-      "description": "Main menu tile icon for \"Village\": a small wooden house with a chimney and a banner. 48x48 pixel art, transparent background, 1px dark outline, warm gold and teal accents to match the menu frames.",
+      "description": "HD dock icon: small walled kingdom village with teal roofs, gold roof finials, calm circular navy-teal base and beveled gold rim. 192x192 transparent PNG, crisp HD fantasy anime illustration, top-left warm light, no text, NOT pixel art.",
       "path": "assets/icons/nav_village.png",
       "format": "png",
       "width": 192,
@@ -1925,16 +1925,16 @@
       "pixelArt": false,
       "priority": "P0",
       "batch": 2,
-      "status": "integrated",
+      "status": "delivered",
       "approved": false,
-      "notes": "Generated as matching atlas; split into 48×48 PNG, transparent, inspected at target size. Awaiting owner review. Integrated by Claude 2026-12-21 (title screen, main menu hub); awaiting Zane approval. Batch 6: redo as 192x192 HD painted (menus are HD only)."
+      "notes": "Generated as matching atlas; split into 48×48 PNG, transparent, inspected at target size. Awaiting owner review. Integrated by Claude 2026-12-21 (title screen, main menu hub); awaiting Zane approval. Batch 6: redo as 192x192 HD painted (menus are HD only). P2 HD replacement of previous unapproved pixel icon; prior art preserved in Git history. Owner review pending."
     },
     {
       "id": "icon.nav.units",
       "request": "AR-090",
       "name": "Menu icon: Units",
       "category": "icon",
-      "description": "Main menu tile icon for \"Units\": three tiny hero silhouettes (sword, staff, bow) side by side. 48x48 pixel art, transparent background, 1px dark outline, warm gold and teal accents to match the menu frames.",
+      "description": "HD dock icon: crossed sword and staff above a hero crest on matching calm circular navy-teal base and gold rim. 192x192 transparent PNG, crisp HD fantasy anime illustration, top-left warm light, no text, NOT pixel art.",
       "path": "assets/icons/nav_units.png",
       "format": "png",
       "width": 192,
@@ -1943,16 +1943,16 @@
       "pixelArt": false,
       "priority": "P0",
       "batch": 2,
-      "status": "integrated",
+      "status": "delivered",
       "approved": false,
-      "notes": "Generated as matching atlas; split into 48×48 PNG, transparent, inspected at target size. Awaiting owner review. Integrated by Claude 2026-12-21 (title screen, main menu hub); awaiting Zane approval. Batch 6: redo as 192x192 HD painted (menus are HD only)."
+      "notes": "Generated as matching atlas; split into 48×48 PNG, transparent, inspected at target size. Awaiting owner review. Integrated by Claude 2026-12-21 (title screen, main menu hub); awaiting Zane approval. Batch 6: redo as 192x192 HD painted (menus are HD only). P2 HD replacement of previous unapproved pixel icon; prior art preserved in Git history. Owner review pending."
     },
     {
       "id": "icon.nav.summon",
       "request": "AR-091",
       "name": "Menu icon: Summon",
       "category": "icon",
-      "description": "Main menu tile icon for \"Summon\": a glowing teal-and-gold summoning circle with a rising crystal. 48x48 pixel art, transparent background, 1px dark outline, warm gold and teal accents to match the menu frames.",
+      "description": "HD dock icon: open glowing grimoire with rising teal magical light on matching calm circular navy-teal base and gold rim. 192x192 transparent PNG, crisp HD fantasy anime illustration, top-left warm light, no text, NOT pixel art.",
       "path": "assets/icons/nav_summon.png",
       "format": "png",
       "width": 192,
@@ -1961,9 +1961,9 @@
       "pixelArt": false,
       "priority": "P0",
       "batch": 2,
-      "status": "integrated",
+      "status": "delivered",
       "approved": false,
-      "notes": "Generated as matching atlas; split into 48×48 PNG, transparent, inspected at target size. Awaiting owner review. Integrated by Claude 2026-12-21 (title screen, main menu hub); awaiting Zane approval. Batch 6: redo as 192x192 HD painted (menus are HD only)."
+      "notes": "Generated as matching atlas; split into 48×48 PNG, transparent, inspected at target size. Awaiting owner review. Integrated by Claude 2026-12-21 (title screen, main menu hub); awaiting Zane approval. Batch 6: redo as 192x192 HD painted (menus are HD only). P2 HD replacement of previous unapproved pixel icon; prior art preserved in Git history. Owner review pending."
     },
     {
       "id": "icon.nav.expeditions",
@@ -3832,7 +3832,7 @@
       "request": "AR-191",
       "name": "Menu icon: Team",
       "category": "icon",
-      "description": "Bottom menu icon for Team: three small banners or shields side by side with a gold crown above the middle one. 48x48 pixel art, transparent, same style as the other icon.nav.* icons.",
+      "description": "HD dock icon: three shields under a teal banner on matching calm circular navy-teal base and gold rim. 192x192 transparent PNG, crisp HD fantasy anime illustration, top-left warm light, no text, NOT pixel art.",
       "path": "assets/icons/nav_team.png",
       "format": "png",
       "width": 192,
@@ -3841,9 +3841,9 @@
       "pixelArt": false,
       "priority": "P0",
       "batch": 3,
-      "status": "integrated",
+      "status": "delivered",
       "approved": false,
-      "notes": "Original batch 3 art, exact registered size and opacity checked. Pending owner approval and on-device integration test. Integrated by Claude 2026-12-21; awaiting Zane approval. Batch 6: redo as 192x192 HD painted (menus are HD only)."
+      "notes": "Original batch 3 art, exact registered size and opacity checked. Pending owner approval and on-device integration test. Integrated by Claude 2026-12-21; awaiting Zane approval. Batch 6: redo as 192x192 HD painted (menus are HD only). P2 HD replacement of previous unapproved pixel icon; prior art preserved in Git history. Owner review pending."
     },
     {
       "id": "map.chapter.1",
@@ -3949,7 +3949,7 @@
       "pixelArt": false,
       "priority": "P0",
       "batch": 5,
-      "status": "requested",
+      "status": "delivered",
       "approved": false,
       "notes": "Drawn with background-size: cover on the portrait stage. Until delivered the game draws an animated vector gate in the same layout."
     },
@@ -3967,7 +3967,7 @@
       "pixelArt": false,
       "priority": "P0",
       "batch": 5,
-      "status": "requested",
+      "status": "delivered",
       "approved": false,
       "notes": "Shown at 300x92 with fully rounded ends, so the corners are cropped."
     },
@@ -3985,7 +3985,7 @@
       "pixelArt": false,
       "priority": "P0",
       "batch": 5,
-      "status": "requested",
+      "status": "delivered",
       "approved": false,
       "notes": "Shown at 300x92 with fully rounded ends, so the corners are cropped."
     },
@@ -4003,7 +4003,7 @@
       "pixelArt": false,
       "priority": "P1",
       "batch": 5,
-      "status": "requested",
+      "status": "delivered",
       "approved": false,
       "notes": "Shown at 300x92 with fully rounded ends, so the corners are cropped."
     },
@@ -4021,7 +4021,7 @@
       "pixelArt": false,
       "priority": "P1",
       "batch": 5,
-      "status": "requested",
+      "status": "delivered",
       "approved": false,
       "notes": "Shown at 300x92 with fully rounded ends, so the corners are cropped."
     },
@@ -4039,7 +4039,7 @@
       "pixelArt": false,
       "priority": "P1",
       "batch": 5,
-      "status": "requested",
+      "status": "delivered",
       "approved": false,
       "notes": "Shown at 300x92 with fully rounded ends, so the corners are cropped."
     },
@@ -4396,7 +4396,7 @@
       "pixelArt": false,
       "priority": "P0",
       "batch": 6,
-      "status": "requested",
+      "status": "delivered",
       "approved": false,
       "notes": "Zane work order P2 (main menu). "
     },
@@ -4414,7 +4414,7 @@
       "pixelArt": false,
       "priority": "P0",
       "batch": 6,
-      "status": "requested",
+      "status": "delivered",
       "approved": false,
       "notes": "Zane work order P2 (main menu). "
     },
@@ -4432,7 +4432,7 @@
       "pixelArt": false,
       "priority": "P0",
       "batch": 6,
-      "status": "requested",
+      "status": "delivered",
       "approved": false,
       "notes": "Zane work order P2 (main menu). "
     },
@@ -5398,7 +5398,7 @@
       "pixelArt": false,
       "priority": "P0",
       "batch": 6,
-      "status": "requested",
+      "status": "delivered",
       "approved": false,
       "notes": "Zane work order P2 (main menu). The other dock icons are existing pixel ids that Claude will switch to 192x192 HD entries."
     },
