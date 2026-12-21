@@ -35,7 +35,7 @@ Work through this batch first, in this order:
 - **Format:** PNG, transparent background, pixel art (hard edges, no anti-aliasing blur)
 - **Animation:** 4 frames of 96x96, 6 fps, looping
 - **Priority:** P0
-- **Status:** requested
+- **Status:** delivered
 - **Description:** Amtrix the Unchained, tier 1. Use Zane's approved reference: blonde hair, blue eyes, dark teal and forest-green hooded robes with restrained gold trim, enchanted glowing chains wrapped around the forearms and an ancient summoning grimoire. A young wandering mage, determined expression. Palette: blonde #f2cf63, teal #1d5552, forest green #2f6b3a, gold #c9a54a, shadow-summon glow teal #58e0c8 with black wisps. Full-body combat sprite, 3/4 view FACING RIGHT, idle loop with robe sway and chains gently swinging. Spirit wolves are NOT in this sheet.
 
 #### AR-098 · Amtrix T1: combat attack (normal)
@@ -114,7 +114,7 @@ Work through this batch first, in this order:
 - **Format:** PNG, transparent background, pixel art (hard edges, no anti-aliasing blur)
 - **Animation:** Static image
 - **Priority:** P0
-- **Status:** requested
+- **Status:** delivered
 - **Description:** Amtrix the Unchained, tier 1. Use Zane's approved reference: blonde hair, blue eyes, dark teal and forest-green hooded robes with restrained gold trim, enchanted glowing chains wrapped around the forearms and an ancient summoning grimoire. A young wandering mage, determined expression. Palette: blonde #f2cf63, teal #1d5552, forest green #2f6b3a, gold #c9a54a, shadow-summon glow teal #58e0c8 with black wisps. Head-and-shoulders pixel portrait facing slightly right, transparent background.
 
 #### AR-102 · Brann T1: portrait
@@ -182,7 +182,7 @@ Work through this batch first, in this order:
 - **Format:** PNG, transparent background, high-detail illustration
 - **Animation:** Static image
 - **Priority:** P0
-- **Status:** requested
+- **Status:** delivered
 - **Description:** Amtrix the Unchained, tier 1. Use Zane's approved reference: blonde hair, blue eyes, dark teal and forest-green hooded robes with restrained gold trim, enchanted glowing chains wrapped around the forearms and an ancient summoning grimoire. A young wandering mage, determined expression. Palette: blonde #f2cf63, teal #1d5552, forest green #2f6b3a, gold #c9a54a, shadow-summon glow teal #58e0c8 with black wisps. High-detail splash illustration, dynamic casting pose, chains and teal shadow sigils swirling, transparent background. Also used on the title and main menu.
 
 #### AR-103 · Brann T1: splash art
@@ -250,7 +250,7 @@ Work through this batch first, in this order:
 - **Format:** PNG, opaque, pixel art (hard edges, no anti-aliasing blur)
 - **Animation:** Static image
 - **Priority:** P0
-- **Status:** requested
+- **Status:** delivered
 - **Description:** Title screen pixel-art scene: golden morning over the Orc Frontier, rolling sunny meadows and forest, distant orc war-camp smoke on the horizon. In the foreground on a hill, a hooded wandering mage (Amtrix, seen from behind, blonde hair, dark teal and forest-green robes, chains on the grimoire) looks out over the land. Leave the top third calm for the logo and the bottom quarter calm for the "Tap to start" text. Keep key content in the centre 360x360.
 
 #### AR-086 · Main menu hub background
@@ -261,7 +261,7 @@ Work through this batch first, in this order:
 - **Format:** PNG, opaque, pixel art (hard edges, no anti-aliasing blur)
 - **Animation:** Static image
 - **Priority:** P0
-- **Status:** requested
+- **Status:** delivered
 - **Description:** Main menu hub pixel-art scene: a small cosy frontier village at dusk (wooden houses, a campfire, a summoning shrine with a teal glow, a notice board) seen from a slight top-down angle. Dark enough that gold-framed menu tiles read on top. Keep key content in the centre 360x360.
 
 ### Icons
@@ -274,7 +274,7 @@ Work through this batch first, in this order:
 - **Format:** PNG, transparent background, pixel art (hard edges, no anti-aliasing blur)
 - **Animation:** Static image
 - **Priority:** P0
-- **Status:** requested
+- **Status:** delivered
 - **Description:** Main menu tile icon for "Quest": a rolled parchment quest scroll with a red wax seal and a small sword. 48x48 pixel art, transparent background, 1px dark outline, warm gold and teal accents to match the menu frames.
 
 #### AR-088 · Menu icon: World Map
@@ -285,7 +285,7 @@ Work through this batch first, in this order:
 - **Format:** PNG, transparent background, pixel art (hard edges, no anti-aliasing blur)
 - **Animation:** Static image
 - **Priority:** P0
-- **Status:** requested
+- **Status:** delivered
 - **Description:** Main menu tile icon for "World Map": a folded fantasy map with a compass rose. 48x48 pixel art, transparent background, 1px dark outline, warm gold and teal accents to match the menu frames.
 
 #### AR-089 · Menu icon: Village
@@ -296,7 +296,7 @@ Work through this batch first, in this order:
 - **Format:** PNG, transparent background, pixel art (hard edges, no anti-aliasing blur)
 - **Animation:** Static image
 - **Priority:** P0
-- **Status:** requested
+- **Status:** delivered
 - **Description:** Main menu tile icon for "Village": a small wooden house with a chimney and a banner. 48x48 pixel art, transparent background, 1px dark outline, warm gold and teal accents to match the menu frames.
 
 #### AR-090 · Menu icon: Units
@@ -307,7 +307,7 @@ Work through this batch first, in this order:
 - **Format:** PNG, transparent background, pixel art (hard edges, no anti-aliasing blur)
 - **Animation:** Static image
 - **Priority:** P0
-- **Status:** requested
+- **Status:** delivered
 - **Description:** Main menu tile icon for "Units": three tiny hero silhouettes (sword, staff, bow) side by side. 48x48 pixel art, transparent background, 1px dark outline, warm gold and teal accents to match the menu frames.
 
 #### AR-091 · Menu icon: Summon
@@ -318,7 +318,7 @@ Work through this batch first, in this order:
 - **Format:** PNG, transparent background, pixel art (hard edges, no anti-aliasing blur)
 - **Animation:** Static image
 - **Priority:** P0
-- **Status:** requested
+- **Status:** delivered
 - **Description:** Main menu tile icon for "Summon": a glowing teal-and-gold summoning circle with a rising crystal. 48x48 pixel art, transparent background, 1px dark outline, warm gold and teal accents to match the menu frames.
 
 #### AR-092 · Menu icon: Expeditions
@@ -329,7 +329,7 @@ Work through this batch first, in this order:
 - **Format:** PNG, transparent background, pixel art (hard edges, no anti-aliasing blur)
 - **Animation:** Static image
 - **Priority:** P0
-- **Status:** requested
+- **Status:** delivered
 - **Description:** Main menu tile icon for "Expeditions": a backpack with a pickaxe and a lantern. 48x48 pixel art, transparent background, 1px dark outline, warm gold and teal accents to match the menu frames.
 
 #### AR-093 · Menu icon: Equipment
@@ -340,7 +340,7 @@ Work through this batch first, in this order:
 - **Format:** PNG, transparent background, pixel art (hard edges, no anti-aliasing blur)
 - **Animation:** Static image
 - **Priority:** P0
-- **Status:** requested
+- **Status:** delivered
 - **Description:** Main menu tile icon for "Equipment": a crossed sword and shield on an anvil. 48x48 pixel art, transparent background, 1px dark outline, warm gold and teal accents to match the menu frames.
 
 #### AR-094 · Menu icon: Dungeons
@@ -351,7 +351,7 @@ Work through this batch first, in this order:
 - **Format:** PNG, transparent background, pixel art (hard edges, no anti-aliasing blur)
 - **Animation:** Static image
 - **Priority:** P0
-- **Status:** requested
+- **Status:** delivered
 - **Description:** Main menu tile icon for "Dungeons": a dark stone archway with a skull keystone and torches. 48x48 pixel art, transparent background, 1px dark outline, warm gold and teal accents to match the menu frames.
 
 #### AR-095 · Menu icon: Raids
@@ -362,7 +362,7 @@ Work through this batch first, in this order:
 - **Format:** PNG, transparent background, pixel art (hard edges, no anti-aliasing blur)
 - **Animation:** Static image
 - **Priority:** P0
-- **Status:** requested
+- **Status:** delivered
 - **Description:** Main menu tile icon for "Raids": a huge horned boss skull with glowing red eyes. 48x48 pixel art, transparent background, 1px dark outline, warm gold and teal accents to match the menu frames.
 
 #### AR-096 · Element icon: Shadow Summoning (owner-only)
@@ -910,7 +910,7 @@ Summary: 84 assets. P0: 25, P1: 55, P2: 4.
 - **Format:** PNG, transparent background, high-detail illustration
 - **Animation:** Static image
 - **Priority:** P0
-- **Status:** requested
+- **Status:** delivered
 - **Description:** Game logo "MYTHIC SAGA". Ornate gold-and-teal fantasy lettering with a subtle chain and open-book motif, slight emerald glow. Transparent background. Must read clearly at 320px wide.
 
 #### AR-048 · Panel frame (9-slice)

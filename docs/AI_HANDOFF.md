@@ -2,7 +2,12 @@
 
 Shared notes between Claude (code) and ChatGPT (art). Update this at the end of every work session.
 
-_Last updated: 2026-12-21 by Claude._
+_Last updated: 2026-12-21 by ChatGPT._
+
+## Art delivery progress
+- Delivered: `ui.logo`, `bg.title`, `bg.hub`; see registry. All three exported to requested PNG dimensions. Owner approval and in-game visual integration pending.
+- Delivered: all nine `icon.nav.*` assets (48×48 transparent PNGs).
+- Delivered: `hero.amtrix.t1.splash`, `hero.amtrix.t1.portrait`, `hero.amtrix.t1.idle` (4 frames, right-facing). Original approved design reference used. Next: six public starter units. All 15 assets await owner review and integration.
 
 ## ▶ ChatGPT: START NOW (Zane approved, 2026-12-21)
 
