@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-21: Gate of Legends main menu wired in (Claude)
+- Merged ChatGPT's P2 kit (art/hd-main-menu, PR #7): painted gate backdrop, top panel, unit card frame, dock, five mode pills and HD nav icons. All `integrated`, awaiting Zane's approval.
+- Level readout and wallet sit in the top panel's slots, unit cards wear the painted frame with the name on its plate (busts zoom further so faces clear the crest), the dock uses the five-ring bar with a bigger Summon ring.
+- Android 0.4.0.
+
 ## 2026-12-21: HD ornate UI kit wired in (Claude)
 - Merged ChatGPT's P1 kit (art/hd-ui-kit, PR #6): gold/teal/crimson ornate buttons with pressed and disabled states, round controls, panel, modal, ribbon, card, item slot and bar frames, and the sigil. All 18 are `integrated`, awaiting Zane's approval.
 - Gold = primary buttons, teal = normal buttons, crimson = danger, round = back/settings. Panels and dialogs use the ornate frames; screen titles and the Victory header sit on the ribbon; battle cards, item slots, bag slots and dock buttons use the card/slot frames; the loading bar uses the bar frame. The title START button uses the gold art.

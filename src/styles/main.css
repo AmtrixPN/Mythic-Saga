@@ -1000,3 +1000,37 @@ h2 { font-size: 1.35rem; font-weight: 900; } h3 { font-weight: 900; }
 .skin-f-bar .load-bar .load-frame { position: absolute; inset: -9px -12px; border: 14px solid transparent; border-image: var(--skin-f-bar) 28 / 14px stretch; pointer-events: none; }
 .skin-f-slot .item-slot { border-width: 7px; border-image-width: 7px; }
 .skin-f-slot .dock-btn { border-width: 9px; border-image-width: 9px; }
+
+/* ============================================================ Gate of Legends menu (ChatGPT P2, 0.4.0) */
+/* Top panel: the level readout sits in the left slot, the wallet in the right one, the crest between. */
+.skin-m-top .hub-top { display: grid; grid-template-columns: 46% 8% 46%; gap: 0; align-items: center; height: 100px; margin-top: var(--safe-top); padding: 30px 4.5% 14px; background: var(--skin-m-top) center / 100% 100% no-repeat; filter: drop-shadow(0 6px 10px #000a); }
+.skin-m-top .hub-top .level-panel, .skin-m-top .hub-top .wallet-panel { background: none; border: 0; box-shadow: none; padding: 0 4px; min-width: 0; }
+.skin-m-top .hub-top .level-panel { grid-column: 1; gap: 6px; }
+.skin-m-top .hub-top .wallet-panel { grid-column: 3; align-items: center; gap: 4px; justify-content: flex-end; }
+.skin-m-top .level-badge { width: 40px; height: 40px; font-size: 1.05rem; }
+.skin-m-top .player-name { font-size: 0.85rem; }
+.skin-m-top .wallet-panel .wallet-stack { display: grid; grid-template-columns: 1fr 1fr; gap: 2px 6px; align-items: center; }
+.skin-m-top .wallet-panel .currencies { display: contents; }
+.skin-m-top .wallet-panel .currency { background: none; border: 0; padding: 0; font-size: 0.8rem; gap: 3px; justify-content: flex-start; }
+.skin-m-top .wallet-panel .currency.energy { grid-column: 1 / -1; } .skin-m-top .wallet-panel .energy-stack { display: flex; gap: 6px; align-items: baseline; } .skin-m-top .wallet-panel .energy .icon, .skin-m-top .wallet-panel .energy svg { width: 16px !important; height: 16px !important; }
+.skin-m-top .hub-top .settings-btn { flex: none; width: 30px; height: 30px; min-height: 30px; font-size: 0.95rem; }
+.skin-m-top .hub-top { position: relative; }
+/* Unit cards: the painted frame sits over the bust; the name goes on its teal plate. */
+.skin-m-card .team-card { border: 0; border-radius: 0; background: radial-gradient(120% 70% at 50% 30%, color-mix(in srgb, var(--el) 45%, #0b1420), #07101a 80%); box-shadow: none; overflow: visible; filter: drop-shadow(0 6px 10px #000c); }
+.skin-m-card .team-card .bust { inset: 3% 3% 2% 3%; }
+.skin-m-card .team-card::after { content: ''; position: absolute; inset: 0; z-index: 1; pointer-events: none; background: var(--skin-m-card) center / 100% 100% no-repeat; }
+.skin-m-card .team-card .card-name { bottom: 1.6%; height: 7.2%; display: grid; place-items: center; font-size: 0.74rem; }
+.skin-m-card .team-card .card-stars { bottom: 10%; }
+.skin-m-card .team-card .card-el { left: 1%; top: 0.5%; }
+.skin-m-card .team-card .card-el .icon, .skin-m-card .team-card .card-el .sprite { width: 18px !important; height: 18px !important; }
+.skin-m-card .team-card.empty { background: #07101ae6 !important; border: 0; }
+.skin-m-card .team-card.empty .plus { position: relative; z-index: 2; }
+/* Dock: five rings on one painted bar; the bigger centre ring holds Summon. */
+.skin-m-dock .dock { height: calc(118px + var(--safe-bottom)); padding: 0 1.5% var(--safe-bottom); gap: 0; align-items: center; background: var(--skin-m-dock) center top / 100% 118px no-repeat, linear-gradient(transparent 117px, #07101a 117px); border: 0; box-shadow: none; filter: drop-shadow(0 -6px 12px #000b); }
+.skin-m-dock .dock-btn { position: relative; border: 0 !important; border-image: none !important; background: none !important; box-shadow: none; padding: 0; height: 100%; justify-content: center; }
+.skin-m-dock .dock-btn .icon, .skin-m-dock .dock-btn .sprite { width: 52px !important; height: 52px !important; border-radius: 50%; }
+.skin-m-dock .dock-btn:nth-child(3) .icon, .skin-m-dock .dock-btn:nth-child(3) .sprite { width: 62px !important; height: 62px !important; }
+.skin-m-dock .dock-btn span { position: absolute; bottom: 4px; font-size: 0.7rem; padding: 0 6px; border-radius: 6px; background: #07101acc; }
+.skin-m-dock .hub-screen { padding-bottom: calc(122px + var(--safe-bottom)); }
+/* Zoom further into the face so it clears the frame's top crest (Zane wants a face crop). */
+.skin-m-card .team-card .bust-img { --z: 6.2; top: min(0px, calc(30cqh - var(--fy) * var(--z) * var(--ar) * 100cqw)); }

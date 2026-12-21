@@ -25,6 +25,6 @@ export const titleScreen: Screen = ({ navigate }) => {
     hd ? h('div.title-art') : h('div.title-art', null, sigilEl('title-sigil'),
       assets.url('hero.amtrix.t1.splash') ? spriteEl('hero.amtrix.t1.splash', { kind: 'splash', heroId: 'amtrix', tier: 1 }, { height: 300, className: 'splash', alt: 'Amtrix the Unchained' }) : null),
     h('div.title-cta', null, ornateButton(game.player.heroes.length ? 'Continue' : 'Start', (e) => { e.stopPropagation(); start(); }, 'gold', 'title-start')),
-    h('p.version', null, 'Prototype 0.3.9'));
+    h('p.version', null, 'Prototype 0.4.0'));
   return { el };
 };

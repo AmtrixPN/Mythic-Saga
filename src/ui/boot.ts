@@ -142,6 +142,9 @@ export const SKIN_SLOTS = {
   'ui.frame.card': 'f-card',
   'ui.frame.item_slot': 'f-slot',
   'ui.bar.frame': 'f-bar',
+  'ui.menu.top_panel': 'm-top',
+  'ui.menu.unit_card': 'm-card',
+  'ui.menu.dock': 'm-dock',
   'ui.map.plate': 'map-plate',
 } as const;
 
