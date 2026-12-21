@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-21 (ChatGPT): character evolution and attacks
+- Aurelle T3/T4 splash, portrait and four-frame idle, T5 splash, T1/T2 six-frame attack sheets; Amtrix T1 six-frame casting sheet (missile effect remains separate). No gameplay code changes. Animation timing and sprite alignment require in-game review.
+
 ## 2026-12-21 (ChatGPT): Android, village and hub art
 - Delivered 57 new art assets: AR-116–127 launcher, loading, tap and UI skin; three village/expedition/forge backgrounds; empty plot and each of the seven buildings at level 1 and maximum; all 21 resource/equipment/expedition icons; AR-186–191 mode banners and Team icon. Prepared 24 previously delivered starter/evolution assets from art/starter-units on this branch without changing their blobs. Preserves Claude’s latest hub/battle/Android 0.3.1 code and all 191 registry entries. 19 intermediate building levels remain requested (existing lower-level fallback applies). Runtime and device testing and individual approval pending.
 

@@ -58,9 +58,9 @@
       },
       "priority": "P1",
       "batch": 1,
-      "status": "requested",
+      "status": "delivered",
       "approved": false,
-      "notes": ""
+      "notes": "Six-frame right-facing casting pose; source atlas exported as horizontal sheet. Animation timing/scale match needs runtime review. Owner approval pending."
     },
     {
       "id": "hero.aurelle.t1.portrait",
@@ -144,9 +144,9 @@
       },
       "priority": "P1",
       "batch": 1,
-      "status": "requested",
+      "status": "delivered",
       "approved": false,
-      "notes": ""
+      "notes": "Six-frame right-facing casting pose; source atlas exported as horizontal sheet. Animation timing/scale match needs runtime review. Owner approval pending."
     },
     {
       "id": "hero.aurelle.t2.portrait",
@@ -205,9 +205,9 @@
       },
       "priority": "P0",
       "batch": 1,
-      "status": "requested",
+      "status": "delivered",
       "approved": false,
-      "notes": ""
+      "notes": "Original tier evolution art in approved anime direction; matching pixel assets where delivered. Requested dimensions/alpha checked, runtime integration and owner approval pending."
     },
     {
       "id": "hero.aurelle.t3.attack",
@@ -248,9 +248,9 @@
       "pixelArt": true,
       "priority": "P0",
       "batch": 1,
-      "status": "requested",
+      "status": "delivered",
       "approved": false,
-      "notes": ""
+      "notes": "Original tier evolution art in approved anime direction; matching pixel assets where delivered. Requested dimensions/alpha checked, runtime integration and owner approval pending."
     },
     {
       "id": "hero.aurelle.t3.splash",
@@ -266,9 +266,9 @@
       "pixelArt": false,
       "priority": "P1",
       "batch": 1,
-      "status": "requested",
+      "status": "delivered",
       "approved": false,
-      "notes": ""
+      "notes": "Original tier evolution art in approved anime direction; matching pixel assets where delivered. Requested dimensions/alpha checked, runtime integration and owner approval pending."
     },
     {
       "id": "hero.aurelle.t4.idle",
@@ -291,9 +291,9 @@
       },
       "priority": "P1",
       "batch": 1,
-      "status": "requested",
+      "status": "delivered",
       "approved": false,
-      "notes": ""
+      "notes": "Original tier evolution art in approved anime direction; matching pixel assets where delivered. Requested dimensions/alpha checked, runtime integration and owner approval pending."
     },
     {
       "id": "hero.aurelle.t4.attack",
@@ -334,9 +334,9 @@
       "pixelArt": true,
       "priority": "P1",
       "batch": 1,
-      "status": "requested",
+      "status": "delivered",
       "approved": false,
-      "notes": ""
+      "notes": "Original tier evolution art in approved anime direction; matching pixel assets where delivered. Requested dimensions/alpha checked, runtime integration and owner approval pending."
     },
     {
       "id": "hero.aurelle.t4.splash",
@@ -352,9 +352,9 @@
       "pixelArt": false,
       "priority": "P1",
       "batch": 1,
-      "status": "requested",
+      "status": "delivered",
       "approved": false,
-      "notes": ""
+      "notes": "Original tier evolution art in approved anime direction; matching pixel assets where delivered. Requested dimensions/alpha checked, runtime integration and owner approval pending."
     },
     {
       "id": "hero.aurelle.t5.idle",
@@ -438,9 +438,9 @@
       "pixelArt": false,
       "priority": "P1",
       "batch": 1,
-      "status": "requested",
+      "status": "delivered",
       "approved": false,
-      "notes": ""
+      "notes": "Original tier evolution art in approved anime direction; matching pixel assets where delivered. Requested dimensions/alpha checked, runtime integration and owner approval pending."
     },
     {
       "id": "hero.aurelle.t6.idle",
@@ -2069,9 +2069,9 @@
       },
       "priority": "P1",
       "batch": 2,
-      "status": "requested",
+      "status": "delivered",
       "approved": false,
-      "notes": ""
+      "notes": "Six-frame right-facing casting pose; source atlas exported as horizontal sheet. Animation timing/scale match needs runtime review. Owner approval pending."
     },
     {
       "id": "hero.amtrix.t1.portrait",
