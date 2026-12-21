@@ -5,10 +5,10 @@ import { assets } from '../../assets/registry';
 import { backgroundEl, spriteEl } from '../../assets/sprite';
 import { serialize, deserialize } from '../../core/save';
 import { TIER_COUNT } from '../../data/types';
-import { confirmDialog, currencyBar, elementIcon, energyChip, heroSplashEl, itemIcon, modal } from '../components/common';
+import { confirmDialog, currencyBar, elementIcon, energyChip, heroBustEl, itemIcon, modal } from '../components/common';
+import { xpToNext } from '../../systems/account';
 import { ELEMENT_COLORS } from '../../assets/placeholder';
 import { TEAM_SIZE, type OwnedHero } from '../../systems/player';
-import { logoEl } from './title';
 import { fmt, h } from '../dom';
 import type { Screen } from '../router';
 
@@ -40,25 +40,64 @@ function navIcon(key: string, label: string, color: string, height: number) {
 
 /** A mode banner: ChatGPT's `ui.mode.<key>` art when delivered, otherwise a gradient with the mode's icon. */
 function modeArt(m: Mode): HTMLElement {
-  const url = assets.url(`ui.mode.${m.key}`);
+  // The pill-shaped banner (batch 5) wins; the older square banner is the fallback.
+  const url = assets.url(`ui.modepill.${m.key}`) ?? assets.url(`ui.mode.${m.key}`);
   const art = h('div.mode-art', { style: { '--mode': m.color } as unknown as CSSStyleDeclaration });
   if (url) art.style.backgroundImage = `url(${url})`;
   else art.append(h('div.mode-rune'), navIcon(m.key, m.label, m.color, 88));
   return art;
 }
 
-/** Tall team card showing the unit's splash art, leader ribbon and element badge. */
+/** Tall team card: a zoomed bust of the unit's splash art with just the name, like a character select. */
 function teamCard(o: OwnedHero | undefined, index: number, navigate: (p: string) => void): HTMLElement {
-  if (!o) return h('button.team-card.empty', { onclick: () => navigate('team'), 'aria-label': 'Add a unit to the team' }, h('span.plus', null, '+'), h('span.small', null, 'Add unit'));
+  if (!o) return h('button.team-card.empty', { onclick: () => navigate('team'), 'aria-label': 'Add a unit to the team' }, h('span.plus', null, '+'));
   const def = game.db.hero(o.heroId);
   return h('button.team-card', {
-    class: `el-${def.element}`, style: { '--el': ELEMENT_COLORS[def.element] } as unknown as CSSStyleDeclaration,
-    onclick: () => navigate(`hero/${o.uid}`), 'aria-label': `${def.name}, tier ${o.tier}`,
+    class: `el-${def.element}${index === 0 ? ' leader' : ''}`,
+    style: { '--el': ELEMENT_COLORS[def.element], '--i': String(index) } as unknown as CSSStyleDeclaration,
+    onclick: () => navigate(`hero/${o.uid}`), 'aria-label': `${def.name}${index === 0 ? ', leader' : ''}`,
   },
-    h('div.card-splash', null, heroSplashEl(o.heroId, o.tier, 200)),
-    index === 0 ? h('span.leader-ribbon', null, 'Leader') : null,
-    h('div.card-foot', null, h('b', null, def.name), h('span', null, `T${o.tier} · Lv ${o.level}`)),
-    h('span.card-el', null, elementIcon(def.element, 20)));
+    heroBustEl(o.heroId, o.tier),
+    h('span.card-el', null, elementIcon(def.element, 18)),
+    index === 0 ? h('span.leader-crown', { 'aria-hidden': 'true' }, '♛') : null,
+    h('b.card-name', null, def.name));
+}
+
+/**
+ * The menu scene behind the hub. ChatGPT's `bg.menu` painting when delivered; until then a clean
+ * animated stand-in: a fortress gate with a glowing portal, drifting clouds and swaying banners.
+ */
+function menuBackdrop(): HTMLElement {
+  if (assets.url('bg.menu')) return h('div.menu-scene.painted', null, backgroundEl('bg.menu'), h('div.scene-glow'));
+  const svg = `
+<svg viewBox="0 0 420 900" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0d2a3a"/><stop offset="0.55" stop-color="#1d5552"/><stop offset="0.8" stop-color="#e2a85a"/></linearGradient>
+    <linearGradient id="stone" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5d6b78"/><stop offset="1" stop-color="#2c3640"/></linearGradient>
+    <radialGradient id="portal" cx="0.5" cy="0.55" r="0.6"><stop offset="0" stop-color="#d8fff4"/><stop offset="0.35" stop-color="#58e0c8"/><stop offset="1" stop-color="#1d5552" stop-opacity="0"/></radialGradient>
+    <linearGradient id="ground" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2f6b3e"/><stop offset="1" stop-color="#14301c"/></linearGradient>
+  </defs>
+  <rect width="420" height="900" fill="url(#sky)"/>
+  <g class="clouds"><ellipse cx="60" cy="140" rx="70" ry="16" fill="#ffffff22"/><ellipse cx="330" cy="90" rx="90" ry="18" fill="#ffffff1c"/><ellipse cx="220" cy="210" rx="60" ry="12" fill="#ffffff18"/></g>
+  <path d="M0 560 L60 470 L110 520 L170 430 L230 510 L290 450 L350 520 L420 460 L420 640 L0 640 Z" fill="#183c3a"/>
+  <rect x="0" y="600" width="420" height="300" fill="url(#ground)"/>
+  <g class="gate">
+    <rect x="40" y="250" width="86" height="400" fill="url(#stone)" stroke="#c9a54a" stroke-width="3"/>
+    <rect x="294" y="250" width="86" height="400" fill="url(#stone)" stroke="#c9a54a" stroke-width="3"/>
+    <path d="M30 250 h106 l-8 -26 h-90 z M284 250 h106 l-8 -26 h-90 z" fill="#c9a54a"/>
+    <path d="M38 224 l12 -40 l12 40 z M72 224 l12 -54 l12 54 z M106 224 l12 -40 l12 40 z M292 224 l12 -40 l12 40 z M326 224 l12 -54 l12 54 z M360 224 l12 -40 l12 40 z" fill="#2c3640" stroke="#c9a54a" stroke-width="2"/>
+    <path d="M126 650 V380 Q210 250 294 380 V650 Z" fill="#1a2028" stroke="#c9a54a" stroke-width="5"/>
+    <path class="portal" d="M140 650 V385 Q210 275 280 385 V650 Z" fill="url(#portal)"/>
+    <circle class="rune" cx="210" cy="420" r="46" fill="none" stroke="#f3d98a" stroke-width="2" stroke-dasharray="6 8"/>
+    <path d="M118 372 Q210 236 302 372" fill="none" stroke="#f3d98a" stroke-width="3"/>
+  </g>
+  <g class="banner b1"><path d="M58 290 h50 v120 l-25 -18 l-25 18 z" fill="#1d5552" stroke="#c9a54a" stroke-width="3"/><circle cx="83" cy="335" r="11" fill="none" stroke="#f3d98a" stroke-width="3"/></g>
+  <g class="banner b2"><path d="M312 290 h50 v120 l-25 -18 l-25 18 z" fill="#1d5552" stroke="#c9a54a" stroke-width="3"/><circle cx="337" cy="335" r="11" fill="none" stroke="#f3d98a" stroke-width="3"/></g>
+  <path d="M0 700 Q210 660 420 700 V900 H0 Z" fill="#102418"/>
+</svg>`;
+  const scene = h('div.menu-scene');
+  scene.innerHTML = svg;
+  return scene;
 }
 
 export const menuScreen: Screen = ({ navigate }) => {
@@ -67,8 +106,6 @@ export const menuScreen: Screen = ({ navigate }) => {
   const cur = currencyBar();
   const energy = energyChip();
   const team = game.teamHeroes();
-  const cleared = p.progress.clearedStages.length;
-  const totalStages = game.db.stages.size;
 
   // Mode carousel: a transform-driven swipe. The rail follows the finger 1:1 and settles with one
   // eased animation, and card scale is computed from position, so nothing fights a scroll snap.
@@ -83,10 +120,10 @@ export const menuScreen: Screen = ({ navigate }) => {
       if (i !== active) { goTo(i); return; }
       if (m.route) navigate(m.route); else game.toast(`${m.label} is coming soon`);
     },
-  }, modeArt(m), h('span.mode-title', null, m.label), m.route ? null : h('span.mode-soon', null, 'Coming soon')));
+  }, modeArt(m), h('span.mode-title', null, m.label), h('span.mode-sub', null, m.sub), m.route ? null : h('span.mode-soon', null, 'Coming soon')));
   const rail = h('div.mode-rail', null, ...cards);
   const track = h('div.mode-track', null, rail);
-  const CARD_W = 300, GAP = 12, STEP = CARD_W + GAP;
+  const CARD_W = 300, GAP = 14, STEP = CARD_W + GAP;
   /** pos is a fractional card index: 0 = first card centred. */
   const paint = (pos: number) => {
     rail.style.transform = `translate3d(${-pos * STEP}px, 0, 0)`;
@@ -143,35 +180,29 @@ export const menuScreen: Screen = ({ navigate }) => {
   track.addEventListener('pointercancel', release);
   goTo(active, false);
 
+  const level = p.progress.summonerLevel ?? 1;
+  const xp = p.progress.summonerXp ?? 0;
   const el = h('main.screen.hub-screen', null,
-    backgroundEl('bg.hub'),
+    menuBackdrop(),
     h('div.hub-motes', { 'aria-hidden': 'true' }, ...Array.from({ length: 14 }, (_, i) => h('span', { style: { left: `${(i * 37) % 100}%`, animationDelay: `${(i * 0.9) % 7}s`, animationDuration: `${7 + (i % 5)}s` } }))),
     h('header.hub-top', null,
-      h('div.profile-panel', null,
-        h('span.player-name', null, p.profile.name),
-        h('div.rank-row', null, h('span.rank', null, `Chapter 1`), h('span.small', null, `${cleared}/${totalStages} stages`)),
-        h('div.bar.rank-bar', null, h('div.fill', { style: { width: `${(cleared / Math.max(1, totalStages)) * 100}%` } }))),
-      h('div.hub-logo', null, logoEl(64)),
-      h('div.hub-wallet', null, h('div.wallet-stack', null, cur.el, energy.el), h('button.btn.btn-icon', { onclick: () => openSettings(navigate), 'aria-label': 'Settings' }, '⚙'))),
+      h('div.level-panel', null,
+        h('span.level-badge', null, h('small', null, 'Lv'), String(level)),
+        h('div.level-info', null,
+          h('span.player-name', null, p.profile.name),
+          h('div.bar.xp.level-bar', null, h('div.fill', { style: { width: `${(xp / xpToNext(level)) * 100}%` } })))),
+      h('div.wallet-panel', null,
+        h('div.wallet-stack', null, cur.el, energy.el),
+        h('button.btn.btn-icon.settings-btn', { onclick: () => openSettings(navigate), 'aria-label': 'Settings' }, '⚙'))),
     h('section.team-strip', { 'aria-label': 'Your team' }, ...Array.from({ length: TEAM_SIZE }, (_, i) => teamCard(team[i], i, navigate))),
-    h('div.hub-shortcuts', null,
-      h('button.chip', { onclick: () => navigate('team') }, 'Edit team'),
-      h('button.chip', { onclick: openBag }, 'Bag'),
-      h('button.chip', { onclick: () => navigate('heroes') }, `${p.heroes.length} units`)),
-    h('section.mode-carousel', null,
-      h('div.mode-ring', { 'aria-hidden': 'true' }),
-      h('button.mode-arrow.left', { onclick: () => goTo(active - 1), 'aria-label': 'Previous mode' }, '‹'),
-      track,
-      h('button.mode-arrow.right', { onclick: () => goTo(active + 1), 'aria-label': 'Next mode' }, '›'),
-      dots),
-    caption,
+    h('section.mode-carousel', null, track, dots),
     h('nav.dock', null, ...DOCK.map((d) => h('button.dock-btn', { onclick: () => navigate(d.route) }, navIcon(d.key, d.label, d.color, 50), h('span', null, d.label)))),
   );
   return { el, dispose: () => { cur.dispose(); energy.dispose(); } };
 };
 
-/** Quick look at materials and resources. */
-function openBag() {
+/** Quick look at materials and resources. Opened from the Units screen. */
+export function openBag() {
   const items = [...game.db.items.values()].filter((it) => (game.player.inventory[it.id] ?? 0) > 0);
   const m = modal(h('div.bag', null, h('h2', null, 'Bag'),
     items.length ? h('div.bag-grid', null, ...items.map((it) => h('div.bag-item', { title: it.description }, itemIcon(it.id, 32), h('b', null, fmt(game.player.inventory[it.id] ?? 0)), h('span.small', null, it.name))))

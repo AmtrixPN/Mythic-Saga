@@ -96,7 +96,11 @@
       "batch": 1,
       "status": "integrated",
       "approved": false,
-      "notes": "Restyled existing character in Zane-approved outline/cel-shading style; 1024×1536 transparent PNG checked; pending integration and specific artwork approval. Integrated by Claude 2026-12-21; awaiting Zane approval."
+      "notes": "Restyled existing character in Zane-approved outline/cel-shading style; 1024×1536 transparent PNG checked; pending integration and specific artwork approval. Integrated by Claude 2026-12-21; awaiting Zane approval.",
+      "focus": {
+        "x": 53,
+        "y": 14
+      }
     },
     {
       "id": "hero.aurelle.t2.idle",
@@ -182,7 +186,11 @@
       "batch": 1,
       "status": "integrated",
       "approved": false,
-      "notes": "Tier 2 flower-druid evolution in approved bold anime direction; fuller flower crown, embroidered green shawl, living vines, flowering staff. 1024×1536 transparent PNG checked; individual approval and runtime integration pending. Integrated by Claude 2026-12-21; awaiting Zane approval."
+      "notes": "Tier 2 flower-druid evolution in approved bold anime direction; fuller flower crown, embroidered green shawl, living vines, flowering staff. 1024×1536 transparent PNG checked; individual approval and runtime integration pending. Integrated by Claude 2026-12-21; awaiting Zane approval.",
+      "focus": {
+        "x": 53,
+        "y": 14
+      }
     },
     {
       "id": "hero.aurelle.t3.idle",
@@ -2107,7 +2115,11 @@
       "batch": 2,
       "status": "integrated",
       "approved": false,
-      "notes": "Restyled existing character in Zane-approved outline/cel-shading style; 1024×1536 transparent PNG checked; pending integration and specific artwork approval. Integrated by Claude 2026-12-21; awaiting Zane approval."
+      "notes": "Restyled existing character in Zane-approved outline/cel-shading style; 1024×1536 transparent PNG checked; pending integration and specific artwork approval. Integrated by Claude 2026-12-21; awaiting Zane approval.",
+      "focus": {
+        "x": 46,
+        "y": 12
+      }
     },
     {
       "id": "hero.brann.t1.idle",
@@ -2168,7 +2180,11 @@
       "batch": 2,
       "status": "integrated",
       "approved": false,
-      "notes": "Revised splash in Zane-approved outline/cel-shading style (2026-12-21); same identity/weapon. 1024×1536 transparent PNG checked; runtime integration pending. Integrated by Claude 2026-12-21; awaiting Zane approval."
+      "notes": "Revised splash in Zane-approved outline/cel-shading style (2026-12-21); same identity/weapon. 1024×1536 transparent PNG checked; runtime integration pending. Integrated by Claude 2026-12-21; awaiting Zane approval.",
+      "focus": {
+        "x": 44,
+        "y": 14
+      }
     },
     {
       "id": "hero.nerissa.t1.idle",
@@ -2229,7 +2245,11 @@
       "batch": 2,
       "status": "integrated",
       "approved": false,
-      "notes": "Restyled existing character in Zane-approved outline/cel-shading style; 1024×1536 transparent PNG checked; pending integration and specific artwork approval. Integrated by Claude 2026-12-21; awaiting Zane approval."
+      "notes": "Restyled existing character in Zane-approved outline/cel-shading style; 1024×1536 transparent PNG checked; pending integration and specific artwork approval. Integrated by Claude 2026-12-21; awaiting Zane approval.",
+      "focus": {
+        "x": 46,
+        "y": 16
+      }
     },
     {
       "id": "hero.talon.t1.idle",
@@ -2290,7 +2310,11 @@
       "batch": 2,
       "status": "integrated",
       "approved": false,
-      "notes": "New starter illustration in Zane-approved outline/cel-shading style; 1024×1536 transparent PNG checked; pending integration and specific artwork approval. Integrated by Claude 2026-12-21; awaiting Zane approval."
+      "notes": "New starter illustration in Zane-approved outline/cel-shading style; 1024×1536 transparent PNG checked; pending integration and specific artwork approval. Integrated by Claude 2026-12-21; awaiting Zane approval.",
+      "focus": {
+        "x": 49,
+        "y": 13
+      }
     },
     {
       "id": "hero.cassian.t1.idle",
@@ -2351,7 +2375,11 @@
       "batch": 2,
       "status": "integrated",
       "approved": false,
-      "notes": "Revised distinct Light guardian concept in Zane-approved outline/cel shading style. Transparent 1024×1536, checked; pending integration and specific artwork approval. Integrated by Claude 2026-12-21; awaiting Zane approval."
+      "notes": "Revised distinct Light guardian concept in Zane-approved outline/cel shading style. Transparent 1024×1536, checked; pending integration and specific artwork approval. Integrated by Claude 2026-12-21; awaiting Zane approval.",
+      "focus": {
+        "x": 46,
+        "y": 14
+      }
     },
     {
       "id": "hero.nyx.t1.idle",
@@ -2412,7 +2440,11 @@
       "batch": 2,
       "status": "integrated",
       "approved": false,
-      "notes": "New starter illustration in Zane-approved outline/cel-shading style; 1024×1536 transparent PNG checked; pending integration and specific artwork approval. Integrated by Claude 2026-12-21; awaiting Zane approval."
+      "notes": "New starter illustration in Zane-approved outline/cel-shading style; 1024×1536 transparent PNG checked; pending integration and specific artwork approval. Integrated by Claude 2026-12-21; awaiting Zane approval.",
+      "focus": {
+        "x": 45,
+        "y": 16
+      }
     },
     {
       "id": "ui.app_icon",
@@ -3878,6 +3910,114 @@
       "status": "requested",
       "approved": false,
       "notes": "Shown at 18-24px next to energy numbers."
+    },
+    {
+      "id": "bg.menu",
+      "request": "AR-197",
+      "name": "Main menu scene: the Gate of Legends",
+      "category": "background",
+      "description": "The main menu backdrop, replacing bg.hub on the menu. A grand fortress gate seen from the front: two tall stone towers with gold trim and teal banners, a huge arched gateway between them with a softly glowing teal rune portal, a warm sunrise sky behind, a little mist at the bottom. Clean, sleek bold anime style, same line weight and cel shading as the splash art; not pixel art. It must work as ONE picture with the UI on top: the five unit cards cover the middle 60% of the height, the level and currency panels sit in the top 12%, the Quest pill and menu buttons cover the bottom 25%. So put the towers and banners at the left and right edges and the top of the arch above the cards, keep the middle calm and slightly darker. No text, no characters.",
+      "path": "assets/backgrounds/menu.png",
+      "format": "png",
+      "width": 1080,
+      "height": 1920,
+      "transparent": false,
+      "pixelArt": false,
+      "priority": "P0",
+      "batch": 5,
+      "status": "requested",
+      "approved": false,
+      "notes": "Drawn with background-size: cover on the portrait stage. Until delivered the game draws an animated vector gate in the same layout."
+    },
+    {
+      "id": "ui.modepill.quest",
+      "request": "AR-198",
+      "name": "Menu mode pill: Quest",
+      "category": "ui",
+      "description": "Wide banner shown inside the rounded pill below the unit cards on the main menu: an armoured war party marching out of the gate toward a distant orc war camp on a hill. The game draws the mode name in big gold letters across the middle and a one-line caption at the bottom, so keep the centre band calm and put the detail at the left and right. Part of ONE composed menu scene with bg.menu: same light direction (warm sunrise from behind the gate), same palette (teal #1d5552, forest green, gold #c9a54a trim, warm amber sky), same line weight and bold anime cel shading as the splash art. No text.",
+      "path": "assets/ui/modes/pill_quest.png",
+      "format": "png",
+      "width": 900,
+      "height": 276,
+      "transparent": false,
+      "pixelArt": false,
+      "priority": "P0",
+      "batch": 5,
+      "status": "requested",
+      "approved": false,
+      "notes": "Shown at 300x92 with fully rounded ends, so the corners are cropped."
+    },
+    {
+      "id": "ui.modepill.expeditions",
+      "request": "AR-199",
+      "name": "Menu mode pill: Expeditions",
+      "category": "ui",
+      "description": "Wide banner shown inside the rounded pill below the unit cards on the main menu: a pack mule and two scouts setting off along a forest road with a map and lantern. The game draws the mode name in big gold letters across the middle and a one-line caption at the bottom, so keep the centre band calm and put the detail at the left and right. Part of ONE composed menu scene with bg.menu: same light direction (warm sunrise from behind the gate), same palette (teal #1d5552, forest green, gold #c9a54a trim, warm amber sky), same line weight and bold anime cel shading as the splash art. No text.",
+      "path": "assets/ui/modes/pill_expeditions.png",
+      "format": "png",
+      "width": 900,
+      "height": 276,
+      "transparent": false,
+      "pixelArt": false,
+      "priority": "P0",
+      "batch": 5,
+      "status": "requested",
+      "approved": false,
+      "notes": "Shown at 300x92 with fully rounded ends, so the corners are cropped."
+    },
+    {
+      "id": "ui.modepill.world_map",
+      "request": "AR-200",
+      "name": "Menu mode pill: World Map",
+      "category": "ui",
+      "description": "Wide banner shown inside the rounded pill below the unit cards on the main menu: an old parchment map on a table with a compass and gold pins, regions glowing. The game draws the mode name in big gold letters across the middle and a one-line caption at the bottom, so keep the centre band calm and put the detail at the left and right. Part of ONE composed menu scene with bg.menu: same light direction (warm sunrise from behind the gate), same palette (teal #1d5552, forest green, gold #c9a54a trim, warm amber sky), same line weight and bold anime cel shading as the splash art. No text.",
+      "path": "assets/ui/modes/pill_world_map.png",
+      "format": "png",
+      "width": 900,
+      "height": 276,
+      "transparent": false,
+      "pixelArt": false,
+      "priority": "P1",
+      "batch": 5,
+      "status": "requested",
+      "approved": false,
+      "notes": "Shown at 300x92 with fully rounded ends, so the corners are cropped."
+    },
+    {
+      "id": "ui.modepill.dungeons",
+      "request": "AR-201",
+      "name": "Menu mode pill: Dungeons",
+      "category": "ui",
+      "description": "Wide banner shown inside the rounded pill below the unit cards on the main menu: a dark stone stairway descending into a crystal-lit cave. The game draws the mode name in big gold letters across the middle and a one-line caption at the bottom, so keep the centre band calm and put the detail at the left and right. Part of ONE composed menu scene with bg.menu: same light direction (warm sunrise from behind the gate), same palette (teal #1d5552, forest green, gold #c9a54a trim, warm amber sky), same line weight and bold anime cel shading as the splash art. No text.",
+      "path": "assets/ui/modes/pill_dungeons.png",
+      "format": "png",
+      "width": 900,
+      "height": 276,
+      "transparent": false,
+      "pixelArt": false,
+      "priority": "P1",
+      "batch": 5,
+      "status": "requested",
+      "approved": false,
+      "notes": "Shown at 300x92 with fully rounded ends, so the corners are cropped."
+    },
+    {
+      "id": "ui.modepill.raids",
+      "request": "AR-202",
+      "name": "Menu mode pill: Raids",
+      "category": "ui",
+      "description": "Wide banner shown inside the rounded pill below the unit cards on the main menu: a colossal orc warlord silhouette over a burning fortress. The game draws the mode name in big gold letters across the middle and a one-line caption at the bottom, so keep the centre band calm and put the detail at the left and right. Part of ONE composed menu scene with bg.menu: same light direction (warm sunrise from behind the gate), same palette (teal #1d5552, forest green, gold #c9a54a trim, warm amber sky), same line weight and bold anime cel shading as the splash art. No text.",
+      "path": "assets/ui/modes/pill_raids.png",
+      "format": "png",
+      "width": 900,
+      "height": 276,
+      "transparent": false,
+      "pixelArt": false,
+      "priority": "P1",
+      "batch": 5,
+      "status": "requested",
+      "approved": false,
+      "notes": "Shown at 300x92 with fully rounded ends, so the corners are cropped."
     }
   ]
 }

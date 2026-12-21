@@ -8,7 +8,11 @@ Owner: ChatGPT. Approver: Zane. This document is a starting point from Claude's 
 - Premium fantasy mobile-game feel: deep navy and teal panels, antique gold trim, emerald magic glow.
 - Original designs only. Inspired by the progression and evolution feel of classic hero collectors, never copying their characters, logos or art.
 
+## Scene cohesion rule (Zane, 2026-12-21)
+Every screen must read as one finished picture. Backgrounds, banners, frames and icons for a screen share the light direction, palette, line weight and shading of the splash art, and leave calm space where the UI sits. Never deliver a set of images that only look right on their own.
+
 ## Splash illustration standard (owner-approved 2026-12-21)
+Face focus: keep the face in the top fifth of the canvas and record its position as `focus` {x, y} (percent) in ASSET_REGISTRY.json. The main menu crops splash art to the face and upper body.
 - Original fantasy anime character illustrations: strong, clean dark ink contours with varied line weight; clear internal linework articulating armour, clothing folds and silhouette.
 - Stylized hard-edged/angular cel shading, deeper colored shadows and saturated elemental accents; bright local highlights around magical weapons and effects.
 - Reduce realistic gritty surface textures and soft painterly lighting; preserve face, hairstyle, equipment and silhouette across splash art, portraits, pixel sprites and evolutions.

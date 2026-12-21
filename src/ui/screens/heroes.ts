@@ -4,6 +4,7 @@ import { backgroundEl } from '../../assets/sprite';
 import { elementIcon, heroTile, topBar } from '../components/common';
 import { h } from '../dom';
 import type { Screen } from '../router';
+import { openBag } from './menu';
 
 type Sort = 'tier' | 'level' | 'element' | 'name';
 
@@ -42,7 +43,7 @@ export const heroesScreen: Screen = ({ navigate }) => {
 
   const el = h('main.screen', null, backgroundEl('bg.hub'), bar.el,
     h('div.content', null,
-      h('div.toolbar', null, filters, sortSel, h('button.btn', { onclick: () => navigate('team') }, 'Edit team')),
+      h('div.toolbar', null, filters, sortSel, h('div.row', null, h('button.btn', { onclick: openBag }, 'Bag'), h('button.btn', { onclick: () => navigate('team') }, 'Edit team'))),
       h('h2.section-title', null, `Collection (${game.player.heroes.length}/${game.db.heroes.size})`),
       grid, codexTitle, codex));
   return { el, dispose: bar.dispose };

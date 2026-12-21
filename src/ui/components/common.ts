@@ -1,7 +1,7 @@
 import { stageEl } from '../stage';
 import { currentEnergy, maxEnergy, nextEnergyIn } from '../../systems/energy';
 import { game } from '../../core/game';
-import { assetIds, bestTierAsset } from '../../assets/registry';
+import { assetIds, assets, bestTierAsset } from '../../assets/registry';
 import { spriteEl } from '../../assets/sprite';
 import { ELEMENT_COLORS } from '../../assets/placeholder';
 import type { Element, ItemStack } from '../../data/types';
@@ -139,6 +139,27 @@ export function initToasts() {
 }
 
 /** Splash art; falls back to the nearest lower tier's art unless `exact` (evolution previews). */
+/**
+ * Zoomed bust of a unit's splash art, centred on the face (the registry entry's `focus`).
+ * Fills its parent. Falls back to the pixel portrait when the splash is not delivered.
+ */
+export function heroBustEl(heroId: string, tier: number): HTMLElement {
+  const id = bestTierAsset(assetIds.heroSplash, heroId, tier);
+  const url = assets.url(id);
+  const wrap = h('div.bust');
+  const fallback = () => wrap.replaceChildren(h('div.bust-fallback', null, heroPortrait(heroId, tier, 96)));
+  if (!url) { fallback(); return wrap; }
+  const e = assets.get(id)!;
+  const f = e.focus ?? { x: 50, y: 14 };
+  wrap.style.setProperty('--fx', String(f.x / 100));
+  wrap.style.setProperty('--fy', String(f.y / 100));
+  wrap.style.setProperty('--ar', String(e.height / e.width));
+  const img = h('img.bust-img', { src: url, alt: '', draggable: false });
+  img.onerror = () => { assets.markBroken(id); fallback(); };
+  wrap.append(img);
+  return wrap;
+}
+
 export function heroSplashEl(heroId: string, tier: number, height: number, exact = false): HTMLElement {
   return spriteEl(exact ? assetIds.heroSplash(heroId, tier) : bestTierAsset(assetIds.heroSplash, heroId, tier), { kind: 'splash', heroId, tier }, { height, className: 'splash' });
 }

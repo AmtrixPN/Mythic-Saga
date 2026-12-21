@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-21: Main menu from Zane's sketch (Claude)
+- Hub rebuilt: summoner level panel and currency/energy panel on top, five tall team cards showing a face-centred bust of each splash (registry `focus`, `heroBustEl`) with only the name, a swipeable Quests pill (modes) and the five-button dock. Edit team / Bag / unit count moved off the menu (Bag is on the Units screen).
+- Animated vector gate backdrop until `bg.menu` arrives. Cards slide in, busts breathe slightly.
+- Summoner level (`src/systems/account.ts`): quests give 10 XP per energy spent; each level adds 2 max energy and refills it.
+- New art requests AR-197 to AR-202 (menu scene, mode pills) and the scene cohesion rule in ART_DIRECTION.md.
+- Android 0.3.4.
+
 ## 2026-12-21: Game feel pass, quest map, energy and auto-repeat (Claude)
 - The whole game now renders on a fixed 420-wide portrait stage scaled as one piece (`src/ui/stage.ts`), like a game engine design resolution, so nothing stretches on tablets. Extra space is letterboxed. Modals, toasts and tap effects live inside the stage. The APK is locked to portrait.
 - Bundled fonts (Cinzel for titles, Nunito for UI), outlined game text, chunky bevelled buttons, framed segmented HP bars with a damage trail and green/yellow/red states, bigger dock icons, bigger battle cards with End turn in the card grid.

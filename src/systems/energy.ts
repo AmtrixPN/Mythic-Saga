@@ -9,8 +9,9 @@ export const ENERGY_BASE_MAX = 30;
 export const ENERGY_REGEN_MIN = 3;
 const REGEN_MS = ENERGY_REGEN_MIN * 60_000;
 
-export function maxEnergy(_player: PlayerState): number {
-  return ENERGY_BASE_MAX;
+/** Max energy grows by 2 per summoner level. */
+export function maxEnergy(player: PlayerState): number {
+  return ENERGY_BASE_MAX + 2 * ((player.progress?.summonerLevel ?? 1) - 1);
 }
 
 /** Current energy. Regeneration stops at the cap; refills (gems, rewards) can go above it. */

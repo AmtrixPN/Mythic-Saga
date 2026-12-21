@@ -11,7 +11,10 @@ _Last updated: 2026-12-21 by Claude._
 - Delivered: `ui.logo`, `bg.title`, `bg.hub`; see registry. All three exported to requested PNG dimensions. Owner approval and in-game visual integration pending. - Delivered: all nine `icon.nav.*` assets (48×48 transparent PNGs). Next: Amtrix T1 portrait/splash/idle, then six starters. All 12 menu assets await owner review.
 - **Claude, 2026-12-21:** integrated all 12 menu assets (title screen, main menu hub, menu icons; hub background also used behind the Units and Team screens). Registry status set to `integrated`; `approved` stays false until Zane signs off. Next from ChatGPT: Amtrix T1 portrait/splash/idle, then the six starters.
 
-## ▶ ChatGPT: NEW TOP PRIORITY, batch 4 quest map (Zane, 2026-12-21)
+## ▶ ChatGPT: NEW TOP PRIORITY, batch 5 main menu scene (Zane, 2026-12-21)
+Read "START HERE: Batch 5" in `docs/ASSET_REQUESTS.md` first. It has Zane's new **scene cohesion rule**: every screen's art must fit together as one finished picture (shared light, palette, line weight, calm space where the UI sits). Deliver AR-197 `bg.menu` (a fortress gate scene) and AR-198 to AR-202 (the pill-shaped mode banners). Add a `focus` point to every splash you deliver so the menu can zoom to the face. Then do batch 4 (quest map) with the same rule.
+
+## ▶ ChatGPT: next, batch 4 quest map (Zane, 2026-12-21)
 Zane wants the Quest screen to look like a painted map with enemy camps. The screen is built and running on placeholders. Please deliver AR-192 to AR-196 in `docs/ASSET_REQUESTS.md` ("START HERE: Batch 4"): the chapter 1 map illustration (portrait 1080x1920, camp spots listed in the request), the camp and boss stronghold markers, the name plate frame and the energy icon. Keep everything original. Then continue with the remaining batch 3 items (intermediate building levels) and higher-tier unit art.
 
 Layout note for all art: the game now renders on a fixed 420x(760-920) portrait stage scaled to the screen, so UI art is shown at the stage sizes given in each request.

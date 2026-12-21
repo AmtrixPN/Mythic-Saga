@@ -19,6 +19,6 @@ export const titleScreen: Screen = ({ navigate }) => {
     // The title key art already shows Amtrix; his splash only adds to it once delivered.
     h('div.title-art', null, assets.url('hero.amtrix.t1.splash') ? spriteEl('hero.amtrix.t1.splash', { kind: 'splash', heroId: 'amtrix', tier: 1 }, { height: 300, className: 'splash', alt: 'Amtrix the Unchained' }) : null),
     h('button.btn.tap-start', { onclick: (e: Event) => { e.stopPropagation(); start(); }, autofocus: true }, game.player.heroes.length ? 'Tap to continue' : 'Tap to start'),
-    h('p.version', null, 'Prototype 0.3.3'));
+    h('p.version', null, 'Prototype 0.3.4'));
   return { el };
 };

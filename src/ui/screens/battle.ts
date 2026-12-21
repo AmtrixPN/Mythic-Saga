@@ -5,6 +5,7 @@ import { ELEMENT_COLORS } from '../../assets/placeholder';
 import { Battle, GAUGE_MAX, type ActionKind, type BattleEvent, type Unit } from '../../combat/battle';
 import { grantStageRewards, isStageUnlocked } from '../../systems/rewards';
 import { currentEnergy, spendEnergy } from '../../systems/energy';
+import { XP_PER_ENERGY, addSummonerXp } from '../../systems/account';
 import { confirmDialog, currencyIcon, elementIcon, heroPortrait, itemStack, modal } from '../components/common';
 import { fmt, h, sleep } from '../dom';
 import type { Screen } from '../router';
@@ -293,6 +294,9 @@ export const battleScreen: Screen = ({ navigate, params }) => {
 
   function showVictory() {
     const rewards = game.update((p) => grantStageRewards(game.db, p, stage!, teamUids, game.rng));
+    const summonerXp = stage!.energyCost * XP_PER_ENERGY;
+    const summonerUp = game.update((p) => addSummonerXp(p, summonerXp));
+    if (summonerUp) game.toast(`Summoner level ${game.player.progress.summonerLevel}! Energy refilled`, 'good');
     const more = runsLeft - 1;
     const canRepeat = repeating && more > 0 && currentEnergy(game.player) >= stage!.energyCost;
     const repeatNote = h('p.repeat-note');
@@ -320,7 +324,8 @@ export const battleScreen: Screen = ({ navigate, params }) => {
       h('div.row.center', null,
         h('span.reward', null, currencyIcon('gold', 18), ` +${fmt(rewards.gold)}`),
         rewards.gems ? h('span.reward', null, currencyIcon('gems', 18), ` +${rewards.gems}`) : null,
-        h('span.reward', null, `+${rewards.heroXp} XP each`)),
+        h('span.reward', null, `+${rewards.heroXp} XP each`),
+        h('span.reward', null, `+${summonerXp} Summoner XP`)),
       h('div.row.center', null, ...rewards.items.map((i) => itemStack(i))),
       lvl.length ? h('p.small', null, lvl.map((l) => { const o = game.hero(l.uid)!; return `${game.db.hero(o.heroId).name} reached Lv ${o.level}`; }).join(' · ')) : null,
       repeatNote,

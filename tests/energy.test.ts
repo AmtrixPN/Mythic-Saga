@@ -47,3 +47,18 @@ describe('energy', () => {
     }
   });
 });
+
+describe('summoner level', () => {
+  it('levels up from quest XP, raises max energy and refills it', async () => {
+    const { addSummonerXp, xpToNext } = await import('../src/systems/account');
+    const p = newPlayer();
+    const t0 = p.energy.at;
+    spendEnergy(p, 20, t0);
+    const gained = addSummonerXp(p, xpToNext(1) + 5, t0);
+    expect(gained).toBe(1);
+    expect(p.progress.summonerLevel).toBe(2);
+    expect(p.progress.summonerXp).toBe(5);
+    expect(maxEnergy(p)).toBe(32);
+    expect(currentEnergy(p, t0)).toBe(32);
+  });
+});

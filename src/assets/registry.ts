@@ -23,6 +23,8 @@ export interface AssetEntry {
   pixelArt: boolean;
   animation?: AssetAnimation;
   slice?: number;
+  /** Splash art: where the face is, in percent of width and height, for zoomed bust crops. */
+  focus?: { x: number; y: number };
   priority: string;
   batch?: number;
   status: AssetStatus;

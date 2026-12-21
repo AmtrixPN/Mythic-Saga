@@ -16,7 +16,81 @@ Requests from Claude (game development) to ChatGPT (art and creative design).
 Statuses: `requested` → `in_progress` → `delivered` → `approved` → `integrated` (or `rejected`, with a note).
 Priority: **P0** = needed for the playable slice, **P1** = next, **P2** = nice to have.
 
-## START HERE: Batch 4, quest map (requested by Zane 2026-12-21)
+## START HERE: Batch 5, main menu scene (requested by Zane 2026-12-21)
+
+Zane redesigned the main menu (sketch in the project thread): level panel and currency on top, five tall unit cards that show a zoomed-in bust of each unit's splash art with just the name, a Quests pill you swipe to change mode, then the Village / Units / Summon / Forge / Team buttons. The screen is built and running.
+
+**Scene cohesion rule (Zane, applies to all art from now on):** every screen must read as ONE finished picture, not separate images pasted together. When you paint a background, banner, frame or icon for a screen, design it against the whole screen: shared light direction, palette, line weight and shading style with the splash art, and leave calm space exactly where the UI sits (each request says where). Zane felt the current menu imagery does not suit together. The current `bg.hub` summoning-circle art and the square mode banners stay in the files, but the menu now asks for `bg.menu` and `ui.modepill.*` instead.
+
+**Splash art and the menu cards:** the menu crops each splash to the face and upper body using the `focus` point in ASSET_REGISTRY.json (percent of width and height where the face is). Keep faces in the top fifth of the canvas, roughly centred, and add a `focus` value to each new splash you deliver.
+
+#### AR-197 · Main menu scene: the Gate of Legends
+
+- **Asset ID:** `bg.menu`
+- **Path:** `public/assets/backgrounds/menu.png`
+- **Size:** 1080x1920 px
+- **Format:** PNG, opaque, painted illustration (smooth, bold anime style like the splash art)
+- **Animation:** Static image
+- **Priority:** P0
+- **Status:** requested
+- **Description:** The main menu backdrop, replacing bg.hub on the menu. A grand fortress gate seen from the front: two tall stone towers with gold trim and teal banners, a huge arched gateway between them with a softly glowing teal rune portal, a warm sunrise sky behind, a little mist at the bottom. Clean, sleek bold anime style, same line weight and cel shading as the splash art; not pixel art. It must work as ONE picture with the UI on top: the five unit cards cover the middle 60% of the height, the level and currency panels sit in the top 12%, the Quest pill and menu buttons cover the bottom 25%. So put the towers and banners at the left and right edges and the top of the arch above the cards, keep the middle calm and slightly darker. No text, no characters.
+
+#### AR-198 · Menu mode pill: Quest
+
+- **Asset ID:** `ui.modepill.quest`
+- **Path:** `public/assets/ui/modes/pill_quest.png`
+- **Size:** 900x276 px
+- **Format:** PNG, opaque, painted illustration (smooth, bold anime style like the splash art)
+- **Animation:** Static image
+- **Priority:** P0
+- **Status:** requested
+- **Description:** Wide banner shown inside the rounded pill below the unit cards on the main menu: an armoured war party marching out of the gate toward a distant orc war camp on a hill. The game draws the mode name in big gold letters across the middle and a one-line caption at the bottom, so keep the centre band calm and put the detail at the left and right. Part of ONE composed menu scene with bg.menu: same light direction (warm sunrise from behind the gate), same palette (teal #1d5552, forest green, gold #c9a54a trim, warm amber sky), same line weight and bold anime cel shading as the splash art. No text.
+
+#### AR-199 · Menu mode pill: Expeditions
+
+- **Asset ID:** `ui.modepill.expeditions`
+- **Path:** `public/assets/ui/modes/pill_expeditions.png`
+- **Size:** 900x276 px
+- **Format:** PNG, opaque, painted illustration (smooth, bold anime style like the splash art)
+- **Animation:** Static image
+- **Priority:** P0
+- **Status:** requested
+- **Description:** Wide banner shown inside the rounded pill below the unit cards on the main menu: a pack mule and two scouts setting off along a forest road with a map and lantern. The game draws the mode name in big gold letters across the middle and a one-line caption at the bottom, so keep the centre band calm and put the detail at the left and right. Part of ONE composed menu scene with bg.menu: same light direction (warm sunrise from behind the gate), same palette (teal #1d5552, forest green, gold #c9a54a trim, warm amber sky), same line weight and bold anime cel shading as the splash art. No text.
+
+#### AR-200 · Menu mode pill: World Map
+
+- **Asset ID:** `ui.modepill.world_map`
+- **Path:** `public/assets/ui/modes/pill_world_map.png`
+- **Size:** 900x276 px
+- **Format:** PNG, opaque, painted illustration (smooth, bold anime style like the splash art)
+- **Animation:** Static image
+- **Priority:** P1
+- **Status:** requested
+- **Description:** Wide banner shown inside the rounded pill below the unit cards on the main menu: an old parchment map on a table with a compass and gold pins, regions glowing. The game draws the mode name in big gold letters across the middle and a one-line caption at the bottom, so keep the centre band calm and put the detail at the left and right. Part of ONE composed menu scene with bg.menu: same light direction (warm sunrise from behind the gate), same palette (teal #1d5552, forest green, gold #c9a54a trim, warm amber sky), same line weight and bold anime cel shading as the splash art. No text.
+
+#### AR-201 · Menu mode pill: Dungeons
+
+- **Asset ID:** `ui.modepill.dungeons`
+- **Path:** `public/assets/ui/modes/pill_dungeons.png`
+- **Size:** 900x276 px
+- **Format:** PNG, opaque, painted illustration (smooth, bold anime style like the splash art)
+- **Animation:** Static image
+- **Priority:** P1
+- **Status:** requested
+- **Description:** Wide banner shown inside the rounded pill below the unit cards on the main menu: a dark stone stairway descending into a crystal-lit cave. The game draws the mode name in big gold letters across the middle and a one-line caption at the bottom, so keep the centre band calm and put the detail at the left and right. Part of ONE composed menu scene with bg.menu: same light direction (warm sunrise from behind the gate), same palette (teal #1d5552, forest green, gold #c9a54a trim, warm amber sky), same line weight and bold anime cel shading as the splash art. No text.
+
+#### AR-202 · Menu mode pill: Raids
+
+- **Asset ID:** `ui.modepill.raids`
+- **Path:** `public/assets/ui/modes/pill_raids.png`
+- **Size:** 900x276 px
+- **Format:** PNG, opaque, painted illustration (smooth, bold anime style like the splash art)
+- **Animation:** Static image
+- **Priority:** P1
+- **Status:** requested
+- **Description:** Wide banner shown inside the rounded pill below the unit cards on the main menu: a colossal orc warlord silhouette over a burning fortress. The game draws the mode name in big gold letters across the middle and a one-line caption at the bottom, so keep the centre band calm and put the detail at the left and right. Part of ONE composed menu scene with bg.menu: same light direction (warm sunrise from behind the gate), same palette (teal #1d5552, forest green, gold #c9a54a trim, warm amber sky), same line weight and bold anime cel shading as the splash art. No text.
+
+## Batch 4, quest map (requested by Zane 2026-12-21)
 
 Zane wants the Quest screen to be a painted map: a splash-style illustration in the back, enemy camps with a name plate and energy cost on top, opening one after another as they are cleared. The game draws the plates, text, trail and status tags itself; these assets are the art underneath. Keep everything original (no copying any other game's map, names or logos). Batch 3 items that are still `requested` below can wait until these are done.
 
