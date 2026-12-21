@@ -693,7 +693,7 @@ Summary: 84 assets. P0: 25, P1: 55, P2: 4.
 - **Format:** PNG, transparent background, high-detail illustration
 - **Animation:** Static image
 - **Priority:** P1
-- **Status:** requested
+- **Status:** delivered
 - **Description:** Aurelle, tier 2 "Chainbound Novice". Flower crown fuller, robe gains a green shawl stitched with leaves. The book sprouts a few living vines; petals drift around it. Palette: chestnut hair (#8a5a33), cream robe (#e8e0c4), leaf green (#4f8f3a), blossom pink (#e58fb0), magic green glow (#7dffb0). REDESIGNED 2026-12-21: Aurelle is now a flower druid and must NOT resemble Amtrix (no blonde hair, no teal hood, no chains). High-detail full-body splash illustration for the hero detail, summon reveal and evolution screens. Dynamic pose, magic effects allowed, transparent background. Tiers 6-8 include the active companion(s) in the splash.
 
 #### AR-012 · Aurelle T3 Grimoire Adept: splash art

@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-21 (ChatGPT): first evolution splash
+- Delivered Aurelle T2 splash (AR-008), in the approved outline/cel shading style. Upgraded flower crown, shawl and living book. T2 pixel artwork in progress; no code changes.
+
 ## 2026-12-21 (ChatGPT): all Tier 1 starter visuals delivered
 - Delivered Cassian T1 splash, portrait and four-frame idle, plus Talon and Nyx T1 portraits and idle sheets. All six public starter units and owner-only Amtrix have Tier 1 splash, portrait and idle assets at registry paths. Image dimensions and alpha checked, pending in-game testing and individual owner approval. No gameplay code changed.
 
