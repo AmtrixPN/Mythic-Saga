@@ -1,9 +1,15 @@
 # Changelog
 
-## 2026-12-21 (ChatGPT): Android polish first delivery
-- Delivered AR-116 to AR-127: gold M launcher and adaptive foreground, Orc Frontier loading background, 8-frame tap sparkle and eight native-pixel nine-slice UI frames. UI art uses slim gold trim, dark blue/teal interiors and restrained rune corners. Verified dimensions/alpha; Android build and UI review pending. No code changes.
+## 2026-12-21 (ChatGPT): Android, village and hub art
+- Delivered 57 new art assets: AR-116–127 launcher, loading, tap and UI skin; three village/expedition/forge backgrounds; empty plot and each of the seven buildings at level 1 and maximum; all 21 resource/equipment/expedition icons; AR-186–191 mode banners and Team icon. Prepared 24 previously delivered starter/evolution assets from art/starter-units on this branch without changing their blobs. Preserves Claude’s latest hub/battle/Android 0.3.1 code and all 191 registry entries. 19 intermediate building levels remain requested (existing lower-level fallback applies). Runtime and device testing and individual approval pending.
 
 Newest first. Both Claude and ChatGPT add entries here.
+
+## 2026-12-21: New main menu and battle cards (Claude)
+- Main menu rebuilt from Zane's references, with an original look: player panel, five tall team cards showing unit splash art (Leader ribbon, element badge), a swipeable mode carousel (Quest, Expeditions, World Map, Dungeons, Raids) on a spinning rune ring, floating motes, and a bottom dock (Village, Units, Summon, Forge, Team). New Bag pop-up.
+- Battle: two-column unit cards with portrait, HP numbers and a Saga Burst gauge; swipe a card up for the Saga Burst; enemy target bar above the cards.
+- Fix: CSS custom properties passed through h() (element colours on cards and tiles) were silently dropped.
+- Asset requests AR-186 to AR-191: five mode banners and the Team icon.
 
 ## 2026-12-21: Village, expeditions, crafting, polish and Android app (Claude)
 - Village with 7 buildings and 5 levels, Town Hall level caps, producers that keep working offline (6 to 24 hours of storage).

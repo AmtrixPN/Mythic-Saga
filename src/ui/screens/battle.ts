@@ -9,7 +9,7 @@ import { fmt, h, sleep } from '../dom';
 import type { Screen } from '../router';
 
 interface UnitView { root: HTMLElement; hp: HTMLElement; fx: HTMLElement; unit: Unit }
-interface CardView { root: HTMLElement; hp: HTMLElement; gauge: HTMLElement; skill: HTMLButtonElement; ult: HTMLButtonElement }
+interface CardView { root: HTMLElement; hp: HTMLElement; hpText?: HTMLElement; gauge: HTMLElement; skill: HTMLButtonElement; ult: HTMLButtonElement }
 
 export const battleScreen: Screen = ({ navigate, params }) => {
   const stage = game.db.stages.get(params[0] ?? '');
@@ -35,6 +35,18 @@ export const battleScreen: Screen = ({ navigate, params }) => {
   const autoBtn = h('button.btn.btn-small', { onclick: toggleAuto, 'aria-pressed': String(auto) }, `Auto: ${auto ? 'on' : 'off'}`) as HTMLButtonElement;
   const speedBtn = h('button.btn.btn-small', { onclick: () => { game.update((p) => { p.settings.battleSpeed = p.settings.battleSpeed === 1 ? 2 : 1; }); speedBtn.textContent = `${speed()}x`; } }, `${speed()}x`) as HTMLButtonElement;
   const commandBar = h('div.command-bar');
+  const targetName = h('span.target-name');
+  const targetEl = h('span.target-el');
+  const targetFill = h('div.fill');
+  const targetBar = h('div.target-bar', null, targetEl, targetName, h('div.bar.hp.target-hp', null, targetFill));
+  function refreshTargetBar() {
+    const t = target ? views.get(target)?.unit : undefined;
+    targetBar.hidden = !t;
+    if (!t) return;
+    targetEl.replaceChildren(elementIcon(t.element, 18));
+    targetName.textContent = t.boss ? t.name : `${t.name} Lv${t.level}`;
+    targetFill.style.width = `${(t.hp / Math.max(1, t.maxHp)) * 100}%`;
+  }
 
   // ------------------------------------------------------------------ views
   function unitView(u: Unit): UnitView {
@@ -59,28 +71,40 @@ export const battleScreen: Screen = ({ navigate, params }) => {
     return v;
   }
 
+  /**
+   * Unit command card: portrait, HP numbers, Saga Burst gauge. Tap to attack, swipe up (or tap Burst)
+   * for the ultimate once the gauge is full, Skill button for the skill.
+   */
   function cardView(u: Unit): CardView {
     const hp = h('div.fill');
+    const hpText = h('span.hp-num');
     const gauge = h('div.fill');
     const skillAb = u.abilities.skill ? game.db.ability(u.abilities.skill) : null;
     const ultAb = u.abilities.ultimate ? game.db.ability(u.abilities.ultimate) : null;
     const skill = h('button.btn.btn-small.skill', { onclick: (e: Event) => { e.stopPropagation(); void heroAct(u.id, 'skill'); }, title: skillAb?.description ?? '' }, skillAb ? 'Skill' : '—') as HTMLButtonElement;
     const ult = h('button.btn.btn-small.ult', { onclick: (e: Event) => { e.stopPropagation(); void heroAct(u.id, 'ultimate'); }, title: ultAb?.description ?? '' }, 'Burst') as HTMLButtonElement;
-    const root = h('div.hero-card', { role: 'button', tabindex: 0, 'aria-label': `${u.name}: attack`, style: { '--el': ELEMENT_COLORS[u.element] } as unknown as CSSStyleDeclaration,
-      onclick: () => void heroAct(u.id, 'attack'), onkeydown: (e: KeyboardEvent) => { if (e.key === 'Enter' || e.key === ' ') void heroAct(u.id, 'attack'); } },
-      h('div.card-portrait', null, heroPortrait(u.defId, u.tier!, 44)),
+    let startY = 0, swiped = false;
+    const root = h('div.hero-card', { role: 'button', tabindex: 0, 'aria-label': `${u.name}: tap to attack, swipe up for Saga Burst`, style: { '--el': ELEMENT_COLORS[u.element] } as unknown as CSSStyleDeclaration,
+      onpointerdown: (e: PointerEvent) => { startY = e.clientY; swiped = false; },
+      onpointerup: (e: PointerEvent) => { if (startY - e.clientY > 40) { swiped = true; if (battle.canUse(u, 'ultimate')) void heroAct(u.id, 'ultimate'); else game.toast('Saga Burst gauge not full yet'); } },
+      onclick: () => { if (!swiped) void heroAct(u.id, 'attack'); },
+      onkeydown: (e: KeyboardEvent) => { if (e.key === 'Enter' || e.key === ' ') void heroAct(u.id, 'attack'); } },
+      h('div.card-portrait', null, heroPortrait(u.defId, u.tier!, 64), h('span.card-el', null, elementIcon(u.element, 16))),
       h('div.card-main', null,
-        h('div.card-name', null, elementIcon(u.element, 12), u.name),
+        h('div.card-name', null, u.name),
+        h('div.hp-row', null, h('span.hp-tag', null, 'HP'), hpText),
         h('div.bar.hp', null, hp),
-        h('div.bar.gauge', null, gauge),
-        h('div.card-actions', null, skill, ult)));
-    setHp({ hp }, u.hp, u.maxHp);
+        h('div.gauge-row', null, h('span.gauge-tag', null, 'SAGA BURST'), h('div.bar.gauge', null, gauge))),
+      h('div.card-actions', null, skill, ult));
+    setHp({ hp, hpText }, u.hp, u.maxHp);
     gauge.style.width = `${(u.gauge / GAUGE_MAX) * 100}%`;
-    return { root, hp, gauge, skill, ult };
+    return { root, hp, hpText, gauge, skill, ult };
   }
 
-  function setHp(v: { hp: HTMLElement }, hp: number, max: number) {
+  function setHp(v: { hp: HTMLElement; hpText?: HTMLElement }, hp: number, max: number) {
     v.hp.style.width = `${(hp / Math.max(1, max)) * 100}%`;
+    if (v.hpText) v.hpText.textContent = `${fmt(Math.max(0, hp))} / ${fmt(max)}`;
+    if (target && views.get(target)?.unit === (v as UnitView).unit) refreshTargetBar();
     v.hp.classList.toggle('low', hp / max < 0.3);
   }
 
@@ -94,6 +118,7 @@ export const battleScreen: Screen = ({ navigate, params }) => {
 
   function refreshTargets() {
     for (const v of views.values()) v.root.classList.toggle('targeted', v.unit.id === target && v.unit.side === 'enemy');
+    refreshTargetBar();
   }
 
   function refreshCards() {
@@ -299,8 +324,9 @@ export const battleScreen: Screen = ({ navigate, params }) => {
       h('div.hud-mid', null, h('b', null, stage.name), waveLabel, turnLabel),
       h('div.hud-right', null, speedBtn, autoBtn)),
     h('div.battlefield', null, backgroundEl(stage.background), heroSide, enemySide, callout),
+    targetBar,
     commandBar,
-    h('div.battle-foot', null, h('p.small', null, 'Tap a hero to attack · tap an enemy to target'), endBtn));
+    h('div.battle-foot', null, h('p.small', null, 'Tap a unit to attack · swipe up for Saga Burst · tap an enemy to target'), endBtn));
 
   const opening = battle.start();
   requestAnimationFrame(() => void run(opening));

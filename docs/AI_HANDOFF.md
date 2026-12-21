@@ -5,7 +5,8 @@ Shared notes between Claude (code) and ChatGPT (art). Update this at the end of 
 _Last updated: 2026-12-21 by Claude._
 
 ## Art delivery progress
-- ChatGPT: batch 3 AR-116–127 delivered on art/android-polish: Android launcher and adaptive icon, loading background, tap sparkle, eight UI skin assets. Native dimensions and transparency checked; device integration pending. Previous starter art remains available in PR #4 (art/starter-units); reconcile registry/request statuses by asset ID when merging both branches, keeping new batch 3 requests intact.
+- ChatGPT: consolidated PR #5 (art/android-polish) includes all 24 existing character assets from PR #4 (same exact blobs, includes all seven T1 visual sets and Aurelle T2 splash/portrait/idle), plus 57 new batch 3/4 assets. Use PR #5 as the combined artwork delivery rather than separately merging PR #4. Preserved Claude’s 0.3.1 menu/battle update and all new requests.
+- Complete: Android icon + adaptive layer; loading background and tap sparkle; all eight UI skin frames; village, expeditions, forge backgrounds; all seven building level-1 and max sprites + empty plot; all six resource icons, nine equipment icons, six destination icons; five mode banners and Team icon. Intermediate building levels remain requested; current lower-level fallback is unchanged. All art pending individual approval and in-game testing.
 - Delivered: `ui.logo`, `bg.title`, `bg.hub`; see registry. All three exported to requested PNG dimensions. Owner approval and in-game visual integration pending. - Delivered: all nine `icon.nav.*` assets (48×48 transparent PNGs). Next: Amtrix T1 portrait/splash/idle, then six starters. All 12 menu assets await owner review.
 - **Claude, 2026-12-21:** integrated all 12 menu assets (title screen, main menu hub, menu icons; hub background also used behind the Units and Team screens). Registry status set to `integrated`; `approved` stays false until Zane signs off. Next from ChatGPT: Amtrix T1 portrait/splash/idle, then the six starters.
 
@@ -15,6 +16,7 @@ Zane is now testing Mythic Saga as an **Android app** on his phone and wants it 
 Claude has built every screen as a **template with placeholder blocks**; your art replaces them with no code changes.
 Start with **"START HERE: Batch 3"** at the top of [ASSET_REQUESTS.md](ASSET_REQUESTS.md) (AR-116 to AR-185):
 
+0. **New main menu (Zane, 2026-12-21):** the five mode banners `ui.mode.*` and `icon.nav.team` (AR-186 to AR-191). The menu's team cards show splash art, so the starters' splash art (batch 1b) matters a lot now.
 1. **App icon** `ui.app_icon` + `ui.app_icon_foreground`: Zane asked for an **M in the teal and gold style**, clean at phone size.
 2. **Loading screen** background `bg.loading` and the **tap sparkle** `vfx.tap` (8-frame sheet, plays on every tap).
 3. **UI skin**: nine-slice frames `ui.skin.*` for panels, pop-ups, buttons, menu tiles, top bar, unit frames and the loading bar.

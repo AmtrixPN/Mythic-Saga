@@ -13,7 +13,10 @@ export function h<K extends keyof HTMLElementTagNameMap>(tagSpec: K | `${K}.${st
       if (v === undefined || v === null || v === false) continue;
       if (k === 'style') {
         if (typeof v === 'string') el.setAttribute('style', v);
-        else Object.assign(el.style, v);
+        else for (const [sk, sv] of Object.entries(v as Record<string, string>)) {
+          // Custom properties (--el, --mode) need setProperty; Object.assign silently drops them.
+          if (sk.startsWith('--')) el.style.setProperty(sk, sv); else (el.style as unknown as Record<string, string>)[sk] = sv;
+        }
       } else if (k === 'dataset') Object.assign(el.dataset, v);
       else if (k === 'class') el.className = `${el.className} ${v}`.trim();
       else if (k.startsWith('on') && typeof v === 'function') el.addEventListener(k.slice(2), v as EventListener);

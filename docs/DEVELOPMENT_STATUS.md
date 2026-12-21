@@ -16,7 +16,7 @@ Legend: [x] done · [~] partial / placeholder · [ ] not started
 ## Menus
 - [x] Title screen
 - [x] Starter choice (six public elements)
-- [x] Main menu hub (Quest, Village, Units, Summon, Expeditions, Equipment live; World Map, Dungeons, Raids coming soon)
+- [x] Main menu: team splash cards, swipeable mode carousel (Quest, Expeditions live; World Map, Dungeons, Raids coming soon), bottom dock
 - [x] Loading screen with asset preloading, tap sparkle, screen transitions
 - [~] UI skin slots (`ui.skin.*` nine-slice frames) wired; CSS frames until art lands
 
