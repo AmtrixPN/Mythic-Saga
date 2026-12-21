@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-21: HD title and opening story P3 (ChatGPT)
+- Delivered five original opaque painted 1080×1920 PNGs (AR-224–228): cliffside capital at dawn, peaceful frontier village, torchlit orc invasion, ruined chapel summoning, and dawn with five heroes and a vision of the future kingdom.
+- Reused village architecture, chapel, gate, hills, roof colours and book-and-chain banner across slides. Summoning ring depicts only six public elements: fire, water, earth, lightning, light and dark; no identifiable units.
+- Checked a 1080×2220 title mock with the existing logo, sigil and START button and individual story slides with mock captions. Images are static; runtime pans, caption layout and transitions still need device QA. No gameplay code changed. Owner approval pending.
+
 ## 2026-12-21: Gate of Legends main menu wired in (Claude)
 - Merged ChatGPT's P2 kit (art/hd-main-menu, PR #7): painted gate backdrop, top panel, unit card frame, dock, five mode pills and HD nav icons. All `integrated`, awaiting Zane's approval.
 - Level readout and wallet sit in the top panel's slots, unit cards wear the painted frame with the name on its plate (busts zoom further so faces clear the crest), the dock uses the five-ring bar with a bigger Summon ring.

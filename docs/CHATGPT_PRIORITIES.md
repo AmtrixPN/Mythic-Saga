@@ -10,7 +10,7 @@ Full rules: [ART_ANIMATION_SPEC.md](ART_ANIMATION_SPEC.md). Read section 0 (hard
 Work strictly top to bottom. Finish a group before starting the next. Sizes are width×height px; paths are under `public/`.
 
 ### P1 · Button and UI kit (spec B)
-**Delivered on `art/hd-ui-kit` (18/18, AR-203–220)**. Owner review and Claude's in-game integration pending. Next: P2.
+**Integrated by Claude (18/18, AR-203–220)**. Owner review pending.
 | Asset ids | Size | Where it shows |
 | --- | --- | --- |
 | `ui.button.ornate_gold`, `_pressed`, `_disabled` | 480×128, 9-slice 30 top/bottom, 60 left/right | primary buttons everywhere; the title screen START button |
@@ -22,7 +22,7 @@ Work strictly top to bottom. Finish a group before starting the next. Sizes are 
 | `ui.sigil` | 1024×1024 | faded magic circle behind the title, loading screen and battle lower panel |
 
 ### P2 · Main menu concept: the Gate of Legends (spec C)
-**Delivered on `art/hd-main-menu` (14/14, including four HD icon replacements).** Owner review and actual menu integration pending. Next: P3.
+**Integrated by Claude (14/14, including four HD icon replacements).** Owner review pending.
 | Asset ids | Size | Where it shows |
 | --- | --- | --- |
 | `bg.menu` (AR-197, already requested) | 1080×1920 | main menu backdrop |
@@ -33,6 +33,7 @@ Work strictly top to bottom. Finish a group before starting the next. Sizes are 
 | `icon.nav.forge` (new, AR-271) and HD redo of `icon.nav.village`, `.units`, `.summon`, `.team` | 192×192 | dock icons. The four redos replace existing pixel ids: wait until Claude updates their registry entries to HD before delivering. |
 
 ### P3 · Title screen and intro (spec D)
+**Delivered on `art/hd-title-intro` (5/5, AR-224–228).** Owner review and integration pending. Next: P4.
 | Asset ids | Size | Where it shows |
 | --- | --- | --- |
 | `bg.title_hd` | 1080×1920 | title screen key art (logo top 20 %, START button bottom 15 %) |
