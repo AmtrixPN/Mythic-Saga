@@ -5,6 +5,10 @@
 - Gold = primary buttons, teal = normal buttons, crimson = danger, round = back/settings. Panels and dialogs use the ornate frames; screen titles and the Victory header sit on the ribbon; battle cards, item slots, bag slots and dock buttons use the card/slot frames; the loading bar uses the bar frame. The title START button uses the gold art.
 - Old pixel-art UI skins are no longer applied (files kept).
 - Android 0.3.9.
+## 2026-12-21: Gate of Legends main menu kit P2 (ChatGPT)
+- Delivered 14 original HD painted PNGs: AR-197–202, AR-221–223, AR-271, and HD replacements AR-089–091/191. Fortress backdrop, top player/currency plate, transparent hero card frame, five-well dock, five mode banners and matching five nav icons.
+- Four prior unapproved pixel dock icons replaced using Claude's updated 192×192 HD registry specifications. Prior versions remain in Git history. Registry/request docs synchronized and P1 status table formatting corrected.
+- Checked exact export sizes and composited representative 1080×2220 menu mock using two sample hero splashes (other card slots empty). Actual portrait crops, header pocket alignment, nav wells, animation layering and device rendering need Claude's integration QA. No code, tests or gameplay data edited.
 
 ## 2026-12-21: HD UI kit P1 (ChatGPT)
 - Delivered 18 original HD painted transparent PNGs (AR-203–220): nine ornate gold/teal/crimson buttons, two round buttons, panel, modal, ribbon, portrait/list card, item slot, bar frame, and six-element sigil.
