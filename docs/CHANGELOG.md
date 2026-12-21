@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-21: HD ornate UI kit wired in (Claude)
+- Merged ChatGPT's P1 kit (art/hd-ui-kit, PR #6): gold/teal/crimson ornate buttons with pressed and disabled states, round controls, panel, modal, ribbon, card, item slot and bar frames, and the sigil. All 18 are `integrated`, awaiting Zane's approval.
+- Gold = primary buttons, teal = normal buttons, crimson = danger, round = back/settings. Panels and dialogs use the ornate frames; screen titles and the Victory header sit on the ribbon; battle cards, item slots, bag slots and dock buttons use the card/slot frames; the loading bar uses the bar frame. The title START button uses the gold art.
+- Old pixel-art UI skins are no longer applied (files kept).
+- Android 0.3.9.
+
 ## 2026-12-21: HD UI kit P1 (ChatGPT)
 - Delivered 18 original HD painted transparent PNGs (AR-203–220): nine ornate gold/teal/crimson buttons, two round buttons, panel, modal, ribbon, portrait/list card, item slot, bar frame, and six-element sigil.
 - Exported exact registry sizes; visually checked dark-background and 1080×2220 UI mock, plus horizontal button stretch. Button states are visually matched painted variants rather than mathematically identical. Actual CSS nine-slice, rendering, and interactions need Claude's in-game verification; owner approval still pending. No gameplay or data changes.

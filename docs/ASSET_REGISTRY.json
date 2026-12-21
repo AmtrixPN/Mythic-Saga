@@ -4058,7 +4058,7 @@
       "slice": 30,
       "priority": "P0",
       "batch": 6,
-      "status": "delivered",
+      "status": "integrated",
       "approved": false,
       "notes": "Zane work order P1 (button and UI kit). Code already reads this id (ornateButton in src/ui/components/common.ts). 9-slice insets: 30 px top/bottom, 60 px left/right (the registry slice field holds 30)."
     },
@@ -4077,7 +4077,7 @@
       "slice": 30,
       "priority": "P0",
       "batch": 6,
-      "status": "delivered",
+      "status": "integrated",
       "approved": false,
       "notes": "Zane work order P1 (button and UI kit). "
     },
@@ -4096,7 +4096,7 @@
       "slice": 30,
       "priority": "P0",
       "batch": 6,
-      "status": "delivered",
+      "status": "integrated",
       "approved": false,
       "notes": "Zane work order P1 (button and UI kit). "
     },
@@ -4115,7 +4115,7 @@
       "slice": 30,
       "priority": "P0",
       "batch": 6,
-      "status": "delivered",
+      "status": "integrated",
       "approved": false,
       "notes": "Zane work order P1 (button and UI kit). Code already reads this id (ornateButton in src/ui/components/common.ts). 9-slice insets: 30 px top/bottom, 60 px left/right (the registry slice field holds 30)."
     },
@@ -4134,7 +4134,7 @@
       "slice": 30,
       "priority": "P0",
       "batch": 6,
-      "status": "delivered",
+      "status": "integrated",
       "approved": false,
       "notes": "Zane work order P1 (button and UI kit). "
     },
@@ -4153,7 +4153,7 @@
       "slice": 30,
       "priority": "P0",
       "batch": 6,
-      "status": "delivered",
+      "status": "integrated",
       "approved": false,
       "notes": "Zane work order P1 (button and UI kit). "
     },
@@ -4172,7 +4172,7 @@
       "slice": 30,
       "priority": "P0",
       "batch": 6,
-      "status": "delivered",
+      "status": "integrated",
       "approved": false,
       "notes": "Zane work order P1 (button and UI kit). Code already reads this id (ornateButton in src/ui/components/common.ts). 9-slice insets: 30 px top/bottom, 60 px left/right (the registry slice field holds 30)."
     },
@@ -4191,7 +4191,7 @@
       "slice": 30,
       "priority": "P0",
       "batch": 6,
-      "status": "delivered",
+      "status": "integrated",
       "approved": false,
       "notes": "Zane work order P1 (button and UI kit). "
     },
@@ -4210,7 +4210,7 @@
       "slice": 30,
       "priority": "P0",
       "batch": 6,
-      "status": "delivered",
+      "status": "integrated",
       "approved": false,
       "notes": "Zane work order P1 (button and UI kit). "
     },
@@ -4228,7 +4228,7 @@
       "pixelArt": false,
       "priority": "P0",
       "batch": 6,
-      "status": "delivered",
+      "status": "integrated",
       "approved": false,
       "notes": "Zane work order P1 (button and UI kit). "
     },
@@ -4246,7 +4246,7 @@
       "pixelArt": false,
       "priority": "P0",
       "batch": 6,
-      "status": "delivered",
+      "status": "integrated",
       "approved": false,
       "notes": "Zane work order P1 (button and UI kit). "
     },
@@ -4265,7 +4265,7 @@
       "slice": 72,
       "priority": "P0",
       "batch": 6,
-      "status": "delivered",
+      "status": "integrated",
       "approved": false,
       "notes": "Zane work order P1 (button and UI kit). "
     },
@@ -4284,7 +4284,7 @@
       "slice": 96,
       "priority": "P0",
       "batch": 6,
-      "status": "delivered",
+      "status": "integrated",
       "approved": false,
       "notes": "Zane work order P1 (button and UI kit). "
     },
@@ -4303,7 +4303,7 @@
       "slice": 120,
       "priority": "P0",
       "batch": 6,
-      "status": "delivered",
+      "status": "integrated",
       "approved": false,
       "notes": "Zane work order P1 (button and UI kit). "
     },
@@ -4322,7 +4322,7 @@
       "slice": 60,
       "priority": "P0",
       "batch": 6,
-      "status": "delivered",
+      "status": "integrated",
       "approved": false,
       "notes": "Zane work order P1 (button and UI kit). "
     },
@@ -4341,7 +4341,7 @@
       "slice": 48,
       "priority": "P0",
       "batch": 6,
-      "status": "delivered",
+      "status": "integrated",
       "approved": false,
       "notes": "Zane work order P1 (button and UI kit). "
     },
@@ -4360,7 +4360,7 @@
       "slice": 30,
       "priority": "P0",
       "batch": 6,
-      "status": "delivered",
+      "status": "integrated",
       "approved": false,
       "notes": "Zane work order P1 (button and UI kit). "
     },
@@ -4378,7 +4378,7 @@
       "pixelArt": false,
       "priority": "P0",
       "batch": 6,
-      "status": "delivered",
+      "status": "integrated",
       "approved": false,
       "notes": "Zane work order P1 (button and UI kit). Code already reads this id (sigilEl in src/ui/components/common.ts); draws a vector circle until delivered."
     },

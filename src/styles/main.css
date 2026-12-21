@@ -951,3 +951,52 @@ h2 { font-size: 1.35rem; font-weight: 900; } h3 { font-weight: 900; }
 .node-bust .bust-img { --z: 4.2; }
 .tier-node.locked .node-bust img, .tier-node.locked .node-bust .sprite { filter: brightness(0) drop-shadow(0 0 2px #7dffb066); }
 .tier-node { padding: 3px; }
+
+/* ============================================================ HD ornate UI kit (ChatGPT P1, 0.3.9)
+   Each piece is a 9-slice PNG applied only once its file has loaded (applySkin adds .skin-<name>
+   to <html>), so the CSS buttons/panels above stay as the fallback. */
+/* Buttons: gold = primary, teal = normal, crimson = danger. 480x128 art, slices 30 / 60. */
+.skin-ob-teal .btn:not(.btn-icon):not(.btn-ghost):not(.primary):not(.danger),
+.skin-ob-gold .btn.primary, .skin-ob-crimson .btn.danger {
+  border-style: solid; border-color: transparent; border-width: 12px 22px; border-radius: 0;
+  border-image: var(--skin-ob-teal) 30 60 fill / 12px 22px stretch;
+  background: none; box-shadow: none; padding: 1px 2px; min-height: 46px;
+  color: #effffb; font-weight: 900; letter-spacing: 0.03em; text-shadow: 0 1px 0 #000, 0 0 4px #0009;
+  filter: drop-shadow(0 3px 4px #0009); }
+.skin-ob-gold .btn.primary { border-image-source: var(--skin-ob-gold); color: #2a1803; text-shadow: 0 1px 0 #fff9; }
+.skin-ob-crimson .btn.danger { border-image-source: var(--skin-ob-crimson); color: #fff3ef; }
+.skin-ob-teal-p .btn:not(.btn-icon):not(.btn-ghost):not(.primary):not(.danger):active:not(:disabled) { border-image-source: var(--skin-ob-teal-p); }
+.skin-ob-gold-p .btn.primary:active:not(:disabled) { border-image-source: var(--skin-ob-gold-p); }
+.skin-ob-crimson-p .btn.danger:active:not(:disabled) { border-image-source: var(--skin-ob-crimson-p); }
+.skin-ob-teal-d .btn:not(.btn-icon):not(.btn-ghost):not(.primary):not(.danger):disabled { border-image-source: var(--skin-ob-teal-d); opacity: 1; color: #c9d1d8; }
+.skin-ob-gold-d .btn.primary:disabled { border-image-source: var(--skin-ob-gold-d); opacity: 1; color: #3a3f45; text-shadow: none; }
+.skin-ob-crimson-d .btn.danger:disabled { border-image-source: var(--skin-ob-crimson-d); opacity: 1; }
+.skin-ob-teal .btn.btn-small:not(.btn-icon):not(.primary):not(.danger),
+.skin-ob-gold .btn.btn-small.primary { border-width: 9px 16px; border-image-width: 9px 16px; min-height: 36px; font-size: 0.8rem; padding: 0 1px; }
+.skin-ob-teal .card-actions .btn, .skin-ob-gold .card-actions .btn.primary { border-width: 8px 14px; border-image-width: 8px 14px; min-height: 32px; }
+.skin-ob-teal .btn.ult.ready { filter: drop-shadow(0 0 6px #f3d98a) drop-shadow(0 3px 4px #0009); }
+/* The title START button and other ornate buttons use the same art at full size. */
+.skin-ob-gold .ornate-btn.gold, .skin-ob-teal .ornate-btn.teal, .skin-ob-crimson .ornate-btn.crimson {
+  background: none; box-shadow: none; clip-path: none; border: solid transparent; border-width: 20px 40px; border-radius: 0;
+  border-image: var(--skin-ob-gold) 30 60 fill / 20px 40px stretch; padding: 0 4px; height: 72px; min-width: 250px; filter: drop-shadow(0 6px 10px #000b); }
+.skin-ob-teal .ornate-btn.teal { border-image-source: var(--skin-ob-teal); color: #effffb; }
+.skin-ob-crimson .ornate-btn.crimson { border-image-source: var(--skin-ob-crimson); color: #fff3ef; }
+.skin-ob-gold-p .ornate-btn.gold:active { border-image-source: var(--skin-ob-gold-p); }
+.skin-ob-gold .ornate-btn .ob-hilt, .skin-ob-gold .ornate-btn::before { display: none; }
+.skin-ob-gold .ornate-btn .ob-sheen { top: 6px; bottom: 6px; opacity: 0.55; }
+/* Round controls: back, settings, battle toggles. */
+.skin-round .btn-icon { border: 0; border-radius: 50%; background: var(--skin-round) center / 100% 100% no-repeat; box-shadow: none; width: 46px; height: 46px; min-height: 46px; color: #fff; text-shadow: 0 1px 2px #000, 0 0 4px #000; filter: drop-shadow(0 3px 4px #0009); }
+.skin-round-p .btn-icon:active { background-image: var(--skin-round-p); }
+/* Panels and modals. */
+.skin-f-panel .panel { border: 18px solid transparent; border-image: var(--skin-f-panel) 72 fill / 18px stretch; background: none; box-shadow: 0 6px 16px #0008; border-radius: 0; padding: 6px 4px; }
+.skin-f-modal .modal.panel, .skin-f-modal .modal { border: 22px solid transparent; border-image: var(--skin-f-modal) 96 fill / 22px stretch; background: none; border-radius: 0; }
+/* Screen titles sit on the ribbon banner. */
+.skin-f-ribbon .topbar .title { background: var(--skin-f-ribbon) center / 100% 100% no-repeat; padding: 8px 34px 10px; min-height: 46px; display: grid; place-items: center; font-size: 1.1rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.skin-f-ribbon .result h2 { background: var(--skin-f-ribbon) center / 100% 100% no-repeat; padding: 10px 40px 14px; margin-inline: auto; width: fit-content; min-width: 70%; }
+/* Hollow frames laid over battle cards and bars. */
+.skin-f-card .hero-card { border: 10px solid transparent; border-image: var(--skin-f-card) 60 / 10px stretch; border-radius: 0; background-clip: padding-box; }
+.skin-f-slot .item-slot, .skin-f-slot .bag-item, .skin-f-slot .dock-btn { border: 12px solid transparent; border-image: var(--skin-f-slot) 48 fill / 12px stretch; background: none; border-radius: 0; box-shadow: none; }
+.skin-f-bar .load-bar { border: 0; overflow: visible; background: #06101a; border-radius: 4px; }
+.skin-f-bar .load-bar .load-frame { position: absolute; inset: -9px -12px; border: 14px solid transparent; border-image: var(--skin-f-bar) 28 / 14px stretch; pointer-events: none; }
+.skin-f-slot .item-slot { border-width: 7px; border-image-width: 7px; }
+.skin-f-slot .dock-btn { border-width: 9px; border-image-width: 9px; }

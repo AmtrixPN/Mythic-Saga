@@ -123,14 +123,25 @@ export function initTapEffects() {
  * variable and the html element gets a class, which swaps the CSS-drawn frame for the art.
  */
 export const SKIN_SLOTS = {
-  'ui.skin.panel': 'panel',
-  // The pixel-art button skins are out of style since 0.3.7 (menus are HD only); the CSS gold/teal
-  // buttons stand in until the HD ornate kit (ui.button.ornate_*) arrives.
-  'ui.skin.nav_tile': 'nav-tile',
-  'ui.skin.topbar': 'topbar',
-  'ui.skin.unit_frame': 'unit-frame',
-  'ui.skin.modal': 'modal',
-  'ui.skin.loading_bar': 'loading-bar',
+  // HD ornate UI kit (ChatGPT batch 6, P1). The older pixel-art skins (ui.skin.*) are out of style
+  // since 0.3.7 (menus are HD only) and are no longer applied; their files stay in the repo.
+  'ui.button.ornate_gold': 'ob-gold',
+  'ui.button.ornate_gold_pressed': 'ob-gold-p',
+  'ui.button.ornate_gold_disabled': 'ob-gold-d',
+  'ui.button.ornate_teal': 'ob-teal',
+  'ui.button.ornate_teal_pressed': 'ob-teal-p',
+  'ui.button.ornate_teal_disabled': 'ob-teal-d',
+  'ui.button.ornate_crimson': 'ob-crimson',
+  'ui.button.ornate_crimson_pressed': 'ob-crimson-p',
+  'ui.button.ornate_crimson_disabled': 'ob-crimson-d',
+  'ui.button.round': 'round',
+  'ui.button.round_pressed': 'round-p',
+  'ui.frame.panel': 'f-panel',
+  'ui.frame.modal': 'f-modal',
+  'ui.frame.ribbon': 'f-ribbon',
+  'ui.frame.card': 'f-card',
+  'ui.frame.item_slot': 'f-slot',
+  'ui.bar.frame': 'f-bar',
   'ui.map.plate': 'map-plate',
 } as const;
 
