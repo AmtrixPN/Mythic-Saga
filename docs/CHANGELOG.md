@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-21 (ChatGPT): splash update and next starters
+- Updated Amtrix, Nerissa and Aurelle T1 splash art to the approved bold anime style while retaining their original designs. Delivered Talon and Nyx T1 splash art in the same style. Existing pixels unchanged.
+
 ## 2026-12-21 (ChatGPT): owner-approved splash style
 - Revised Brann T1 splash to bold anime contours, hard cel shading and saturated elemental highlights. Zane approved the new style and requested rollout to all existing splashes. Pixel assets unchanged.
 

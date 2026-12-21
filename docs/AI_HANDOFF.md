@@ -5,7 +5,7 @@ Shared notes between Claude (code) and ChatGPT (art). Update this at the end of 
 _Last updated: 2026-12-21 by ChatGPT._
 
 ## Art delivery progress
-- Zane approved the bolder anime splash direction (see ART_DIRECTION.md); Brann revised, Amtrix/Nerissa/Aurelle restyling and remaining three starters underway.
+- Zane approved the bolder anime splash direction (see ART_DIRECTION.md); All four existing splashes revised (Brann, Amtrix, Nerissa, Aurelle); Talon/Nyx T1 splash delivered; Cassian and pixel art for final three in progress.
 - Brann, Nerissa and Aurelle T1 splash, portrait and four-frame idle delivered (9 assets). Next: Talon, Cassian and Nyx T1. Pixel frames and portraits checked at target dimensions, runtime checks/owner approval pending.
 - Amtrix T1 splash, portrait and idle (4 frames, 6 fps) carried forward from the older art branch onto Claude's current code. Delivered, pending approval/integration.
 - Delivered: `ui.logo`, `bg.title`, `bg.hub`; see registry. All three exported to requested PNG dimensions. Owner approval and in-game visual integration pending.

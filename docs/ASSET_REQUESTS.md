@@ -215,7 +215,7 @@ Work through this batch first, in this order:
 - **Format:** PNG, transparent background, high-detail illustration
 - **Animation:** Static image
 - **Priority:** P0
-- **Status:** requested
+- **Status:** delivered
 - **Description:** Talon the Stormquill. Male ranger of the Lightning element. Hair: short dark hair. Outfit: yellow and violet leathers with a short dark cape. Weapon: lightning-charged longbow. Colours: electric yellow, violet and white. Effects: crackling sparks and forked lightning. Tier 1 look: Rookie ranger: plain, slightly worn version of the outfit (yellow and violet leathers with a short dark cape); simple lightning-charged longbow; no aura. Starter unit shown on the new-player starter choice screen. High-detail splash illustration, transparent background.
 
 #### AR-112 · Cassian T1: splash art
@@ -237,7 +237,7 @@ Work through this batch first, in this order:
 - **Format:** PNG, transparent background, high-detail illustration
 - **Animation:** Static image
 - **Priority:** P0
-- **Status:** requested
+- **Status:** delivered
 - **Description:** Nyx the Veilthorn. Female rogue of the Dark Magic element. Hair: silver hair. Outfit: deep-violet hooded cloak and half mask. Weapon: twin curved daggers trailing purple shadow. Colours: deep violet, black and crimson. Effects: shadow smoke, dark runes and purple flame. Tier 1 look: Rookie rogue: plain, slightly worn version of the outfit (deep-violet hooded cloak and half mask); simple twin curved daggers trailing purple shadow; no aura. Starter unit shown on the new-player starter choice screen. High-detail splash illustration, transparent background.
 
 ### Backgrounds
