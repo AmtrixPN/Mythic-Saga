@@ -58,7 +58,7 @@
       },
       "priority": "P1",
       "batch": 1,
-      "status": "requested",
+      "status": "integrated",
       "approved": false,
       "notes": ""
     },
@@ -148,7 +148,7 @@
       },
       "priority": "P1",
       "batch": 1,
-      "status": "requested",
+      "status": "integrated",
       "approved": false,
       "notes": ""
     },
@@ -213,7 +213,7 @@
       },
       "priority": "P0",
       "batch": 1,
-      "status": "requested",
+      "status": "integrated",
       "approved": false,
       "notes": ""
     },
@@ -256,7 +256,7 @@
       "pixelArt": true,
       "priority": "P0",
       "batch": 1,
-      "status": "requested",
+      "status": "integrated",
       "approved": false,
       "notes": ""
     },
@@ -274,9 +274,13 @@
       "pixelArt": false,
       "priority": "P1",
       "batch": 1,
-      "status": "requested",
+      "status": "integrated",
       "approved": false,
-      "notes": ""
+      "notes": "Focus point copied from tier 2 by Claude; ChatGPT can refine it.",
+      "focus": {
+        "x": 53,
+        "y": 14
+      }
     },
     {
       "id": "hero.aurelle.t4.idle",
@@ -299,7 +303,7 @@
       },
       "priority": "P1",
       "batch": 1,
-      "status": "requested",
+      "status": "integrated",
       "approved": false,
       "notes": ""
     },
@@ -342,7 +346,7 @@
       "pixelArt": true,
       "priority": "P1",
       "batch": 1,
-      "status": "requested",
+      "status": "integrated",
       "approved": false,
       "notes": ""
     },
@@ -360,9 +364,13 @@
       "pixelArt": false,
       "priority": "P1",
       "batch": 1,
-      "status": "requested",
+      "status": "integrated",
       "approved": false,
-      "notes": ""
+      "notes": "Focus point copied from tier 2 by Claude; ChatGPT can refine it.",
+      "focus": {
+        "x": 53,
+        "y": 14
+      }
     },
     {
       "id": "hero.aurelle.t5.idle",
@@ -385,7 +393,7 @@
       },
       "priority": "P1",
       "batch": 1,
-      "status": "requested",
+      "status": "integrated",
       "approved": false,
       "notes": ""
     },
@@ -428,7 +436,7 @@
       "pixelArt": true,
       "priority": "P1",
       "batch": 1,
-      "status": "requested",
+      "status": "integrated",
       "approved": false,
       "notes": ""
     },
@@ -446,9 +454,13 @@
       "pixelArt": false,
       "priority": "P1",
       "batch": 1,
-      "status": "requested",
+      "status": "integrated",
       "approved": false,
-      "notes": ""
+      "notes": "Focus point copied from tier 2 by Claude; ChatGPT can refine it.",
+      "focus": {
+        "x": 53,
+        "y": 14
+      }
     },
     {
       "id": "hero.aurelle.t6.idle",
@@ -532,9 +544,13 @@
       "pixelArt": false,
       "priority": "P1",
       "batch": 1,
-      "status": "requested",
+      "status": "integrated",
       "approved": false,
-      "notes": ""
+      "notes": "Focus point copied from tier 2 by Claude; ChatGPT can refine it.",
+      "focus": {
+        "x": 53,
+        "y": 14
+      }
     },
     {
       "id": "hero.aurelle.t7.idle",
@@ -618,9 +634,13 @@
       "pixelArt": false,
       "priority": "P1",
       "batch": 1,
-      "status": "requested",
+      "status": "integrated",
       "approved": false,
-      "notes": ""
+      "notes": "Focus point copied from tier 2 by Claude; ChatGPT can refine it.",
+      "focus": {
+        "x": 53,
+        "y": 14
+      }
     },
     {
       "id": "hero.aurelle.t8.idle",
@@ -704,9 +724,13 @@
       "pixelArt": false,
       "priority": "P1",
       "batch": 1,
-      "status": "requested",
+      "status": "integrated",
       "approved": false,
-      "notes": ""
+      "notes": "Focus point copied from tier 2 by Claude; ChatGPT can refine it.",
+      "focus": {
+        "x": 53,
+        "y": 14
+      }
     },
     {
       "id": "hero.aurelle.companion.thornfang.idle",
@@ -2077,7 +2101,7 @@
       },
       "priority": "P1",
       "batch": 2,
-      "status": "requested",
+      "status": "integrated",
       "approved": false,
       "notes": ""
     },

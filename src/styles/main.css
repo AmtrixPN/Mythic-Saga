@@ -946,3 +946,8 @@ h2 { font-size: 1.35rem; font-weight: 900; } h3 { font-weight: 900; }
 .soul-actions { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
 .soul-drop { position: absolute; left: 50%; top: 40%; width: 14px; height: 16px; margin-left: -7px; z-index: 5; pointer-events: none; background: var(--soul); clip-path: polygon(50% 0, 100% 30%, 85% 85%, 50% 100%, 15% 85%, 0 30%); filter: drop-shadow(0 0 6px var(--soul)) drop-shadow(0 0 2px #fff); animation: soul-drop 1.3s cubic-bezier(.3,.7,.4,1) forwards; }
 @keyframes soul-drop { 0% { transform: translateY(-10px) scale(0.3); opacity: 0; } 25% { transform: translateY(-34px) scale(1.15) rotate(20deg); opacity: 1; } 55% { transform: translateY(14px) scale(1) rotate(0); } 70% { transform: translateY(6px); } 80% { transform: translateY(14px); opacity: 1; } 100% { transform: translateY(-60px) scale(0.5); opacity: 0; } }
+/* Evolution track uses HD face crops (no pixel portraits on menu screens). Locked tiers are silhouettes. */
+.node-bust { position: relative; width: 100%; aspect-ratio: 3 / 4; border-radius: 6px; overflow: hidden; background: #0b1420; }
+.node-bust .bust-img { --z: 4.2; }
+.tier-node.locked .node-bust img, .tier-node.locked .node-bust .sprite { filter: brightness(0) drop-shadow(0 0 2px #7dffb066); }
+.tier-node { padding: 3px; }

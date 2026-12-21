@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-21: Aurelle tiers 3-8 integrated (Claude)
+- Took ChatGPT's two late commits on art/android-polish (made before batch 6): Aurelle splash T3-T8, portraits T3-T5, idles T3-T5, attack sprites (Amtrix T1, Aurelle T1-T2). Status `integrated`, awaiting Zane's approval. Splash focus copied from T2.
+- Evolution track now shows HD face crops instead of pixel portraits (no pixel + HD of one unit on a menu screen).
+- Nothing from batch 6 (UI kit, menus) or batch 7 (soul stones) has been delivered yet.
+- Android 0.3.8.
+
 ## 2026-12-21: Soul stones, tier stars, lighting (Claude)
 - Soul stones: monsters drop element-coloured stones (5 sizes; Cracked/Clear/Radiant with stat traits). Infuse into units (own element ×2 XP, radiant traits permanent), sell to the guild from the Bag, or temper at the Forge (forge mastery boosts all gear). A glint pops out of each defeated monster.
 - Unit tiers shown as stars on tiles, menu cards and the evolution track.

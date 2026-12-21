@@ -6,7 +6,7 @@ import { ELEMENT_LABEL, STAT_KEYS, TIER_COUNT, type HeroTierDef } from '../../da
 import type { OwnedHero } from '../../systems/player';
 import { canEvolve, evolve, heroStats, useTomes, xpToNext } from '../../systems/progression';
 import { infuseSoul, ownedSouls, soulXpFor } from '../../systems/soulstones';
-import { elementIcon, heroPortrait, heroSplashEl, itemIcon, itemStack, modal, soulIcon, statBar, tierStars, topBar } from '../components/common';
+import { elementIcon, heroBustEl, heroSplashEl, itemIcon, itemStack, modal, soulIcon, statBar, tierStars, topBar } from '../components/common';
 import { fmt, h, sleep } from '../dom';
 import type { Screen } from '../router';
 import { gearSlots } from '../components/gear';
@@ -133,7 +133,7 @@ export const evolveScreen: Screen = ({ navigate, params }) => {
     const track = h('div.tier-track', null, ...def.tiers.map((t) => h('button.tier-node', {
       class: [t.tier <= o!.tier ? 'unlocked' : 'locked', t.tier === o!.tier ? 'current' : '', t.tier === preview ? 'previewing' : ''].join(' '),
       onclick: () => { preview = t.tier; render(); }, 'aria-label': `Preview tier ${t.tier}`,
-    }, heroPortrait(o!.heroId, t.tier, 44, true), h('span.node-stars', null, `${t.tier}★`))));
+    }, h('div.node-bust', null, heroBustEl(o!.heroId, t.tier)), h('span.node-stars', null, `${t.tier}★`))));
 
     const pt = game.db.heroTier(o!.heroId, preview);
     const cur = game.db.heroTier(o!.heroId, o!.tier);
