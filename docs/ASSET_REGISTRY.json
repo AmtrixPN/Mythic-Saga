@@ -94,9 +94,9 @@
       "pixelArt": false,
       "priority": "P0",
       "batch": 1,
-      "status": "requested",
+      "status": "delivered",
       "approved": false,
-      "notes": ""
+      "notes": "Original T1 splash generated with requested visual brief; exact dimensions and alpha checked. Pending approval."
     },
     {
       "id": "hero.aurelle.t2.idle",
@@ -2166,9 +2166,9 @@
       "pixelArt": false,
       "priority": "P0",
       "batch": 2,
-      "status": "requested",
+      "status": "delivered",
       "approved": false,
-      "notes": ""
+      "notes": "Original T1 splash generated with requested visual brief; exact dimensions and alpha checked. Pending approval."
     },
     {
       "id": "hero.nerissa.t1.idle",
@@ -2227,9 +2227,9 @@
       "pixelArt": false,
       "priority": "P0",
       "batch": 2,
-      "status": "requested",
+      "status": "delivered",
       "approved": false,
-      "notes": ""
+      "notes": "Original T1 splash generated with requested visual brief; exact dimensions and alpha checked. Pending approval."
     },
     {
       "id": "hero.talon.t1.idle",

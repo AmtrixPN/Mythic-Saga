@@ -193,7 +193,7 @@ Work through this batch first, in this order:
 - **Format:** PNG, transparent background, high-detail illustration
 - **Animation:** Static image
 - **Priority:** P0
-- **Status:** requested
+- **Status:** delivered
 - **Description:** Brann the Ashforged. Male warrior of the Fire element. Hair: short spiky auburn hair. Outfit: crimson tabard over dark iron plate. Weapon: flaming greatsword. Colours: crimson, ember orange and gold. Effects: flames, embers and heat shimmer. Tier 1 look: Rookie warrior: plain, slightly worn version of the outfit (crimson tabard over dark iron plate); simple flaming greatsword; no aura. Starter unit shown on the new-player starter choice screen. High-detail splash illustration, transparent background.
 
 #### AR-106 · Nerissa T1: splash art
@@ -204,7 +204,7 @@ Work through this batch first, in this order:
 - **Format:** PNG, transparent background, high-detail illustration
 - **Animation:** Static image
 - **Priority:** P0
-- **Status:** requested
+- **Status:** delivered
 - **Description:** Nerissa the Tidecaller. Female cleric of the Water element. Hair: flowing deep-blue hair. Outfit: white and sea-blue vestments. Weapon: coral staff topped with a glowing pearl. Colours: ocean blue, aqua and pearl white. Effects: water, bubbles, frost and mist. Tier 1 look: Rookie cleric: plain, slightly worn version of the outfit (white and sea-blue vestments); simple coral staff topped with a glowing pearl; no aura. Starter unit shown on the new-player starter choice screen. High-detail splash illustration, transparent background.
 
 #### AR-109 · Talon T1: splash art
@@ -682,7 +682,7 @@ Summary: 84 assets. P0: 25, P1: 55, P2: 4.
 - **Format:** PNG, transparent background, high-detail illustration
 - **Animation:** Static image
 - **Priority:** P0
-- **Status:** requested
+- **Status:** delivered
 - **Description:** Aurelle, tier 1 "Apprentice Summoner". Young druid apprentice. Long chestnut braid crowned with a small wildflower crown. Plain cream and leaf-green robe, bare feet with leaf wraps. Holds a small book of pressed flowers. Gentle, curious expression. Palette: chestnut hair (#8a5a33), cream robe (#e8e0c4), leaf green (#4f8f3a), blossom pink (#e58fb0), magic green glow (#7dffb0). REDESIGNED 2026-12-21: Aurelle is now a flower druid and must NOT resemble Amtrix (no blonde hair, no teal hood, no chains). High-detail full-body splash illustration for the hero detail, summon reveal and evolution screens. Dynamic pose, magic effects allowed, transparent background. Tiers 6-8 include the active companion(s) in the splash.
 
 #### AR-008 · Aurelle T2 Chainbound Novice: splash art
