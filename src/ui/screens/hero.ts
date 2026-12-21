@@ -2,7 +2,7 @@ import { game } from '../../core/game';
 import { assetIds } from '../../assets/registry';
 import { backgroundEl, spriteEl } from '../../assets/sprite';
 import { ELEMENT_COLORS } from '../../assets/placeholder';
-import { STAT_KEYS, TIER_COUNT, type HeroTierDef } from '../../data/types';
+import { ELEMENT_LABEL, STAT_KEYS, TIER_COUNT, type HeroTierDef } from '../../data/types';
 import type { OwnedHero } from '../../systems/player';
 import { canEvolve, evolve, heroStats, useTomes, xpToNext } from '../../systems/progression';
 import { elementIcon, heroPortrait, itemIcon, itemStack, modal, statBar, tierStars, topBar } from '../components/common';
@@ -44,13 +44,13 @@ function header(o: OwnedHero) {
       h('p.epithet', null, def.epithet),
       h('p.tier-name', null, `Tier ${o.tier}: ${t.name}`),
       tierStars(o.tier, TIER_COUNT),
-      h('p.class', null, `${def.element} · ${def.heroClass}`),
+      h('p.class', null, `${ELEMENT_LABEL[def.element]} · ${def.heroClass}`),
     ));
 }
 
 export const heroScreen: Screen = ({ navigate, params }) => {
   const o = game.hero(params[0]);
-  const bar = topBar('Hero', () => navigate('heroes'));
+  const bar = topBar('Unit', () => navigate('heroes'));
   if (!o) { navigate('heroes'); return { el: h('main.screen'), dispose: bar.dispose }; }
   const def = game.db.hero(o.heroId);
   const body = h('div.content');

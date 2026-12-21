@@ -55,9 +55,14 @@ Asset ids follow the same pattern (`hero.aurelle.t3.idle`, `enemy.moss_slime.idl
 | Fire / Water / Earth | #e8572a / #3b8fd9 / #5fae4a |
 | Thunder / Light / Dark | #e8c93a / #f3ecc4 / #8a52c9 |
 
-### Aurelle (first hero)
-Blonde hair #f2cf63, dark teal robe #1d5552, forest green #2f6b3a, antique gold #c9a54a, chain glow #7dffb0, skin #f1c9a5.
-Must stay recognisable across all 8 tiers: blonde hair, teal-and-green hooded robe, glowing green chains, the summoning book growing into an ancient grimoire. Companions appear from tier 6 (Thornfang) and tier 7 (Bramblehorn). Per-tier briefs are in `data/heroes/aurelle.json` → `tiers[].visual`.
+### Amtrix the Unchained (signature, owner-only)
+Blonde hair #f2cf63, blue eyes, dark teal robe #1d5552, forest green #2f6b3a, antique gold #c9a54a, shadow-summon glow #58e0c8 with black wisps. Enchanted chains and an ancient summoning grimoire; two original spectral shadow wolves at higher tiers. Must stay recognisable across all 8 tiers.
+
+### Aurelle (public Earth unit, redesigned 2026-12-21)
+Flower druid summoner so she does not resemble Amtrix: chestnut braid #8a5a33 with a wildflower crown, cream robe #e8e0c4, leaf green #4f8f3a, blossom pink #e58fb0. Companions: Thornfang (moss fox spirit, T6) and Bramblehorn (flower-stag spirit, T7+). No blonde hair, teal hood or chains. Per-tier briefs: `data/heroes/aurelle.json` → `tiers[].visual`.
+
+### The other 98 units
+See [UNIT_ROSTER.md](UNIT_ROSTER.md) for each unit's look, palette and evolution path.
 
 ## Placeholders
 Until art arrives the game draws small procedural pixel figures in each hero's palette. They are only stand-ins for layout and readability.

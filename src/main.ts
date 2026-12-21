@@ -9,13 +9,17 @@ import { teamScreen } from './ui/screens/team';
 import { summonScreen } from './ui/screens/summon';
 import { campaignScreen } from './ui/screens/campaign';
 import { battleScreen } from './ui/screens/battle';
+import { titleScreen } from './ui/screens/title';
+import { starterScreen } from './ui/screens/starter';
 
 const problems = game.db.validate();
 if (problems.length) console.error('[content] data problems:\n' + problems.join('\n'));
 
 const root = document.getElementById('app')!;
 initToasts();
-new Router(root, 'menu')
+new Router(root, 'title')
+  .register('title', titleScreen)
+  .register('starter', starterScreen)
   .register('menu', menuScreen)
   .register('heroes', heroesScreen)
   .register('hero', heroScreen)

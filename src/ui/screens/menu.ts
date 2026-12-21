@@ -4,35 +4,53 @@ import { backgroundEl, spriteEl } from '../../assets/sprite';
 import { serialize, deserialize } from '../../core/save';
 import { TIER_COUNT } from '../../data/types';
 import { confirmDialog, currencyBar, heroIdleSprite, modal } from '../components/common';
+import { logoEl } from './title';
 import { h } from '../dom';
 import type { Screen } from '../router';
 
+interface NavItem { key: string; label: string; sub: string; route?: string; color: string }
+
+/** Main menu hub. Modes without a route yet show as "coming soon" so the layout is final. */
+const NAV: NavItem[] = [
+  { key: 'quest', label: 'Quest', sub: 'Story campaign', route: 'campaign', color: '#c9a54a' },
+  { key: 'world_map', label: 'World Map', sub: 'Roam the regions', color: '#5fae4a' },
+  { key: 'village', label: 'Village', sub: 'Build and upgrade', color: '#b07a4a' },
+  { key: 'units', label: 'Units', sub: '', route: 'heroes', color: '#3b8fd9' },
+  { key: 'summon', label: 'Summon', sub: 'The Verdant Grimoire', route: 'summon', color: '#8a52c9' },
+  { key: 'expeditions', label: 'Expeditions', sub: 'Gather resources', color: '#2f9a6a' },
+  { key: 'equipment', label: 'Equipment', sub: 'Craft and equip', color: '#9fb0c0' },
+  { key: 'dungeons', label: 'Dungeons', sub: 'Farm materials', color: '#6b5bbf' },
+  { key: 'raids', label: 'Raids', sub: 'Massive bosses', color: '#e8572a' },
+];
+
 export const menuScreen: Screen = ({ navigate }) => {
+  if (!game.player.heroes.length) { navigate('starter'); return { el: h('main.screen') }; }
   const cur = currencyBar();
   const leader = game.teamHeroes()[0];
-  const logo = assets.url('ui.logo')
-    ? spriteEl('ui.logo', { kind: 'icon', label: 'MS', color: '#c9a54a' }, { height: 120, className: 'logo-img', alt: 'Mythic Saga' })
-    : h('div.logo-text', null, h('span.l1', null, 'Mythic'), h('span.l2', null, 'Saga'));
-  const hint = game.player.heroes.length <= 1
-    ? h('p.hint', null, 'Your grimoire stirs. Visit ', h('b', null, 'Summon'), ' to call your first allies, then set out on the ', h('b', null, 'Campaign'), '.')
-    : null;
+  const ldef = leader ? game.db.hero(leader.heroId) : null;
+  NAV.find((n) => n.key === 'units')!.sub = `${game.player.heroes.length} collected · team ${game.player.team.length}/5`;
 
-  const btn = (label: string, sub: string, path: string, cls = '') =>
-    h('button.btn.menu-btn', { class: cls, onclick: () => navigate(path) }, h('span.label', null, label), h('span.sub', null, sub));
+  const tile = (n: NavItem) => h('button.nav-tile', {
+    class: n.route ? '' : 'soon',
+    style: { '--tile': n.color } as unknown as CSSStyleDeclaration,
+    onclick: () => (n.route ? navigate(n.route) : game.toast(`${n.label} is coming soon`)),
+  },
+    spriteEl(`icon.nav.${n.key}`, { kind: 'icon', label: n.label[0], color: n.color, shape: 'square' }, { height: 40, className: 'icon', alt: '' }),
+    h('span.label', null, n.label),
+    h('span.sub', null, n.route ? n.sub : 'Coming soon'));
 
-  const el = h('main.screen.menu-screen', null,
-    backgroundEl('bg.main_menu'),
-    h('div.menu-top', null, h('span.player-name', null, game.player.profile.name), cur.el),
-    h('div.menu-hero', null, logo,
-      leader ? h('div.menu-leader', null, heroIdleSprite(leader.heroId, leader.tier, 144), h('div.pedestal')) : null),
-    hint,
-    h('nav.menu-buttons', null,
-      btn('Campaign', 'Chapter 1: Whispering Wilds', 'campaign', 'primary'),
-      btn('Heroes', `${game.player.heroes.length} collected`, 'heroes'),
-      btn('Summon', 'The Verdant Grimoire', 'summon', 'summon'),
-      btn('Team', `${game.player.team.length}/5 heroes`, 'team'),
-    ),
-    h('button.btn.btn-ghost.settings-btn', { onclick: () => openSettings(navigate) }, '⚙ Settings'),
+  const el = h('main.screen.hub-screen', null,
+    backgroundEl('bg.hub'),
+    h('header.hub-top', null,
+      h('div.profile', null, h('span.player-name', null, game.player.profile.name), h('span.small', null, `${game.player.progress.clearedStages.length} stages cleared`)),
+      cur.el,
+      h('button.btn.btn-icon', { onclick: () => openSettings(navigate), 'aria-label': 'Settings' }, '⚙')),
+    h('section.hub-hero', null,
+      h('div.hub-logo', null, logoEl(72)),
+      leader && ldef ? h('button.hub-leader', { onclick: () => navigate(`hero/${leader.uid}`), 'aria-label': `Leader ${ldef.name}` },
+        heroIdleSprite(leader.heroId, leader.tier, 128), h('div.pedestal'),
+        h('div.leader-tag', null, h('b', null, ldef.name), h('span', null, ` ${ldef.epithet} · T${leader.tier} Lv ${leader.level}`))) : null),
+    h('nav.nav-grid', null, ...NAV.map(tile)),
   );
   return { el, dispose: cur.dispose };
 };

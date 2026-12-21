@@ -12,6 +12,11 @@ Legend: [x] done · [~] partial / placeholder · [ ] not started
 - [ ] Capacitor build for iOS/Android
 - [ ] Audio (music and SFX)
 
+## Menus
+- [x] Title screen
+- [x] Starter choice (six public elements)
+- [x] Main menu hub (Quest, Units and Summon live; World Map, Village, Expeditions, Equipment, Dungeons, Raids coming soon)
+
 ## Heroes and progression
 - [x] Hero schema with 8 evolution tiers, stats, abilities, companions, art briefs
 - [x] Aurelle, full 8 tiers with companions Thornfang and Bramblehorn
@@ -45,4 +50,6 @@ Legend: [x] done · [~] partial / placeholder · [ ] not started
 
 ## Art (see ASSET_REQUESTS.md)
 - [x] Batch 1 requested: 84 assets
+- [x] Batch 1b requested: 31 assets (menu, Amtrix T1, starters)
+- [x] 100-unit concept roster (UNIT_ROSTER.md)
 - [ ] Batch 1 delivered: 0 / 84

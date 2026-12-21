@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { db, hero } from './helpers';
 import { createRng } from '../src/core/rng';
-import { newPlayer } from '../src/systems/player';
+import { addStarter, newPlayer, STARTER_IDS } from '../src/systems/player';
 import { addXp, canEvolve, evolve, heroStats, useTomes } from '../src/systems/progression';
 import { rollBanner, summon } from '../src/systems/gacha';
 import { deserialize, loadPlayer, serialize, type SaveStore } from '../src/core/save';
@@ -22,7 +22,7 @@ describe('progression', () => {
   });
 
   it('requires max level, gold and materials to evolve', () => {
-    const p = newPlayer();
+    const p = newPlayer('Summoner', 'aurelle');
     const h = p.heroes[0];
     expect(canEvolve(db, p, h)).toMatchObject({ ok: false, reason: 'level' });
     h.level = db.heroTier('aurelle', 1).maxLevel;
@@ -37,13 +37,13 @@ describe('progression', () => {
   });
 
   it('cannot evolve past the final tier', () => {
-    const p = newPlayer();
+    const p = newPlayer('Summoner', 'aurelle');
     const h = hero('aurelle', 8, 100);
     expect(canEvolve(db, p, h)).toMatchObject({ ok: false, reason: 'max_tier' });
   });
 
   it('consumes tomes for xp', () => {
-    const p = newPlayer();
+    const p = newPlayer('Summoner', 'aurelle');
     const h = p.heroes[0];
     expect(useTomes(db, p, h, 'tome_minor', 2)).toBe(2);
     expect(h.level).toBeGreaterThan(1);
@@ -73,7 +73,7 @@ describe('summoning', () => {
   });
 
   it('spends gems, adds heroes and converts duplicates', () => {
-    const p = newPlayer();
+    const p = newPlayer('Summoner', 'aurelle');
     p.currencies.gems = 10000;
     const results = summon(db, p, banner.id, 10, createRng(7));
     if (typeof results === 'string') throw new Error(results);
@@ -85,7 +85,7 @@ describe('summoning', () => {
   });
 
   it('refuses when gems are short', () => {
-    const p = newPlayer();
+    const p = newPlayer('Summoner', 'aurelle');
     p.currencies.gems = 10;
     expect(summon(db, p, banner.id, 1, createRng(1))).toBe('not_enough_gems');
     expect(p.currencies.gems).toBe(10);
@@ -94,7 +94,7 @@ describe('summoning', () => {
 
 describe('saving', () => {
   it('round-trips a player', () => {
-    const p = newPlayer('Zed');
+    const p = newPlayer('Zed', 'aurelle');
     p.currencies.gold = 1234;
     expect(deserialize(serialize(p))).toEqual(p);
   });
@@ -104,14 +104,14 @@ describe('saving', () => {
     const store: SaveStore = { read: () => '{not json', write: () => {}, backup: (d) => { backedUp = d; } };
     const { player, isNew } = loadPlayer(store);
     expect(isNew).toBe(true);
-    expect(player.heroes).toHaveLength(1);
+    expect(player.heroes).toHaveLength(0); // fresh save: player picks a starter
     expect(backedUp).toBe('{not json');
   });
 });
 
 describe('stage rewards', () => {
   it('grants first-clear rewards once and unlocks the next stage', () => {
-    const p = newPlayer();
+    const p = newPlayer('Summoner', 'aurelle');
     const s1 = db.stage('c1_s1');
     const s2 = db.stage('c1_s2');
     expect(isStageUnlocked(p, s2)).toBe(false);
@@ -123,5 +123,22 @@ describe('stage rewards', () => {
     const again = grantStageRewards(db, p, s1, p.team, createRng(1));
     expect(again.firstClear).toBe(false);
     expect(again.gems).toBe(0);
+  });
+});
+
+describe('starter choice', () => {
+  it('starts with no units until a starter is chosen', () => {
+    const p = newPlayer();
+    expect(p.heroes).toEqual([]);
+    const h = addStarter(p, 'talon');
+    expect(p.team).toEqual([h.uid]);
+    expect(h).toMatchObject({ heroId: 'talon', tier: 1, level: 1 });
+  });
+
+  it('offers one starter per public element and never the owner-only unit', () => {
+    const elements = STARTER_IDS.map((id) => db.hero(id).element);
+    expect(new Set(elements).size).toBe(6);
+    expect(STARTER_IDS).not.toContain('amtrix');
+    for (const b of db.banners.values()) expect([...b.pool, ...b.featured]).not.toContain('amtrix');
   });
 });

@@ -4,6 +4,19 @@ Shared notes between Claude (code) and ChatGPT (art). Update this at the end of 
 
 _Last updated: 2026-12-21 by Claude._
 
+## ▶ ChatGPT: START NOW (Zane approved, 2026-12-21)
+
+Zane approved the 100-unit roster in [UNIT_ROSTER.md](UNIT_ROSTER.md) and asked ChatGPT to **start producing art**.
+Your first batch is **"START HERE: Batch 1b"** at the top of [ASSET_REQUESTS.md](ASSET_REQUESTS.md) (AR-085 to AR-115), in this order:
+
+1. Logo (`ui.logo`, AR-084), title key art (`bg.title`), hub background (`bg.hub`) and the nine main-menu icons (`icon.nav.*`). The new title screen and main menu already show placeholders in these slots.
+2. Amtrix tier 1: portrait, splash and idle sprite (owner-only character, also the title-screen hero).
+3. Tier 1 portrait, splash and idle for the six starter units players choose from: Brann (Fire), Nerissa (Water), Aurelle (Earth, **redesigned as a flower druid**, AR-001 to AR-004), Talon (Lightning), Cassian (Light Magic), Nyx (Dark Magic).
+4. Then batch 1 P0 items, then P1.
+
+For each file: save the PNG at the listed path under `public/`, set its `status` to `delivered` in [ASSET_REGISTRY.json](ASSET_REGISTRY.json), update its Status line in ASSET_REQUESTS.md and add a CHANGELOG line. Follow [ART_DIRECTION.md](ART_DIRECTION.md) for sizes and style.
+
+
 ## Current development task
 Playable vertical slice is in place with placeholder art. Next: integrate batch 1 art as it arrives, then add equipment and a dungeon mode.
 

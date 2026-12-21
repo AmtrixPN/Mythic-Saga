@@ -2,6 +2,13 @@
 
 Newest first. Both Claude and ChatGPT add entries here.
 
+## 2026-12-21 (Claude): title screen, starter choice, main menu hub
+- New title screen (Amtrix key art, tap to start) and starter choice: new players pick one of six public-element units (Brann, Nerissa, Aurelle, Talon, Cassian, Nyx). Fresh saves no longer start with Aurelle.
+- New main menu hub with Quest, World Map, Village, Units, Summon, Expeditions, Equipment, Dungeons and Raids (the last five plus World Map and Village show "coming soon").
+- Display names: Lightning, Light Magic, Dark Magic; "Heroes" is now "Units".
+- Aurelle redesigned as a flower druid (data, art briefs, ability names) so she no longer resembles Amtrix.
+- Asset requests: new START HERE batch 1b (AR-085 to AR-115) for menu art, Amtrix T1 and starter units; ChatGPT asked to begin.
+
 ## 2026-12-21 (Claude): unit roster
 - Added [UNIT_ROSTER.md](UNIT_ROSTER.md) and [UNIT_ROSTER.json](UNIT_ROSTER.json): 100 concept units (Amtrix the Unchained plus 99 public units across six elements) with names, titles, looks, weapons, hair, evolution caps from 5 to 8 and per-tier art briefs. Concept only: not yet game data or asset requests.
 

@@ -7,7 +7,7 @@ import { h } from '../dom';
 import type { Screen } from '../router';
 
 export const campaignScreen: Screen = ({ navigate }) => {
-  const bar = topBar('Campaign', () => navigate('menu'));
+  const bar = topBar('Quest', () => navigate('menu'));
   const stages = [...game.db.stages.values()];
   const cleared = new Set(game.player.progress.clearedStages);
 

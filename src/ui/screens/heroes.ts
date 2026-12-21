@@ -8,7 +8,7 @@ import type { Screen } from '../router';
 type Sort = 'tier' | 'level' | 'element' | 'name';
 
 export const heroesScreen: Screen = ({ navigate }) => {
-  const bar = topBar('Heroes', () => navigate('menu'));
+  const bar = topBar('Units', () => navigate('menu'));
   let filter: Element | 'all' = 'all';
   let sort: Sort = 'tier';
   const grid = h('div.hero-grid');

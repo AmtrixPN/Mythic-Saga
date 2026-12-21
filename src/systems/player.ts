@@ -24,20 +24,31 @@ export interface PlayerState {
 
 export const TEAM_SIZE = 5;
 
+/** Units a new player can choose from, one per public element. */
+export const STARTER_IDS = ['brann', 'nerissa', 'aurelle', 'talon', 'cassian', 'nyx'] as const;
+
 let uidCounter = 0;
+export function addStarter(player: PlayerState, heroId: string): OwnedHero {
+  const hero: OwnedHero = { uid: makeUid(), heroId, tier: 1, level: 1, xp: 0, obtainedAt: Date.now() };
+  player.heroes.push(hero);
+  player.team = [hero.uid, ...player.team].slice(0, TEAM_SIZE);
+  return hero;
+}
+
 export function makeUid(prefix = 'h'): string {
   uidCounter = (uidCounter + 1) % 1e6;
   return `${prefix}_${Date.now().toString(36)}_${uidCounter.toString(36)}_${Math.floor(Math.random() * 1e6).toString(36)}`;
 }
 
-export function newPlayer(name = 'Summoner'): PlayerState {
-  const starter: OwnedHero = { uid: makeUid(), heroId: 'aurelle', tier: 1, level: 1, xp: 0, obtainedAt: Date.now() };
+/** A fresh save. Without a starter the player picks one on the starter screen. */
+export function newPlayer(name = 'Summoner', starterId?: string): PlayerState {
+  const starter: OwnedHero | null = starterId ? { uid: makeUid(), heroId: starterId, tier: 1, level: 1, xp: 0, obtainedAt: Date.now() } : null;
   return {
     profile: { id: makeUid('p'), name, createdAt: Date.now() },
     currencies: { gems: 500, gold: 2000 },
-    heroes: [starter],
-    team: [starter.uid],
-    inventory: { tome_minor: 5, sigil_earth: 3 },
+    heroes: starter ? [starter] : [],
+    team: starter ? [starter.uid] : [],
+    inventory: { tome_minor: 5 },
     progress: { clearedStages: [] },
     summon: { pity: {}, totalPulls: 0 },
     settings: { battleSpeed: 1, autoBattle: false },

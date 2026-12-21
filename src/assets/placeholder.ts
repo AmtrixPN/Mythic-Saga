@@ -19,6 +19,11 @@ export const ELEMENT_COLORS: Record<Element, string> = {
 
 const cache = new Map<string, string>();
 
+/** Units shown in story art but not in public game data (owner-only). */
+const STORY_PALETTES: Record<string, { hair: string; primary: string; secondary: string; accent: string; skin: string }> = {
+  amtrix: { hair: '#f2cf63', primary: '#1d5552', secondary: '#2f6b3a', accent: '#c9a54a', skin: '#f1c9a5' },
+};
+
 function canvas(w: number, h: number) {
   const c = document.createElement('canvas');
   c.width = w;
@@ -37,7 +42,7 @@ function shade(hex: string, amt: number): string {
 /** Draws a 32x32 chibi caster/fighter. Higher tiers add trim, chains, aura and a crown. */
 function drawHero(ctx: CanvasRenderingContext2D, heroId: string, tier: number, portrait: boolean) {
   const hero = content.heroes.get(heroId);
-  const p = hero?.palette ?? { hair: '#ccc', primary: '#556', secondary: '#334', accent: '#bb9', skin: '#dcb' };
+  const p = hero?.palette ?? STORY_PALETTES[heroId] ?? { hair: '#ccc', primary: '#556', secondary: '#334', accent: '#bb9', skin: '#dcb' };
   const px = (x: number, y: number, w: number, h: number, col: string) => { ctx.fillStyle = col; ctx.fillRect(x, y, w, h); };
   const oy = portrait ? 8 : 0;
   if (tier >= 5) { ctx.globalAlpha = 0.25 + tier * 0.04; px(4, 4 + oy, 24, 28, hero ? ELEMENT_COLORS[hero.element] : '#fff'); ctx.globalAlpha = 1; }
@@ -59,7 +64,7 @@ function drawHero(ctx: CanvasRenderingContext2D, heroId: string, tier: number, p
   if (tier >= 2) { px(10, 4 + oy, 12, 2, p.secondary); px(10, 5 + oy, 2, 8, p.secondary); px(20, 5 + oy, 2, 8, p.secondary); }
   if (tier >= 7) { px(12, 2 + oy, 8, 2, p.accent); px(15, 1 + oy, 2, 1, '#fff'); }
   // held item: book for summoners, otherwise a weapon
-  if (hero?.heroClass === 'summoner') {
+  if (hero ? hero.heroClass === 'summoner' : heroId in STORY_PALETTES) {
     px(21, 17 + oy, 6, 7, '#6b4a2b'); px(22, 18 + oy, 4, 5, '#e9dcb5'); px(23, 19 + oy, 2, 3, p.accent);
     for (let i = 0; i < Math.min(tier, 6); i++) px(4 + ((i * 7) % 24), 30 - ((i * 5) % 18) + (portrait ? 0 : 0), 2, 1, '#7dffb0');
   } else {
@@ -100,6 +105,8 @@ function drawEnemy(ctx: CanvasRenderingContext2D, enemyId: string) {
 function drawBackground(ctx: CanvasRenderingContext2D, id: string, w: number, h: number) {
   const themes: Record<string, [string, string, string, string]> = {
     'bg.main_menu': ['#0d1b2e', '#1d3b47', '#173323', '#c9a54a'],
+    'bg.title': ['#f0b45a', '#8cc46a', '#4f8f3a', '#fff2c0'],
+    'bg.hub': ['#141a33', '#3b3050', '#2a2418', '#ffb35a'],
     'bg.summon_altar': ['#0a0f24', '#24305e', '#2b2b3a', '#58e0c8'],
     'bg.battle.forest': ['#1b3a2c', '#3f6b45', '#2e4a26', '#a8d86a'],
     'bg.battle.ruins': ['#1b2f45', '#3d6688', '#4b5a4f', '#8fd3ff'],
@@ -134,7 +141,7 @@ function drawIcon(ctx: CanvasRenderingContext2D, label: string, color: string, s
 
 function drawSplash(ctx: CanvasRenderingContext2D, heroId: string, tier: number) {
   const hero = content.heroes.get(heroId);
-  const col = hero ? ELEMENT_COLORS[hero.element] : '#888';
+  const col = hero ? ELEMENT_COLORS[hero.element] : heroId in STORY_PALETTES ? '#2a8a80' : '#888';
   const g = ctx.createRadialGradient(32, 40, 4, 32, 48, 60);
   g.addColorStop(0, shade(col, 0.2)); g.addColorStop(1, '#0b1420');
   ctx.fillStyle = g; ctx.fillRect(0, 0, 64, 96);

@@ -16,11 +16,369 @@ Requests from Claude (game development) to ChatGPT (art and creative design).
 Statuses: `requested` → `in_progress` → `delivered` → `approved` → `integrated` (or `rejected`, with a note).
 Priority: **P0** = needed for the playable slice, **P1** = next, **P2** = nice to have.
 
+## START HERE: Batch 1b, main menu, starter choice and Amtrix (approved by Zane 2026-12-21)
+
+Zane has approved the 100-unit roster ([UNIT_ROSTER.md](UNIT_ROSTER.md)) and asked ChatGPT to **start creating art now**.
+Work through this batch first, in this order:
+1. `ui.logo` (in batch 1 below), `bg.title`, `bg.hub` and the nine `icon.nav.*` menu icons: the new title screen and main menu use them today.
+2. Amtrix tier 1: portrait, splash, idle.
+3. The six starter units at tier 1 (portrait, splash, idle): Brann, Nerissa, Aurelle (redesigned flower druid, see AR-001 to AR-004), Talon, Cassian, Nyx. New players pick one of them on the starter screen.
+4. Then the P0 items of batch 1, then P1.
+
+### Hero combat sprites
+
+#### AR-097 · Amtrix T1: combat idle
+
+- **Asset ID:** `hero.amtrix.t1.idle`
+- **Path:** `public/assets/heroes/amtrix/sprites/t1_idle.png`
+- **Size:** 384x96 px
+- **Format:** PNG, transparent background, pixel art (hard edges, no anti-aliasing blur)
+- **Animation:** 4 frames of 96x96, 6 fps, looping
+- **Priority:** P0
+- **Status:** requested
+- **Description:** Amtrix the Unchained, tier 1. Use Zane's approved reference: blonde hair, blue eyes, dark teal and forest-green hooded robes with restrained gold trim, enchanted glowing chains wrapped around the forearms and an ancient summoning grimoire. A young wandering mage, determined expression. Palette: blonde #f2cf63, teal #1d5552, forest green #2f6b3a, gold #c9a54a, shadow-summon glow teal #58e0c8 with black wisps. Full-body combat sprite, 3/4 view FACING RIGHT, idle loop with robe sway and chains gently swinging. Spirit wolves are NOT in this sheet.
+
+#### AR-098 · Amtrix T1: combat attack (normal)
+
+- **Asset ID:** `hero.amtrix.t1.attack`
+- **Path:** `public/assets/heroes/amtrix/sprites/t1_attack.png`
+- **Size:** 576x96 px
+- **Format:** PNG, transparent background, pixel art (hard edges, no anti-aliasing blur)
+- **Animation:** 6 frames of 96x96, 12 fps, plays once
+- **Priority:** P1
+- **Status:** requested
+- **Description:** Amtrix the Unchained, tier 1. Use Zane's approved reference: blonde hair, blue eyes, dark teal and forest-green hooded robes with restrained gold trim, enchanted glowing chains wrapped around the forearms and an ancient summoning grimoire. A young wandering mage, determined expression. Palette: blonde #f2cf63, teal #1d5552, forest green #2f6b3a, gold #c9a54a, shadow-summon glow teal #58e0c8 with black wisps. Normal attack pose: raises the grimoire and fires; the three arcane missiles are separate VFX, so only draw the casting motion.
+
+#### AR-101 · Brann T1: combat idle
+
+- **Asset ID:** `hero.brann.t1.idle`
+- **Path:** `public/assets/heroes/brann/sprites/t1_idle.png`
+- **Size:** 384x96 px
+- **Format:** PNG, transparent background, pixel art (hard edges, no anti-aliasing blur)
+- **Animation:** 4 frames of 96x96, 6 fps, looping
+- **Priority:** P0
+- **Status:** requested
+- **Description:** Brann the Ashforged. Male warrior of the Fire element. Hair: short spiky auburn hair. Outfit: crimson tabard over dark iron plate. Weapon: flaming greatsword. Colours: crimson, ember orange and gold. Effects: flames, embers and heat shimmer. Tier 1 look: Rookie warrior: plain, slightly worn version of the outfit (crimson tabard over dark iron plate); simple flaming greatsword; no aura. Starter unit shown on the new-player starter choice screen. Full-body combat sprite FACING RIGHT, idle loop.
+
+#### AR-104 · Nerissa T1: combat idle
+
+- **Asset ID:** `hero.nerissa.t1.idle`
+- **Path:** `public/assets/heroes/nerissa/sprites/t1_idle.png`
+- **Size:** 384x96 px
+- **Format:** PNG, transparent background, pixel art (hard edges, no anti-aliasing blur)
+- **Animation:** 4 frames of 96x96, 6 fps, looping
+- **Priority:** P0
+- **Status:** requested
+- **Description:** Nerissa the Tidecaller. Female cleric of the Water element. Hair: flowing deep-blue hair. Outfit: white and sea-blue vestments. Weapon: coral staff topped with a glowing pearl. Colours: ocean blue, aqua and pearl white. Effects: water, bubbles, frost and mist. Tier 1 look: Rookie cleric: plain, slightly worn version of the outfit (white and sea-blue vestments); simple coral staff topped with a glowing pearl; no aura. Starter unit shown on the new-player starter choice screen. Full-body combat sprite FACING RIGHT, idle loop.
+
+#### AR-107 · Talon T1: combat idle
+
+- **Asset ID:** `hero.talon.t1.idle`
+- **Path:** `public/assets/heroes/talon/sprites/t1_idle.png`
+- **Size:** 384x96 px
+- **Format:** PNG, transparent background, pixel art (hard edges, no anti-aliasing blur)
+- **Animation:** 4 frames of 96x96, 6 fps, looping
+- **Priority:** P0
+- **Status:** requested
+- **Description:** Talon the Stormquill. Male ranger of the Lightning element. Hair: short dark hair. Outfit: yellow and violet leathers with a short dark cape. Weapon: lightning-charged longbow. Colours: electric yellow, violet and white. Effects: crackling sparks and forked lightning. Tier 1 look: Rookie ranger: plain, slightly worn version of the outfit (yellow and violet leathers with a short dark cape); simple lightning-charged longbow; no aura. Starter unit shown on the new-player starter choice screen. Full-body combat sprite FACING RIGHT, idle loop.
+
+#### AR-110 · Cassian T1: combat idle
+
+- **Asset ID:** `hero.cassian.t1.idle`
+- **Path:** `public/assets/heroes/cassian/sprites/t1_idle.png`
+- **Size:** 384x96 px
+- **Format:** PNG, transparent background, pixel art (hard edges, no anti-aliasing blur)
+- **Animation:** 4 frames of 96x96, 6 fps, looping
+- **Priority:** P0
+- **Status:** requested
+- **Description:** Cassian the Dawnward. Male guardian of the Light Magic element. Hair: platinum hair. Outfit: white and gold plate. Weapon: sun-emblazoned tower shield and radiant mace. Colours: white, gold and soft sky blue. Effects: radiant light, halos and sparkles. Tier 1 look: Rookie guardian: plain, slightly worn version of the outfit (white and gold plate); simple sun-emblazoned tower shield and radiant mace; no aura. Starter unit shown on the new-player starter choice screen. Full-body combat sprite FACING RIGHT, idle loop.
+
+#### AR-113 · Nyx T1: combat idle
+
+- **Asset ID:** `hero.nyx.t1.idle`
+- **Path:** `public/assets/heroes/nyx/sprites/t1_idle.png`
+- **Size:** 384x96 px
+- **Format:** PNG, transparent background, pixel art (hard edges, no anti-aliasing blur)
+- **Animation:** 4 frames of 96x96, 6 fps, looping
+- **Priority:** P0
+- **Status:** requested
+- **Description:** Nyx the Veilthorn. Female rogue of the Dark Magic element. Hair: silver hair. Outfit: deep-violet hooded cloak and half mask. Weapon: twin curved daggers trailing purple shadow. Colours: deep violet, black and crimson. Effects: shadow smoke, dark runes and purple flame. Tier 1 look: Rookie rogue: plain, slightly worn version of the outfit (deep-violet hooded cloak and half mask); simple twin curved daggers trailing purple shadow; no aura. Starter unit shown on the new-player starter choice screen. Full-body combat sprite FACING RIGHT, idle loop.
+
+### Hero portraits
+
+#### AR-099 · Amtrix T1: portrait
+
+- **Asset ID:** `hero.amtrix.t1.portrait`
+- **Path:** `public/assets/heroes/amtrix/portraits/t1.png`
+- **Size:** 96x96 px
+- **Format:** PNG, transparent background, pixel art (hard edges, no anti-aliasing blur)
+- **Animation:** Static image
+- **Priority:** P0
+- **Status:** requested
+- **Description:** Amtrix the Unchained, tier 1. Use Zane's approved reference: blonde hair, blue eyes, dark teal and forest-green hooded robes with restrained gold trim, enchanted glowing chains wrapped around the forearms and an ancient summoning grimoire. A young wandering mage, determined expression. Palette: blonde #f2cf63, teal #1d5552, forest green #2f6b3a, gold #c9a54a, shadow-summon glow teal #58e0c8 with black wisps. Head-and-shoulders pixel portrait facing slightly right, transparent background.
+
+#### AR-102 · Brann T1: portrait
+
+- **Asset ID:** `hero.brann.t1.portrait`
+- **Path:** `public/assets/heroes/brann/portraits/t1.png`
+- **Size:** 96x96 px
+- **Format:** PNG, transparent background, pixel art (hard edges, no anti-aliasing blur)
+- **Animation:** Static image
+- **Priority:** P0
+- **Status:** requested
+- **Description:** Brann the Ashforged. Male warrior of the Fire element. Hair: short spiky auburn hair. Outfit: crimson tabard over dark iron plate. Weapon: flaming greatsword. Colours: crimson, ember orange and gold. Effects: flames, embers and heat shimmer. Tier 1 look: Rookie warrior: plain, slightly worn version of the outfit (crimson tabard over dark iron plate); simple flaming greatsword; no aura. Starter unit shown on the new-player starter choice screen. Head-and-shoulders pixel portrait facing slightly right, transparent background.
+
+#### AR-105 · Nerissa T1: portrait
+
+- **Asset ID:** `hero.nerissa.t1.portrait`
+- **Path:** `public/assets/heroes/nerissa/portraits/t1.png`
+- **Size:** 96x96 px
+- **Format:** PNG, transparent background, pixel art (hard edges, no anti-aliasing blur)
+- **Animation:** Static image
+- **Priority:** P0
+- **Status:** requested
+- **Description:** Nerissa the Tidecaller. Female cleric of the Water element. Hair: flowing deep-blue hair. Outfit: white and sea-blue vestments. Weapon: coral staff topped with a glowing pearl. Colours: ocean blue, aqua and pearl white. Effects: water, bubbles, frost and mist. Tier 1 look: Rookie cleric: plain, slightly worn version of the outfit (white and sea-blue vestments); simple coral staff topped with a glowing pearl; no aura. Starter unit shown on the new-player starter choice screen. Head-and-shoulders pixel portrait facing slightly right, transparent background.
+
+#### AR-108 · Talon T1: portrait
+
+- **Asset ID:** `hero.talon.t1.portrait`
+- **Path:** `public/assets/heroes/talon/portraits/t1.png`
+- **Size:** 96x96 px
+- **Format:** PNG, transparent background, pixel art (hard edges, no anti-aliasing blur)
+- **Animation:** Static image
+- **Priority:** P0
+- **Status:** requested
+- **Description:** Talon the Stormquill. Male ranger of the Lightning element. Hair: short dark hair. Outfit: yellow and violet leathers with a short dark cape. Weapon: lightning-charged longbow. Colours: electric yellow, violet and white. Effects: crackling sparks and forked lightning. Tier 1 look: Rookie ranger: plain, slightly worn version of the outfit (yellow and violet leathers with a short dark cape); simple lightning-charged longbow; no aura. Starter unit shown on the new-player starter choice screen. Head-and-shoulders pixel portrait facing slightly right, transparent background.
+
+#### AR-111 · Cassian T1: portrait
+
+- **Asset ID:** `hero.cassian.t1.portrait`
+- **Path:** `public/assets/heroes/cassian/portraits/t1.png`
+- **Size:** 96x96 px
+- **Format:** PNG, transparent background, pixel art (hard edges, no anti-aliasing blur)
+- **Animation:** Static image
+- **Priority:** P0
+- **Status:** requested
+- **Description:** Cassian the Dawnward. Male guardian of the Light Magic element. Hair: platinum hair. Outfit: white and gold plate. Weapon: sun-emblazoned tower shield and radiant mace. Colours: white, gold and soft sky blue. Effects: radiant light, halos and sparkles. Tier 1 look: Rookie guardian: plain, slightly worn version of the outfit (white and gold plate); simple sun-emblazoned tower shield and radiant mace; no aura. Starter unit shown on the new-player starter choice screen. Head-and-shoulders pixel portrait facing slightly right, transparent background.
+
+#### AR-114 · Nyx T1: portrait
+
+- **Asset ID:** `hero.nyx.t1.portrait`
+- **Path:** `public/assets/heroes/nyx/portraits/t1.png`
+- **Size:** 96x96 px
+- **Format:** PNG, transparent background, pixel art (hard edges, no anti-aliasing blur)
+- **Animation:** Static image
+- **Priority:** P0
+- **Status:** requested
+- **Description:** Nyx the Veilthorn. Female rogue of the Dark Magic element. Hair: silver hair. Outfit: deep-violet hooded cloak and half mask. Weapon: twin curved daggers trailing purple shadow. Colours: deep violet, black and crimson. Effects: shadow smoke, dark runes and purple flame. Tier 1 look: Rookie rogue: plain, slightly worn version of the outfit (deep-violet hooded cloak and half mask); simple twin curved daggers trailing purple shadow; no aura. Starter unit shown on the new-player starter choice screen. Head-and-shoulders pixel portrait facing slightly right, transparent background.
+
+### Hero splash art
+
+#### AR-100 · Amtrix T1: splash art
+
+- **Asset ID:** `hero.amtrix.t1.splash`
+- **Path:** `public/assets/heroes/amtrix/splash/t1.png`
+- **Size:** 1024x1536 px
+- **Format:** PNG, transparent background, high-detail illustration
+- **Animation:** Static image
+- **Priority:** P0
+- **Status:** requested
+- **Description:** Amtrix the Unchained, tier 1. Use Zane's approved reference: blonde hair, blue eyes, dark teal and forest-green hooded robes with restrained gold trim, enchanted glowing chains wrapped around the forearms and an ancient summoning grimoire. A young wandering mage, determined expression. Palette: blonde #f2cf63, teal #1d5552, forest green #2f6b3a, gold #c9a54a, shadow-summon glow teal #58e0c8 with black wisps. High-detail splash illustration, dynamic casting pose, chains and teal shadow sigils swirling, transparent background. Also used on the title and main menu.
+
+#### AR-103 · Brann T1: splash art
+
+- **Asset ID:** `hero.brann.t1.splash`
+- **Path:** `public/assets/heroes/brann/splash/t1.png`
+- **Size:** 1024x1536 px
+- **Format:** PNG, transparent background, high-detail illustration
+- **Animation:** Static image
+- **Priority:** P0
+- **Status:** requested
+- **Description:** Brann the Ashforged. Male warrior of the Fire element. Hair: short spiky auburn hair. Outfit: crimson tabard over dark iron plate. Weapon: flaming greatsword. Colours: crimson, ember orange and gold. Effects: flames, embers and heat shimmer. Tier 1 look: Rookie warrior: plain, slightly worn version of the outfit (crimson tabard over dark iron plate); simple flaming greatsword; no aura. Starter unit shown on the new-player starter choice screen. High-detail splash illustration, transparent background.
+
+#### AR-106 · Nerissa T1: splash art
+
+- **Asset ID:** `hero.nerissa.t1.splash`
+- **Path:** `public/assets/heroes/nerissa/splash/t1.png`
+- **Size:** 1024x1536 px
+- **Format:** PNG, transparent background, high-detail illustration
+- **Animation:** Static image
+- **Priority:** P0
+- **Status:** requested
+- **Description:** Nerissa the Tidecaller. Female cleric of the Water element. Hair: flowing deep-blue hair. Outfit: white and sea-blue vestments. Weapon: coral staff topped with a glowing pearl. Colours: ocean blue, aqua and pearl white. Effects: water, bubbles, frost and mist. Tier 1 look: Rookie cleric: plain, slightly worn version of the outfit (white and sea-blue vestments); simple coral staff topped with a glowing pearl; no aura. Starter unit shown on the new-player starter choice screen. High-detail splash illustration, transparent background.
+
+#### AR-109 · Talon T1: splash art
+
+- **Asset ID:** `hero.talon.t1.splash`
+- **Path:** `public/assets/heroes/talon/splash/t1.png`
+- **Size:** 1024x1536 px
+- **Format:** PNG, transparent background, high-detail illustration
+- **Animation:** Static image
+- **Priority:** P0
+- **Status:** requested
+- **Description:** Talon the Stormquill. Male ranger of the Lightning element. Hair: short dark hair. Outfit: yellow and violet leathers with a short dark cape. Weapon: lightning-charged longbow. Colours: electric yellow, violet and white. Effects: crackling sparks and forked lightning. Tier 1 look: Rookie ranger: plain, slightly worn version of the outfit (yellow and violet leathers with a short dark cape); simple lightning-charged longbow; no aura. Starter unit shown on the new-player starter choice screen. High-detail splash illustration, transparent background.
+
+#### AR-112 · Cassian T1: splash art
+
+- **Asset ID:** `hero.cassian.t1.splash`
+- **Path:** `public/assets/heroes/cassian/splash/t1.png`
+- **Size:** 1024x1536 px
+- **Format:** PNG, transparent background, high-detail illustration
+- **Animation:** Static image
+- **Priority:** P0
+- **Status:** requested
+- **Description:** Cassian the Dawnward. Male guardian of the Light Magic element. Hair: platinum hair. Outfit: white and gold plate. Weapon: sun-emblazoned tower shield and radiant mace. Colours: white, gold and soft sky blue. Effects: radiant light, halos and sparkles. Tier 1 look: Rookie guardian: plain, slightly worn version of the outfit (white and gold plate); simple sun-emblazoned tower shield and radiant mace; no aura. Starter unit shown on the new-player starter choice screen. High-detail splash illustration, transparent background.
+
+#### AR-115 · Nyx T1: splash art
+
+- **Asset ID:** `hero.nyx.t1.splash`
+- **Path:** `public/assets/heroes/nyx/splash/t1.png`
+- **Size:** 1024x1536 px
+- **Format:** PNG, transparent background, high-detail illustration
+- **Animation:** Static image
+- **Priority:** P0
+- **Status:** requested
+- **Description:** Nyx the Veilthorn. Female rogue of the Dark Magic element. Hair: silver hair. Outfit: deep-violet hooded cloak and half mask. Weapon: twin curved daggers trailing purple shadow. Colours: deep violet, black and crimson. Effects: shadow smoke, dark runes and purple flame. Tier 1 look: Rookie rogue: plain, slightly worn version of the outfit (deep-violet hooded cloak and half mask); simple twin curved daggers trailing purple shadow; no aura. Starter unit shown on the new-player starter choice screen. High-detail splash illustration, transparent background.
+
+### Backgrounds
+
+#### AR-085 · Title screen key art
+
+- **Asset ID:** `bg.title`
+- **Path:** `public/assets/backgrounds/title.png`
+- **Size:** 640x360 px
+- **Format:** PNG, opaque, pixel art (hard edges, no anti-aliasing blur)
+- **Animation:** Static image
+- **Priority:** P0
+- **Status:** requested
+- **Description:** Title screen pixel-art scene: golden morning over the Orc Frontier, rolling sunny meadows and forest, distant orc war-camp smoke on the horizon. In the foreground on a hill, a hooded wandering mage (Amtrix, seen from behind, blonde hair, dark teal and forest-green robes, chains on the grimoire) looks out over the land. Leave the top third calm for the logo and the bottom quarter calm for the "Tap to start" text. Keep key content in the centre 360x360.
+
+#### AR-086 · Main menu hub background
+
+- **Asset ID:** `bg.hub`
+- **Path:** `public/assets/backgrounds/hub.png`
+- **Size:** 640x360 px
+- **Format:** PNG, opaque, pixel art (hard edges, no anti-aliasing blur)
+- **Animation:** Static image
+- **Priority:** P0
+- **Status:** requested
+- **Description:** Main menu hub pixel-art scene: a small cosy frontier village at dusk (wooden houses, a campfire, a summoning shrine with a teal glow, a notice board) seen from a slight top-down angle. Dark enough that gold-framed menu tiles read on top. Keep key content in the centre 360x360.
+
+### Icons
+
+#### AR-087 · Menu icon: Quest
+
+- **Asset ID:** `icon.nav.quest`
+- **Path:** `public/assets/icons/nav_quest.png`
+- **Size:** 48x48 px
+- **Format:** PNG, transparent background, pixel art (hard edges, no anti-aliasing blur)
+- **Animation:** Static image
+- **Priority:** P0
+- **Status:** requested
+- **Description:** Main menu tile icon for "Quest": a rolled parchment quest scroll with a red wax seal and a small sword. 48x48 pixel art, transparent background, 1px dark outline, warm gold and teal accents to match the menu frames.
+
+#### AR-088 · Menu icon: World Map
+
+- **Asset ID:** `icon.nav.world_map`
+- **Path:** `public/assets/icons/nav_world_map.png`
+- **Size:** 48x48 px
+- **Format:** PNG, transparent background, pixel art (hard edges, no anti-aliasing blur)
+- **Animation:** Static image
+- **Priority:** P0
+- **Status:** requested
+- **Description:** Main menu tile icon for "World Map": a folded fantasy map with a compass rose. 48x48 pixel art, transparent background, 1px dark outline, warm gold and teal accents to match the menu frames.
+
+#### AR-089 · Menu icon: Village
+
+- **Asset ID:** `icon.nav.village`
+- **Path:** `public/assets/icons/nav_village.png`
+- **Size:** 48x48 px
+- **Format:** PNG, transparent background, pixel art (hard edges, no anti-aliasing blur)
+- **Animation:** Static image
+- **Priority:** P0
+- **Status:** requested
+- **Description:** Main menu tile icon for "Village": a small wooden house with a chimney and a banner. 48x48 pixel art, transparent background, 1px dark outline, warm gold and teal accents to match the menu frames.
+
+#### AR-090 · Menu icon: Units
+
+- **Asset ID:** `icon.nav.units`
+- **Path:** `public/assets/icons/nav_units.png`
+- **Size:** 48x48 px
+- **Format:** PNG, transparent background, pixel art (hard edges, no anti-aliasing blur)
+- **Animation:** Static image
+- **Priority:** P0
+- **Status:** requested
+- **Description:** Main menu tile icon for "Units": three tiny hero silhouettes (sword, staff, bow) side by side. 48x48 pixel art, transparent background, 1px dark outline, warm gold and teal accents to match the menu frames.
+
+#### AR-091 · Menu icon: Summon
+
+- **Asset ID:** `icon.nav.summon`
+- **Path:** `public/assets/icons/nav_summon.png`
+- **Size:** 48x48 px
+- **Format:** PNG, transparent background, pixel art (hard edges, no anti-aliasing blur)
+- **Animation:** Static image
+- **Priority:** P0
+- **Status:** requested
+- **Description:** Main menu tile icon for "Summon": a glowing teal-and-gold summoning circle with a rising crystal. 48x48 pixel art, transparent background, 1px dark outline, warm gold and teal accents to match the menu frames.
+
+#### AR-092 · Menu icon: Expeditions
+
+- **Asset ID:** `icon.nav.expeditions`
+- **Path:** `public/assets/icons/nav_expeditions.png`
+- **Size:** 48x48 px
+- **Format:** PNG, transparent background, pixel art (hard edges, no anti-aliasing blur)
+- **Animation:** Static image
+- **Priority:** P0
+- **Status:** requested
+- **Description:** Main menu tile icon for "Expeditions": a backpack with a pickaxe and a lantern. 48x48 pixel art, transparent background, 1px dark outline, warm gold and teal accents to match the menu frames.
+
+#### AR-093 · Menu icon: Equipment
+
+- **Asset ID:** `icon.nav.equipment`
+- **Path:** `public/assets/icons/nav_equipment.png`
+- **Size:** 48x48 px
+- **Format:** PNG, transparent background, pixel art (hard edges, no anti-aliasing blur)
+- **Animation:** Static image
+- **Priority:** P0
+- **Status:** requested
+- **Description:** Main menu tile icon for "Equipment": a crossed sword and shield on an anvil. 48x48 pixel art, transparent background, 1px dark outline, warm gold and teal accents to match the menu frames.
+
+#### AR-094 · Menu icon: Dungeons
+
+- **Asset ID:** `icon.nav.dungeons`
+- **Path:** `public/assets/icons/nav_dungeons.png`
+- **Size:** 48x48 px
+- **Format:** PNG, transparent background, pixel art (hard edges, no anti-aliasing blur)
+- **Animation:** Static image
+- **Priority:** P0
+- **Status:** requested
+- **Description:** Main menu tile icon for "Dungeons": a dark stone archway with a skull keystone and torches. 48x48 pixel art, transparent background, 1px dark outline, warm gold and teal accents to match the menu frames.
+
+#### AR-095 · Menu icon: Raids
+
+- **Asset ID:** `icon.nav.raids`
+- **Path:** `public/assets/icons/nav_raids.png`
+- **Size:** 48x48 px
+- **Format:** PNG, transparent background, pixel art (hard edges, no anti-aliasing blur)
+- **Animation:** Static image
+- **Priority:** P0
+- **Status:** requested
+- **Description:** Main menu tile icon for "Raids": a huge horned boss skull with glowing red eyes. 48x48 pixel art, transparent background, 1px dark outline, warm gold and teal accents to match the menu frames.
+
+#### AR-096 · Element icon: Shadow Summoning (owner-only)
+
+- **Asset ID:** `icon.element.shadow`
+- **Path:** `public/assets/icons/element_shadow.png`
+- **Size:** 32x32 px
+- **Format:** PNG, transparent background, pixel art (hard edges, no anti-aliasing blur)
+- **Animation:** Static image
+- **Priority:** P1
+- **Status:** requested
+- **Description:** Special element badge for Amtrix's exclusive Shadow Summoning: a black-and-teal summoning sigil with a broken gold chain link, inside a small round gem setting. Must look different from the public Dark Magic icon. 32x32 pixel art, transparent.
+
 ## Batch 1: vertical slice (requested 2026-12-21)
 
 Summary: 84 assets. P0: 25, P1: 55, P2: 4.
-
-Suggested order: all P0 items, starting with Aurelle tier 1 (idle, portrait, splash), the logo, the forest battle background and the Moss Slime.
 
 ### Hero combat sprites
 
@@ -33,7 +391,7 @@ Suggested order: all P0 items, starting with Aurelle tier 1 (idle, portrait, spl
 - **Animation:** 4 frames of 96x96, 6 fps, looping
 - **Priority:** P0
 - **Status:** requested
-- **Description:** Aurelle, tier 1 "Apprentice Summoner". Young apprentice. Messy shoulder-length blonde hair. Plain dark-teal hooded robe with simple forest-green trim, hood down. Holds a small worn brown leather summoning book against the chest. One thin, faintly glowing green chain loop around the left wrist. Simple boots. Curious, determined expression. No companions. Palette: blonde hair (#f2cf63), dark teal robe (#1d5552), forest green (#2f6b3a), antique gold accents (#c9a54a), glowing chain/magic green (#7dffb0). Full-body combat sprite, 3/4 view FACING RIGHT, feet on the bottom row, gentle breathing/robe-sway idle loop. Companions are NOT drawn in this sheet (they are separate sprites).
+- **Description:** Aurelle, tier 1 "Apprentice Summoner". Young druid apprentice. Long chestnut braid crowned with a small wildflower crown. Plain cream and leaf-green robe, bare feet with leaf wraps. Holds a small book of pressed flowers. Gentle, curious expression. Palette: chestnut hair (#8a5a33), cream robe (#e8e0c4), leaf green (#4f8f3a), blossom pink (#e58fb0), magic green glow (#7dffb0). REDESIGNED 2026-12-21: Aurelle is now a flower druid and must NOT resemble Amtrix (no blonde hair, no teal hood, no chains). Full-body combat sprite, 3/4 view FACING RIGHT, feet on the bottom row, gentle breathing/robe-sway idle loop. Companions are NOT drawn in this sheet (they are separate sprites).
 
 #### AR-002 · Aurelle T1 Apprentice Summoner: combat attack
 
@@ -44,7 +402,7 @@ Suggested order: all P0 items, starting with Aurelle tier 1 (idle, portrait, spl
 - **Animation:** 6 frames of 96x96, 12 fps, plays once
 - **Priority:** P1
 - **Status:** requested
-- **Description:** Aurelle, tier 1 "Apprentice Summoner". Young apprentice. Messy shoulder-length blonde hair. Plain dark-teal hooded robe with simple forest-green trim, hood down. Holds a small worn brown leather summoning book against the chest. One thin, faintly glowing green chain loop around the left wrist. Simple boots. Curious, determined expression. No companions. Palette: blonde hair (#f2cf63), dark teal robe (#1d5552), forest green (#2f6b3a), antique gold accents (#c9a54a), glowing chain/magic green (#7dffb0). Same sprite as the idle sheet. Attack: wind-up, raise the book, chain lashes forward to the right, recover to idle pose on the final frame.
+- **Description:** Aurelle, tier 1 "Apprentice Summoner". Young druid apprentice. Long chestnut braid crowned with a small wildflower crown. Plain cream and leaf-green robe, bare feet with leaf wraps. Holds a small book of pressed flowers. Gentle, curious expression. Palette: chestnut hair (#8a5a33), cream robe (#e8e0c4), leaf green (#4f8f3a), blossom pink (#e58fb0), magic green glow (#7dffb0). REDESIGNED 2026-12-21: Aurelle is now a flower druid and must NOT resemble Amtrix (no blonde hair, no teal hood, no chains). Same sprite as the idle sheet. Attack: wind-up, raise the book, a flowering vine lashes forward to the right, recover to idle pose on the final frame.
 
 #### AR-005 · Aurelle T2 Chainbound Novice: combat idle
 
@@ -55,7 +413,7 @@ Suggested order: all P0 items, starting with Aurelle tier 1 (idle, portrait, spl
 - **Animation:** 4 frames of 96x96, 6 fps, looping
 - **Priority:** P0
 - **Status:** requested
-- **Description:** Aurelle, tier 2 "Chainbound Novice". Same apprentice, slightly more confident. Hood up with forest-green lining. Book now has brass corner clasps and a faint green rune on the cover. Two short spectral chains orbit the book. A leather satchel strap across the chest. Palette: blonde hair (#f2cf63), dark teal robe (#1d5552), forest green (#2f6b3a), antique gold accents (#c9a54a), glowing chain/magic green (#7dffb0). Full-body combat sprite, 3/4 view FACING RIGHT, feet on the bottom row, gentle breathing/robe-sway idle loop. Companions are NOT drawn in this sheet (they are separate sprites).
+- **Description:** Aurelle, tier 2 "Chainbound Novice". Flower crown fuller, robe gains a green shawl stitched with leaves. The book sprouts a few living vines; petals drift around it. Palette: chestnut hair (#8a5a33), cream robe (#e8e0c4), leaf green (#4f8f3a), blossom pink (#e58fb0), magic green glow (#7dffb0). REDESIGNED 2026-12-21: Aurelle is now a flower druid and must NOT resemble Amtrix (no blonde hair, no teal hood, no chains). Full-body combat sprite, 3/4 view FACING RIGHT, feet on the bottom row, gentle breathing/robe-sway idle loop. Companions are NOT drawn in this sheet (they are separate sprites).
 
 #### AR-006 · Aurelle T2 Chainbound Novice: combat attack
 
@@ -66,7 +424,7 @@ Suggested order: all P0 items, starting with Aurelle tier 1 (idle, portrait, spl
 - **Animation:** 6 frames of 96x96, 12 fps, plays once
 - **Priority:** P1
 - **Status:** requested
-- **Description:** Aurelle, tier 2 "Chainbound Novice". Same apprentice, slightly more confident. Hood up with forest-green lining. Book now has brass corner clasps and a faint green rune on the cover. Two short spectral chains orbit the book. A leather satchel strap across the chest. Palette: blonde hair (#f2cf63), dark teal robe (#1d5552), forest green (#2f6b3a), antique gold accents (#c9a54a), glowing chain/magic green (#7dffb0). Same sprite as the idle sheet. Attack: wind-up, raise the book, chain lashes forward to the right, recover to idle pose on the final frame.
+- **Description:** Aurelle, tier 2 "Chainbound Novice". Flower crown fuller, robe gains a green shawl stitched with leaves. The book sprouts a few living vines; petals drift around it. Palette: chestnut hair (#8a5a33), cream robe (#e8e0c4), leaf green (#4f8f3a), blossom pink (#e58fb0), magic green glow (#7dffb0). REDESIGNED 2026-12-21: Aurelle is now a flower druid and must NOT resemble Amtrix (no blonde hair, no teal hood, no chains). Same sprite as the idle sheet. Attack: wind-up, raise the book, a flowering vine lashes forward to the right, recover to idle pose on the final frame.
 
 #### AR-009 · Aurelle T3 Grimoire Adept: combat idle
 
@@ -77,7 +435,7 @@ Suggested order: all P0 items, starting with Aurelle tier 1 (idle, portrait, spl
 - **Animation:** 4 frames of 96x96, 6 fps, looping
 - **Priority:** P0
 - **Status:** requested
-- **Description:** Aurelle, tier 3 "Grimoire Adept". Layered teal robe with a short forest-green mantle, rune-stitched hem glowing softly. Larger tome with a glowing green sigil, held open in one hand. Glowing chains wrap both forearms. Small gold clasp at the collar. Palette: blonde hair (#f2cf63), dark teal robe (#1d5552), forest green (#2f6b3a), antique gold accents (#c9a54a), glowing chain/magic green (#7dffb0). Full-body combat sprite, 3/4 view FACING RIGHT, feet on the bottom row, gentle breathing/robe-sway idle loop. Companions are NOT drawn in this sheet (they are separate sprites).
+- **Description:** Aurelle, tier 3 "Grimoire Adept". Layered cream robe with a moss-green mantle and a belt of seed pouches. The grimoire is larger, its cover grown over with moss and blossoms, glowing pink-green. Palette: chestnut hair (#8a5a33), cream robe (#e8e0c4), leaf green (#4f8f3a), blossom pink (#e58fb0), magic green glow (#7dffb0). REDESIGNED 2026-12-21: Aurelle is now a flower druid and must NOT resemble Amtrix (no blonde hair, no teal hood, no chains). Full-body combat sprite, 3/4 view FACING RIGHT, feet on the bottom row, gentle breathing/robe-sway idle loop. Companions are NOT drawn in this sheet (they are separate sprites).
 
 #### AR-010 · Aurelle T3 Grimoire Adept: combat attack
 
@@ -88,7 +446,7 @@ Suggested order: all P0 items, starting with Aurelle tier 1 (idle, portrait, spl
 - **Animation:** 6 frames of 96x96, 12 fps, plays once
 - **Priority:** P1
 - **Status:** requested
-- **Description:** Aurelle, tier 3 "Grimoire Adept". Layered teal robe with a short forest-green mantle, rune-stitched hem glowing softly. Larger tome with a glowing green sigil, held open in one hand. Glowing chains wrap both forearms. Small gold clasp at the collar. Palette: blonde hair (#f2cf63), dark teal robe (#1d5552), forest green (#2f6b3a), antique gold accents (#c9a54a), glowing chain/magic green (#7dffb0). Same sprite as the idle sheet. Attack: wind-up, raise the book, chain lashes forward to the right, recover to idle pose on the final frame.
+- **Description:** Aurelle, tier 3 "Grimoire Adept". Layered cream robe with a moss-green mantle and a belt of seed pouches. The grimoire is larger, its cover grown over with moss and blossoms, glowing pink-green. Palette: chestnut hair (#8a5a33), cream robe (#e8e0c4), leaf green (#4f8f3a), blossom pink (#e58fb0), magic green glow (#7dffb0). REDESIGNED 2026-12-21: Aurelle is now a flower druid and must NOT resemble Amtrix (no blonde hair, no teal hood, no chains). Same sprite as the idle sheet. Attack: wind-up, raise the book, a flowering vine lashes forward to the right, recover to idle pose on the final frame.
 
 #### AR-013 · Aurelle T4 Verdant Binder: combat idle
 
@@ -99,7 +457,7 @@ Suggested order: all P0 items, starting with Aurelle tier 1 (idle, portrait, spl
 - **Animation:** 4 frames of 96x96, 6 fps, looping
 - **Priority:** P1
 - **Status:** requested
-- **Description:** Aurelle, tier 4 "Verdant Binder". Longer flowing robes with leather belts hung with chain links. The tome floats open beside the hand, pages fluttering. Two glowing chains extend from the sleeves like whips. Hair longer, tied back loosely. Leaf-shaped gold accents. Palette: blonde hair (#f2cf63), dark teal robe (#1d5552), forest green (#2f6b3a), antique gold accents (#c9a54a), glowing chain/magic green (#7dffb0). Full-body combat sprite, 3/4 view FACING RIGHT, feet on the bottom row, gentle breathing/robe-sway idle loop. Companions are NOT drawn in this sheet (they are separate sprites).
+- **Description:** Aurelle, tier 4 "Verdant Binder". Braid longer and woven with ivy. Vines from the grimoire wrap her forearms like bracers. A small floating ring of petals orbits her. Palette: chestnut hair (#8a5a33), cream robe (#e8e0c4), leaf green (#4f8f3a), blossom pink (#e58fb0), magic green glow (#7dffb0). REDESIGNED 2026-12-21: Aurelle is now a flower druid and must NOT resemble Amtrix (no blonde hair, no teal hood, no chains). Full-body combat sprite, 3/4 view FACING RIGHT, feet on the bottom row, gentle breathing/robe-sway idle loop. Companions are NOT drawn in this sheet (they are separate sprites).
 
 #### AR-014 · Aurelle T4 Verdant Binder: combat attack
 
@@ -110,7 +468,7 @@ Suggested order: all P0 items, starting with Aurelle tier 1 (idle, portrait, spl
 - **Animation:** 6 frames of 96x96, 12 fps, plays once
 - **Priority:** P1
 - **Status:** requested
-- **Description:** Aurelle, tier 4 "Verdant Binder". Longer flowing robes with leather belts hung with chain links. The tome floats open beside the hand, pages fluttering. Two glowing chains extend from the sleeves like whips. Hair longer, tied back loosely. Leaf-shaped gold accents. Palette: blonde hair (#f2cf63), dark teal robe (#1d5552), forest green (#2f6b3a), antique gold accents (#c9a54a), glowing chain/magic green (#7dffb0). Same sprite as the idle sheet. Attack: wind-up, raise the book, chain lashes forward to the right, recover to idle pose on the final frame.
+- **Description:** Aurelle, tier 4 "Verdant Binder". Braid longer and woven with ivy. Vines from the grimoire wrap her forearms like bracers. A small floating ring of petals orbits her. Palette: chestnut hair (#8a5a33), cream robe (#e8e0c4), leaf green (#4f8f3a), blossom pink (#e58fb0), magic green glow (#7dffb0). REDESIGNED 2026-12-21: Aurelle is now a flower druid and must NOT resemble Amtrix (no blonde hair, no teal hood, no chains). Same sprite as the idle sheet. Attack: wind-up, raise the book, a flowering vine lashes forward to the right, recover to idle pose on the final frame.
 
 #### AR-017 · Aurelle T5 Warden of Chains: combat idle
 
@@ -121,7 +479,7 @@ Suggested order: all P0 items, starting with Aurelle tier 1 (idle, portrait, spl
 - **Animation:** 4 frames of 96x96, 6 fps, looping
 - **Priority:** P1
 - **Status:** requested
-- **Description:** Aurelle, tier 5 "Warden of Chains". Ornate dark-teal robe with gold filigree, forest-green shoulder mantle and high collar. Many glowing chains circle the body in rings. Ancient tome with metal-capped corners and a lock. Faint green spirit outlines of a wolf and a stag drift behind (ghostly, not solid). Palette: blonde hair (#f2cf63), dark teal robe (#1d5552), forest green (#2f6b3a), antique gold accents (#c9a54a), glowing chain/magic green (#7dffb0). Full-body combat sprite, 3/4 view FACING RIGHT, feet on the bottom row, gentle breathing/robe-sway idle loop. Companions are NOT drawn in this sheet (they are separate sprites).
+- **Description:** Aurelle, tier 5 "Warden of Chains". Ornate druid robes with gold leaf embroidery, a bark-and-blossom shoulder piece. Faint spirit outlines of a moss fox and a flower stag behind her. Palette: chestnut hair (#8a5a33), cream robe (#e8e0c4), leaf green (#4f8f3a), blossom pink (#e58fb0), magic green glow (#7dffb0). REDESIGNED 2026-12-21: Aurelle is now a flower druid and must NOT resemble Amtrix (no blonde hair, no teal hood, no chains). Full-body combat sprite, 3/4 view FACING RIGHT, feet on the bottom row, gentle breathing/robe-sway idle loop. Companions are NOT drawn in this sheet (they are separate sprites).
 
 #### AR-018 · Aurelle T5 Warden of Chains: combat attack
 
@@ -132,7 +490,7 @@ Suggested order: all P0 items, starting with Aurelle tier 1 (idle, portrait, spl
 - **Animation:** 6 frames of 96x96, 12 fps, plays once
 - **Priority:** P1
 - **Status:** requested
-- **Description:** Aurelle, tier 5 "Warden of Chains". Ornate dark-teal robe with gold filigree, forest-green shoulder mantle and high collar. Many glowing chains circle the body in rings. Ancient tome with metal-capped corners and a lock. Faint green spirit outlines of a wolf and a stag drift behind (ghostly, not solid). Palette: blonde hair (#f2cf63), dark teal robe (#1d5552), forest green (#2f6b3a), antique gold accents (#c9a54a), glowing chain/magic green (#7dffb0). Same sprite as the idle sheet. Attack: wind-up, raise the book, chain lashes forward to the right, recover to idle pose on the final frame.
+- **Description:** Aurelle, tier 5 "Warden of Chains". Ornate druid robes with gold leaf embroidery, a bark-and-blossom shoulder piece. Faint spirit outlines of a moss fox and a flower stag behind her. Palette: chestnut hair (#8a5a33), cream robe (#e8e0c4), leaf green (#4f8f3a), blossom pink (#e58fb0), magic green glow (#7dffb0). REDESIGNED 2026-12-21: Aurelle is now a flower druid and must NOT resemble Amtrix (no blonde hair, no teal hood, no chains). Same sprite as the idle sheet. Attack: wind-up, raise the book, a flowering vine lashes forward to the right, recover to idle pose on the final frame.
 
 #### AR-021 · Aurelle T6 Twin-Pact Summoner: combat idle
 
@@ -143,7 +501,7 @@ Suggested order: all P0 items, starting with Aurelle tier 1 (idle, portrait, spl
 - **Animation:** 4 frames of 128x128, 6 fps, looping
 - **Priority:** P1
 - **Status:** requested
-- **Description:** Aurelle, tier 6 "Twin-Pact Summoner". Twin-Pact Summoner. Regal teal and forest-green robes with a long split tail, gold chain ornaments. Grimoire chained to the wrist. FIRST COMPANION Thornfang, a solid spirit wolf of moss and briar with a glowing chain collar, stands at the hero's side. The stag Bramblehorn appears only as a faint silhouette. Palette: blonde hair (#f2cf63), dark teal robe (#1d5552), forest green (#2f6b3a), antique gold accents (#c9a54a), glowing chain/magic green (#7dffb0). Full-body combat sprite, 3/4 view FACING RIGHT, feet on the bottom row, gentle breathing/robe-sway idle loop. Companions are NOT drawn in this sheet (they are separate sprites).
+- **Description:** Aurelle, tier 6 "Twin-Pact Summoner". FIRST COMPANION Thornfang appears: a fox-sized moss spirit with a fluffy leaf tail. Robes grow a long split train of leaves. Grimoire floats open, blooming. Palette: chestnut hair (#8a5a33), cream robe (#e8e0c4), leaf green (#4f8f3a), blossom pink (#e58fb0), magic green glow (#7dffb0). REDESIGNED 2026-12-21: Aurelle is now a flower druid and must NOT resemble Amtrix (no blonde hair, no teal hood, no chains). Full-body combat sprite, 3/4 view FACING RIGHT, feet on the bottom row, gentle breathing/robe-sway idle loop. Companions are NOT drawn in this sheet (they are separate sprites).
 
 #### AR-022 · Aurelle T6 Twin-Pact Summoner: combat attack
 
@@ -154,7 +512,7 @@ Suggested order: all P0 items, starting with Aurelle tier 1 (idle, portrait, spl
 - **Animation:** 6 frames of 128x128, 12 fps, plays once
 - **Priority:** P1
 - **Status:** requested
-- **Description:** Aurelle, tier 6 "Twin-Pact Summoner". Twin-Pact Summoner. Regal teal and forest-green robes with a long split tail, gold chain ornaments. Grimoire chained to the wrist. FIRST COMPANION Thornfang, a solid spirit wolf of moss and briar with a glowing chain collar, stands at the hero's side. The stag Bramblehorn appears only as a faint silhouette. Palette: blonde hair (#f2cf63), dark teal robe (#1d5552), forest green (#2f6b3a), antique gold accents (#c9a54a), glowing chain/magic green (#7dffb0). Same sprite as the idle sheet. Attack: wind-up, raise the book, chain lashes forward to the right, recover to idle pose on the final frame.
+- **Description:** Aurelle, tier 6 "Twin-Pact Summoner". FIRST COMPANION Thornfang appears: a fox-sized moss spirit with a fluffy leaf tail. Robes grow a long split train of leaves. Grimoire floats open, blooming. Palette: chestnut hair (#8a5a33), cream robe (#e8e0c4), leaf green (#4f8f3a), blossom pink (#e58fb0), magic green glow (#7dffb0). REDESIGNED 2026-12-21: Aurelle is now a flower druid and must NOT resemble Amtrix (no blonde hair, no teal hood, no chains). Same sprite as the idle sheet. Attack: wind-up, raise the book, a flowering vine lashes forward to the right, recover to idle pose on the final frame.
 
 #### AR-025 · Aurelle T7 Archsummoner: combat idle
 
@@ -165,7 +523,7 @@ Suggested order: all P0 items, starting with Aurelle tier 1 (idle, portrait, spl
 - **Animation:** 4 frames of 128x128, 6 fps, looping
 - **Priority:** P1
 - **Status:** requested
-- **Description:** Aurelle, tier 7 "Archsummoner". Archsummoner. Grand robes with layered mantles, gold-trimmed hood with a leaf circlet. Floating grimoire larger than a shield, wrapped in radiant chains. BOTH COMPANIONS fully manifest: Thornfang the moss wolf and Bramblehorn the stone stag with vine-wreathed antlers. Palette: blonde hair (#f2cf63), dark teal robe (#1d5552), forest green (#2f6b3a), antique gold accents (#c9a54a), glowing chain/magic green (#7dffb0). Full-body combat sprite, 3/4 view FACING RIGHT, feet on the bottom row, gentle breathing/robe-sway idle loop. Companions are NOT drawn in this sheet (they are separate sprites).
+- **Description:** Aurelle, tier 7 "Archsummoner". BOTH COMPANIONS: Thornfang and Bramblehorn, a towering flower-stag spirit with blossoming antlers. Her crown becomes a wreath of glowing flowers. Palette: chestnut hair (#8a5a33), cream robe (#e8e0c4), leaf green (#4f8f3a), blossom pink (#e58fb0), magic green glow (#7dffb0). REDESIGNED 2026-12-21: Aurelle is now a flower druid and must NOT resemble Amtrix (no blonde hair, no teal hood, no chains). Full-body combat sprite, 3/4 view FACING RIGHT, feet on the bottom row, gentle breathing/robe-sway idle loop. Companions are NOT drawn in this sheet (they are separate sprites).
 
 #### AR-026 · Aurelle T7 Archsummoner: combat attack
 
@@ -176,7 +534,7 @@ Suggested order: all P0 items, starting with Aurelle tier 1 (idle, portrait, spl
 - **Animation:** 6 frames of 128x128, 12 fps, plays once
 - **Priority:** P1
 - **Status:** requested
-- **Description:** Aurelle, tier 7 "Archsummoner". Archsummoner. Grand robes with layered mantles, gold-trimmed hood with a leaf circlet. Floating grimoire larger than a shield, wrapped in radiant chains. BOTH COMPANIONS fully manifest: Thornfang the moss wolf and Bramblehorn the stone stag with vine-wreathed antlers. Palette: blonde hair (#f2cf63), dark teal robe (#1d5552), forest green (#2f6b3a), antique gold accents (#c9a54a), glowing chain/magic green (#7dffb0). Same sprite as the idle sheet. Attack: wind-up, raise the book, chain lashes forward to the right, recover to idle pose on the final frame.
+- **Description:** Aurelle, tier 7 "Archsummoner". BOTH COMPANIONS: Thornfang and Bramblehorn, a towering flower-stag spirit with blossoming antlers. Her crown becomes a wreath of glowing flowers. Palette: chestnut hair (#8a5a33), cream robe (#e8e0c4), leaf green (#4f8f3a), blossom pink (#e58fb0), magic green glow (#7dffb0). REDESIGNED 2026-12-21: Aurelle is now a flower druid and must NOT resemble Amtrix (no blonde hair, no teal hood, no chains). Same sprite as the idle sheet. Attack: wind-up, raise the book, a flowering vine lashes forward to the right, recover to idle pose on the final frame.
 
 #### AR-029 · Aurelle T8 Sovereign of the Eternal Grimoire: combat idle
 
@@ -187,7 +545,7 @@ Suggested order: all P0 items, starting with Aurelle tier 1 (idle, portrait, spl
 - **Animation:** 4 frames of 128x128, 6 fps, looping
 - **Priority:** P1
 - **Status:** requested
-- **Description:** Aurelle, tier 8 "Sovereign of the Eternal Grimoire". Sovereign of the Eternal Grimoire. Ultimate form: flowing teal, emerald and gold robes that dissolve into leaves and light at the edges, hood crowned by a halo of floating gold chain links and runes. The ancient grimoire hovers open, pages radiating green light, bound by chains that spiral into the sky. Ascended Thornfang (larger, crystal-thorned) and ascended Bramblehorn (antlers of living gold-green crystal) flank the hero. Powerful, serene expression. Palette: blonde hair (#f2cf63), dark teal robe (#1d5552), forest green (#2f6b3a), antique gold accents (#c9a54a), glowing chain/magic green (#7dffb0). Full-body combat sprite, 3/4 view FACING RIGHT, feet on the bottom row, gentle breathing/robe-sway idle loop. Companions are NOT drawn in this sheet (they are separate sprites).
+- **Description:** Aurelle, tier 8 "Sovereign of the Eternal Grimoire". Final form: robes dissolve into petals and light at the edges, a halo of blossoms, the grimoire opens into a giant flower-beast. Ascended companions with crystal blossoms. Palette: chestnut hair (#8a5a33), cream robe (#e8e0c4), leaf green (#4f8f3a), blossom pink (#e58fb0), magic green glow (#7dffb0). REDESIGNED 2026-12-21: Aurelle is now a flower druid and must NOT resemble Amtrix (no blonde hair, no teal hood, no chains). Full-body combat sprite, 3/4 view FACING RIGHT, feet on the bottom row, gentle breathing/robe-sway idle loop. Companions are NOT drawn in this sheet (they are separate sprites).
 
 #### AR-030 · Aurelle T8 Sovereign of the Eternal Grimoire: combat attack
 
@@ -198,7 +556,7 @@ Suggested order: all P0 items, starting with Aurelle tier 1 (idle, portrait, spl
 - **Animation:** 6 frames of 128x128, 12 fps, plays once
 - **Priority:** P1
 - **Status:** requested
-- **Description:** Aurelle, tier 8 "Sovereign of the Eternal Grimoire". Sovereign of the Eternal Grimoire. Ultimate form: flowing teal, emerald and gold robes that dissolve into leaves and light at the edges, hood crowned by a halo of floating gold chain links and runes. The ancient grimoire hovers open, pages radiating green light, bound by chains that spiral into the sky. Ascended Thornfang (larger, crystal-thorned) and ascended Bramblehorn (antlers of living gold-green crystal) flank the hero. Powerful, serene expression. Palette: blonde hair (#f2cf63), dark teal robe (#1d5552), forest green (#2f6b3a), antique gold accents (#c9a54a), glowing chain/magic green (#7dffb0). Same sprite as the idle sheet. Attack: wind-up, raise the book, chain lashes forward to the right, recover to idle pose on the final frame.
+- **Description:** Aurelle, tier 8 "Sovereign of the Eternal Grimoire". Final form: robes dissolve into petals and light at the edges, a halo of blossoms, the grimoire opens into a giant flower-beast. Ascended companions with crystal blossoms. Palette: chestnut hair (#8a5a33), cream robe (#e8e0c4), leaf green (#4f8f3a), blossom pink (#e58fb0), magic green glow (#7dffb0). REDESIGNED 2026-12-21: Aurelle is now a flower druid and must NOT resemble Amtrix (no blonde hair, no teal hood, no chains). Same sprite as the idle sheet. Attack: wind-up, raise the book, a flowering vine lashes forward to the right, recover to idle pose on the final frame.
 
 ### Companion sprites
 
@@ -211,7 +569,7 @@ Suggested order: all P0 items, starting with Aurelle tier 1 (idle, portrait, spl
 - **Animation:** 4 frames of 96x64, 6 fps, looping
 - **Priority:** P1
 - **Status:** requested
-- **Description:** A spirit wolf woven from moss, bark and briar, with glowing green eyes and a chain collar. Spirit wolf companion that stands in front of Aurelle in battle from tier 6. Side view FACING RIGHT, idle loop with flickering green spirit glow. Mossy green, bark brown, briar thorns, glowing #7dffb0 eyes and chain collar.
+- **Description:** A fox-sized moss spirit with a fluffy leaf tail and glowing green eyes that bounds beside Aurelle. Moss fox spirit companion that stands in front of Aurelle in battle from tier 6. Side view FACING RIGHT, idle loop with flickering green spirit glow. Mossy green, bark brown, leaf tail, glowing #7dffb0 eyes.
 
 #### AR-034 · Bramblehorn (Aurelle companion): combat idle
 
@@ -222,7 +580,7 @@ Suggested order: all P0 items, starting with Aurelle tier 1 (idle, portrait, spl
 - **Animation:** 4 frames of 112x112, 5 fps, looping
 - **Priority:** P1
 - **Status:** requested
-- **Description:** A towering stag spirit of mossy stone and antlers wreathed in vines and floating chain links. Stag spirit companion that stands behind Aurelle in battle from tier 7. Side view FACING RIGHT, slow idle loop, floating chain links orbit the antlers.
+- **Description:** A towering flower-stag spirit of mossy bark with blossoming antlers. Flower-stag spirit companion that stands behind Aurelle in battle from tier 7. Side view FACING RIGHT, slow idle loop, petals drift from the blossoming antlers.
 
 ### Hero portraits
 
@@ -235,7 +593,7 @@ Suggested order: all P0 items, starting with Aurelle tier 1 (idle, portrait, spl
 - **Animation:** Static image
 - **Priority:** P0
 - **Status:** requested
-- **Description:** Aurelle, tier 1 "Apprentice Summoner". Young apprentice. Messy shoulder-length blonde hair. Plain dark-teal hooded robe with simple forest-green trim, hood down. Holds a small worn brown leather summoning book against the chest. One thin, faintly glowing green chain loop around the left wrist. Simple boots. Curious, determined expression. No companions. Palette: blonde hair (#f2cf63), dark teal robe (#1d5552), forest green (#2f6b3a), antique gold accents (#c9a54a), glowing chain/magic green (#7dffb0). Head-and-shoulders pixel-art portrait for hero lists and battle cards, facing slightly right. Transparent background, no frame (the UI draws the frame).
+- **Description:** Aurelle, tier 1 "Apprentice Summoner". Young druid apprentice. Long chestnut braid crowned with a small wildflower crown. Plain cream and leaf-green robe, bare feet with leaf wraps. Holds a small book of pressed flowers. Gentle, curious expression. Palette: chestnut hair (#8a5a33), cream robe (#e8e0c4), leaf green (#4f8f3a), blossom pink (#e58fb0), magic green glow (#7dffb0). REDESIGNED 2026-12-21: Aurelle is now a flower druid and must NOT resemble Amtrix (no blonde hair, no teal hood, no chains). Head-and-shoulders pixel-art portrait for hero lists and battle cards, facing slightly right. Transparent background, no frame (the UI draws the frame).
 
 #### AR-007 · Aurelle T2 Chainbound Novice: portrait icon
 
@@ -246,7 +604,7 @@ Suggested order: all P0 items, starting with Aurelle tier 1 (idle, portrait, spl
 - **Animation:** Static image
 - **Priority:** P0
 - **Status:** requested
-- **Description:** Aurelle, tier 2 "Chainbound Novice". Same apprentice, slightly more confident. Hood up with forest-green lining. Book now has brass corner clasps and a faint green rune on the cover. Two short spectral chains orbit the book. A leather satchel strap across the chest. Palette: blonde hair (#f2cf63), dark teal robe (#1d5552), forest green (#2f6b3a), antique gold accents (#c9a54a), glowing chain/magic green (#7dffb0). Head-and-shoulders pixel-art portrait for hero lists and battle cards, facing slightly right. Transparent background, no frame (the UI draws the frame).
+- **Description:** Aurelle, tier 2 "Chainbound Novice". Flower crown fuller, robe gains a green shawl stitched with leaves. The book sprouts a few living vines; petals drift around it. Palette: chestnut hair (#8a5a33), cream robe (#e8e0c4), leaf green (#4f8f3a), blossom pink (#e58fb0), magic green glow (#7dffb0). REDESIGNED 2026-12-21: Aurelle is now a flower druid and must NOT resemble Amtrix (no blonde hair, no teal hood, no chains). Head-and-shoulders pixel-art portrait for hero lists and battle cards, facing slightly right. Transparent background, no frame (the UI draws the frame).
 
 #### AR-011 · Aurelle T3 Grimoire Adept: portrait icon
 
@@ -257,7 +615,7 @@ Suggested order: all P0 items, starting with Aurelle tier 1 (idle, portrait, spl
 - **Animation:** Static image
 - **Priority:** P0
 - **Status:** requested
-- **Description:** Aurelle, tier 3 "Grimoire Adept". Layered teal robe with a short forest-green mantle, rune-stitched hem glowing softly. Larger tome with a glowing green sigil, held open in one hand. Glowing chains wrap both forearms. Small gold clasp at the collar. Palette: blonde hair (#f2cf63), dark teal robe (#1d5552), forest green (#2f6b3a), antique gold accents (#c9a54a), glowing chain/magic green (#7dffb0). Head-and-shoulders pixel-art portrait for hero lists and battle cards, facing slightly right. Transparent background, no frame (the UI draws the frame).
+- **Description:** Aurelle, tier 3 "Grimoire Adept". Layered cream robe with a moss-green mantle and a belt of seed pouches. The grimoire is larger, its cover grown over with moss and blossoms, glowing pink-green. Palette: chestnut hair (#8a5a33), cream robe (#e8e0c4), leaf green (#4f8f3a), blossom pink (#e58fb0), magic green glow (#7dffb0). REDESIGNED 2026-12-21: Aurelle is now a flower druid and must NOT resemble Amtrix (no blonde hair, no teal hood, no chains). Head-and-shoulders pixel-art portrait for hero lists and battle cards, facing slightly right. Transparent background, no frame (the UI draws the frame).
 
 #### AR-015 · Aurelle T4 Verdant Binder: portrait icon
 
@@ -268,7 +626,7 @@ Suggested order: all P0 items, starting with Aurelle tier 1 (idle, portrait, spl
 - **Animation:** Static image
 - **Priority:** P1
 - **Status:** requested
-- **Description:** Aurelle, tier 4 "Verdant Binder". Longer flowing robes with leather belts hung with chain links. The tome floats open beside the hand, pages fluttering. Two glowing chains extend from the sleeves like whips. Hair longer, tied back loosely. Leaf-shaped gold accents. Palette: blonde hair (#f2cf63), dark teal robe (#1d5552), forest green (#2f6b3a), antique gold accents (#c9a54a), glowing chain/magic green (#7dffb0). Head-and-shoulders pixel-art portrait for hero lists and battle cards, facing slightly right. Transparent background, no frame (the UI draws the frame).
+- **Description:** Aurelle, tier 4 "Verdant Binder". Braid longer and woven with ivy. Vines from the grimoire wrap her forearms like bracers. A small floating ring of petals orbits her. Palette: chestnut hair (#8a5a33), cream robe (#e8e0c4), leaf green (#4f8f3a), blossom pink (#e58fb0), magic green glow (#7dffb0). REDESIGNED 2026-12-21: Aurelle is now a flower druid and must NOT resemble Amtrix (no blonde hair, no teal hood, no chains). Head-and-shoulders pixel-art portrait for hero lists and battle cards, facing slightly right. Transparent background, no frame (the UI draws the frame).
 
 #### AR-019 · Aurelle T5 Warden of Chains: portrait icon
 
@@ -279,7 +637,7 @@ Suggested order: all P0 items, starting with Aurelle tier 1 (idle, portrait, spl
 - **Animation:** Static image
 - **Priority:** P1
 - **Status:** requested
-- **Description:** Aurelle, tier 5 "Warden of Chains". Ornate dark-teal robe with gold filigree, forest-green shoulder mantle and high collar. Many glowing chains circle the body in rings. Ancient tome with metal-capped corners and a lock. Faint green spirit outlines of a wolf and a stag drift behind (ghostly, not solid). Palette: blonde hair (#f2cf63), dark teal robe (#1d5552), forest green (#2f6b3a), antique gold accents (#c9a54a), glowing chain/magic green (#7dffb0). Head-and-shoulders pixel-art portrait for hero lists and battle cards, facing slightly right. Transparent background, no frame (the UI draws the frame).
+- **Description:** Aurelle, tier 5 "Warden of Chains". Ornate druid robes with gold leaf embroidery, a bark-and-blossom shoulder piece. Faint spirit outlines of a moss fox and a flower stag behind her. Palette: chestnut hair (#8a5a33), cream robe (#e8e0c4), leaf green (#4f8f3a), blossom pink (#e58fb0), magic green glow (#7dffb0). REDESIGNED 2026-12-21: Aurelle is now a flower druid and must NOT resemble Amtrix (no blonde hair, no teal hood, no chains). Head-and-shoulders pixel-art portrait for hero lists and battle cards, facing slightly right. Transparent background, no frame (the UI draws the frame).
 
 #### AR-023 · Aurelle T6 Twin-Pact Summoner: portrait icon
 
@@ -290,7 +648,7 @@ Suggested order: all P0 items, starting with Aurelle tier 1 (idle, portrait, spl
 - **Animation:** Static image
 - **Priority:** P1
 - **Status:** requested
-- **Description:** Aurelle, tier 6 "Twin-Pact Summoner". Twin-Pact Summoner. Regal teal and forest-green robes with a long split tail, gold chain ornaments. Grimoire chained to the wrist. FIRST COMPANION Thornfang, a solid spirit wolf of moss and briar with a glowing chain collar, stands at the hero's side. The stag Bramblehorn appears only as a faint silhouette. Palette: blonde hair (#f2cf63), dark teal robe (#1d5552), forest green (#2f6b3a), antique gold accents (#c9a54a), glowing chain/magic green (#7dffb0). Head-and-shoulders pixel-art portrait for hero lists and battle cards, facing slightly right. Transparent background, no frame (the UI draws the frame).
+- **Description:** Aurelle, tier 6 "Twin-Pact Summoner". FIRST COMPANION Thornfang appears: a fox-sized moss spirit with a fluffy leaf tail. Robes grow a long split train of leaves. Grimoire floats open, blooming. Palette: chestnut hair (#8a5a33), cream robe (#e8e0c4), leaf green (#4f8f3a), blossom pink (#e58fb0), magic green glow (#7dffb0). REDESIGNED 2026-12-21: Aurelle is now a flower druid and must NOT resemble Amtrix (no blonde hair, no teal hood, no chains). Head-and-shoulders pixel-art portrait for hero lists and battle cards, facing slightly right. Transparent background, no frame (the UI draws the frame).
 
 #### AR-027 · Aurelle T7 Archsummoner: portrait icon
 
@@ -301,7 +659,7 @@ Suggested order: all P0 items, starting with Aurelle tier 1 (idle, portrait, spl
 - **Animation:** Static image
 - **Priority:** P1
 - **Status:** requested
-- **Description:** Aurelle, tier 7 "Archsummoner". Archsummoner. Grand robes with layered mantles, gold-trimmed hood with a leaf circlet. Floating grimoire larger than a shield, wrapped in radiant chains. BOTH COMPANIONS fully manifest: Thornfang the moss wolf and Bramblehorn the stone stag with vine-wreathed antlers. Palette: blonde hair (#f2cf63), dark teal robe (#1d5552), forest green (#2f6b3a), antique gold accents (#c9a54a), glowing chain/magic green (#7dffb0). Head-and-shoulders pixel-art portrait for hero lists and battle cards, facing slightly right. Transparent background, no frame (the UI draws the frame).
+- **Description:** Aurelle, tier 7 "Archsummoner". BOTH COMPANIONS: Thornfang and Bramblehorn, a towering flower-stag spirit with blossoming antlers. Her crown becomes a wreath of glowing flowers. Palette: chestnut hair (#8a5a33), cream robe (#e8e0c4), leaf green (#4f8f3a), blossom pink (#e58fb0), magic green glow (#7dffb0). REDESIGNED 2026-12-21: Aurelle is now a flower druid and must NOT resemble Amtrix (no blonde hair, no teal hood, no chains). Head-and-shoulders pixel-art portrait for hero lists and battle cards, facing slightly right. Transparent background, no frame (the UI draws the frame).
 
 #### AR-031 · Aurelle T8 Sovereign of the Eternal Grimoire: portrait icon
 
@@ -312,7 +670,7 @@ Suggested order: all P0 items, starting with Aurelle tier 1 (idle, portrait, spl
 - **Animation:** Static image
 - **Priority:** P1
 - **Status:** requested
-- **Description:** Aurelle, tier 8 "Sovereign of the Eternal Grimoire". Sovereign of the Eternal Grimoire. Ultimate form: flowing teal, emerald and gold robes that dissolve into leaves and light at the edges, hood crowned by a halo of floating gold chain links and runes. The ancient grimoire hovers open, pages radiating green light, bound by chains that spiral into the sky. Ascended Thornfang (larger, crystal-thorned) and ascended Bramblehorn (antlers of living gold-green crystal) flank the hero. Powerful, serene expression. Palette: blonde hair (#f2cf63), dark teal robe (#1d5552), forest green (#2f6b3a), antique gold accents (#c9a54a), glowing chain/magic green (#7dffb0). Head-and-shoulders pixel-art portrait for hero lists and battle cards, facing slightly right. Transparent background, no frame (the UI draws the frame).
+- **Description:** Aurelle, tier 8 "Sovereign of the Eternal Grimoire". Final form: robes dissolve into petals and light at the edges, a halo of blossoms, the grimoire opens into a giant flower-beast. Ascended companions with crystal blossoms. Palette: chestnut hair (#8a5a33), cream robe (#e8e0c4), leaf green (#4f8f3a), blossom pink (#e58fb0), magic green glow (#7dffb0). REDESIGNED 2026-12-21: Aurelle is now a flower druid and must NOT resemble Amtrix (no blonde hair, no teal hood, no chains). Head-and-shoulders pixel-art portrait for hero lists and battle cards, facing slightly right. Transparent background, no frame (the UI draws the frame).
 
 ### Hero splash art
 
@@ -325,7 +683,7 @@ Suggested order: all P0 items, starting with Aurelle tier 1 (idle, portrait, spl
 - **Animation:** Static image
 - **Priority:** P0
 - **Status:** requested
-- **Description:** Aurelle, tier 1 "Apprentice Summoner". Young apprentice. Messy shoulder-length blonde hair. Plain dark-teal hooded robe with simple forest-green trim, hood down. Holds a small worn brown leather summoning book against the chest. One thin, faintly glowing green chain loop around the left wrist. Simple boots. Curious, determined expression. No companions. Palette: blonde hair (#f2cf63), dark teal robe (#1d5552), forest green (#2f6b3a), antique gold accents (#c9a54a), glowing chain/magic green (#7dffb0). High-detail full-body splash illustration for the hero detail, summon reveal and evolution screens. Dynamic pose, magic effects allowed, transparent background. Tiers 6-8 include the active companion(s) in the splash.
+- **Description:** Aurelle, tier 1 "Apprentice Summoner". Young druid apprentice. Long chestnut braid crowned with a small wildflower crown. Plain cream and leaf-green robe, bare feet with leaf wraps. Holds a small book of pressed flowers. Gentle, curious expression. Palette: chestnut hair (#8a5a33), cream robe (#e8e0c4), leaf green (#4f8f3a), blossom pink (#e58fb0), magic green glow (#7dffb0). REDESIGNED 2026-12-21: Aurelle is now a flower druid and must NOT resemble Amtrix (no blonde hair, no teal hood, no chains). High-detail full-body splash illustration for the hero detail, summon reveal and evolution screens. Dynamic pose, magic effects allowed, transparent background. Tiers 6-8 include the active companion(s) in the splash.
 
 #### AR-008 · Aurelle T2 Chainbound Novice: splash art
 
@@ -336,7 +694,7 @@ Suggested order: all P0 items, starting with Aurelle tier 1 (idle, portrait, spl
 - **Animation:** Static image
 - **Priority:** P1
 - **Status:** requested
-- **Description:** Aurelle, tier 2 "Chainbound Novice". Same apprentice, slightly more confident. Hood up with forest-green lining. Book now has brass corner clasps and a faint green rune on the cover. Two short spectral chains orbit the book. A leather satchel strap across the chest. Palette: blonde hair (#f2cf63), dark teal robe (#1d5552), forest green (#2f6b3a), antique gold accents (#c9a54a), glowing chain/magic green (#7dffb0). High-detail full-body splash illustration for the hero detail, summon reveal and evolution screens. Dynamic pose, magic effects allowed, transparent background. Tiers 6-8 include the active companion(s) in the splash.
+- **Description:** Aurelle, tier 2 "Chainbound Novice". Flower crown fuller, robe gains a green shawl stitched with leaves. The book sprouts a few living vines; petals drift around it. Palette: chestnut hair (#8a5a33), cream robe (#e8e0c4), leaf green (#4f8f3a), blossom pink (#e58fb0), magic green glow (#7dffb0). REDESIGNED 2026-12-21: Aurelle is now a flower druid and must NOT resemble Amtrix (no blonde hair, no teal hood, no chains). High-detail full-body splash illustration for the hero detail, summon reveal and evolution screens. Dynamic pose, magic effects allowed, transparent background. Tiers 6-8 include the active companion(s) in the splash.
 
 #### AR-012 · Aurelle T3 Grimoire Adept: splash art
 
@@ -347,7 +705,7 @@ Suggested order: all P0 items, starting with Aurelle tier 1 (idle, portrait, spl
 - **Animation:** Static image
 - **Priority:** P1
 - **Status:** requested
-- **Description:** Aurelle, tier 3 "Grimoire Adept". Layered teal robe with a short forest-green mantle, rune-stitched hem glowing softly. Larger tome with a glowing green sigil, held open in one hand. Glowing chains wrap both forearms. Small gold clasp at the collar. Palette: blonde hair (#f2cf63), dark teal robe (#1d5552), forest green (#2f6b3a), antique gold accents (#c9a54a), glowing chain/magic green (#7dffb0). High-detail full-body splash illustration for the hero detail, summon reveal and evolution screens. Dynamic pose, magic effects allowed, transparent background. Tiers 6-8 include the active companion(s) in the splash.
+- **Description:** Aurelle, tier 3 "Grimoire Adept". Layered cream robe with a moss-green mantle and a belt of seed pouches. The grimoire is larger, its cover grown over with moss and blossoms, glowing pink-green. Palette: chestnut hair (#8a5a33), cream robe (#e8e0c4), leaf green (#4f8f3a), blossom pink (#e58fb0), magic green glow (#7dffb0). REDESIGNED 2026-12-21: Aurelle is now a flower druid and must NOT resemble Amtrix (no blonde hair, no teal hood, no chains). High-detail full-body splash illustration for the hero detail, summon reveal and evolution screens. Dynamic pose, magic effects allowed, transparent background. Tiers 6-8 include the active companion(s) in the splash.
 
 #### AR-016 · Aurelle T4 Verdant Binder: splash art
 
@@ -358,7 +716,7 @@ Suggested order: all P0 items, starting with Aurelle tier 1 (idle, portrait, spl
 - **Animation:** Static image
 - **Priority:** P1
 - **Status:** requested
-- **Description:** Aurelle, tier 4 "Verdant Binder". Longer flowing robes with leather belts hung with chain links. The tome floats open beside the hand, pages fluttering. Two glowing chains extend from the sleeves like whips. Hair longer, tied back loosely. Leaf-shaped gold accents. Palette: blonde hair (#f2cf63), dark teal robe (#1d5552), forest green (#2f6b3a), antique gold accents (#c9a54a), glowing chain/magic green (#7dffb0). High-detail full-body splash illustration for the hero detail, summon reveal and evolution screens. Dynamic pose, magic effects allowed, transparent background. Tiers 6-8 include the active companion(s) in the splash.
+- **Description:** Aurelle, tier 4 "Verdant Binder". Braid longer and woven with ivy. Vines from the grimoire wrap her forearms like bracers. A small floating ring of petals orbits her. Palette: chestnut hair (#8a5a33), cream robe (#e8e0c4), leaf green (#4f8f3a), blossom pink (#e58fb0), magic green glow (#7dffb0). REDESIGNED 2026-12-21: Aurelle is now a flower druid and must NOT resemble Amtrix (no blonde hair, no teal hood, no chains). High-detail full-body splash illustration for the hero detail, summon reveal and evolution screens. Dynamic pose, magic effects allowed, transparent background. Tiers 6-8 include the active companion(s) in the splash.
 
 #### AR-020 · Aurelle T5 Warden of Chains: splash art
 
@@ -369,7 +727,7 @@ Suggested order: all P0 items, starting with Aurelle tier 1 (idle, portrait, spl
 - **Animation:** Static image
 - **Priority:** P1
 - **Status:** requested
-- **Description:** Aurelle, tier 5 "Warden of Chains". Ornate dark-teal robe with gold filigree, forest-green shoulder mantle and high collar. Many glowing chains circle the body in rings. Ancient tome with metal-capped corners and a lock. Faint green spirit outlines of a wolf and a stag drift behind (ghostly, not solid). Palette: blonde hair (#f2cf63), dark teal robe (#1d5552), forest green (#2f6b3a), antique gold accents (#c9a54a), glowing chain/magic green (#7dffb0). High-detail full-body splash illustration for the hero detail, summon reveal and evolution screens. Dynamic pose, magic effects allowed, transparent background. Tiers 6-8 include the active companion(s) in the splash.
+- **Description:** Aurelle, tier 5 "Warden of Chains". Ornate druid robes with gold leaf embroidery, a bark-and-blossom shoulder piece. Faint spirit outlines of a moss fox and a flower stag behind her. Palette: chestnut hair (#8a5a33), cream robe (#e8e0c4), leaf green (#4f8f3a), blossom pink (#e58fb0), magic green glow (#7dffb0). REDESIGNED 2026-12-21: Aurelle is now a flower druid and must NOT resemble Amtrix (no blonde hair, no teal hood, no chains). High-detail full-body splash illustration for the hero detail, summon reveal and evolution screens. Dynamic pose, magic effects allowed, transparent background. Tiers 6-8 include the active companion(s) in the splash.
 
 #### AR-024 · Aurelle T6 Twin-Pact Summoner: splash art
 
@@ -380,7 +738,7 @@ Suggested order: all P0 items, starting with Aurelle tier 1 (idle, portrait, spl
 - **Animation:** Static image
 - **Priority:** P1
 - **Status:** requested
-- **Description:** Aurelle, tier 6 "Twin-Pact Summoner". Twin-Pact Summoner. Regal teal and forest-green robes with a long split tail, gold chain ornaments. Grimoire chained to the wrist. FIRST COMPANION Thornfang, a solid spirit wolf of moss and briar with a glowing chain collar, stands at the hero's side. The stag Bramblehorn appears only as a faint silhouette. Palette: blonde hair (#f2cf63), dark teal robe (#1d5552), forest green (#2f6b3a), antique gold accents (#c9a54a), glowing chain/magic green (#7dffb0). High-detail full-body splash illustration for the hero detail, summon reveal and evolution screens. Dynamic pose, magic effects allowed, transparent background. Tiers 6-8 include the active companion(s) in the splash.
+- **Description:** Aurelle, tier 6 "Twin-Pact Summoner". FIRST COMPANION Thornfang appears: a fox-sized moss spirit with a fluffy leaf tail. Robes grow a long split train of leaves. Grimoire floats open, blooming. Palette: chestnut hair (#8a5a33), cream robe (#e8e0c4), leaf green (#4f8f3a), blossom pink (#e58fb0), magic green glow (#7dffb0). REDESIGNED 2026-12-21: Aurelle is now a flower druid and must NOT resemble Amtrix (no blonde hair, no teal hood, no chains). High-detail full-body splash illustration for the hero detail, summon reveal and evolution screens. Dynamic pose, magic effects allowed, transparent background. Tiers 6-8 include the active companion(s) in the splash.
 
 #### AR-028 · Aurelle T7 Archsummoner: splash art
 
@@ -391,7 +749,7 @@ Suggested order: all P0 items, starting with Aurelle tier 1 (idle, portrait, spl
 - **Animation:** Static image
 - **Priority:** P1
 - **Status:** requested
-- **Description:** Aurelle, tier 7 "Archsummoner". Archsummoner. Grand robes with layered mantles, gold-trimmed hood with a leaf circlet. Floating grimoire larger than a shield, wrapped in radiant chains. BOTH COMPANIONS fully manifest: Thornfang the moss wolf and Bramblehorn the stone stag with vine-wreathed antlers. Palette: blonde hair (#f2cf63), dark teal robe (#1d5552), forest green (#2f6b3a), antique gold accents (#c9a54a), glowing chain/magic green (#7dffb0). High-detail full-body splash illustration for the hero detail, summon reveal and evolution screens. Dynamic pose, magic effects allowed, transparent background. Tiers 6-8 include the active companion(s) in the splash.
+- **Description:** Aurelle, tier 7 "Archsummoner". BOTH COMPANIONS: Thornfang and Bramblehorn, a towering flower-stag spirit with blossoming antlers. Her crown becomes a wreath of glowing flowers. Palette: chestnut hair (#8a5a33), cream robe (#e8e0c4), leaf green (#4f8f3a), blossom pink (#e58fb0), magic green glow (#7dffb0). REDESIGNED 2026-12-21: Aurelle is now a flower druid and must NOT resemble Amtrix (no blonde hair, no teal hood, no chains). High-detail full-body splash illustration for the hero detail, summon reveal and evolution screens. Dynamic pose, magic effects allowed, transparent background. Tiers 6-8 include the active companion(s) in the splash.
 
 #### AR-032 · Aurelle T8 Sovereign of the Eternal Grimoire: splash art
 
@@ -402,7 +760,7 @@ Suggested order: all P0 items, starting with Aurelle tier 1 (idle, portrait, spl
 - **Animation:** Static image
 - **Priority:** P1
 - **Status:** requested
-- **Description:** Aurelle, tier 8 "Sovereign of the Eternal Grimoire". Sovereign of the Eternal Grimoire. Ultimate form: flowing teal, emerald and gold robes that dissolve into leaves and light at the edges, hood crowned by a halo of floating gold chain links and runes. The ancient grimoire hovers open, pages radiating green light, bound by chains that spiral into the sky. Ascended Thornfang (larger, crystal-thorned) and ascended Bramblehorn (antlers of living gold-green crystal) flank the hero. Powerful, serene expression. Palette: blonde hair (#f2cf63), dark teal robe (#1d5552), forest green (#2f6b3a), antique gold accents (#c9a54a), glowing chain/magic green (#7dffb0). High-detail full-body splash illustration for the hero detail, summon reveal and evolution screens. Dynamic pose, magic effects allowed, transparent background. Tiers 6-8 include the active companion(s) in the splash.
+- **Description:** Aurelle, tier 8 "Sovereign of the Eternal Grimoire". Final form: robes dissolve into petals and light at the edges, a halo of blossoms, the grimoire opens into a giant flower-beast. Ascended companions with crystal blossoms. Palette: chestnut hair (#8a5a33), cream robe (#e8e0c4), leaf green (#4f8f3a), blossom pink (#e58fb0), magic green glow (#7dffb0). REDESIGNED 2026-12-21: Aurelle is now a flower druid and must NOT resemble Amtrix (no blonde hair, no teal hood, no chains). High-detail full-body splash illustration for the hero detail, summon reveal and evolution screens. Dynamic pose, magic effects allowed, transparent background. Tiers 6-8 include the active companion(s) in the splash.
 
 ### Enemy sprites
 
@@ -597,7 +955,7 @@ Suggested order: all P0 items, starting with Aurelle tier 1 (idle, portrait, spl
 - **Animation:** Static image
 - **Priority:** P1
 - **Status:** requested
-- **Description:** Pixel-art back of a summon card before it flips: deep teal with a gold chain-and-book emblem in the centre and an ornate border.
+- **Description:** Pixel-art back of a summon card before it flips: deep teal with a gold open-book emblem in the centre and an ornate border.
 
 ### Icons
 
@@ -810,7 +1168,7 @@ Suggested order: all P0 items, starting with Aurelle tier 1 (idle, portrait, spl
 - **Animation:** 6 frames of 96x96, 14 fps, plays once
 - **Priority:** P1
 - **Status:** requested
-- **Description:** A glowing green chain whips in from the left and cracks against the target with leaf-shaped sparks. Horizontal sprite sheet, 6 frames of 96x96, transparent, additive-looking glow. Played centred on the target(s).
+- **Description:** A flowering green vine whips in from the left and cracks against the target with leaf-shaped sparks. Horizontal sprite sheet, 6 frames of 96x96, transparent, additive-looking glow. Played centred on the target(s).
 
 #### AR-071 · Binding Verse effect
 
@@ -821,7 +1179,7 @@ Suggested order: all P0 items, starting with Aurelle tier 1 (idle, portrait, spl
 - **Animation:** 8 frames of 128x128, 14 fps, plays once
 - **Priority:** P1
 - **Status:** requested
-- **Description:** Green runic text circles the target and tightens into chains that snap shut. Horizontal sprite sheet, 8 frames of 128x128, transparent, additive-looking glow. Played centred on the target(s).
+- **Description:** Green runic text circles the target and tightens into thorned vines that snap shut. Horizontal sprite sheet, 8 frames of 128x128, transparent, additive-looking glow. Played centred on the target(s).
 
 #### AR-072 · Grimoire of Chains effect
 
@@ -832,7 +1190,7 @@ Suggested order: all P0 items, starting with Aurelle tier 1 (idle, portrait, spl
 - **Animation:** 8 frames of 192x128, 14 fps, plays once
 - **Priority:** P1
 - **Status:** requested
-- **Description:** Many chains erupt from the ground in a sweeping line, binding everything in reach. Horizontal sprite sheet, 8 frames of 192x128, transparent, additive-looking glow. Played centred on the target(s).
+- **Description:** Thorned vines erupt from the ground in a sweeping line, binding everything in reach. Horizontal sprite sheet, 8 frames of 192x128, transparent, additive-looking glow. Played centred on the target(s).
 
 #### AR-073 · Verdant Summons effect
 
@@ -854,7 +1212,7 @@ Suggested order: all P0 items, starting with Aurelle tier 1 (idle, portrait, spl
 - **Animation:** 12 frames of 256x256, 14 fps, plays once
 - **Priority:** P2
 - **Status:** requested
-- **Description:** Thornfang charges through in a streak of green light leaving thorn trails, chains flash. Horizontal sprite sheet, 12 frames of 256x256, transparent, additive-looking glow. Played centred on the target(s).
+- **Description:** Thornfang the moss fox charges through in a streak of green light leaving thorn and petal trails. Horizontal sprite sheet, 12 frames of 256x256, transparent, additive-looking glow. Played centred on the target(s).
 
 #### AR-075 · Eternal Grimoire: Sovereign Call effect
 
@@ -865,7 +1223,7 @@ Suggested order: all P0 items, starting with Aurelle tier 1 (idle, portrait, spl
 - **Animation:** 12 frames of 320x320, 14 fps, plays once
 - **Priority:** P2
 - **Status:** requested
-- **Description:** The giant grimoire opens in the sky; golden-green light, a ring of chains and both companions descend in a massive radiant blast. Horizontal sprite sheet, 12 frames of 320x320, transparent, additive-looking glow. Played centred on the target(s).
+- **Description:** The giant grimoire opens in the sky; golden-green light, a storm of petals and both companions descend in a massive radiant blast. Horizontal sprite sheet, 12 frames of 320x320, transparent, additive-looking glow. Played centred on the target(s).
 
 #### AR-076 · Generic fire hit spark
 
@@ -968,5 +1326,6 @@ Suggested order: all P0 items, starting with Aurelle tier 1 (idle, portrait, spl
 
 ## Upcoming batches (not requested yet)
 
-- **Batch 2:** the five starter heroes (Brann, Nerissa, Talon, Cassian, Nyx), tiers 1-3: idle and attack sprites, portraits and splash art. Their tier descriptions are in `data/heroes/<id>.json` under `tiers[].visual`.
-- **Batch 3:** enemy attack animations, remaining hero tiers, equipment icons, chapter 2 enemies and backgrounds.
+- Starter units tiers 2-3, Amtrix tiers 2-8 and his two spectral shadow wolves, separate missile/sigil/impact VFX sheets.
+- Orc Frontier: orc warrior (idle/attack/hit/defeat), orc variants, Orc Warlord boss, sunny meadow and war-camp battle backgrounds, quest and world-map UI.
+- Remaining roster units from [UNIT_ROSTER.md](UNIT_ROSTER.md), in batches.

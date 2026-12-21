@@ -1,9 +1,9 @@
 [
   {
     "id": "aurelle_attack",
-    "name": "Chain Lash",
+    "name": "Vine Lash",
     "kind": "attack",
-    "description": "Lashes one enemy twice with a glowing chain.",
+    "description": "Lashes one enemy twice with a glowing vine.",
     "target": "single_enemy",
     "power": 1,
     "hits": 2,
@@ -32,9 +32,9 @@
   },
   {
     "id": "aurelle_skill_grimoire_chains",
-    "name": "Grimoire of Chains",
+    "name": "Grimoire of Thorns",
     "kind": "skill",
-    "description": "Chains erupt from the grimoire, hitting all enemies 4 times and lowering their ATK by 15% for 2 turns.",
+    "description": "Thorned vines erupt from the grimoire, hitting all enemies 4 times and lowering their ATK by 15% for 2 turns.",
     "target": "all_enemies",
     "power": 1.3,
     "hits": 4,
@@ -148,7 +148,7 @@
   },
   {
     "id": "aurelle_passive_chainward",
-    "name": "Chainward",
+    "name": "Barkward",
     "kind": "passive",
     "description": "Aurelle's DEF is raised by 15%.",
     "target": "self",

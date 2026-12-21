@@ -1,28 +1,28 @@
 {
   "id": "aurelle",
   "name": "Aurelle",
-  "epithet": "Keeper of the Verdant Grimoire",
+  "epithet": "the Verdant Grimoire",
   "element": "earth",
   "heroClass": "summoner",
-  "lore": "Raised in a forgotten library deep in the Whispering Wilds, Aurelle found an ancient grimoire bound in living chains. Each page holds a sleeping spirit; each evolution wakes another.",
+  "lore": "A wandering druid who keeps a grimoire of pressed flowers. Every bloom inside holds a sleeping forest spirit, and each evolution wakes another.",
   "palette": {
-    "hair": "#f2cf63",
-    "primary": "#1d5552",
-    "secondary": "#2f6b3a",
-    "accent": "#c9a54a",
+    "hair": "#8a5a33",
+    "primary": "#e8e0c4",
+    "secondary": "#4f8f3a",
+    "accent": "#e58fb0",
     "skin": "#f1c9a5"
   },
   "companions": [
     {
       "id": "thornfang",
       "name": "Thornfang",
-      "description": "A spirit wolf woven from moss, bark and briar, with glowing green eyes and a chain collar.",
+      "description": "A fox-sized moss spirit with a fluffy leaf tail and glowing green eyes that bounds beside Aurelle.",
       "bonusHits": 2
     },
     {
       "id": "bramblehorn",
       "name": "Bramblehorn",
-      "description": "A towering stag spirit of mossy stone and antlers wreathed in vines and floating chain links.",
+      "description": "A towering flower-stag spirit of mossy bark with blossoming antlers.",
       "bonusHits": 3
     }
   ],
@@ -60,7 +60,7 @@
           }
         ]
       },
-      "visual": "Young apprentice. Messy shoulder-length blonde hair. Plain dark-teal hooded robe with simple forest-green trim, hood down. Holds a small worn brown leather summoning book against the chest. One thin, faintly glowing green chain loop around the left wrist. Simple boots. Curious, determined expression. No companions."
+      "visual": "Young druid apprentice. Long chestnut braid crowned with a small wildflower crown. Plain cream and leaf-green robe, bare feet with leaf wraps. Holds a small book of pressed flowers. Gentle, curious expression."
     },
     {
       "tier": 2,
@@ -95,7 +95,7 @@
           }
         ]
       },
-      "visual": "Same apprentice, slightly more confident. Hood up with forest-green lining. Book now has brass corner clasps and a faint green rune on the cover. Two short spectral chains orbit the book. A leather satchel strap across the chest."
+      "visual": "Flower crown fuller, robe gains a green shawl stitched with leaves. The book sprouts a few living vines; petals drift around it."
     },
     {
       "tier": 3,
@@ -134,7 +134,7 @@
           }
         ]
       },
-      "visual": "Layered teal robe with a short forest-green mantle, rune-stitched hem glowing softly. Larger tome with a glowing green sigil, held open in one hand. Glowing chains wrap both forearms. Small gold clasp at the collar."
+      "visual": "Layered cream robe with a moss-green mantle and a belt of seed pouches. The grimoire is larger, its cover grown over with moss and blossoms, glowing pink-green."
     },
     {
       "tier": 4,
@@ -173,7 +173,7 @@
           }
         ]
       },
-      "visual": "Longer flowing robes with leather belts hung with chain links. The tome floats open beside the hand, pages fluttering. Two glowing chains extend from the sleeves like whips. Hair longer, tied back loosely. Leaf-shaped gold accents."
+      "visual": "Braid longer and woven with ivy. Vines from the grimoire wrap her forearms like bracers. A small floating ring of petals orbits her."
     },
     {
       "tier": 5,
@@ -214,7 +214,7 @@
           }
         ]
       },
-      "visual": "Ornate dark-teal robe with gold filigree, forest-green shoulder mantle and high collar. Many glowing chains circle the body in rings. Ancient tome with metal-capped corners and a lock. Faint green spirit outlines of a wolf and a stag drift behind (ghostly, not solid)."
+      "visual": "Ornate druid robes with gold leaf embroidery, a bark-and-blossom shoulder piece. Faint spirit outlines of a moss fox and a flower stag behind her."
     },
     {
       "tier": 6,
@@ -261,7 +261,7 @@
           }
         ]
       },
-      "visual": "Twin-Pact Summoner. Regal teal and forest-green robes with a long split tail, gold chain ornaments. Grimoire chained to the wrist. FIRST COMPANION Thornfang, a solid spirit wolf of moss and briar with a glowing chain collar, stands at the hero's side. The stag Bramblehorn appears only as a faint silhouette."
+      "visual": "FIRST COMPANION Thornfang appears: a fox-sized moss spirit with a fluffy leaf tail. Robes grow a long split train of leaves. Grimoire floats open, blooming."
     },
     {
       "tier": 7,
@@ -310,7 +310,7 @@
           }
         ]
       },
-      "visual": "Archsummoner. Grand robes with layered mantles, gold-trimmed hood with a leaf circlet. Floating grimoire larger than a shield, wrapped in radiant chains. BOTH COMPANIONS fully manifest: Thornfang the moss wolf and Bramblehorn the stone stag with vine-wreathed antlers."
+      "visual": "BOTH COMPANIONS: Thornfang and Bramblehorn, a towering flower-stag spirit with blossoming antlers. Her crown becomes a wreath of glowing flowers."
     },
     {
       "tier": 8,
@@ -343,7 +343,7 @@
         "bramblehorn"
       ],
       "evolution": null,
-      "visual": "Sovereign of the Eternal Grimoire. Ultimate form: flowing teal, emerald and gold robes that dissolve into leaves and light at the edges, hood crowned by a halo of floating gold chain links and runes. The ancient grimoire hovers open, pages radiating green light, bound by chains that spiral into the sky. Ascended Thornfang (larger, crystal-thorned) and ascended Bramblehorn (antlers of living gold-green crystal) flank the hero. Powerful, serene expression."
+      "visual": "Final form: robes dissolve into petals and light at the edges, a halo of blossoms, the grimoire opens into a giant flower-beast. Ascended companions with crystal blossoms."
     }
   ]
 }

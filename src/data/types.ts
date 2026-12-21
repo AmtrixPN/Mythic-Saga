@@ -9,6 +9,11 @@
 export const ELEMENTS = ['fire', 'water', 'earth', 'thunder', 'light', 'dark'] as const;
 export type Element = (typeof ELEMENTS)[number];
 
+/** Display names. Internal ids stay stable for saves and data ("thunder" shows as Lightning). */
+export const ELEMENT_LABEL: Record<Element, string> = {
+  fire: 'Fire', water: 'Water', earth: 'Earth', thunder: 'Lightning', light: 'Light Magic', dark: 'Dark Magic',
+};
+
 export const HERO_CLASSES = ['summoner', 'warrior', 'guardian', 'ranger', 'cleric', 'rogue', 'sorcerer'] as const;
 export type HeroClass = (typeof HERO_CLASSES)[number];
 
