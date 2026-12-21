@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-21 (ChatGPT): Aurelle T2 pixel art
+- Delivered AR-005 and AR-007, matching Tier 2 four-frame idle and portrait. Corrected image transparency and verified requested dimensions. The attack sheet remains requested; no gameplay changes.
+
 ## 2026-12-21 (ChatGPT): first evolution splash
 - Delivered Aurelle T2 splash (AR-008), in the approved outline/cel shading style. Upgraded flower crown, shawl and living book. T2 pixel artwork in progress; no code changes.
 

@@ -412,7 +412,7 @@ Summary: 84 assets. P0: 25, P1: 55, P2: 4.
 - **Format:** PNG, transparent background, pixel art (hard edges, no anti-aliasing blur)
 - **Animation:** 4 frames of 96x96, 6 fps, looping
 - **Priority:** P0
-- **Status:** requested
+- **Status:** delivered
 - **Description:** Aurelle, tier 2 "Chainbound Novice". Flower crown fuller, robe gains a green shawl stitched with leaves. The book sprouts a few living vines; petals drift around it. Palette: chestnut hair (#8a5a33), cream robe (#e8e0c4), leaf green (#4f8f3a), blossom pink (#e58fb0), magic green glow (#7dffb0). REDESIGNED 2026-12-21: Aurelle is now a flower druid and must NOT resemble Amtrix (no blonde hair, no teal hood, no chains). Full-body combat sprite, 3/4 view FACING RIGHT, feet on the bottom row, gentle breathing/robe-sway idle loop. Companions are NOT drawn in this sheet (they are separate sprites).
 
 #### AR-006 · Aurelle T2 Chainbound Novice: combat attack
@@ -603,7 +603,7 @@ Summary: 84 assets. P0: 25, P1: 55, P2: 4.
 - **Format:** PNG, transparent background, pixel art (hard edges, no anti-aliasing blur)
 - **Animation:** Static image
 - **Priority:** P0
-- **Status:** requested
+- **Status:** delivered
 - **Description:** Aurelle, tier 2 "Chainbound Novice". Flower crown fuller, robe gains a green shawl stitched with leaves. The book sprouts a few living vines; petals drift around it. Palette: chestnut hair (#8a5a33), cream robe (#e8e0c4), leaf green (#4f8f3a), blossom pink (#e58fb0), magic green glow (#7dffb0). REDESIGNED 2026-12-21: Aurelle is now a flower druid and must NOT resemble Amtrix (no blonde hair, no teal hood, no chains). Head-and-shoulders pixel-art portrait for hero lists and battle cards, facing slightly right. Transparent background, no frame (the UI draws the frame).
 
 #### AR-011 · Aurelle T3 Grimoire Adept: portrait icon

@@ -119,9 +119,9 @@
       },
       "priority": "P0",
       "batch": 1,
-      "status": "requested",
+      "status": "delivered",
       "approved": false,
-      "notes": ""
+      "notes": "Matched Tier 2 flower-druid splash. Dimensions, alpha and cell layout checked; in-game animation and owner approval pending."
     },
     {
       "id": "hero.aurelle.t2.attack",
@@ -162,9 +162,9 @@
       "pixelArt": true,
       "priority": "P0",
       "batch": 1,
-      "status": "requested",
+      "status": "delivered",
       "approved": false,
-      "notes": ""
+      "notes": "Matched Tier 2 flower-druid splash. Dimensions, alpha and cell layout checked; in-game animation and owner approval pending."
     },
     {
       "id": "hero.aurelle.t2.splash",
