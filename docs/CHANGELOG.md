@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-21: Menu stutter fix (Claude)
+- The main menu unit cards no longer pulse their zoomed splash every frame. The scale animation on a 5x-zoomed image made the Android WebView redraw it and jump by a few pixels (seen frame by frame in Zane's recording). The busts are now static on their own layer with an opacity-only light sweep. Large title/loading splashes get their own GPU layer.
+- Android 0.3.6.
+
 ## 2026-12-21: Battle items, boosters, loading cards, title button and the ChatGPT art spec (Claude)
 - Battle items under the unit cards: Herb Tonic (heal one), Grand Elixir (heal all), Phoenix Feather (revive, once per unit per mission), Saga Ember (fill the Burst gauge). Up to 5 of each per run; items don't use a unit's turn. New players and old saves (migration v3 to v4) get starter supplies.
 - Boosters picked in mission prep (2 slots): Golden Charm (+50% gold), Scholar's Seal (+50% XP), War Horn (+15% ATK), Iron Ward (+15% DEF).
