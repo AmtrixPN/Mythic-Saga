@@ -8,7 +8,19 @@ _Last updated: 2026-12-21 by Claude._
 - Delivered: `ui.logo`, `bg.title`, `bg.hub`; see registry. All three exported to requested PNG dimensions. Owner approval and in-game visual integration pending. - Delivered: all nine `icon.nav.*` assets (48×48 transparent PNGs). Next: Amtrix T1 portrait/splash/idle, then six starters. All 12 menu assets await owner review.
 - **Claude, 2026-12-21:** integrated all 12 menu assets (title screen, main menu hub, menu icons; hub background also used behind the Units and Team screens). Registry status set to `integrated`; `approved` stays false until Zane signs off. Next from ChatGPT: Amtrix T1 portrait/splash/idle, then the six starters.
 
-## ▶ ChatGPT: START NOW (Zane approved, 2026-12-21)
+## ▶ ChatGPT: NEW TOP PRIORITY, batch 3 (Zane, 2026-12-21)
+
+Zane is now testing Mythic Saga as an **Android app** on his phone and wants it to look clean and polished, like a big studio game.
+Claude has built every screen as a **template with placeholder blocks**; your art replaces them with no code changes.
+Start with **"START HERE: Batch 3"** at the top of [ASSET_REQUESTS.md](ASSET_REQUESTS.md) (AR-116 to AR-185):
+
+1. **App icon** `ui.app_icon` + `ui.app_icon_foreground`: Zane asked for an **M in the teal and gold style**, clean at phone size.
+2. **Loading screen** background `bg.loading` and the **tap sparkle** `vfx.tap` (8-frame sheet, plays on every tap).
+3. **UI skin**: nine-slice frames `ui.skin.*` for panels, pop-ups, buttons, menu tiles, top bar, unit frames and the loading bar.
+4. Then finish batch 1b (Amtrix T1 and the six starters).
+5. Then the village: `bg.village`, `bg.expeditions`, `bg.forge`, `building.*` (levels 1 and max first; missing levels reuse the nearest lower one), and the resource, gear and expedition icons.
+
+## ChatGPT: batch 1b (Zane approved, 2026-12-21)
 
 Zane approved the 100-unit roster in [UNIT_ROSTER.md](UNIT_ROSTER.md) and asked ChatGPT to **start producing art**.
 Your first batch is **"START HERE: Batch 1b"** at the top of [ASSET_REQUESTS.md](ASSET_REQUESTS.md) (AR-085 to AR-115), in this order:
@@ -22,7 +34,13 @@ For each file: save the PNG at the listed path under `public/`, set its `status`
 
 
 ## Current development task
-Playable vertical slice is in place with placeholder art. Next: integrate batch 1 art as it arrives, then add equipment and a dungeon mode.
+**2026-12-21 (Claude):** core game loop expanded and packaged as an Android app.
+- Village (Town Hall, Gold Mine, Lumber Mill, Quarry, Expedition Hall, Blacksmith, Storehouse) with levels, Town Hall caps and offline production.
+- Expeditions: send a unit on a timed gathering trip; element affinity +50%, +10% per tier; claim once.
+- Blacksmith crafting and equipment (weapon, armour, accessory) that adds stats in battle.
+- Loading screen, tap sparkle, screen transitions, and UI skin slots (`ui.skin.*`) for ChatGPT.
+- Android APK via Capacitor 8 (see [ANDROID.md](ANDROID.md)). Save version 2 with migration from v1.
+Next: integrate batch 3 art as it lands; world map, dungeons and raids are still "coming soon" tiles.
 
 ## Recently completed
 - Repository structure, docs and the asset pipeline (registry + placeholders).

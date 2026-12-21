@@ -14,11 +14,11 @@ interface NavItem { key: string; label: string; sub: string; route?: string; col
 const NAV: NavItem[] = [
   { key: 'quest', label: 'Quest', sub: 'Story campaign', route: 'campaign', color: '#c9a54a' },
   { key: 'world_map', label: 'World Map', sub: 'Roam the regions', color: '#5fae4a' },
-  { key: 'village', label: 'Village', sub: 'Build and upgrade', color: '#b07a4a' },
+  { key: 'village', label: 'Village', sub: 'Build and upgrade', route: 'village', color: '#b07a4a' },
   { key: 'units', label: 'Units', sub: '', route: 'heroes', color: '#3b8fd9' },
   { key: 'summon', label: 'Summon', sub: 'The Verdant Grimoire', route: 'summon', color: '#8a52c9' },
-  { key: 'expeditions', label: 'Expeditions', sub: 'Gather resources', color: '#2f9a6a' },
-  { key: 'equipment', label: 'Equipment', sub: 'Craft and equip', color: '#9fb0c0' },
+  { key: 'expeditions', label: 'Expeditions', sub: 'Gather resources', route: 'expeditions', color: '#2f9a6a' },
+  { key: 'equipment', label: 'Equipment', sub: 'Craft and equip', route: 'forge', color: '#9fb0c0' },
   { key: 'dungeons', label: 'Dungeons', sub: 'Farm materials', color: '#6b5bbf' },
   { key: 'raids', label: 'Raids', sub: 'Massive bosses', color: '#e8572a' },
 ];
@@ -58,6 +58,7 @@ export const menuScreen: Screen = ({ navigate }) => {
 function openSettings(navigate: (p: string) => void) {
   const name = h('input.input', { value: game.player.profile.name, maxLength: 16, 'aria-label': 'Player name' }) as HTMLInputElement;
   const speed = h('button.btn', { onclick: () => { game.update((p) => { p.settings.battleSpeed = p.settings.battleSpeed === 1 ? 2 : 1; }); speed.textContent = `Battle speed: ${game.player.settings.battleSpeed}x`; } }, `Battle speed: ${game.player.settings.battleSpeed}x`);
+  const effects = h('button.btn', { onclick: () => { game.update((p) => { p.settings.effects = !p.settings.effects; }); effects.textContent = `Tap sparkles: ${game.player.settings.effects ? 'on' : 'off'}`; } }, `Tap sparkles: ${game.player.settings.effects ? 'on' : 'off'}`);
   const io = h('textarea.input.save-io', { rows: 3, placeholder: 'Exported save appears here. Paste a save here to import it.' }) as HTMLTextAreaElement;
   const stats = assets.stats();
   const m = modal(h('div.settings', null,
@@ -65,6 +66,7 @@ function openSettings(navigate: (p: string) => void) {
     h('label.field', null, 'Name', name),
     h('button.btn', { onclick: () => { game.update((p) => { p.profile.name = name.value.trim() || 'Summoner'; }); game.toast('Name saved', 'good'); } }, 'Save name'),
     speed,
+    effects,
     h('h3', null, 'Save data'),
     h('p.small', null, 'Progress saves automatically on this device. Export to back it up or move it to another device.'),
     io,

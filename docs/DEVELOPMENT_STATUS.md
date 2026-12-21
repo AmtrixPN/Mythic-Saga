@@ -9,13 +9,16 @@ Legend: [x] done · [~] partial / placeholder · [ ] not started
 - [x] Hash router and screen framework (mobile, tablet and desktop layouts)
 - [x] Local save system with versioning, migration hook, corruption backup, export/import
 - [ ] Player accounts and cloud saves
-- [ ] Capacitor build for iOS/Android
+- [x] Android app (Capacitor 8, signed release APK, see docs/ANDROID.md)
+- [ ] iOS app
 - [ ] Audio (music and SFX)
 
 ## Menus
 - [x] Title screen
 - [x] Starter choice (six public elements)
-- [x] Main menu hub (Quest, Units and Summon live; World Map, Village, Expeditions, Equipment, Dungeons, Raids coming soon)
+- [x] Main menu hub (Quest, Village, Units, Summon, Expeditions, Equipment live; World Map, Dungeons, Raids coming soon)
+- [x] Loading screen with asset preloading, tap sparkle, screen transitions
+- [~] UI skin slots (`ui.skin.*` nine-slice frames) wired; CSS frames until art lands
 
 ## Heroes and progression
 - [x] Hero schema with 8 evolution tiers, stats, abilities, companions, art briefs
@@ -25,7 +28,14 @@ Legend: [x] done · [~] partial / placeholder · [ ] not started
 - [x] Evolution with gold and materials, evolution screen with animated sequence
 - [~] Hero collection screen (filters, sort, codex of unowned heroes)
 - [x] Team building (5 slots, leader skill)
-- [ ] Equipment and gear slots
+- [x] Equipment: 3 gear slots, Blacksmith crafting, stats apply in battle
+
+## Village and gathering
+- [x] Village with 7 buildings, levels 1-5, Town Hall caps, offline producers with storage cap
+- [x] Expeditions: timed gathering with element/tier bonuses, claim once, recall
+- [~] Building art (`building.<id>.l<n>`), blocky placeholders until delivered
+- [ ] More buildings (Summoning Shrine, Training Grounds, Alchemy Lab, ...)
+- [ ] Build timers (upgrades are instant in the prototype)
 - [ ] Hero skill upgrades / bond system
 
 ## Summoning

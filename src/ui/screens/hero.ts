@@ -8,6 +8,7 @@ import { canEvolve, evolve, heroStats, useTomes, xpToNext } from '../../systems/
 import { elementIcon, heroPortrait, itemIcon, itemStack, modal, statBar, tierStars, topBar } from '../components/common';
 import { fmt, h, sleep } from '../dom';
 import type { Screen } from '../router';
+import { gearSlots } from '../components/gear';
 
 const STAT_LABEL = { hp: 'HP', atk: 'ATK', def: 'DEF', rec: 'REC' } as const;
 
@@ -75,6 +76,7 @@ export const heroScreen: Screen = ({ navigate, params }) => {
         h('div.row', null,
           h('button.btn.primary', { onclick: () => navigate(`evolve/${o!.uid}`) }, o!.tier < TIER_COUNT ? 'Evolution' : 'Evolution path'),
           h('button.btn', { onclick: () => { game.update((p) => { if (!p.team.includes(o!.uid) && p.team.length < 5) p.team.push(o!.uid); }); navigate('team'); } }, 'Team'))),
+      h('section.panel', null, h('h3', null, 'Equipment'), gearSlots(o!, render)),
       h('section.panel', null, h('h3', null, 'Abilities'), abilityList(t, o!.heroId)),
       h('section.panel', null, h('h3', null, 'Lore'), h('p', null, def.lore)),
     );

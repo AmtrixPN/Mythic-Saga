@@ -1,0 +1,8 @@
+[
+  { "id": "wood", "name": "Frontier Timber", "kind": "material", "rarity": 1, "description": "Sturdy pine from the Orc Frontier. Used for building and crafting." },
+  { "id": "stone", "name": "Quarry Stone", "kind": "material", "rarity": 1, "description": "Cut grey stone for walls, halls and forges." },
+  { "id": "iron_ore", "name": "Iron Ore", "kind": "material", "rarity": 2, "description": "Raw ore the blacksmith smelts into blades and armour." },
+  { "id": "leather", "name": "Boar Leather", "kind": "material", "rarity": 2, "description": "Tough hide from frontier boars. Used for light armour." },
+  { "id": "herbs", "name": "Sunleaf Herbs", "kind": "material", "rarity": 2, "description": "Healing herbs gathered from bright meadows." },
+  { "id": "crystal", "name": "Raw Mana Crystal", "kind": "material", "rarity": 3, "description": "A glowing crystal shard used in charms and high-level buildings." }
+]

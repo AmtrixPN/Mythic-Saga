@@ -11,13 +11,20 @@ import { campaignScreen } from './ui/screens/campaign';
 import { battleScreen } from './ui/screens/battle';
 import { titleScreen } from './ui/screens/title';
 import { starterScreen } from './ui/screens/starter';
+import { villageScreen } from './ui/screens/village';
+import { expeditionsScreen } from './ui/screens/expeditions';
+import { forgeScreen } from './ui/screens/forge';
+import { applySkin, initNativeShell, initTapEffects, showLoadingScreen } from './ui/boot';
 
 const problems = game.db.validate();
 if (problems.length) console.error('[content] data problems:\n' + problems.join('\n'));
 
 const root = document.getElementById('app')!;
 initToasts();
-new Router(root, 'title')
+applySkin();
+initTapEffects();
+const loading = showLoadingScreen();
+const router = new Router(root, 'title')
   .register('title', titleScreen)
   .register('starter', starterScreen)
   .register('menu', menuScreen)
@@ -28,4 +35,10 @@ new Router(root, 'title')
   .register('summon', summonScreen)
   .register('campaign', campaignScreen)
   .register('battle', battleScreen)
-  .render();
+  .register('village', villageScreen)
+  .register('expeditions', expeditionsScreen)
+  .register('forge', forgeScreen);
+// The title screen draws behind the loading screen, so it is ready the moment the loader fades.
+router.render();
+void loading;
+void initNativeShell(() => (history.length > 1 ? history.back() : router.navigate('menu')));

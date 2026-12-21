@@ -48,6 +48,11 @@
           "itemId": "tome_minor",
           "qty": 1,
           "chance": 0.5
+        },
+        {
+          "itemId": "wood",
+          "qty": 3,
+          "chance": 0.7
         }
       ],
       "firstClear": {
@@ -117,6 +122,16 @@
         {
           "itemId": "tome_minor",
           "qty": 2,
+          "chance": 0.5
+        },
+        {
+          "itemId": "leather",
+          "qty": 2,
+          "chance": 0.6
+        },
+        {
+          "itemId": "wood",
+          "qty": 3,
           "chance": 0.5
         }
       ],
@@ -204,6 +219,16 @@
           "itemId": "tome_greater",
           "qty": 1,
           "chance": 0.3
+        },
+        {
+          "itemId": "iron_ore",
+          "qty": 3,
+          "chance": 0.6
+        },
+        {
+          "itemId": "stone",
+          "qty": 3,
+          "chance": 0.5
         }
       ],
       "firstClear": {
@@ -270,6 +295,16 @@
           "itemId": "mythic_core",
           "qty": 1,
           "chance": 0.1
+        },
+        {
+          "itemId": "iron_ore",
+          "qty": 5,
+          "chance": 0.8
+        },
+        {
+          "itemId": "crystal",
+          "qty": 1,
+          "chance": 0.4
         }
       ],
       "firstClear": {

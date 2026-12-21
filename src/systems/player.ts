@@ -1,4 +1,4 @@
-import type { TierNumber } from '../data/types';
+import type { GearSlot, TierNumber } from '../data/types';
 
 /** A hero the player owns. `uid` is unique per copy; `heroId` points at data/heroes. */
 export interface OwnedHero {
@@ -8,7 +8,13 @@ export interface OwnedHero {
   level: number;
   xp: number;
   obtainedAt: number;
+  /** Equipped gear ids by slot. */
+  gear?: Partial<Record<GearSlot, string>>;
 }
+
+export interface BuildingState { level: number; /** Producers: last time output was collected (ms). */ collectedAt: number }
+
+export interface ActiveExpedition { id: string; expeditionId: string; unitUid: string; startedAt: number; endsAt: number }
 
 export interface PlayerState {
   profile: { id: string; name: string; createdAt: number };
@@ -19,7 +25,17 @@ export interface PlayerState {
   inventory: Record<string, number>;
   progress: { clearedStages: string[] };
   summon: { pity: Record<string, number>; totalPulls: number };
-  settings: { battleSpeed: 1 | 2; autoBattle: boolean };
+  settings: { battleSpeed: 1 | 2; autoBattle: boolean; effects: boolean };
+  village: { buildings: Record<string, BuildingState> };
+  expeditions: { active: ActiveExpedition[]; completed: number };
+  /** Crafted equipment counts, equipped copies included. */
+  gear: Record<string, number>;
+}
+
+/** Buildings a new settlement starts with. Others start at level 0 (an empty plot). */
+export function newVillage(now = Date.now()): PlayerState['village'] {
+  const b = (level: number): BuildingState => ({ level, collectedAt: now });
+  return { buildings: { town_hall: b(1), gold_mine: b(1), lumber_mill: b(1), expedition_hall: b(1) } };
 }
 
 export const TEAM_SIZE = 5;
@@ -51,6 +67,9 @@ export function newPlayer(name = 'Summoner', starterId?: string): PlayerState {
     inventory: { tome_minor: 5 },
     progress: { clearedStages: [] },
     summon: { pity: {}, totalPulls: 0 },
-    settings: { battleSpeed: 1, autoBattle: false },
+    settings: { battleSpeed: 1, autoBattle: false, effects: true },
+    village: newVillage(),
+    expeditions: { active: [], completed: 0 },
+    gear: {},
   };
 }

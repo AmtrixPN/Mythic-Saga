@@ -2,6 +2,16 @@
 
 Newest first. Both Claude and ChatGPT add entries here.
 
+## 2026-12-21: Village, expeditions, crafting, polish and Android app (Claude)
+- Village with 7 buildings and 5 levels, Town Hall level caps, producers that keep working offline (6 to 24 hours of storage).
+- Expeditions: 6 Orc Frontier destinations from 5 minutes to 8 hours; element and tier bonuses; claim-once rewards; recall.
+- Blacksmith crafting: 9 gear pieces in 3 slots; equipped gear adds stats in battle. New resources: timber, stone, iron ore, leather, herbs, mana crystals (also drop in chapter 1).
+- Loading screen with asset preloading, tap sparkle (toggle in Settings), screen fade-ins, UI skin slots for nine-slice art.
+- Main menu: Village, Expeditions and Equipment tiles now open their screens.
+- Android app via Capacitor 8 (`android/`, `docs/ANDROID.md`), launcher icon and splash generated from the registry.
+- Save version 2 (migration adds the village, expeditions and gear). 41 tests.
+- Asset requests batch 3: AR-116 to AR-185 (app icon, loading, sparkle, UI skin, village, icons).
+
 ## 2026-12-21 (Claude): menu art integrated
 - Merged ChatGPT's art/menu-batch-1b: logo, title key art, hub background and nine menu icons now show in the game (status `integrated`, awaiting Zane's approval).
 - Title screen no longer overlays a placeholder over the key art; hub background reused behind Units and Team screens.

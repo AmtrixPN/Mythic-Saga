@@ -2,18 +2,23 @@ import type { ContentDB } from '../data/content';
 import type { Stats, TierNumber } from '../data/types';
 import { STAT_KEYS, TIER_COUNT } from '../data/types';
 import type { OwnedHero, PlayerState } from './player';
+import { gearBonus } from './crafting';
 
 /** XP needed to go from `level` to `level + 1` in a given tier. */
 export function xpToNext(level: number, tier: number): number {
   return Math.round(30 * Math.pow(level, 1.35) * (1 + 0.2 * (tier - 1)));
 }
 
-/** Stats for a hero at its current tier and level: linear from baseStats (Lv1) to maxStats (max Lv). */
-export function heroStats(db: ContentDB, hero: Pick<OwnedHero, 'heroId' | 'tier' | 'level'>): Stats {
+/**
+ * Stats for a hero at its current tier and level: linear from baseStats (Lv1) to maxStats (max Lv),
+ * plus flat bonuses from equipped gear.
+ */
+export function heroStats(db: ContentDB, hero: Pick<OwnedHero, 'heroId' | 'tier' | 'level' | 'gear'>): Stats {
   const t = db.heroTier(hero.heroId, hero.tier);
   const f = t.maxLevel <= 1 ? 1 : (hero.level - 1) / (t.maxLevel - 1);
+  const bonus = gearBonus(db, hero);
   const out = {} as Stats;
-  for (const k of STAT_KEYS) out[k] = Math.round(t.baseStats[k] + (t.maxStats[k] - t.baseStats[k]) * f);
+  for (const k of STAT_KEYS) out[k] = Math.round(t.baseStats[k] + (t.maxStats[k] - t.baseStats[k]) * f) + bonus[k];
   return out;
 }
 

@@ -8,12 +8,13 @@ Read this first, then `docs/AI_HANDOFF.md` for current status.
 - Zane is the project owner and approves art and design decisions.
 
 ## Stack
-TypeScript + Vite, no UI framework (plain DOM + CSS), Vitest for tests. Mobile wrapping later via Capacitor (planned).
+TypeScript + Vite, no UI framework (plain DOM + CSS), Vitest for tests. Android app via Capacitor 8 (`android/`).
 
 ## Commands
 - `npm run dev`: dev server
 - `npm test`: all tests. Run before every commit.
 - `npm run typecheck`, `npm run build`
+- `npm run android:sync` then `cd android && ./gradlew assembleRelease`: Android APK (see `docs/ANDROID.md`; needs the release keystore to sign)
 
 ## Architecture rules
 - **Content is data.** Heroes, abilities, enemies, stages, items and banners live in `/data/**.json` and are typed in `src/data/types.ts`. They are loaded by `src/data/content.ts`, which also cross-validates them (`tests/data.test.ts`).

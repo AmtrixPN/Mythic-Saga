@@ -175,3 +175,66 @@ export interface BannerDef {
   pool: string[];
   background: string;
 }
+
+/* ---------------------------------------------------------------- Village, expeditions, gear */
+
+export const GEAR_SLOTS = ['weapon', 'armor', 'accessory'] as const;
+export type GearSlot = (typeof GEAR_SLOTS)[number];
+
+/** A craftable piece of equipment (data/items/equipment.json). Stats are flat bonuses. */
+export interface EquipmentDef {
+  id: string;
+  name: string;
+  slot: GearSlot;
+  rarity: 1 | 2 | 3 | 4 | 5;
+  /** Blacksmith level needed to craft it. */
+  blacksmith: number;
+  stats: Partial<Stats>;
+  recipe: { gold: number; items: ItemStack[] };
+  description: string;
+}
+
+export interface BuildingLevelDef {
+  level: number;
+  /** Town Hall level needed to build or upgrade to this level. */
+  townHall: number;
+  cost: { gold: number; items: ItemStack[] };
+  /** Producers: amount per hour. */
+  rate?: number;
+  /** Expedition Hall: expedition slots. */
+  slots?: number;
+  /** Storehouse: hours of producer output kept while away. */
+  capHours?: number;
+}
+
+/** A village building (data/village/buildings.json). Level 0 means not built yet. */
+export interface BuildingDef {
+  id: string;
+  name: string;
+  kind: 'core' | 'producer' | 'expedition' | 'crafting' | 'storage';
+  /** Producers: "gold" or an item id. */
+  produces?: string;
+  description: string;
+  /** Position on the village grid (5 columns x 3 rows). */
+  plot: { x: number; y: number };
+  /** Placeholder block colour until building art lands. */
+  color: string;
+  levels: BuildingLevelDef[];
+}
+
+/** A gathering mission a unit can be sent on (data/village/expeditions.json). */
+export interface ExpeditionDef {
+  id: string;
+  name: string;
+  region: string;
+  description: string;
+  minutes: number;
+  /** Units of this element bring back 50% more. */
+  affinity: Element;
+  requiresStage?: string;
+  rewards: {
+    gold: number;
+    items: { itemId: string; min: number; max: number }[];
+    rare?: { itemId: string; qty: number; chance: number };
+  };
+}

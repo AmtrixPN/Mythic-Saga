@@ -14,10 +14,16 @@ export function currencyIcon(c: 'gems' | 'gold', size = 18): HTMLElement {
   return spriteEl(assetIds.currency(c), c === 'gems' ? { kind: 'icon', label: '', color: '#36d6b0', shape: 'gem' } : { kind: 'icon', label: 'G', color: '#e8c24a', shape: 'coin' }, { height: size, className: 'icon', alt: c });
 }
 
+/** Placeholder colour and letter for village resources until their icons are delivered. */
+const RESOURCE_LOOK: Record<string, [string, string]> = {
+  wood: ['#a0703a', 'W'], stone: ['#a8a8a8', 'S'], iron_ore: ['#7f93a8', 'I'], leather: ['#c9915a', 'L'], herbs: ['#6fcf5a', 'H'], crystal: ['#58e0e8', 'C'],
+};
+
 export function itemIcon(itemId: string, size = 28): HTMLElement {
   const item = game.db.items.get(itemId);
-  const color = item?.element ? ELEMENT_COLORS[item.element] : item?.id === 'mythic_core' ? '#ff5ad1' : item?.id === 'saga_crystal' ? '#7fe3ff' : '#d8c38a';
-  return spriteEl(assetIds.item(itemId), { kind: 'icon', label: item?.name[0] ?? '?', color, shape: item?.kind === 'consumable' ? 'square' : 'gem' }, { height: size, className: 'icon', alt: item?.name ?? itemId });
+  const res = RESOURCE_LOOK[itemId];
+  const color = res?.[0] ?? (item?.element ? ELEMENT_COLORS[item.element] : item?.id === 'mythic_core' ? '#ff5ad1' : item?.id === 'saga_crystal' ? '#7fe3ff' : '#d8c38a');
+  return spriteEl(assetIds.item(itemId), { kind: 'icon', label: res?.[1] ?? item?.name[0] ?? '?', color, shape: res ? 'circle' : item?.kind === 'consumable' ? 'square' : 'gem' }, { height: size, className: 'icon', alt: item?.name ?? itemId });
 }
 
 export function itemStack(stack: ItemStack, have?: number): HTMLElement {

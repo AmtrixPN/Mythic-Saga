@@ -11,7 +11,8 @@ export type PlaceholderSpec =
   | { kind: 'enemy'; enemyId: string }
   | { kind: 'splash'; heroId: string; tier: number }
   | { kind: 'background'; id: string }
-  | { kind: 'icon'; label: string; color: string; shape?: 'gem' | 'coin' | 'circle' | 'square' };
+  | { kind: 'icon'; label: string; color: string; shape?: 'gem' | 'coin' | 'circle' | 'square' }
+  | { kind: 'building'; color: string; level: number };
 
 export const ELEMENT_COLORS: Record<Element, string> = {
   fire: '#e8572a', water: '#3b8fd9', earth: '#5fae4a', thunder: '#e8c93a', light: '#f3ecc4', dark: '#8a52c9',
@@ -107,6 +108,10 @@ function drawBackground(ctx: CanvasRenderingContext2D, id: string, w: number, h:
     'bg.main_menu': ['#0d1b2e', '#1d3b47', '#173323', '#c9a54a'],
     'bg.title': ['#f0b45a', '#8cc46a', '#4f8f3a', '#fff2c0'],
     'bg.hub': ['#141a33', '#3b3050', '#2a2418', '#ffb35a'],
+    'bg.village': ['#7fb8e0', '#9cc97a', '#5f8f45', '#fff2c0'],
+    'bg.expeditions': ['#2a3b2a', '#4f6b3a', '#3a3020', '#e8c24a'],
+    'bg.forge': ['#1a1010', '#4a2a1a', '#2a1a12', '#ff8a3a'],
+    'bg.loading': ['#0b1420', '#123a3a', '#0d1b16', '#c9a54a'],
     'bg.summon_altar': ['#0a0f24', '#24305e', '#2b2b3a', '#58e0c8'],
     'bg.battle.forest': ['#1b3a2c', '#3f6b45', '#2e4a26', '#a8d86a'],
     'bg.battle.ruins': ['#1b2f45', '#3d6688', '#4b5a4f', '#8fd3ff'],
@@ -148,6 +153,21 @@ function drawSplash(ctx: CanvasRenderingContext2D, heroId: string, tier: number)
   ctx.save(); ctx.translate(0, 24); ctx.scale(2, 2); drawHero(ctx, heroId, tier, false); ctx.restore();
 }
 
+/** Blocky building: an empty plot at level 0, taller with a roof, banner and windows as it levels. */
+function drawBuilding(ctx: CanvasRenderingContext2D, color: string, level: number) {
+  const px = (x: number, y: number, w: number, h: number, col: string) => { ctx.fillStyle = col; ctx.fillRect(x, y, w, h); };
+  px(2, 27, 28, 4, '#3a2e1c'); px(3, 26, 26, 2, '#5a4a2c');
+  if (level <= 0) { for (let i = 0; i < 4; i++) px(5 + i * 6, 23, 2, 4, '#8a6a3a'); px(5, 23, 20, 1, '#8a6a3a'); return; }
+  const hgt = 8 + Math.min(level, 5) * 3;
+  const top = 26 - hgt;
+  px(6, top, 20, hgt, shade(color, -0.15)); px(6, top, 3, hgt, shade(color, -0.4)); px(23, top, 3, hgt, shade(color, 0.1));
+  px(4, top - 4, 24, 4, shade(color, -0.5)); px(8, top - 7, 16, 3, shade(color, -0.55));
+  px(14, 26 - 7, 4, 7, '#2a1a10');
+  for (let i = 0; i < Math.min(level, 4); i++) px(9 + (i % 2) * 11, top + 3 + Math.floor(i / 2) * 5, 3, 3, '#ffe08a');
+  if (level >= 3) { px(15, top - 13, 1, 6, '#ccc'); px(16, top - 13, 5, 3, '#c9a54a'); }
+  if (level >= 5) { px(5, top - 5, 2, 2, '#c9a54a'); px(25, top - 5, 2, 2, '#c9a54a'); }
+}
+
 /** Returns a data URL for the placeholder, cached. */
 export function placeholderUrl(spec: PlaceholderSpec): string {
   const key = JSON.stringify(spec);
@@ -160,6 +180,7 @@ export function placeholderUrl(spec: PlaceholderSpec): string {
     case 'enemy': { const r = canvas(32, 32); drawEnemy(r.ctx, spec.enemyId); c = r.c; break; }
     case 'splash': { const r = canvas(64, 96); drawSplash(r.ctx, spec.heroId, spec.tier); c = r.c; break; }
     case 'background': { const r = canvas(320, 180); drawBackground(r.ctx, spec.id, 320, 180); c = r.c; break; }
+    case 'building': { const r = canvas(32, 32); drawBuilding(r.ctx, spec.color, spec.level); c = r.c; break; }
     case 'icon': { const r = canvas(16, 16); drawIcon(r.ctx, spec.label, spec.color, spec.shape ?? 'circle'); c = r.c; break; }
   }
   const url = c.toDataURL();

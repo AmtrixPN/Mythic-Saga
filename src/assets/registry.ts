@@ -90,4 +90,7 @@ export const assetIds = {
   item: (itemId: string) => `icon.item.${itemId}`,
   currency: (c: 'gems' | 'gold') => `icon.currency.${c}`,
   hitVfx: (el: string) => `vfx.hit.${el}`,
+  building: (id: string, level: number) => `building.${id}.l${level}`,
+  gear: (id: string) => `icon.gear.${id}`,
+  expedition: (id: string) => `icon.expedition.${id}`,
 };

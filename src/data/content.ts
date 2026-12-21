@@ -1,5 +1,5 @@
-import type { AbilityDef, BannerDef, EnemyDef, HeroDef, ItemDef, StageDef } from './types';
-import { ELEMENTS, HERO_CLASSES, TIER_COUNT } from './types';
+import type { AbilityDef, BannerDef, BuildingDef, EnemyDef, EquipmentDef, ExpeditionDef, HeroDef, ItemDef, StageDef } from './types';
+import { ELEMENTS, GEAR_SLOTS, HERO_CLASSES, TIER_COUNT } from './types';
 
 /**
  * Content database. All JSON under /data is bundled at build time through import.meta.glob,
@@ -17,6 +17,9 @@ const abilities = flatten<AbilityDef>(import.meta.glob('/data/abilities/*.json',
 const enemies = flatten<EnemyDef>(import.meta.glob('/data/enemies/*.json', { eager: true }));
 const stages = flatten<StageDef>(import.meta.glob('/data/stages/*.json', { eager: true }));
 const items = flatten<ItemDef>(import.meta.glob('/data/items/*.json', { eager: true }));
+const equipment = flatten<EquipmentDef>(import.meta.glob('/data/equipment/*.json', { eager: true }));
+const buildings = flatten<BuildingDef>(import.meta.glob('/data/village/buildings*.json', { eager: true }));
+const expeditions = flatten<ExpeditionDef>(import.meta.glob('/data/village/expeditions*.json', { eager: true }));
 const banners = flatten<BannerDef>(import.meta.glob('/data/summon/*.json', { eager: true }));
 
 const byId = <T extends { id: string }>(list: T[]) => new Map(list.map((x) => [x.id, x]));
@@ -34,6 +37,9 @@ export class ContentDB {
   readonly stages = byId(stages.sort((a, b) => a.chapter - b.chapter || a.order - b.order));
   readonly items = byId(items);
   readonly banners = byId(banners);
+  readonly equipment = byId(equipment);
+  readonly buildings = byId(buildings);
+  readonly expeditions = byId(expeditions.sort((a, b) => a.minutes - b.minutes));
 
   hero(id: string) { return required(this.heroes, 'hero', id); }
   ability(id: string) { return required(this.abilities, 'ability', id); }
@@ -41,6 +47,9 @@ export class ContentDB {
   stage(id: string) { return required(this.stages, 'stage', id); }
   item(id: string) { return required(this.items, 'item', id); }
   banner(id: string) { return required(this.banners, 'banner', id); }
+  gear(id: string) { return required(this.equipment, 'equipment', id); }
+  building(id: string) { return required(this.buildings, 'building', id); }
+  expedition(id: string) { return required(this.expeditions, 'expedition', id); }
   heroTier(heroId: string, tier: number) {
     const t = this.hero(heroId).tiers.find((x) => x.tier === tier);
     if (!t) throw new Error(`Hero ${heroId} has no tier ${tier}`);
@@ -79,6 +88,24 @@ export class ContentDB {
     }
     for (const b of this.banners.values()) {
       [...b.pool, ...b.featured].forEach((id) => { if (!this.heroes.has(id)) errors.push(`${b.id}: unknown hero ${id}`); });
+    }
+    for (const g of this.equipment.values()) {
+      if (!GEAR_SLOTS.includes(g.slot)) errors.push(`${g.id}: bad slot ${g.slot}`);
+      g.recipe.items.forEach((s) => item(g.id, s.itemId));
+    }
+    const plots = new Set<string>();
+    for (const b of this.buildings.values()) {
+      const key = `${b.plot.x},${b.plot.y}`;
+      if (plots.has(key)) errors.push(`${b.id}: plot ${key} already used`);
+      plots.add(key);
+      if (b.produces && b.produces !== 'gold') item(b.id, b.produces);
+      b.levels.forEach((l, i) => { if (l.level !== i + 1) errors.push(`${b.id}: levels must be ordered from 1`); l.cost.items.forEach((s) => item(b.id, s.itemId)); });
+    }
+    if (!this.buildings.has('town_hall')) errors.push('village: missing town_hall');
+    for (const e of this.expeditions.values()) {
+      e.rewards.items.forEach((r) => item(e.id, r.itemId));
+      if (e.rewards.rare) item(e.id, e.rewards.rare.itemId);
+      if (e.requiresStage && !this.stages.has(e.requiresStage)) errors.push(`${e.id}: requires unknown stage ${e.requiresStage}`);
     }
     return errors;
   }

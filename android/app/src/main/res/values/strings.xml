@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Mythic Saga</string>
+    <string name="title_activity_main">Mythic Saga</string>
+    <string name="package_name">com.mythicsaga.game</string>
+    <string name="custom_url_scheme">com.mythicsaga.game</string>
+</resources>

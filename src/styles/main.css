@@ -358,3 +358,106 @@ select.input { min-height: 40px; }
   .starter-detail { grid-template-columns: 1fr; }
   .hub-top .currency { font-size: 0.8rem; padding: 2px 8px 2px 4px; }
 }
+
+/* ---------------------------------------------------------------- Screen polish */
+.screen { animation: screen-in 0.28s ease-out; }
+@keyframes screen-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+.bad { color: var(--bad); }
+.tabs { display: flex; gap: 6px; margin: 10px 0; }
+.tab { flex: 1; font: inherit; font-family: var(--font-display); color: var(--muted); background: #0e1a28cc; border: 2px solid #c9a54a55; border-radius: 8px; padding: 8px; cursor: pointer; }
+.tab.active { color: var(--gold-hi); border-color: var(--gold); background: linear-gradient(#1d5552, #0e1a28); }
+.notice { text-align: center; }
+@media (prefers-reduced-motion: reduce) { .screen { animation: none; } }
+
+/* ---------------------------------------------------------------- Loading screen */
+.loading-screen { position: fixed; inset: 0; z-index: 1000; display: grid; place-items: center; background: #0b1420; transition: opacity 0.45s; isolation: isolate; }
+.loading-screen .screen-bg { position: absolute; filter: brightness(0.7); }
+.loading-screen.out { opacity: 0; pointer-events: none; }
+.load-center { display: flex; flex-direction: column; align-items: center; gap: 14px; width: min(420px, 84vw); animation: load-in 0.6s ease-out; }
+@keyframes load-in { from { opacity: 0; transform: scale(0.96); } to { opacity: 1; transform: none; } }
+.load-bar { position: relative; width: 100%; height: 14px; border-radius: 8px; background: #06101a; border: 2px solid var(--gold); overflow: hidden; box-shadow: 0 0 18px #58e0c833; }
+.load-fill { height: 100%; width: 0; background: linear-gradient(90deg, #1d5552, #2fae7c, #f3d98a); box-shadow: 0 0 12px #58e0c8; transition: width 0.25s ease-out; }
+.load-fill::after { content: ''; position: absolute; inset: 0; background: linear-gradient(100deg, transparent 30%, #ffffff55 50%, transparent 70%); animation: load-shine 1.4s linear infinite; }
+@keyframes load-shine { from { transform: translateX(-100%); } to { transform: translateX(100%); } }
+.load-row { display: flex; justify-content: space-between; width: 100%; font-family: var(--font-display); color: var(--gold-hi); font-size: 0.9rem; letter-spacing: 0.06em; }
+.load-tip { color: var(--muted); font-size: 0.85rem; text-align: center; min-height: 2.6em; }
+.load-foot { position: absolute; bottom: calc(14px + var(--safe-bottom)); color: #9fb0c088; font-size: 0.75rem; letter-spacing: 0.1em; }
+.skin-loading-bar .load-frame { position: absolute; inset: -2px; border-image: var(--skin-loading-bar) 6 fill / 6px stretch; }
+
+/* ---------------------------------------------------------------- Tap sparkle */
+.tap-fx { position: fixed; z-index: 2000; pointer-events: none; width: 0; height: 0; }
+.tap-ring { position: absolute; left: -14px; top: -14px; width: 28px; height: 28px; border-radius: 50%; border: 2px solid #f3d98a; box-shadow: 0 0 10px #58e0c8; animation: tap-ring 0.5s ease-out forwards; }
+@keyframes tap-ring { from { transform: scale(0.3); opacity: 1; } to { transform: scale(1.6); opacity: 0; } }
+.tap-spark { position: absolute; left: -3px; top: -3px; width: 6px; height: 6px; background: #f3d98a; transform: rotate(45deg); box-shadow: 0 0 6px #f3d98a; animation: tap-spark 0.55s ease-out forwards; }
+.tap-spark.teal { background: #58e0c8; box-shadow: 0 0 6px #58e0c8; }
+@keyframes tap-spark { from { transform: translate(0, 0) rotate(45deg) scale(1); opacity: 1; } to { transform: translate(var(--dx), var(--dy)) rotate(45deg) scale(0.2); opacity: 0; } }
+.tap-sheet { position: absolute; left: -32px; top: -32px; }
+
+/* ---------------------------------------------------------------- UI skin slots (9-slice art from the registry) */
+.skin-panel .panel { border: 12px solid transparent; border-image: var(--skin-panel) 24 fill / 12px stretch; background: none; box-shadow: none; }
+.skin-modal .modal.panel { border-image-source: var(--skin-modal); }
+.skin-button .btn { border: 8px solid transparent; border-image: var(--skin-button) 16 fill / 8px stretch; background: none; padding: 4px 10px; }
+.skin-button-primary .btn.primary { border-image-source: var(--skin-button-primary); }
+.skin-nav-tile .nav-tile { border: 12px solid transparent; border-image: var(--skin-nav-tile) 24 fill / 12px stretch; background: none; }
+.skin-topbar .topbar { border-bottom: 0; background: var(--skin-topbar) center / 100% 100% no-repeat; }
+.skin-unit-frame .hero-tile { border: 8px solid transparent; border-image: var(--skin-unit-frame) 16 fill / 8px stretch; }
+
+/* ---------------------------------------------------------------- Village */
+.village-screen .screen-bg { filter: brightness(0.8); }
+.village-tools { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin: 8px 0; }
+.resource-strip { display: flex; flex-wrap: wrap; gap: 6px; }
+.resource-strip .res { display: flex; align-items: center; gap: 4px; padding: 3px 8px; border-radius: 999px; background: #0b1420cc; border: 1px solid #c9a54a66; font-weight: 700; font-size: 0.85rem; }
+.village-map { padding: 14px 10px; border-radius: 16px; background: linear-gradient(#5f8f45cc, #3f6b2ecc); border: 3px solid #3a2e1c; box-shadow: inset 0 0 40px #0006, 0 8px 24px #0008; }
+.village-grid { display: grid; grid-template-columns: repeat(5, 1fr); grid-template-rows: repeat(3, auto); gap: 10px 6px; }
+.plot { position: relative; font: inherit; color: var(--text); display: flex; flex-direction: column; align-items: center; gap: 1px; padding: 6px 2px; background: #0b142055; border: 2px solid #00000033; border-radius: 10px; cursor: pointer; min-width: 0; transition: transform 0.1s, background 0.15s; }
+.plot:hover { background: #0b142088; }
+.plot:active { transform: scale(0.96); }
+.plot.empty { border-style: dashed; border-color: #f3d98a55; }
+.plot.built { border-color: #c9a54a88; }
+.plot.full { box-shadow: 0 0 0 2px #f3d98a, 0 0 14px #f3d98a88; }
+.plot-name { font-family: var(--font-display); font-size: 0.72rem; color: var(--gold-hi); text-align: center; line-height: 1.1; text-shadow: 0 1px 2px #000; }
+.plot-level { font-size: 0.66rem; color: #e6edf3; text-shadow: 0 1px 2px #000; }
+.plot .ready { position: absolute; top: -8px; left: 50%; transform: translateX(-50%); display: flex; align-items: center; gap: 2px; padding: 1px 6px; border-radius: 999px; background: #0b1420ee; border: 1px solid var(--gold-hi); font-size: 0.7rem; font-weight: 700; white-space: nowrap; animation: bob 1.6s ease-in-out infinite; z-index: 1; }
+.plot .up-badge { position: absolute; top: 2px; right: 4px; color: var(--good); font-size: 0.8rem; text-shadow: 0 0 6px #000; }
+@keyframes bob { 50% { transform: translate(-50%, -3px); } }
+.building-panel { display: flex; flex-direction: column; gap: 10px; min-width: min(420px, 80vw); }
+.building-head { display: flex; gap: 12px; align-items: center; }
+.collect-box, .upgrade-box { padding: 10px; border-radius: 10px; background: #0b1420aa; border: 1px solid #c9a54a55; display: flex; flex-direction: column; gap: 8px; }
+.cost-row { display: flex; flex-wrap: wrap; gap: 8px; }
+.cost-row .cost { display: inline-flex; align-items: center; gap: 4px; font-weight: 700; font-size: 0.88rem; }
+.cost-row .cost.short { color: var(--bad); }
+@media (max-width: 520px) {
+  .village-grid { gap: 8px 2px; }
+  .plot .building-sprite { height: 52px !important; width: 52px !important; }
+  .plot-name { font-size: 0.6rem; }
+}
+
+/* ---------------------------------------------------------------- Expeditions */
+.exp-active { display: grid; grid-template-columns: 86px 1fr auto; gap: 10px; align-items: center; padding: 8px 0; border-bottom: 1px solid #ffffff14; }
+.exp-active.done .exp-info b { color: var(--good); }
+.exp-info { display: flex; flex-direction: column; gap: 3px; min-width: 0; text-align: left; }
+.exp-row { width: 100%; font: inherit; color: var(--text); display: grid; grid-template-columns: 44px 1fr auto; gap: 10px; align-items: center; text-align: left; padding: 10px; margin-top: 8px; background: #0b1420aa; border: 2px solid #c9a54a55; border-radius: 10px; cursor: pointer; }
+.exp-row:hover:not(:disabled) { border-color: var(--gold); }
+.exp-row.locked { opacity: 0.5; cursor: not-allowed; }
+.exp-rewards { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; font-size: 0.8rem; font-weight: 700; }
+.exp-rewards .r, .haul .r { display: inline-flex; align-items: center; gap: 3px; }
+.exp-rewards .rare { color: #c9a5ff; }
+.exp-time { font-family: var(--font-display); color: var(--gold-hi); font-size: 1.1rem; }
+.haul { gap: 14px; font-weight: 700; font-size: 1.1rem; margin: 10px 0; }
+.unit-picker { display: flex; flex-direction: column; gap: 10px; }
+
+/* ---------------------------------------------------------------- Forge and gear */
+.recipe { display: grid; grid-template-columns: 44px 1fr auto; gap: 10px; align-items: center; padding: 8px 0; border-bottom: 1px solid #ffffff14; }
+.recipe:last-child { border-bottom: 0; }
+.recipe.locked { opacity: 0.55; }
+.recipe-info { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.gear-slots { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.gear-slot { font: inherit; color: var(--text); display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 10px 4px; background: #0b1420aa; border: 2px solid #c9a54a77; border-radius: 10px; cursor: pointer; min-width: 0; }
+.gear-slot.empty { border-style: dashed; }
+.slot-empty { width: 36px; height: 36px; display: grid; place-items: center; font-size: 1.4rem; color: var(--gold); }
+.slot-label { font-size: 0.7rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; }
+.slot-item { font-size: 0.8rem; font-weight: 700; text-align: center; }
+.gear-picker { display: flex; flex-direction: column; gap: 10px; min-width: min(380px, 80vw); }
+.gear-list { display: flex; flex-direction: column; gap: 6px; }
+.gear-row { font: inherit; color: var(--text); display: grid; grid-template-columns: 36px 1fr auto; gap: 10px; align-items: center; text-align: left; padding: 8px; background: #0b1420aa; border: 2px solid #c9a54a55; border-radius: 8px; cursor: pointer; }
+.gear-row:hover { border-color: var(--gold); }
