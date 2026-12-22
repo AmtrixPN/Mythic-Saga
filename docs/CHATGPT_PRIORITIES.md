@@ -2,7 +2,7 @@
 
 ## P10 · Do this now: new menus, battle and drops (Zane, 2026-12-22)
 
-**This comes before P9 and everything below it.** Zane sent screenshots of a look he likes and the game is being rebuilt to it: teal buttons with gold borders, painted backdrops that slowly zoom out, big splash art, and a battle screen with your team on one side and enemies on the other. Work from group A down. Deliver each group on an `art/*` branch and tell Zane, so he can see it before you start the next.
+**This comes before P9 and everything below it.** Zane sent screenshots of a look he likes and the game is being rebuilt to it: teal buttons with gold borders, painted menu backdrops and detailed pixel-art battlefields that slowly zoom out, big splash art, and a battle screen with your team on one side and enemies on the other. Work from group A down. Deliver each group on an `art/*` branch and tell Zane, so he can see it before you start the next.
 
 Sizes, file paths and full descriptions are in [ASSET_REGISTRY.json](ASSET_REGISTRY.json) under each id. Groups A and B are summarised in [ASSET_REQUESTS.md](ASSET_REQUESTS.md), Batch 11.
 
@@ -32,7 +32,7 @@ Sizes, file paths and full descriptions are in [ASSET_REGISTRY.json](ASSET_REGIS
 Compact controls: `ui.kit.compact_back`, `ui.kit.compact_square`, `ui.kit.compact_round` are delivered. Render glyphs/text dynamically. Use visually compact frames, with generous invisible touch targets.
 
 ### B · Screen backdrops
-**Phase 10B delivered (4/4 opaque 1080×1920 PNGs, AR-574–577).** Original painted summon cathedral, units/barracks, forge at night and expedition map room at dawn, designed as one royal teal-and-gold kingdom. Important detail inset and quiet center for UI overlay. Reviewed in 1080×2220 portrait concept layouts, [four halls with royal UI](previews/phase10b_halls_with_ui.jpg), not gameplay footage. Awaiting Claude integration and Zane review before Phase 10C.
+**Phase 10B delivered (4/4 opaque 1080×1920 PNGs, AR-574–577).** Original painted summon cathedral, units/barracks, forge at night and expedition map room at dawn, designed as one royal teal-and-gold kingdom. Important detail inset and quiet center for UI overlay. Reviewed in 1080×2220 portrait concept layouts, [four halls with royal UI](previews/phase10b_halls_with_ui.jpg), not gameplay footage. Awaiting Claude integration; Zane approved moving to Phase 10C.
 
 | Asset ids | Size | Where it shows |
 | --- | --- | --- |
@@ -41,10 +41,12 @@ Compact controls: `ui.kit.compact_back`, `ui.kit.compact_square`, `ui.kit.compac
 | `bg.forge_hall`, `bg.expedition_hall` | 1080×1920 | Forge, Expeditions |
 
 ### C · Battle
-Battle backgrounds are now **painted and portrait**, not 640×360 pixel art. The fighters on top stay pixel art.
+**Owner direction update, 2026-12-22:** Zane preferred a detailed classic fantasy pixel-art battlefield rather than a smooth painted floor. ALL future `bg.battle.*` should be original crisp pixel scenery with rich terrain clusters, small grass/stone/dirt details and calm walkable space. Keep 1080×1440 opaque export, 270×360 working grid enlarged 4× nearest-neighbour; top 28% scenery, lower ground darker for existing runtime fade. HD royal UI and painted menu halls stay unchanged. Claude: disable canvas image smoothing for pixel-art battle backgrounds and test 130%→100% transform; preserve the existing smooth zoom animation itself.
+
+**Phase 10C delivered (9/9 PNGs).** Six pixel-art environments AR-044, 344, 350, 357, 365, 373 plus HD transparent sigil and two hollow health frames AR-600–602. [Gallery](previews/phase10c_battlefield_gallery.jpg) · [Battle mock at 100%](previews/phase10c_battle_zoom_out_mock.jpg) · [Mock at 130%](previews/phase10c_battle_zoom_in_mock.jpg). Existing starter sprites used for illustrative formation and enemy slots represented as placeholders; not game screenshots. Awaiting Claude integration and Zane review before P10D.
 | Asset ids | Size | Where it shows |
 | --- | --- | --- |
-| `bg.battle.forest` and `bg.battle.c1` first, then `bg.battle.c2` to `bg.battle.c5` | 1080×1440 | behind the battle. Forest: a lush green clearing with a bit of an orc campsite behind the trees (tents, a small fire, banners). Scenery in the top 28%, open calm ground below it for five units a side, plain ground in the bottom 30% where the game fades to dark |
+| `bg.battle.forest` and `bg.battle.c1` first, then `bg.battle.c2` to `bg.battle.c5` | 1080×1440 | behind the battle. Forest: a lush green clearing with a bit of an orc campsite behind the trees (tents, a small fire, banners). Scenery in the top 28%, open calm ground below it for five units a side, darker, quieter ground in the bottom 30% where the game fades to dark |
 | `ui.battle.sigil_field` | 1080×1200, transparent | large arcane circle in muted silver-gold lines behind the health panels, with an empty diamond in the middle where the game writes VS |
 | `ui.battle.panel_team`, `ui.battle.panel_enemy` | 534×198, hollow centre | health panel frames, mirrored: teal for the team, deep crimson for enemies, same gold as group A |
 
@@ -164,7 +166,7 @@ The heroes, effects and cut-ins are finished art, but enemies and battle backgro
 | Asset ids | Where it shows |
 | --- | --- |
 | `enemy.moss_slime.idle`, `enemy.ember_imp.idle`, `enemy.brook_crab.idle`, `enemy.storm_wisp.idle`, `enemy.grave_thrall.idle`, `enemy.cindermaw.idle`, `enemy.cindermaw.attack` (pixel, facing left) | battlefield |
-| `bg.battle.forest`, `bg.battle.ruins`, `bg.battle.boss` (pixel, 640×360) | behind the battle |
+| `bg.battle.forest`, `bg.battle.ruins`, `bg.battle.boss` (pixel, 1080×1440 export) | behind the battle |
 | `hero.aurelle.t1.attack` redraw (pixel, 6 frames of 96×96) to match her new idle: she is about 15% smaller and stands higher in the current attack strip, so she shrinks when she casts | Aurelle's normal attack |
 | `hero.brann.t1.attack` (pixel, 6 frames of 96×96, contact on frame 3, same body scale as idle) | Brann's normal attack |
 
@@ -173,7 +175,7 @@ The heroes, effects and cut-ins are finished art, but enemies and battle backgro
 | --- | --- |
 | `enemy.orc_grunt.idle`, `enemy.orc_spearhand.idle`, `enemy.bog_lurker.idle`, `enemy.mire_witch.idle`, `enemy.orc_brute.idle`, `enemy.dire_boar.idle`, `enemy.war_drummer.idle`, `enemy.cinder_hound.idle`, `enemy.orc_shaman.idle`, `enemy.ironhide_troll.idle`, `enemy.orc_warguard.idle` (pixel, facing left) | battlefield |
 | `enemy.vargul_tuskbreaker.idle`, `enemy.vargul_tuskbreaker.attack`, `enemy.old_mother_sallow.idle`, `enemy.old_mother_sallow.attack`, `enemy.grukk_the_siegewright.idle`, `enemy.grukk_the_siegewright.attack`, `enemy.ysha_ashspeaker.idle`, `enemy.ysha_ashspeaker.attack`, `enemy.gorrakh.idle`, `enemy.gorrakh.attack` (pixel, facing left) | boss battles |
-| `bg.battle.c1`, `bg.battle.c2`, `bg.battle.c3`, `bg.battle.c4`, `bg.battle.c5` (pixel, 640×360) | behind the battle |
+| `bg.battle.c1`, `bg.battle.c2`, `bg.battle.c3`, `bg.battle.c4`, `bg.battle.c5` (pixel, 1080×1440 export) | behind the battle |
 | `map.chapter.2`, `map.chapter.3`, `map.chapter.4`, `map.chapter.5` (HD, 1080×1920) | quest map |
 | `story.vargul_tuskbreaker`, `story.old_mother_sallow`, `story.grukk_the_siegewright`, `story.ysha_ashspeaker`, `story.gorrakh`, `story.maelis` (HD, transparent) | story scenes |
 

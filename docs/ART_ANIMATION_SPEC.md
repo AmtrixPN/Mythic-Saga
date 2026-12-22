@@ -27,7 +27,7 @@ Rules:
 5. Existing pixel-art menu assets (`ui.skin.*` nine-slices, `icon.nav.*`, `ui.mode.*`, `bg.title`, `bg.loading`, `bg.hub`, `bg.main_menu`) are out of style. They get HD replacements listed in CHATGPT_PRIORITIES.md (for example `bg.title_hd` replaces `bg.title`). Do not edit or delete the old files.
 
 ### 0.2 Originality
-Zane's reference is another commercial hero collector. It shows only the mood he likes: vivid element-coloured splash art, loading cards with tips, a painted battlefield with small sprites, big ultimate cut-ins, gold-trimmed frames, outlined bold text, faded magic circles. You MUST NOT copy its characters, names, logos, frame shapes, ornaments, fonts, icons, layouts or text. Every shape MUST be designed fresh for Mythic Saga.
+Zane's reference is another commercial hero collector. It shows only the mood he likes: vivid element-coloured splash art, loading cards with tips, a detailed pixel-art battlefield with small sprites, big ultimate cut-ins, gold-trimmed frames, outlined bold text, faded magic circles. You MUST NOT copy its characters, names, logos, frame shapes, ornaments, fonts, icons, layouts or text. Every shape MUST be designed fresh for Mythic Saga.
 
 ### 0.3 The game's own twist (show it in world and menu art)
 Battles feel like a classic turn-based hero collector, but Mythic Saga adds its own layer: the player builds a **village that grows into a kingdom**. The kingdom earns **kingdom points** and advances through civilisation eras (frontier camp, walled village, market town, castle city, royal capital). From the kingdom the player marches out across a **bigger world map** to clear **orc war camps** region by region. World, menu and map art MUST tell this story: a growing human kingdom with teal-and-gold banners pushing back a rough orc frontier.
@@ -342,7 +342,10 @@ Each `ui.cutin.<element>`: 1080×1920, opaque, HD painted, path `public/assets/u
 - Motion: pops in at 130 %, settles to 100 % in 120 ms, rises 46 px and fades over 1 s (`motion.damageNumber`). Multi-hit numbers stagger 60 ms and offset 10 px.
 
 ### G.7 Battlefield backgrounds (pixel art)
-1080×1440 portrait, opaque, HD painted (changed 2026-12-22), ids `bg.battle.<name>`, paths `public/assets/backgrounds/battle_<name>.png`. Scenery in the top 28%, open ground below, plain ground in the bottom 30% (it fades to dark). The view starts at 130% zoom and pulls out, so keep detail 12% from the edges.
+
+**Owner direction update, 2026-12-22:** Zane preferred a detailed classic fantasy pixel-art battlefield rather than a smooth painted floor. ALL future `bg.battle.*` should be original crisp pixel scenery with rich terrain clusters, small grass/stone/dirt details and calm walkable space. Keep 1080×1440 opaque export, 270×360 working grid enlarged 4× nearest-neighbour; top 28% scenery, lower ground darker for existing runtime fade. HD royal UI and painted menu halls stay unchanged. Claude: disable canvas image smoothing for pixel-art battle backgrounds and test 130%→100% transform; preserve the existing smooth zoom animation itself.
+
+1080×1440 portrait, opaque, detailed pixel art (270×360 native grid scaled 4× nearest-neighbour), ids `bg.battle.<name>`, paths `public/assets/backgrounds/battle_<name>.png`. Scenery in the top 28%, open ground below, darker, quieter terrain in the bottom 30% (it fades to dark). The view starts at 130% zoom and pulls out, so keep detail 12% from the edges.
 | Band (from top) | Content |
 | --- | --- |
 | 0-28 % | sky and far scenery, medium detail |
