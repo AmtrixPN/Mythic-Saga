@@ -1,0 +1,6 @@
+[
+  { "id": "booster_gold", "name": "Golden Charm", "kind": "booster", "rarity": 2, "description": "Booster: +50% gold from this run.", "booster": { "stat": "gold", "amount": 0.5 } },
+  { "id": "booster_xp", "name": "Scholar's Seal", "kind": "booster", "rarity": 2, "description": "Booster: +50% unit XP from this run.", "booster": { "stat": "xp", "amount": 0.5 } },
+  { "id": "booster_might", "name": "War Horn", "kind": "booster", "rarity": 3, "description": "Booster: +15% attack for your whole team this run.", "booster": { "stat": "atk", "amount": 0.15 } },
+  { "id": "booster_ward", "name": "Iron Ward", "kind": "booster", "rarity": 3, "description": "Booster: +15% defence for your whole team this run.", "booster": { "stat": "def", "amount": 0.15 } }
+]

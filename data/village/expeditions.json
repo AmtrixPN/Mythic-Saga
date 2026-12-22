@@ -1,0 +1,161 @@
+[
+  {
+    "id": "frontier_woods",
+    "name": "Frontier Woods",
+    "region": "Orc Frontier",
+    "description": "Fell pines at the edge of orc country.",
+    "minutes": 5,
+    "affinity": "earth",
+    "rewards": {
+      "gold": 100,
+      "items": [
+        {
+          "itemId": "wood",
+          "min": 6,
+          "max": 10
+        }
+      ],
+      "rare": {
+        "itemId": "herbs",
+        "qty": 1,
+        "chance": 0.25
+      }
+    }
+  },
+  {
+    "id": "boar_hunt",
+    "name": "Boar Hunt",
+    "region": "Orc Frontier",
+    "description": "Track wild boars across the plains for their hides.",
+    "minutes": 15,
+    "affinity": "thunder",
+    "rewards": {
+      "gold": 200,
+      "items": [
+        {
+          "itemId": "leather",
+          "min": 3,
+          "max": 5
+        }
+      ],
+      "rare": {
+        "itemId": "tome_minor",
+        "qty": 1,
+        "chance": 0.3
+      }
+    }
+  },
+  {
+    "id": "old_iron_mine",
+    "name": "Old Iron Mine",
+    "region": "Orc Frontier",
+    "description": "Dig through an abandoned dwarf mine for ore and stone.",
+    "minutes": 30,
+    "affinity": "fire",
+    "rewards": {
+      "gold": 350,
+      "items": [
+        {
+          "itemId": "iron_ore",
+          "min": 4,
+          "max": 7
+        },
+        {
+          "itemId": "stone",
+          "min": 4,
+          "max": 8
+        }
+      ],
+      "rare": {
+        "itemId": "crystal",
+        "qty": 1,
+        "chance": 0.2
+      }
+    }
+  },
+  {
+    "id": "sunleaf_meadow",
+    "name": "Sunleaf Meadow",
+    "region": "Orc Frontier",
+    "description": "Gather healing herbs from sunlit hills.",
+    "minutes": 60,
+    "affinity": "light",
+    "rewards": {
+      "gold": 500,
+      "items": [
+        {
+          "itemId": "herbs",
+          "min": 5,
+          "max": 8
+        }
+      ],
+      "rare": {
+        "itemId": "tome_greater",
+        "qty": 1,
+        "chance": 0.15
+      }
+    }
+  },
+  {
+    "id": "riverbank_crystals",
+    "name": "Riverbank Crystals",
+    "region": "Orc Frontier",
+    "description": "Pan the cold river for mana crystal shards.",
+    "minutes": 120,
+    "affinity": "water",
+    "rewards": {
+      "gold": 800,
+      "items": [
+        {
+          "itemId": "crystal",
+          "min": 2,
+          "max": 4
+        },
+        {
+          "itemId": "stone",
+          "min": 3,
+          "max": 6
+        }
+      ],
+      "rare": {
+        "itemId": "saga_crystal",
+        "qty": 1,
+        "chance": 0.1
+      }
+    }
+  },
+  {
+    "id": "warlord_ruins",
+    "name": "Warlord Ruins",
+    "region": "Orc Frontier",
+    "description": "Search a burned orc war camp for relics and iron.",
+    "minutes": 480,
+    "affinity": "dark",
+    "requiresStage": "c1_s4",
+    "rewards": {
+      "gold": 2500,
+      "items": [
+        {
+          "itemId": "iron_ore",
+          "min": 10,
+          "max": 16
+        },
+        {
+          "itemId": "crystal",
+          "min": 3,
+          "max": 6
+        },
+        {
+          "itemId": "leather",
+          "min": 4,
+          "max": 8
+        }
+      ],
+      "rare": {
+        "itemId": "mythic_core",
+        "qty": 1,
+        "chance": 0.08
+      }
+    }
+  }
+]

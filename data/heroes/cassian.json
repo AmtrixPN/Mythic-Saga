@@ -1,0 +1,318 @@
+{
+  "id": "cassian",
+  "name": "Cassian",
+  "epithet": "the Dawnward",
+  "element": "light",
+  "heroClass": "guardian",
+  "lore": "A paladin who swore to stand at the gate of dawn until the last shadow falls.",
+  "palette": {
+    "hair": "#e8e2d0",
+    "primary": "#f2ecd8",
+    "secondary": "#c9a23f",
+    "accent": "#fff4b0",
+    "skin": "#e9c09c"
+  },
+  "companions": [],
+  "tiers": [
+    {
+      "tier": 1,
+      "name": "Squire of Dawn",
+      "maxLevel": 10,
+      "baseStats": {
+        "hp": 540,
+        "atk": 96,
+        "def": 130,
+        "rec": 96
+      },
+      "maxStats": {
+        "hp": 783,
+        "atk": 139,
+        "def": 189,
+        "rec": 139
+      },
+      "abilities": {
+        "attack": "cassian_attack",
+        "skill": "cassian_skill",
+        "ultimate": "cassian_ult_1",
+        "leader": null,
+        "passives": []
+      },
+      "companions": [],
+      "evolution": {
+        "gold": 500,
+        "materials": [
+          {
+            "itemId": "sigil_light",
+            "qty": 3
+          }
+        ]
+      },
+      "visual": "Squire of Dawn: Stalwart paladin in white and gold plate with a sun-emblazoned tower shield and a short radiant mace. Tier 1 of 8; armour, weapon and effects grow more ornate and powerful with each tier."
+    },
+    {
+      "tier": 2,
+      "name": "Lightsworn",
+      "maxLevel": 20,
+      "baseStats": {
+        "hp": 767,
+        "atk": 136,
+        "def": 185,
+        "rec": 136
+      },
+      "maxStats": {
+        "hp": 1112,
+        "atk": 198,
+        "def": 268,
+        "rec": 198
+      },
+      "abilities": {
+        "attack": "cassian_attack",
+        "skill": "cassian_skill",
+        "ultimate": "cassian_ult_1",
+        "leader": null,
+        "passives": []
+      },
+      "companions": [],
+      "evolution": {
+        "gold": 1500,
+        "materials": [
+          {
+            "itemId": "sigil_light",
+            "qty": 6
+          }
+        ]
+      },
+      "visual": "Lightsworn: Stalwart paladin in white and gold plate with a sun-emblazoned tower shield and a short radiant mace. Tier 2 of 8; armour, weapon and effects grow more ornate and powerful with each tier."
+    },
+    {
+      "tier": 3,
+      "name": "Dawn Knight",
+      "maxLevel": 30,
+      "baseStats": {
+        "hp": 1089,
+        "atk": 194,
+        "def": 262,
+        "rec": 194
+      },
+      "maxStats": {
+        "hp": 1579,
+        "atk": 281,
+        "def": 380,
+        "rec": 281
+      },
+      "abilities": {
+        "attack": "cassian_attack",
+        "skill": "cassian_skill",
+        "ultimate": "cassian_ult_1",
+        "leader": "cassian_leader",
+        "passives": []
+      },
+      "companions": [],
+      "evolution": {
+        "gold": 4000,
+        "materials": [
+          {
+            "itemId": "sigil_light",
+            "qty": 10
+          },
+          {
+            "itemId": "saga_crystal",
+            "qty": 1
+          }
+        ]
+      },
+      "visual": "Dawn Knight: Stalwart paladin in white and gold plate with a sun-emblazoned tower shield and a short radiant mace. Tier 3 of 8; armour, weapon and effects grow more ornate and powerful with each tier."
+    },
+    {
+      "tier": 4,
+      "name": "Radiant Bulwark",
+      "maxLevel": 40,
+      "baseStats": {
+        "hp": 1546,
+        "atk": 275,
+        "def": 372,
+        "rec": 275
+      },
+      "maxStats": {
+        "hp": 2242,
+        "atk": 399,
+        "def": 540,
+        "rec": 399
+      },
+      "abilities": {
+        "attack": "cassian_attack",
+        "skill": "cassian_skill",
+        "ultimate": "cassian_ult_1",
+        "leader": "cassian_leader",
+        "passives": []
+      },
+      "companions": [],
+      "evolution": {
+        "gold": 9000,
+        "materials": [
+          {
+            "itemId": "sigil_light",
+            "qty": 15
+          },
+          {
+            "itemId": "saga_crystal",
+            "qty": 2
+          }
+        ]
+      },
+      "visual": "Radiant Bulwark: Stalwart paladin in white and gold plate with a sun-emblazoned tower shield and a short radiant mace. Tier 4 of 8; armour, weapon and effects grow more ornate and powerful with each tier."
+    },
+    {
+      "tier": 5,
+      "name": "Dawnward Paladin",
+      "maxLevel": 50,
+      "baseStats": {
+        "hp": 2196,
+        "atk": 390,
+        "def": 529,
+        "rec": 390
+      },
+      "maxStats": {
+        "hp": 3184,
+        "atk": 566,
+        "def": 766,
+        "rec": 566
+      },
+      "abilities": {
+        "attack": "cassian_attack",
+        "skill": "cassian_skill",
+        "ultimate": "cassian_ult_2",
+        "leader": "cassian_leader",
+        "passives": []
+      },
+      "companions": [],
+      "evolution": {
+        "gold": 18000,
+        "materials": [
+          {
+            "itemId": "sigil_light",
+            "qty": 20
+          },
+          {
+            "itemId": "saga_crystal",
+            "qty": 4
+          }
+        ]
+      },
+      "visual": "Dawnward Paladin: Stalwart paladin in white and gold plate with a sun-emblazoned tower shield and a short radiant mace. Tier 5 of 8; armour, weapon and effects grow more ornate and powerful with each tier."
+    },
+    {
+      "tier": 6,
+      "name": "Solar Templar",
+      "maxLevel": 60,
+      "baseStats": {
+        "hp": 3118,
+        "atk": 554,
+        "def": 751,
+        "rec": 554
+      },
+      "maxStats": {
+        "hp": 4521,
+        "atk": 804,
+        "def": 1088,
+        "rec": 804
+      },
+      "abilities": {
+        "attack": "cassian_attack",
+        "skill": "cassian_skill",
+        "ultimate": "cassian_ult_2",
+        "leader": "cassian_leader",
+        "passives": []
+      },
+      "companions": [],
+      "evolution": {
+        "gold": 35000,
+        "materials": [
+          {
+            "itemId": "sigil_light",
+            "qty": 30
+          },
+          {
+            "itemId": "saga_crystal",
+            "qty": 6
+          },
+          {
+            "itemId": "mythic_core",
+            "qty": 1
+          }
+        ]
+      },
+      "visual": "Solar Templar: Stalwart paladin in white and gold plate with a sun-emblazoned tower shield and a short radiant mace. Tier 6 of 8; armour, weapon and effects grow more ornate and powerful with each tier."
+    },
+    {
+      "tier": 7,
+      "name": "Aurora Sentinel",
+      "maxLevel": 80,
+      "baseStats": {
+        "hp": 4427,
+        "atk": 787,
+        "def": 1066,
+        "rec": 787
+      },
+      "maxStats": {
+        "hp": 6419,
+        "atk": 1141,
+        "def": 1545,
+        "rec": 1141
+      },
+      "abilities": {
+        "attack": "cassian_attack",
+        "skill": "cassian_skill",
+        "ultimate": "cassian_ult_2",
+        "leader": "cassian_leader",
+        "passives": []
+      },
+      "companions": [],
+      "evolution": {
+        "gold": 60000,
+        "materials": [
+          {
+            "itemId": "sigil_light",
+            "qty": 40
+          },
+          {
+            "itemId": "saga_crystal",
+            "qty": 10
+          },
+          {
+            "itemId": "mythic_core",
+            "qty": 3
+          }
+        ]
+      },
+      "visual": "Aurora Sentinel: Stalwart paladin in white and gold plate with a sun-emblazoned tower shield and a short radiant mace. Tier 7 of 8; armour, weapon and effects grow more ornate and powerful with each tier."
+    },
+    {
+      "tier": 8,
+      "name": "Eternal Dawn",
+      "maxLevel": 100,
+      "baseStats": {
+        "hp": 6287,
+        "atk": 1118,
+        "def": 1513,
+        "rec": 1118
+      },
+      "maxStats": {
+        "hp": 9115,
+        "atk": 1621,
+        "def": 2194,
+        "rec": 1621
+      },
+      "abilities": {
+        "attack": "cassian_attack",
+        "skill": "cassian_skill",
+        "ultimate": "cassian_ult_2",
+        "leader": "cassian_leader",
+        "passives": []
+      },
+      "companions": [],
+      "evolution": null,
+      "visual": "Eternal Dawn: Stalwart paladin in white and gold plate with a sun-emblazoned tower shield and a short radiant mace. Tier 8 of 8; armour, weapon and effects grow more ornate and powerful with each tier."
+    }
+  ]
+}

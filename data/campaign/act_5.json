@@ -1,0 +1,363 @@
+{
+  "id": 5,
+  "name": "The Gilded Dawn",
+  "element": "light",
+  "era": {
+    "from": "Kingdom",
+    "to": "High Kingdom"
+  },
+  "page": "The Page of Dawn",
+  "summary": "A perfect land where nobody grieves, nobody argues, and nobody may leave.",
+  "chapters": [
+    {
+      "id": 21,
+      "name": "The Pilgrim Road",
+      "region": "Gilded Dawn",
+      "color": "#d8c06a",
+      "foes": [
+        "gilded_zealot",
+        "lantern_monk",
+        "censer_bearer",
+        "wind_dancer"
+      ],
+      "boss": "prelate_aumond",
+      "areas": [
+        {
+          "name": "The White Milestones",
+          "text": "Every stone says the same word: WELCOME.",
+          "stages": [
+            "Welcome",
+            "Welcome Again",
+            "Swept Clean",
+            "The Smiling Farmer",
+            "Welcome Inn"
+          ]
+        },
+        {
+          "name": "Fields of Plenty",
+          "text": "Perfect wheat in perfect rows. No birds.",
+          "stages": [
+            "Straight Rows",
+            "Scarecrows with Faces",
+            "The Harvest Hymn",
+            "Nobody Rests",
+            "The Overseer's Barn"
+          ]
+        },
+        {
+          "name": "Lantern Abbey",
+          "text": "The monks light a lamp for each doubt they have given up.",
+          "stages": [
+            "Lamp One",
+            "Hall of Quiet Minds",
+            "The Dark Lamp",
+            "Vespers",
+            "The Lamplighter"
+          ]
+        },
+        {
+          "name": "The Confession Hills",
+          "text": "Say it aloud and it will be taken from you.",
+          "stages": [
+            "Small Sins",
+            "The Listening Stone",
+            "Line of Penitents",
+            "What Cassian Said",
+            "Hill of Absolution"
+          ]
+        },
+        {
+          "name": "The Prelate's Toll",
+          "text": "Entry is free. You need only leave your sorrow at the gate.",
+          "stages": [
+            "The Weighing Room",
+            "Velvet Rope",
+            "Donations",
+            "The Fine Print",
+            "Prelate Aumond"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 22,
+      "name": "Aurelion, the Shining City",
+      "region": "Gilded Dawn",
+      "color": "#e8d890",
+      "foes": [
+        "gilded_zealot",
+        "seraph_guard",
+        "lantern_monk",
+        "mirror_saint"
+      ],
+      "boss": "the_choir_of_one",
+      "areas": [
+        {
+          "name": "The Marble Quarter",
+          "text": "White streets, white walls, and a cloth for your fingerprints.",
+          "stages": [
+            "Please Wipe Your Feet",
+            "Fountain Square",
+            "The Friendly Patrol",
+            "An Unapproved Song",
+            "Marble Arch"
+          ]
+        },
+        {
+          "name": "The Garden of Smiles",
+          "text": "The statues smile. So do the gardeners. So do the bees.",
+          "stages": [
+            "Topiary",
+            "The Same Joke",
+            "The Crying Child",
+            "Pruning Season",
+            "Head Gardener"
+          ]
+        },
+        {
+          "name": "The Mirror Baths",
+          "text": "You may bathe here until you like what you see.",
+          "stages": [
+            "Steam",
+            "The Kind Reflection",
+            "The Honest Reflection",
+            "Cracks",
+            "The Mirror Saint"
+          ]
+        },
+        {
+          "name": "The House of Comfort",
+          "text": "People go in with grief and come out with a ribbon.",
+          "stages": [
+            "Waiting Room",
+            "Ribbons",
+            "Ward of Light",
+            "The Locked Ward",
+            "Matron of Comfort"
+          ]
+        },
+        {
+          "name": "The Cathedral of One Voice",
+          "text": "A thousand singers and only one voice.",
+          "stages": [
+            "The Nave",
+            "Harmony Forbidden",
+            "Organ Loft",
+            "The Thousand Mouths",
+            "The Choir of One"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 23,
+      "name": "The Undercroft",
+      "region": "Gilded Dawn",
+      "color": "#8a7a5a",
+      "foes": [
+        "grief_wraith",
+        "censer_bearer",
+        "grave_thrall",
+        "mirror_saint"
+      ],
+      "boss": "the_sum_of_sorrows",
+      "areas": [
+        {
+          "name": "The Laundry Stair",
+          "text": "Every perfect city has a back stair.",
+          "stages": [
+            "Service Entrance",
+            "Linen and Lye",
+            "Not on the Map",
+            "The Whispering Drain",
+            "The Cellar Door"
+          ]
+        },
+        {
+          "name": "Sorrow Cisterns",
+          "text": "This is where the grief goes. It is very full.",
+          "stages": [
+            "Dripping",
+            "The First Cistern",
+            "Ripples",
+            "Undertow",
+            "The Overflow"
+          ]
+        },
+        {
+          "name": "The Ribbon Archive",
+          "text": "Ten million ribbons, and every one was somebody.",
+          "stages": [
+            "Red Ribbons",
+            "Black Ribbons",
+            "A Child's Ribbon",
+            "The Tangled Aisle",
+            "The Archivist"
+          ]
+        },
+        {
+          "name": "The Forgotten Wing",
+          "text": "The ones for whom the light did not work.",
+          "stages": [
+            "Numbered Doors",
+            "Door Forty",
+            "The Kind Jailer",
+            "Riot",
+            "Warden of the Wing"
+          ]
+        },
+        {
+          "name": "The Bottom",
+          "text": "All the sorrow of a city, standing up.",
+          "stages": [
+            "Below the Below",
+            "The Weight",
+            "Every Funeral",
+            "Hold My Hand",
+            "The Sum of Sorrows"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 24,
+      "name": "The Seraph Heights",
+      "region": "Gilded Dawn",
+      "color": "#f0e8c0",
+      "foes": [
+        "seraph_guard",
+        "gilded_zealot",
+        "sun_lion",
+        "lantern_monk"
+      ],
+      "boss": "ser_halvard",
+      "areas": [
+        {
+          "name": "The Ladder of Light",
+          "text": "Each rung is a sunbeam. Do not look away from it.",
+          "stages": [
+            "First Rung",
+            "Dazzled",
+            "The Fallen Rung",
+            "Halo Birds",
+            "Landing of Light"
+          ]
+        },
+        {
+          "name": "The Lion Terraces",
+          "text": "Sun-lions sleep here all day. It is always day.",
+          "stages": [
+            "Golden Manes",
+            "The Pride",
+            "Noon Hunt",
+            "The White Lioness",
+            "King of the Terrace"
+          ]
+        },
+        {
+          "name": "The Armoury of Dawn",
+          "text": "Nine years ago Cassian hung up his old shield here.",
+          "stages": [
+            "Rows of Shields",
+            "The Empty Hook",
+            "Old Comrades",
+            "The Oath Wall",
+            "Armourer Seraph"
+          ]
+        },
+        {
+          "name": "The Trial Grounds",
+          "text": "The knights of dawn judge one of their own.",
+          "stages": [
+            "The Charge",
+            "Trial by Light",
+            "Witness for the Defence",
+            "The Verdict",
+            "Trial's End"
+          ]
+        },
+        {
+          "name": "The Gate of Dawn",
+          "text": "One knight holds the gate. He was Cassian's best friend.",
+          "stages": [
+            "The Long Watch",
+            "Two Shadows",
+            "The Relief Guard",
+            "Friendly Blades",
+            "Ser Halvard"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 25,
+      "name": "The Everlight",
+      "region": "Gilded Dawn",
+      "color": "#fff0b0",
+      "foes": [
+        "seraph_guard",
+        "mirror_saint",
+        "sun_lion",
+        "grief_wraith"
+      ],
+      "boss": "ilyrane",
+      "areas": [
+        {
+          "name": "Beyond the Gate",
+          "text": "There is no night here, and no shade to rest in.",
+          "stages": [
+            "No Shadows",
+            "White Horizon",
+            "The Tired Sun",
+            "Sleepwalkers",
+            "The Edge of Noon"
+          ]
+        },
+        {
+          "name": "The Weeping Seraphs",
+          "text": "Angels with gold tears, still smiling.",
+          "stages": [
+            "First Tear",
+            "Cracked Halos",
+            "The Falling Choir",
+            "Gold on the Floor",
+            "The Weeping Captain"
+          ]
+        },
+        {
+          "name": "The Hall of Kept Promises",
+          "text": "Every vow ever made to her, framed.",
+          "stages": [
+            "Small Vows",
+            "Marriage Vows",
+            "The Broken Frame",
+            "Cassian's Vow",
+            "The Vowkeeper"
+          ]
+        },
+        {
+          "name": "The Spiral of Suns",
+          "text": "Seven suns, one after another, each one brighter.",
+          "stages": [
+            "First Sun",
+            "Third Sun",
+            "Fifth Sun",
+            "Blind Faith",
+            "Seventh Sun"
+          ]
+        },
+        {
+          "name": "The Throne of Mercy",
+          "text": "She has forgiven everyone. She will not take no for an answer.",
+          "stages": [
+            "The Open Arms",
+            "The Last Doubt",
+            "Mercy, Mercy",
+            "Eclipse",
+            "Ilyrane, the Merciless Dawn"
+          ]
+        }
+      ]
+    }
+  ]
+}

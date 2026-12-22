@@ -1,0 +1,318 @@
+{
+  "id": "nerissa",
+  "name": "Nerissa",
+  "epithet": "the Tidecaller",
+  "element": "water",
+  "heroClass": "cleric",
+  "lore": "Keeper of a coral shrine whose hymns can calm storms or call them.",
+  "palette": {
+    "hair": "#2b4f8c",
+    "primary": "#d7ecf2",
+    "secondary": "#2a7fa8",
+    "accent": "#8fe3e0",
+    "skin": "#e8c3a8"
+  },
+  "companions": [],
+  "tiers": [
+    {
+      "tier": 1,
+      "name": "Shrine Acolyte",
+      "maxLevel": 10,
+      "baseStats": {
+        "hp": 440,
+        "atk": 95,
+        "def": 90,
+        "rec": 150
+      },
+      "maxStats": {
+        "hp": 638,
+        "atk": 138,
+        "def": 131,
+        "rec": 218
+      },
+      "abilities": {
+        "attack": "nerissa_attack",
+        "skill": "nerissa_skill",
+        "ultimate": "nerissa_ult_1",
+        "leader": null,
+        "passives": []
+      },
+      "companions": [],
+      "evolution": {
+        "gold": 500,
+        "materials": [
+          {
+            "itemId": "sigil_water",
+            "qty": 3
+          }
+        ]
+      },
+      "visual": "Shrine Acolyte: Graceful cleric with flowing deep-blue hair, white and sea-blue vestments, a coral staff topped with a glowing pearl. Tier 1 of 8; armour, weapon and effects grow more ornate and powerful with each tier."
+    },
+    {
+      "tier": 2,
+      "name": "Tide Novice",
+      "maxLevel": 20,
+      "baseStats": {
+        "hp": 625,
+        "atk": 135,
+        "def": 128,
+        "rec": 213
+      },
+      "maxStats": {
+        "hp": 906,
+        "atk": 196,
+        "def": 185,
+        "rec": 309
+      },
+      "abilities": {
+        "attack": "nerissa_attack",
+        "skill": "nerissa_skill",
+        "ultimate": "nerissa_ult_1",
+        "leader": null,
+        "passives": []
+      },
+      "companions": [],
+      "evolution": {
+        "gold": 1500,
+        "materials": [
+          {
+            "itemId": "sigil_water",
+            "qty": 6
+          }
+        ]
+      },
+      "visual": "Tide Novice: Graceful cleric with flowing deep-blue hair, white and sea-blue vestments, a coral staff topped with a glowing pearl. Tier 2 of 8; armour, weapon and effects grow more ornate and powerful with each tier."
+    },
+    {
+      "tier": 3,
+      "name": "Coral Priestess",
+      "maxLevel": 30,
+      "baseStats": {
+        "hp": 887,
+        "atk": 192,
+        "def": 181,
+        "rec": 302
+      },
+      "maxStats": {
+        "hp": 1286,
+        "atk": 278,
+        "def": 263,
+        "rec": 439
+      },
+      "abilities": {
+        "attack": "nerissa_attack",
+        "skill": "nerissa_skill",
+        "ultimate": "nerissa_ult_1",
+        "leader": "nerissa_leader",
+        "passives": []
+      },
+      "companions": [],
+      "evolution": {
+        "gold": 4000,
+        "materials": [
+          {
+            "itemId": "sigil_water",
+            "qty": 10
+          },
+          {
+            "itemId": "saga_crystal",
+            "qty": 1
+          }
+        ]
+      },
+      "visual": "Coral Priestess: Graceful cleric with flowing deep-blue hair, white and sea-blue vestments, a coral staff topped with a glowing pearl. Tier 3 of 8; armour, weapon and effects grow more ornate and powerful with each tier."
+    },
+    {
+      "tier": 4,
+      "name": "Wavecaller",
+      "maxLevel": 40,
+      "baseStats": {
+        "hp": 1260,
+        "atk": 272,
+        "def": 258,
+        "rec": 429
+      },
+      "maxStats": {
+        "hp": 1827,
+        "atk": 394,
+        "def": 374,
+        "rec": 623
+      },
+      "abilities": {
+        "attack": "nerissa_attack",
+        "skill": "nerissa_skill",
+        "ultimate": "nerissa_ult_1",
+        "leader": "nerissa_leader",
+        "passives": []
+      },
+      "companions": [],
+      "evolution": {
+        "gold": 9000,
+        "materials": [
+          {
+            "itemId": "sigil_water",
+            "qty": 15
+          },
+          {
+            "itemId": "saga_crystal",
+            "qty": 2
+          }
+        ]
+      },
+      "visual": "Wavecaller: Graceful cleric with flowing deep-blue hair, white and sea-blue vestments, a coral staff topped with a glowing pearl. Tier 4 of 8; armour, weapon and effects grow more ornate and powerful with each tier."
+    },
+    {
+      "tier": 5,
+      "name": "Tidecaller Priestess",
+      "maxLevel": 50,
+      "baseStats": {
+        "hp": 1789,
+        "atk": 386,
+        "def": 366,
+        "rec": 610
+      },
+      "maxStats": {
+        "hp": 2594,
+        "atk": 560,
+        "def": 531,
+        "rec": 884
+      },
+      "abilities": {
+        "attack": "nerissa_attack",
+        "skill": "nerissa_skill",
+        "ultimate": "nerissa_ult_2",
+        "leader": "nerissa_leader",
+        "passives": []
+      },
+      "companions": [],
+      "evolution": {
+        "gold": 18000,
+        "materials": [
+          {
+            "itemId": "sigil_water",
+            "qty": 20
+          },
+          {
+            "itemId": "saga_crystal",
+            "qty": 4
+          }
+        ]
+      },
+      "visual": "Tidecaller Priestess: Graceful cleric with flowing deep-blue hair, white and sea-blue vestments, a coral staff topped with a glowing pearl. Tier 5 of 8; armour, weapon and effects grow more ornate and powerful with each tier."
+    },
+    {
+      "tier": 6,
+      "name": "Abyssal Oracle",
+      "maxLevel": 60,
+      "baseStats": {
+        "hp": 2540,
+        "atk": 548,
+        "def": 520,
+        "rec": 866
+      },
+      "maxStats": {
+        "hp": 3684,
+        "atk": 795,
+        "def": 753,
+        "rec": 1256
+      },
+      "abilities": {
+        "attack": "nerissa_attack",
+        "skill": "nerissa_skill",
+        "ultimate": "nerissa_ult_2",
+        "leader": "nerissa_leader",
+        "passives": []
+      },
+      "companions": [],
+      "evolution": {
+        "gold": 35000,
+        "materials": [
+          {
+            "itemId": "sigil_water",
+            "qty": 30
+          },
+          {
+            "itemId": "saga_crystal",
+            "qty": 6
+          },
+          {
+            "itemId": "mythic_core",
+            "qty": 1
+          }
+        ]
+      },
+      "visual": "Abyssal Oracle: Graceful cleric with flowing deep-blue hair, white and sea-blue vestments, a coral staff topped with a glowing pearl. Tier 6 of 8; armour, weapon and effects grow more ornate and powerful with each tier."
+    },
+    {
+      "tier": 7,
+      "name": "Leviathan Saint",
+      "maxLevel": 80,
+      "baseStats": {
+        "hp": 3607,
+        "atk": 779,
+        "def": 738,
+        "rec": 1230
+      },
+      "maxStats": {
+        "hp": 5231,
+        "atk": 1129,
+        "def": 1070,
+        "rec": 1783
+      },
+      "abilities": {
+        "attack": "nerissa_attack",
+        "skill": "nerissa_skill",
+        "ultimate": "nerissa_ult_2",
+        "leader": "nerissa_leader",
+        "passives": []
+      },
+      "companions": [],
+      "evolution": {
+        "gold": 60000,
+        "materials": [
+          {
+            "itemId": "sigil_water",
+            "qty": 40
+          },
+          {
+            "itemId": "saga_crystal",
+            "qty": 10
+          },
+          {
+            "itemId": "mythic_core",
+            "qty": 3
+          }
+        ]
+      },
+      "visual": "Leviathan Saint: Graceful cleric with flowing deep-blue hair, white and sea-blue vestments, a coral staff topped with a glowing pearl. Tier 7 of 8; armour, weapon and effects grow more ornate and powerful with each tier."
+    },
+    {
+      "tier": 8,
+      "name": "Ocean Sovereign",
+      "maxLevel": 100,
+      "baseStats": {
+        "hp": 5122,
+        "atk": 1106,
+        "def": 1048,
+        "rec": 1746
+      },
+      "maxStats": {
+        "hp": 7427,
+        "atk": 1604,
+        "def": 1519,
+        "rec": 2532
+      },
+      "abilities": {
+        "attack": "nerissa_attack",
+        "skill": "nerissa_skill",
+        "ultimate": "nerissa_ult_2",
+        "leader": "nerissa_leader",
+        "passives": []
+      },
+      "companions": [],
+      "evolution": null,
+      "visual": "Ocean Sovereign: Graceful cleric with flowing deep-blue hair, white and sea-blue vestments, a coral staff topped with a glowing pearl. Tier 8 of 8; armour, weapon and effects grow more ornate and powerful with each tier."
+    }
+  ]
+}

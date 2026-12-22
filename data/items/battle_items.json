@@ -1,0 +1,6 @@
+[
+  { "id": "herb_tonic", "name": "Herb Tonic", "kind": "battle", "rarity": 1, "description": "Restores 30% HP to one unit.", "battle": { "effect": "heal", "amount": 0.3, "target": "one" } },
+  { "id": "grand_elixir", "name": "Grand Elixir", "kind": "battle", "rarity": 3, "description": "Restores 25% HP to every unit.", "battle": { "effect": "heal", "amount": 0.25, "target": "all" } },
+  { "id": "phoenix_feather", "name": "Phoenix Feather", "kind": "battle", "rarity": 3, "description": "Revives a fallen unit with 50% HP. Each unit can be revived once per mission.", "battle": { "effect": "revive", "amount": 0.5, "target": "ko" } },
+  { "id": "saga_ember", "name": "Saga Ember", "kind": "battle", "rarity": 2, "description": "Fills one unit's Saga Burst gauge by 50.", "battle": { "effect": "gauge", "amount": 50, "target": "one" } }
+]

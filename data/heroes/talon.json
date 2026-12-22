@@ -1,0 +1,318 @@
+{
+  "id": "talon",
+  "name": "Talon",
+  "epithet": "the Stormquill",
+  "element": "thunder",
+  "heroClass": "ranger",
+  "lore": "A sky-rider who fletches arrows with feathers shed by thunderbirds.",
+  "palette": {
+    "hair": "#3a3a4a",
+    "primary": "#e3c440",
+    "secondary": "#4a3b6b",
+    "accent": "#9fe7ff",
+    "skin": "#c98e68"
+  },
+  "companions": [],
+  "tiers": [
+    {
+      "tier": 1,
+      "name": "Scout",
+      "maxLevel": 10,
+      "baseStats": {
+        "hp": 400,
+        "atk": 138,
+        "def": 76,
+        "rec": 84
+      },
+      "maxStats": {
+        "hp": 580,
+        "atk": 200,
+        "def": 110,
+        "rec": 122
+      },
+      "abilities": {
+        "attack": "talon_attack",
+        "skill": "talon_skill",
+        "ultimate": "talon_ult_1",
+        "leader": null,
+        "passives": []
+      },
+      "companions": [],
+      "evolution": {
+        "gold": 500,
+        "materials": [
+          {
+            "itemId": "sigil_thunder",
+            "qty": 3
+          }
+        ]
+      },
+      "visual": "Scout: Agile ranger with a short dark cape, yellow and violet leathers and a longbow crackling with lightning. Tier 1 of 8; armour, weapon and effects grow more ornate and powerful with each tier."
+    },
+    {
+      "tier": 2,
+      "name": "Skyhunter",
+      "maxLevel": 20,
+      "baseStats": {
+        "hp": 568,
+        "atk": 196,
+        "def": 108,
+        "rec": 119
+      },
+      "maxStats": {
+        "hp": 824,
+        "atk": 284,
+        "def": 156,
+        "rec": 173
+      },
+      "abilities": {
+        "attack": "talon_attack",
+        "skill": "talon_skill",
+        "ultimate": "talon_ult_1",
+        "leader": null,
+        "passives": []
+      },
+      "companions": [],
+      "evolution": {
+        "gold": 1500,
+        "materials": [
+          {
+            "itemId": "sigil_thunder",
+            "qty": 6
+          }
+        ]
+      },
+      "visual": "Skyhunter: Agile ranger with a short dark cape, yellow and violet leathers and a longbow crackling with lightning. Tier 2 of 8; armour, weapon and effects grow more ornate and powerful with each tier."
+    },
+    {
+      "tier": 3,
+      "name": "Stormquill",
+      "maxLevel": 30,
+      "baseStats": {
+        "hp": 807,
+        "atk": 278,
+        "def": 153,
+        "rec": 169
+      },
+      "maxStats": {
+        "hp": 1170,
+        "atk": 403,
+        "def": 222,
+        "rec": 246
+      },
+      "abilities": {
+        "attack": "talon_attack",
+        "skill": "talon_skill",
+        "ultimate": "talon_ult_1",
+        "leader": "talon_leader",
+        "passives": []
+      },
+      "companions": [],
+      "evolution": {
+        "gold": 4000,
+        "materials": [
+          {
+            "itemId": "sigil_thunder",
+            "qty": 10
+          },
+          {
+            "itemId": "saga_crystal",
+            "qty": 1
+          }
+        ]
+      },
+      "visual": "Stormquill: Agile ranger with a short dark cape, yellow and violet leathers and a longbow crackling with lightning. Tier 3 of 8; armour, weapon and effects grow more ornate and powerful with each tier."
+    },
+    {
+      "tier": 4,
+      "name": "Thunderfletch",
+      "maxLevel": 40,
+      "baseStats": {
+        "hp": 1145,
+        "atk": 395,
+        "def": 218,
+        "rec": 241
+      },
+      "maxStats": {
+        "hp": 1661,
+        "atk": 573,
+        "def": 316,
+        "rec": 349
+      },
+      "abilities": {
+        "attack": "talon_attack",
+        "skill": "talon_skill",
+        "ultimate": "talon_ult_1",
+        "leader": "talon_leader",
+        "passives": []
+      },
+      "companions": [],
+      "evolution": {
+        "gold": 9000,
+        "materials": [
+          {
+            "itemId": "sigil_thunder",
+            "qty": 15
+          },
+          {
+            "itemId": "saga_crystal",
+            "qty": 2
+          }
+        ]
+      },
+      "visual": "Thunderfletch: Agile ranger with a short dark cape, yellow and violet leathers and a longbow crackling with lightning. Tier 4 of 8; armour, weapon and effects grow more ornate and powerful with each tier."
+    },
+    {
+      "tier": 5,
+      "name": "Stormquill Ranger",
+      "maxLevel": 50,
+      "baseStats": {
+        "hp": 1626,
+        "atk": 561,
+        "def": 309,
+        "rec": 342
+      },
+      "maxStats": {
+        "hp": 2358,
+        "atk": 814,
+        "def": 448,
+        "rec": 495
+      },
+      "abilities": {
+        "attack": "talon_attack",
+        "skill": "talon_skill",
+        "ultimate": "talon_ult_2",
+        "leader": "talon_leader",
+        "passives": []
+      },
+      "companions": [],
+      "evolution": {
+        "gold": 18000,
+        "materials": [
+          {
+            "itemId": "sigil_thunder",
+            "qty": 20
+          },
+          {
+            "itemId": "saga_crystal",
+            "qty": 4
+          }
+        ]
+      },
+      "visual": "Stormquill Ranger: Agile ranger with a short dark cape, yellow and violet leathers and a longbow crackling with lightning. Tier 5 of 8; armour, weapon and effects grow more ornate and powerful with each tier."
+    },
+    {
+      "tier": 6,
+      "name": "Tempest Marksman",
+      "maxLevel": 60,
+      "baseStats": {
+        "hp": 2309,
+        "atk": 797,
+        "def": 439,
+        "rec": 485
+      },
+      "maxStats": {
+        "hp": 3349,
+        "atk": 1155,
+        "def": 636,
+        "rec": 703
+      },
+      "abilities": {
+        "attack": "talon_attack",
+        "skill": "talon_skill",
+        "ultimate": "talon_ult_2",
+        "leader": "talon_leader",
+        "passives": []
+      },
+      "companions": [],
+      "evolution": {
+        "gold": 35000,
+        "materials": [
+          {
+            "itemId": "sigil_thunder",
+            "qty": 30
+          },
+          {
+            "itemId": "saga_crystal",
+            "qty": 6
+          },
+          {
+            "itemId": "mythic_core",
+            "qty": 1
+          }
+        ]
+      },
+      "visual": "Tempest Marksman: Agile ranger with a short dark cape, yellow and violet leathers and a longbow crackling with lightning. Tier 6 of 8; armour, weapon and effects grow more ornate and powerful with each tier."
+    },
+    {
+      "tier": 7,
+      "name": "Thunderbird Rider",
+      "maxLevel": 80,
+      "baseStats": {
+        "hp": 3279,
+        "atk": 1131,
+        "def": 623,
+        "rec": 689
+      },
+      "maxStats": {
+        "hp": 4755,
+        "atk": 1641,
+        "def": 903,
+        "rec": 999
+      },
+      "abilities": {
+        "attack": "talon_attack",
+        "skill": "talon_skill",
+        "ultimate": "talon_ult_2",
+        "leader": "talon_leader",
+        "passives": []
+      },
+      "companions": [],
+      "evolution": {
+        "gold": 60000,
+        "materials": [
+          {
+            "itemId": "sigil_thunder",
+            "qty": 40
+          },
+          {
+            "itemId": "saga_crystal",
+            "qty": 10
+          },
+          {
+            "itemId": "mythic_core",
+            "qty": 3
+          }
+        ]
+      },
+      "visual": "Thunderbird Rider: Agile ranger with a short dark cape, yellow and violet leathers and a longbow crackling with lightning. Tier 7 of 8; armour, weapon and effects grow more ornate and powerful with each tier."
+    },
+    {
+      "tier": 8,
+      "name": "Sky Sovereign",
+      "maxLevel": 100,
+      "baseStats": {
+        "hp": 4657,
+        "atk": 1607,
+        "def": 885,
+        "rec": 978
+      },
+      "maxStats": {
+        "hp": 6752,
+        "atk": 2330,
+        "def": 1283,
+        "rec": 1418
+      },
+      "abilities": {
+        "attack": "talon_attack",
+        "skill": "talon_skill",
+        "ultimate": "talon_ult_2",
+        "leader": "talon_leader",
+        "passives": []
+      },
+      "companions": [],
+      "evolution": null,
+      "visual": "Sky Sovereign: Agile ranger with a short dark cape, yellow and violet leathers and a longbow crackling with lightning. Tier 8 of 8; armour, weapon and effects grow more ornate and powerful with each tier."
+    }
+  ]
+}

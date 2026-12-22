@@ -1,0 +1,181 @@
+[
+  {
+    "id": "aurelle_attack",
+    "name": "Vine Lash",
+    "kind": "attack",
+    "description": "Lashes one enemy twice with a glowing vine.",
+    "target": "single_enemy",
+    "power": 1,
+    "hits": 2,
+    "effects": [],
+    "vfx": "vfx.aurelle.chain_lash"
+  },
+  {
+    "id": "aurelle_skill_binding_verse",
+    "name": "Binding Verse",
+    "kind": "skill",
+    "description": "Reads a binding verse that strikes one enemy 3 times and lowers its DEF by 20% for 2 turns.",
+    "target": "single_enemy",
+    "power": 1.6,
+    "hits": 3,
+    "cooldown": 3,
+    "effects": [
+      {
+        "type": "debuff",
+        "stat": "def",
+        "amount": 0.2,
+        "turns": 2,
+        "target": "target"
+      }
+    ],
+    "vfx": "vfx.aurelle.binding_verse"
+  },
+  {
+    "id": "aurelle_skill_grimoire_chains",
+    "name": "Grimoire of Thorns",
+    "kind": "skill",
+    "description": "Thorned vines erupt from the grimoire, hitting all enemies 4 times and lowering their ATK by 15% for 2 turns.",
+    "target": "all_enemies",
+    "power": 1.3,
+    "hits": 4,
+    "cooldown": 3,
+    "effects": [
+      {
+        "type": "debuff",
+        "stat": "atk",
+        "amount": 0.15,
+        "turns": 2,
+        "target": "all_enemies"
+      }
+    ],
+    "vfx": "vfx.aurelle.grimoire_chains"
+  },
+  {
+    "id": "aurelle_ult_spark",
+    "name": "Spark of Summoning",
+    "kind": "ultimate",
+    "description": "A first, unsteady summoning that blasts one enemy 4 times.",
+    "target": "single_enemy",
+    "power": 2.2,
+    "hits": 4,
+    "effects": [],
+    "vfx": "vfx.aurelle.verdant_summons"
+  },
+  {
+    "id": "aurelle_ult_verdant_summons",
+    "name": "Verdant Summons",
+    "kind": "ultimate",
+    "description": "Calls a storm of spirit vines that hits all enemies 6 times.",
+    "target": "all_enemies",
+    "power": 2.2,
+    "hits": 6,
+    "effects": [],
+    "vfx": "vfx.aurelle.verdant_summons"
+  },
+  {
+    "id": "aurelle_ult_twin_pact",
+    "name": "Twin Pact: Thornfang Rush",
+    "kind": "ultimate",
+    "description": "Aurelle and both companions charge all enemies 8 times, then fill all allies' Burst gauges by 20.",
+    "target": "all_enemies",
+    "power": 3,
+    "hits": 8,
+    "effects": [
+      {
+        "type": "gauge",
+        "amount": 20,
+        "target": "all_allies"
+      }
+    ],
+    "vfx": "vfx.aurelle.twin_pact"
+  },
+  {
+    "id": "aurelle_ult_eternal_grimoire",
+    "name": "Eternal Grimoire: Sovereign Call",
+    "kind": "ultimate",
+    "description": "Opens the Eternal Grimoire: hits all enemies 12 times and raises all allies' ATK by 30% for 3 turns.",
+    "target": "all_enemies",
+    "power": 4.2,
+    "hits": 12,
+    "effects": [
+      {
+        "type": "buff",
+        "stat": "atk",
+        "amount": 0.3,
+        "turns": 3,
+        "target": "all_allies"
+      }
+    ],
+    "vfx": "vfx.aurelle.eternal_grimoire"
+  },
+  {
+    "id": "aurelle_leader_wardens_pact",
+    "name": "Warden's Pact",
+    "kind": "leader",
+    "description": "Earth allies gain 20% HP.",
+    "target": "all_allies",
+    "power": 0,
+    "hits": 0,
+    "effects": [
+      {
+        "type": "stat_boost",
+        "stat": "hp",
+        "amount": 0.2,
+        "element": "earth"
+      }
+    ]
+  },
+  {
+    "id": "aurelle_leader_sovereign_pact",
+    "name": "Sovereign Pact",
+    "kind": "leader",
+    "description": "All allies gain 25% HP and 25% ATK.",
+    "target": "all_allies",
+    "power": 0,
+    "hits": 0,
+    "effects": [
+      {
+        "type": "stat_boost",
+        "stat": "hp",
+        "amount": 0.25
+      },
+      {
+        "type": "stat_boost",
+        "stat": "atk",
+        "amount": 0.25
+      }
+    ]
+  },
+  {
+    "id": "aurelle_passive_chainward",
+    "name": "Barkward",
+    "kind": "passive",
+    "description": "Aurelle's DEF is raised by 15%.",
+    "target": "self",
+    "power": 0,
+    "hits": 0,
+    "effects": [
+      {
+        "type": "stat_boost",
+        "stat": "def",
+        "amount": 0.15
+      }
+    ]
+  },
+  {
+    "id": "aurelle_passive_endless_pages",
+    "name": "Endless Pages",
+    "kind": "passive",
+    "description": "Fills Aurelle's Burst gauge by 10 at the start of each turn.",
+    "target": "self",
+    "power": 0,
+    "hits": 0,
+    "effects": [
+      {
+        "type": "gauge",
+        "amount": 10,
+        "target": "self"
+      }
+    ]
+  }
+]

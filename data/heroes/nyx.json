@@ -1,0 +1,318 @@
+{
+  "id": "nyx",
+  "name": "Nyx",
+  "epithet": "the Veilthorn",
+  "element": "dark",
+  "heroClass": "rogue",
+  "lore": "A shadow who walks between moonbeams, hunting those who trade in forbidden magic.",
+  "palette": {
+    "hair": "#c9c4dd",
+    "primary": "#2a1f3d",
+    "secondary": "#5b2a6e",
+    "accent": "#c46bff",
+    "skin": "#d8b8a8"
+  },
+  "companions": [],
+  "tiers": [
+    {
+      "tier": 1,
+      "name": "Shade",
+      "maxLevel": 10,
+      "baseStats": {
+        "hp": 380,
+        "atk": 145,
+        "def": 70,
+        "rec": 80
+      },
+      "maxStats": {
+        "hp": 551,
+        "atk": 210,
+        "def": 102,
+        "rec": 116
+      },
+      "abilities": {
+        "attack": "nyx_attack",
+        "skill": "nyx_skill",
+        "ultimate": "nyx_ult_1",
+        "leader": null,
+        "passives": []
+      },
+      "companions": [],
+      "evolution": {
+        "gold": 500,
+        "materials": [
+          {
+            "itemId": "sigil_dark",
+            "qty": 3
+          }
+        ]
+      },
+      "visual": "Shade: Lithe assassin with silver hair, a deep-violet hooded cloak, a half mask and twin curved daggers trailing purple shadow. Tier 1 of 8; armour, weapon and effects grow more ornate and powerful with each tier."
+    },
+    {
+      "tier": 2,
+      "name": "Nightblade",
+      "maxLevel": 20,
+      "baseStats": {
+        "hp": 540,
+        "atk": 206,
+        "def": 99,
+        "rec": 114
+      },
+      "maxStats": {
+        "hp": 782,
+        "atk": 299,
+        "def": 144,
+        "rec": 165
+      },
+      "abilities": {
+        "attack": "nyx_attack",
+        "skill": "nyx_skill",
+        "ultimate": "nyx_ult_1",
+        "leader": null,
+        "passives": []
+      },
+      "companions": [],
+      "evolution": {
+        "gold": 1500,
+        "materials": [
+          {
+            "itemId": "sigil_dark",
+            "qty": 6
+          }
+        ]
+      },
+      "visual": "Nightblade: Lithe assassin with silver hair, a deep-violet hooded cloak, a half mask and twin curved daggers trailing purple shadow. Tier 2 of 8; armour, weapon and effects grow more ornate and powerful with each tier."
+    },
+    {
+      "tier": 3,
+      "name": "Veil Stalker",
+      "maxLevel": 30,
+      "baseStats": {
+        "hp": 766,
+        "atk": 292,
+        "def": 141,
+        "rec": 161
+      },
+      "maxStats": {
+        "hp": 1111,
+        "atk": 424,
+        "def": 205,
+        "rec": 234
+      },
+      "abilities": {
+        "attack": "nyx_attack",
+        "skill": "nyx_skill",
+        "ultimate": "nyx_ult_1",
+        "leader": "nyx_leader",
+        "passives": []
+      },
+      "companions": [],
+      "evolution": {
+        "gold": 4000,
+        "materials": [
+          {
+            "itemId": "sigil_dark",
+            "qty": 10
+          },
+          {
+            "itemId": "saga_crystal",
+            "qty": 1
+          }
+        ]
+      },
+      "visual": "Veil Stalker: Lithe assassin with silver hair, a deep-violet hooded cloak, a half mask and twin curved daggers trailing purple shadow. Tier 3 of 8; armour, weapon and effects grow more ornate and powerful with each tier."
+    },
+    {
+      "tier": 4,
+      "name": "Moonless Fang",
+      "maxLevel": 40,
+      "baseStats": {
+        "hp": 1088,
+        "atk": 415,
+        "def": 200,
+        "rec": 229
+      },
+      "maxStats": {
+        "hp": 1578,
+        "atk": 602,
+        "def": 291,
+        "rec": 332
+      },
+      "abilities": {
+        "attack": "nyx_attack",
+        "skill": "nyx_skill",
+        "ultimate": "nyx_ult_1",
+        "leader": "nyx_leader",
+        "passives": []
+      },
+      "companions": [],
+      "evolution": {
+        "gold": 9000,
+        "materials": [
+          {
+            "itemId": "sigil_dark",
+            "qty": 15
+          },
+          {
+            "itemId": "saga_crystal",
+            "qty": 2
+          }
+        ]
+      },
+      "visual": "Moonless Fang: Lithe assassin with silver hair, a deep-violet hooded cloak, a half mask and twin curved daggers trailing purple shadow. Tier 4 of 8; armour, weapon and effects grow more ornate and powerful with each tier."
+    },
+    {
+      "tier": 5,
+      "name": "Veilthorn Assassin",
+      "maxLevel": 50,
+      "baseStats": {
+        "hp": 1545,
+        "atk": 590,
+        "def": 285,
+        "rec": 325
+      },
+      "maxStats": {
+        "hp": 2240,
+        "atk": 855,
+        "def": 413,
+        "rec": 472
+      },
+      "abilities": {
+        "attack": "nyx_attack",
+        "skill": "nyx_skill",
+        "ultimate": "nyx_ult_2",
+        "leader": "nyx_leader",
+        "passives": []
+      },
+      "companions": [],
+      "evolution": {
+        "gold": 18000,
+        "materials": [
+          {
+            "itemId": "sigil_dark",
+            "qty": 20
+          },
+          {
+            "itemId": "saga_crystal",
+            "qty": 4
+          }
+        ]
+      },
+      "visual": "Veilthorn Assassin: Lithe assassin with silver hair, a deep-violet hooded cloak, a half mask and twin curved daggers trailing purple shadow. Tier 5 of 8; armour, weapon and effects grow more ornate and powerful with each tier."
+    },
+    {
+      "tier": 6,
+      "name": "Umbral Reaper",
+      "maxLevel": 60,
+      "baseStats": {
+        "hp": 2194,
+        "atk": 837,
+        "def": 404,
+        "rec": 462
+      },
+      "maxStats": {
+        "hp": 3181,
+        "atk": 1214,
+        "def": 586,
+        "rec": 670
+      },
+      "abilities": {
+        "attack": "nyx_attack",
+        "skill": "nyx_skill",
+        "ultimate": "nyx_ult_2",
+        "leader": "nyx_leader",
+        "passives": []
+      },
+      "companions": [],
+      "evolution": {
+        "gold": 35000,
+        "materials": [
+          {
+            "itemId": "sigil_dark",
+            "qty": 30
+          },
+          {
+            "itemId": "saga_crystal",
+            "qty": 6
+          },
+          {
+            "itemId": "mythic_core",
+            "qty": 1
+          }
+        ]
+      },
+      "visual": "Umbral Reaper: Lithe assassin with silver hair, a deep-violet hooded cloak, a half mask and twin curved daggers trailing purple shadow. Tier 6 of 8; armour, weapon and effects grow more ornate and powerful with each tier."
+    },
+    {
+      "tier": 7,
+      "name": "Eclipse Phantom",
+      "maxLevel": 80,
+      "baseStats": {
+        "hp": 3115,
+        "atk": 1189,
+        "def": 574,
+        "rec": 656
+      },
+      "maxStats": {
+        "hp": 4517,
+        "atk": 1724,
+        "def": 832,
+        "rec": 951
+      },
+      "abilities": {
+        "attack": "nyx_attack",
+        "skill": "nyx_skill",
+        "ultimate": "nyx_ult_2",
+        "leader": "nyx_leader",
+        "passives": []
+      },
+      "companions": [],
+      "evolution": {
+        "gold": 60000,
+        "materials": [
+          {
+            "itemId": "sigil_dark",
+            "qty": 40
+          },
+          {
+            "itemId": "saga_crystal",
+            "qty": 10
+          },
+          {
+            "itemId": "mythic_core",
+            "qty": 3
+          }
+        ]
+      },
+      "visual": "Eclipse Phantom: Lithe assassin with silver hair, a deep-violet hooded cloak, a half mask and twin curved daggers trailing purple shadow. Tier 7 of 8; armour, weapon and effects grow more ornate and powerful with each tier."
+    },
+    {
+      "tier": 8,
+      "name": "Sovereign of Night",
+      "maxLevel": 100,
+      "baseStats": {
+        "hp": 4424,
+        "atk": 1688,
+        "def": 815,
+        "rec": 931
+      },
+      "maxStats": {
+        "hp": 6415,
+        "atk": 2448,
+        "def": 1182,
+        "rec": 1350
+      },
+      "abilities": {
+        "attack": "nyx_attack",
+        "skill": "nyx_skill",
+        "ultimate": "nyx_ult_2",
+        "leader": "nyx_leader",
+        "passives": []
+      },
+      "companions": [],
+      "evolution": null,
+      "visual": "Sovereign of Night: Lithe assassin with silver hair, a deep-violet hooded cloak, a half mask and twin curved daggers trailing purple shadow. Tier 8 of 8; armour, weapon and effects grow more ornate and powerful with each tier."
+    }
+  ]
+}

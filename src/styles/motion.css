@@ -1,0 +1,59 @@
+/* Motion layer: screen/modal/toast transitions, press feedback, ambient polish.
+   transform/opacity/scale only. */
+:root { --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1); --ease-pop: cubic-bezier(0.34, 1.56, 0.64, 1); }
+
+/* ---- Screen transitions (replaces main.css screen-in) ---- */
+.screen { animation: none; }
+.screen.screen-enter { animation: m-screen-in 220ms var(--ease-out) both; }
+@keyframes m-screen-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+.screen-leaving {
+  position: fixed; top: 0; left: 0; width: 100%; height: var(--stage-h); overflow: hidden;
+  pointer-events: none; z-index: 5;
+  animation: m-screen-out 120ms ease-in both;
+}
+@keyframes m-screen-out { from { opacity: 1; transform: none; } to { opacity: 0; transform: translateY(-6px); } }
+
+/* ---- Modals ---- */
+.modal-backdrop { animation: m-fade-in 180ms ease-out both; }
+.modal-backdrop > .modal { animation: m-modal-in 260ms var(--ease-pop) both; }
+.modal-backdrop.closing { animation: m-fade-out 150ms ease-in both; pointer-events: none; }
+.modal-backdrop.closing > .modal { animation: m-modal-out 150ms ease-in both; }
+@keyframes m-fade-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes m-fade-out { from { opacity: 1; } to { opacity: 0; } }
+@keyframes m-modal-in { from { opacity: 0; transform: scale(0.9) translateY(8px); } to { opacity: 1; transform: none; } }
+@keyframes m-modal-out { from { opacity: 1; transform: none; } to { opacity: 0; transform: scale(0.94); } }
+
+/* ---- Toasts ---- */
+.toast { transition: none; animation: m-toast-in 380ms var(--ease-pop) both; }
+.toast.out { opacity: 1; transform: none; animation: m-toast-out 300ms ease-in both; }
+@keyframes m-toast-in { from { opacity: 0; transform: translateY(-24px) scale(0.96); } to { opacity: 1; transform: none; } }
+@keyframes m-toast-out { from { opacity: 1; transform: none; } to { opacity: 0; transform: translateY(-16px); } }
+
+/* ---- Helpers ---- */
+.pop-in { animation: m-pop 380ms var(--ease-pop) both; }
+@keyframes m-pop { from { opacity: 0; scale: 0.6; } to { opacity: 1; scale: 1; } }
+.stagger-in { animation: m-stagger 320ms var(--ease-out) var(--stagger, 0ms) both; }
+@keyframes m-stagger { from { opacity: 0; translate: 0 12px; } to { opacity: 1; translate: 0 0; } }
+
+/* ---- Press feedback: uses the `scale` property so existing `transform`s are untouched ---- */
+.btn, .chip, .item-slot, .booster, .seg, .camp {
+  transition: scale 140ms var(--ease-pop), filter 120ms ease-out;
+  -webkit-tap-highlight-color: transparent;
+}
+.btn:active, .chip:active, .item-slot:active, .booster:active, .seg:active,
+.camp:active {
+  scale: 0.96; transition-duration: 70ms; transition-timing-function: ease-out;
+}
+.btn:disabled:active, .btn[disabled]:active { scale: 1; }
+
+/* ---- Ambient polish ---- */
+@media (hover: hover) {
+  .btn:not(:disabled):hover { filter: brightness(1.12) drop-shadow(0 0 6px #e6c25a66); }
+}
+.btn:not(:disabled):active { filter: brightness(1.2) drop-shadow(0 0 8px #ffe08a88); }
+
+@media (prefers-reduced-motion: reduce) {
+  .screen.screen-enter, .screen-leaving, .modal-backdrop, .modal-backdrop > .modal, .toast, .toast.out,
+  .pop-in, .stagger-in { animation: none !important; }
+  .btn, .chip, .item-slot, .booster, .seg, .camp { transition: none; }
+}

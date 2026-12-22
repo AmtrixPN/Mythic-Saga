@@ -1,0 +1,318 @@
+{
+  "id": "brann",
+  "name": "Brann",
+  "epithet": "the Ashforged",
+  "element": "fire",
+  "heroClass": "warrior",
+  "lore": "A blacksmith's son who quenched his greatsword in a dragon's ember and never let the fire go out.",
+  "palette": {
+    "hair": "#7a2e1c",
+    "primary": "#8c2a1e",
+    "secondary": "#3b2a24",
+    "accent": "#f0913a",
+    "skin": "#e2a986"
+  },
+  "companions": [],
+  "tiers": [
+    {
+      "tier": 1,
+      "name": "Ember Recruit",
+      "maxLevel": 10,
+      "baseStats": {
+        "hp": 470,
+        "atk": 130,
+        "def": 88,
+        "rec": 70
+      },
+      "maxStats": {
+        "hp": 682,
+        "atk": 189,
+        "def": 128,
+        "rec": 102
+      },
+      "abilities": {
+        "attack": "brann_attack",
+        "skill": "brann_skill",
+        "ultimate": "brann_ult_1",
+        "leader": null,
+        "passives": []
+      },
+      "companions": [],
+      "evolution": {
+        "gold": 500,
+        "materials": [
+          {
+            "itemId": "sigil_fire",
+            "qty": 3
+          }
+        ]
+      },
+      "visual": "Ember Recruit: Broad-shouldered warrior with a crimson-red tabard over dark iron plate and a smouldering greatsword. Tier 1 of 8; armour, weapon and effects grow more ornate and powerful with each tier."
+    },
+    {
+      "tier": 2,
+      "name": "Forge Squire",
+      "maxLevel": 20,
+      "baseStats": {
+        "hp": 667,
+        "atk": 185,
+        "def": 125,
+        "rec": 99
+      },
+      "maxStats": {
+        "hp": 968,
+        "atk": 268,
+        "def": 181,
+        "rec": 144
+      },
+      "abilities": {
+        "attack": "brann_attack",
+        "skill": "brann_skill",
+        "ultimate": "brann_ult_1",
+        "leader": null,
+        "passives": []
+      },
+      "companions": [],
+      "evolution": {
+        "gold": 1500,
+        "materials": [
+          {
+            "itemId": "sigil_fire",
+            "qty": 6
+          }
+        ]
+      },
+      "visual": "Forge Squire: Broad-shouldered warrior with a crimson-red tabard over dark iron plate and a smouldering greatsword. Tier 2 of 8; armour, weapon and effects grow more ornate and powerful with each tier."
+    },
+    {
+      "tier": 3,
+      "name": "Cinder Knight",
+      "maxLevel": 30,
+      "baseStats": {
+        "hp": 948,
+        "atk": 262,
+        "def": 177,
+        "rec": 141
+      },
+      "maxStats": {
+        "hp": 1374,
+        "atk": 380,
+        "def": 257,
+        "rec": 205
+      },
+      "abilities": {
+        "attack": "brann_attack",
+        "skill": "brann_skill",
+        "ultimate": "brann_ult_1",
+        "leader": "brann_leader",
+        "passives": []
+      },
+      "companions": [],
+      "evolution": {
+        "gold": 4000,
+        "materials": [
+          {
+            "itemId": "sigil_fire",
+            "qty": 10
+          },
+          {
+            "itemId": "saga_crystal",
+            "qty": 1
+          }
+        ]
+      },
+      "visual": "Cinder Knight: Broad-shouldered warrior with a crimson-red tabard over dark iron plate and a smouldering greatsword. Tier 3 of 8; armour, weapon and effects grow more ornate and powerful with each tier."
+    },
+    {
+      "tier": 4,
+      "name": "Blazeguard",
+      "maxLevel": 40,
+      "baseStats": {
+        "hp": 1346,
+        "atk": 372,
+        "def": 252,
+        "rec": 200
+      },
+      "maxStats": {
+        "hp": 1951,
+        "atk": 540,
+        "def": 365,
+        "rec": 291
+      },
+      "abilities": {
+        "attack": "brann_attack",
+        "skill": "brann_skill",
+        "ultimate": "brann_ult_1",
+        "leader": "brann_leader",
+        "passives": []
+      },
+      "companions": [],
+      "evolution": {
+        "gold": 9000,
+        "materials": [
+          {
+            "itemId": "sigil_fire",
+            "qty": 15
+          },
+          {
+            "itemId": "saga_crystal",
+            "qty": 2
+          }
+        ]
+      },
+      "visual": "Blazeguard: Broad-shouldered warrior with a crimson-red tabard over dark iron plate and a smouldering greatsword. Tier 4 of 8; armour, weapon and effects grow more ornate and powerful with each tier."
+    },
+    {
+      "tier": 5,
+      "name": "Ashforged Vanguard",
+      "maxLevel": 50,
+      "baseStats": {
+        "hp": 1911,
+        "atk": 529,
+        "def": 358,
+        "rec": 285
+      },
+      "maxStats": {
+        "hp": 2771,
+        "atk": 766,
+        "def": 519,
+        "rec": 413
+      },
+      "abilities": {
+        "attack": "brann_attack",
+        "skill": "brann_skill",
+        "ultimate": "brann_ult_2",
+        "leader": "brann_leader",
+        "passives": []
+      },
+      "companions": [],
+      "evolution": {
+        "gold": 18000,
+        "materials": [
+          {
+            "itemId": "sigil_fire",
+            "qty": 20
+          },
+          {
+            "itemId": "saga_crystal",
+            "qty": 4
+          }
+        ]
+      },
+      "visual": "Ashforged Vanguard: Broad-shouldered warrior with a crimson-red tabard over dark iron plate and a smouldering greatsword. Tier 5 of 8; armour, weapon and effects grow more ornate and powerful with each tier."
+    },
+    {
+      "tier": 6,
+      "name": "Pyre Champion",
+      "maxLevel": 60,
+      "baseStats": {
+        "hp": 2714,
+        "atk": 751,
+        "def": 508,
+        "rec": 404
+      },
+      "maxStats": {
+        "hp": 3935,
+        "atk": 1088,
+        "def": 737,
+        "rec": 586
+      },
+      "abilities": {
+        "attack": "brann_attack",
+        "skill": "brann_skill",
+        "ultimate": "brann_ult_2",
+        "leader": "brann_leader",
+        "passives": []
+      },
+      "companions": [],
+      "evolution": {
+        "gold": 35000,
+        "materials": [
+          {
+            "itemId": "sigil_fire",
+            "qty": 30
+          },
+          {
+            "itemId": "saga_crystal",
+            "qty": 6
+          },
+          {
+            "itemId": "mythic_core",
+            "qty": 1
+          }
+        ]
+      },
+      "visual": "Pyre Champion: Broad-shouldered warrior with a crimson-red tabard over dark iron plate and a smouldering greatsword. Tier 6 of 8; armour, weapon and effects grow more ornate and powerful with each tier."
+    },
+    {
+      "tier": 7,
+      "name": "Inferno Warlord",
+      "maxLevel": 80,
+      "baseStats": {
+        "hp": 3853,
+        "atk": 1066,
+        "def": 721,
+        "rec": 574
+      },
+      "maxStats": {
+        "hp": 5587,
+        "atk": 1545,
+        "def": 1046,
+        "rec": 832
+      },
+      "abilities": {
+        "attack": "brann_attack",
+        "skill": "brann_skill",
+        "ultimate": "brann_ult_2",
+        "leader": "brann_leader",
+        "passives": []
+      },
+      "companions": [],
+      "evolution": {
+        "gold": 60000,
+        "materials": [
+          {
+            "itemId": "sigil_fire",
+            "qty": 40
+          },
+          {
+            "itemId": "saga_crystal",
+            "qty": 10
+          },
+          {
+            "itemId": "mythic_core",
+            "qty": 3
+          }
+        ]
+      },
+      "visual": "Inferno Warlord: Broad-shouldered warrior with a crimson-red tabard over dark iron plate and a smouldering greatsword. Tier 7 of 8; armour, weapon and effects grow more ornate and powerful with each tier."
+    },
+    {
+      "tier": 8,
+      "name": "Sunforged Conqueror",
+      "maxLevel": 100,
+      "baseStats": {
+        "hp": 5472,
+        "atk": 1513,
+        "def": 1024,
+        "rec": 815
+      },
+      "maxStats": {
+        "hp": 7934,
+        "atk": 2194,
+        "def": 1485,
+        "rec": 1182
+      },
+      "abilities": {
+        "attack": "brann_attack",
+        "skill": "brann_skill",
+        "ultimate": "brann_ult_2",
+        "leader": "brann_leader",
+        "passives": []
+      },
+      "companions": [],
+      "evolution": null,
+      "visual": "Sunforged Conqueror: Broad-shouldered warrior with a crimson-red tabard over dark iron plate and a smouldering greatsword. Tier 8 of 8; armour, weapon and effects grow more ornate and powerful with each tier."
+    }
+  ]
+}

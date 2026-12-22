@@ -1,0 +1,368 @@
+{
+  "id": 1,
+  "name": "The Orc Frontier",
+  "element": "earth",
+  "era": {
+    "from": "Hamlet",
+    "to": "Village"
+  },
+  "page": "The Page of Roots",
+  "summary": "Hollow-eyed orc war bands pour out of the hills. Push them back and learn what they are running from.",
+  "chapters": [
+    {
+      "id": 1,
+      "name": "The Whispering Wilds",
+      "region": "Orc Frontier",
+      "color": "#2f6b3e",
+      "foes": [
+        "orc_grunt",
+        "orc_spearhand",
+        "moss_slime",
+        "ember_imp",
+        "storm_wisp"
+      ],
+      "boss": "vargul_tuskbreaker",
+      "areas": [
+        {
+          "name": "The Old Library Road",
+          "text": "Slimes, thralls and a drake hold the road to the ruined library.",
+          "stages": [
+            "Mossy Trail",
+            "Brookside Ruins",
+            "Shadowed Grove",
+            "Ashen Hollow",
+            "The Open Gate"
+          ]
+        },
+        {
+          "name": "Bramblewood Trails",
+          "text": "Orc scouts have cut new paths through the bramble.",
+          "stages": [
+            "Snapped Branches",
+            "Scout's Fire",
+            "Thornback Ford",
+            "The Trampled Glade",
+            "Bramblewood Lookout"
+          ]
+        },
+        {
+          "name": "Millstream Farms",
+          "text": "Burned barns and empty fields, and something still moving in the grain.",
+          "stages": [
+            "Ashes in the Barley",
+            "The Silent Mill",
+            "Broken Fences",
+            "Granary Stand",
+            "The Miller's Bridge"
+          ]
+        },
+        {
+          "name": "Hillfoot Camp",
+          "text": "The first real war camp, ringed with sharpened stakes.",
+          "stages": [
+            "Outer Stakes",
+            "The Boar Pens",
+            "Watchfire Row",
+            "Stolen Stores",
+            "The Quartermaster's Tent"
+          ]
+        },
+        {
+          "name": "Tuskbreaker's Palisade",
+          "text": "A wall of felled trees with an orc chieftain behind it.",
+          "stages": [
+            "The Felled Wall",
+            "Arrows from Above",
+            "Breach at Dawn",
+            "The Chieftain's Guard",
+            "Tuskbreaker's Yard"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "name": "The Duskmire",
+      "region": "Orc Frontier",
+      "color": "#4a5a3a",
+      "foes": [
+        "bog_lurker",
+        "mire_witch",
+        "orc_grunt",
+        "grave_thrall",
+        "brook_crab"
+      ],
+      "boss": "old_mother_sallow",
+      "areas": [
+        {
+          "name": "Reedwater Edge",
+          "text": "The road sinks into black water and the frogs stop singing.",
+          "stages": [
+            "Sinking Road",
+            "Reed Whispers",
+            "The Drowned Cart",
+            "Leech Shallows",
+            "Lantern Post"
+          ]
+        },
+        {
+          "name": "Stilt Village",
+          "text": "Fisherfolk lived here once. Their lamps are still lit.",
+          "stages": [
+            "Empty Jetties",
+            "Nets of Bone",
+            "The Lit Window",
+            "Rotting Planks",
+            "The Fishwife's House"
+          ]
+        },
+        {
+          "name": "Gloamroot Tangle",
+          "text": "Roots as thick as towers, and witches nesting between them.",
+          "stages": [
+            "Under the Roots",
+            "Glowcap Hollow",
+            "Hanging Charms",
+            "The Hag Stones",
+            "Coven Ring"
+          ]
+        },
+        {
+          "name": "The Bone Causeway",
+          "text": "Orcs laid this path with their own dead.",
+          "stages": [
+            "First Skull",
+            "Marrow Bridge",
+            "Crow Parliament",
+            "The Marching Dead",
+            "Causeway's End"
+          ]
+        },
+        {
+          "name": "Sallow's Hut",
+          "text": "A crooked hut on crooked legs, and the smell of soup.",
+          "stages": [
+            "The Garden of Teeth",
+            "Jars and Whispers",
+            "The Cauldron Yard",
+            "Doorstep",
+            "Mother's Table"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "name": "Ironroot Reach",
+      "region": "Orc Frontier",
+      "color": "#7a5a32",
+      "foes": [
+        "orc_brute",
+        "dire_boar",
+        "orc_spearhand",
+        "war_drummer",
+        "moss_slime"
+      ],
+      "boss": "grukk_the_siegewright",
+      "areas": [
+        {
+          "name": "The Stump Fields",
+          "text": "A forest cut to feed the war machines.",
+          "stages": [
+            "A Thousand Stumps",
+            "Sawpit",
+            "The Log Haulers",
+            "Resin Fires",
+            "The Last Oak"
+          ]
+        },
+        {
+          "name": "Boar Run",
+          "text": "Orc riders train their beasts on the open slope.",
+          "stages": [
+            "Churned Earth",
+            "Rider's Slalom",
+            "The Feeding Troughs",
+            "Stampede",
+            "The Breeding Pens"
+          ]
+        },
+        {
+          "name": "Ironroot Mine",
+          "text": "The old mine is open again, and it is not the dwarves digging.",
+          "stages": [
+            "Mine Head",
+            "Cart Track Nine",
+            "The Flooded Gallery",
+            "Hammers Below",
+            "The Ore Heart"
+          ]
+        },
+        {
+          "name": "The Siege Yards",
+          "text": "Rams, towers and catapults, all of them pointed at your village.",
+          "stages": [
+            "Rows of Rams",
+            "The Rope Walk",
+            "Tar and Pitch",
+            "The Half-Built Tower",
+            "Counterweight"
+          ]
+        },
+        {
+          "name": "Grukk's Foundry",
+          "text": "The siegewright works day and night. He says he is almost out of time.",
+          "stages": [
+            "Slag Gate",
+            "The Bellows Hall",
+            "Chain Lift",
+            "The Great Mould",
+            "Grukk's Masterpiece"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "name": "Cinderpeak Foothills",
+      "region": "Orc Frontier",
+      "color": "#8a3a22",
+      "foes": [
+        "cinder_hound",
+        "orc_shaman",
+        "orc_brute",
+        "ember_imp",
+        "ironhide_troll"
+      ],
+      "boss": "ysha_ashspeaker",
+      "areas": [
+        {
+          "name": "The Scorched Pass",
+          "text": "The grass is burnt in long, straight lines, like writing.",
+          "stages": [
+            "Burnt Verse",
+            "Smoulder Bend",
+            "Hound Tracks",
+            "Ashfall",
+            "The Black Milestone"
+          ]
+        },
+        {
+          "name": "Trollbridge",
+          "text": "Three bridges, three trolls and no toll they will accept.",
+          "stages": [
+            "First Bridge",
+            "Second Bridge",
+            "The Broken Span",
+            "Under the Arch",
+            "Third Bridge"
+          ]
+        },
+        {
+          "name": "Shaman Terraces",
+          "text": "Drums on every ledge and a fire that burns without wood.",
+          "stages": [
+            "Lowest Ledge",
+            "Spirit Poles",
+            "The Smoke Lodge",
+            "Bone Dice",
+            "The Highest Ledge"
+          ]
+        },
+        {
+          "name": "Emberfall Caves",
+          "text": "Warm caves where the clans hide those who can no longer speak.",
+          "stages": [
+            "The Warm Dark",
+            "Painted Walls",
+            "The Quiet Children",
+            "Glowing Seams",
+            "The Sealed Cave"
+          ]
+        },
+        {
+          "name": "The Ashen Circle",
+          "text": "Ysha reads the future in cinders. She has already read yours.",
+          "stages": [
+            "Ring of Standing Coals",
+            "Ash Dancers",
+            "The Unburnt Man",
+            "Embers Rising",
+            "Ashspeaker's Seat"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "name": "Warlord's Crown",
+      "region": "Orc Frontier",
+      "color": "#6a2a22",
+      "foes": [
+        "orc_warguard",
+        "orc_shaman",
+        "war_drummer",
+        "ironhide_troll",
+        "cinder_hound"
+      ],
+      "boss": "gorrakh",
+      "areas": [
+        {
+          "name": "The Banner Road",
+          "text": "Every clan in the hills has hung its banner here.",
+          "stages": [
+            "Banner of the Boar",
+            "Banner of the Axe",
+            "Banner of the Owl",
+            "The Torn Banner",
+            "The Bannerless Clan"
+          ]
+        },
+        {
+          "name": "Fortress Outworks",
+          "text": "Ditches, dry moats and a great many archers.",
+          "stages": [
+            "The Dry Moat",
+            "Spike Trench",
+            "Murder Holes",
+            "The Sally Port",
+            "Gatehouse"
+          ]
+        },
+        {
+          "name": "The Clan Halls",
+          "text": "The long halls are crowded with orcs who have nowhere else to go.",
+          "stages": [
+            "Hall of Hearths",
+            "The Trophy Stair",
+            "Arena Floor",
+            "The Wounded Hall",
+            "Champion's Bout"
+          ]
+        },
+        {
+          "name": "The Broken Battlements",
+          "text": "The north wall is broken. It was broken from the outside.",
+          "stages": [
+            "North Stair",
+            "The Clawed Stones",
+            "Wind and Rooks",
+            "The Pale Gap",
+            "What the Wall Saw"
+          ]
+        },
+        {
+          "name": "The Crown",
+          "text": "A throne of axes, a cracked crown, and the last sane orc.",
+          "stages": [
+            "Warguard Oath",
+            "The Drum Never Stops",
+            "Steps of Iron",
+            "The King's Shadow",
+            "Gorrakh, Warlord of the Broken Crown"
+          ]
+        }
+      ]
+    }
+  ]
+}

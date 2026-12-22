@@ -1,0 +1,59 @@
+[
+  {
+    "id": "talon_attack",
+    "name": "Spark Arrow",
+    "kind": "attack",
+    "description": "Strikes one enemy 3 time(s).",
+    "target": "single_enemy",
+    "power": 1,
+    "hits": 3,
+    "effects": []
+  },
+  {
+    "id": "talon_skill",
+    "name": "Chain Lightning",
+    "description": "Strikes random enemies 5 times.",
+    "target": "random_enemies",
+    "power": 1.4,
+    "hits": 5,
+    "cooldown": 3,
+    "effects": [],
+    "kind": "skill"
+  },
+  {
+    "id": "talon_ult_1",
+    "name": "Volt Volley",
+    "description": "Rains arrows on all enemies 7 times.",
+    "target": "all_enemies",
+    "power": 2.1,
+    "hits": 7,
+    "effects": [],
+    "kind": "ultimate"
+  },
+  {
+    "id": "talon_ult_2",
+    "name": "Thunderbird Dive",
+    "description": "Hits all enemies 10 times.",
+    "target": "all_enemies",
+    "power": 3.2,
+    "hits": 10,
+    "effects": [],
+    "kind": "ultimate"
+  },
+  {
+    "id": "talon_leader",
+    "name": "Storm Eye",
+    "description": "All allies gain 15% ATK.",
+    "effects": [
+      {
+        "type": "stat_boost",
+        "stat": "atk",
+        "amount": 0.15
+      }
+    ],
+    "kind": "leader",
+    "target": "all_allies",
+    "power": 0,
+    "hits": 0
+  }
+]

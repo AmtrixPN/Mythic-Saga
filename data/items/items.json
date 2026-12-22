@@ -1,0 +1,96 @@
+[
+  {
+    "id": "sigil_fire",
+    "name": "Ember Sigil",
+    "kind": "material",
+    "rarity": 2,
+    "element": "fire",
+    "description": "A carved fire rune stone used to evolve fire heroes."
+  },
+  {
+    "id": "sigil_water",
+    "name": "Tide Sigil",
+    "kind": "material",
+    "rarity": 2,
+    "element": "water",
+    "description": "A carved water rune stone used to evolve water heroes."
+  },
+  {
+    "id": "sigil_earth",
+    "name": "Verdant Sigil",
+    "kind": "material",
+    "rarity": 2,
+    "element": "earth",
+    "description": "A carved earth rune stone used to evolve earth heroes."
+  },
+  {
+    "id": "sigil_thunder",
+    "name": "Storm Sigil",
+    "kind": "material",
+    "rarity": 2,
+    "element": "thunder",
+    "description": "A carved thunder rune stone used to evolve thunder heroes."
+  },
+  {
+    "id": "sigil_light",
+    "name": "Dawn Sigil",
+    "kind": "material",
+    "rarity": 2,
+    "element": "light",
+    "description": "A carved light rune stone used to evolve light heroes."
+  },
+  {
+    "id": "sigil_dark",
+    "name": "Umbral Sigil",
+    "kind": "material",
+    "rarity": 2,
+    "element": "dark",
+    "description": "A carved dark rune stone used to evolve dark heroes."
+  },
+  {
+    "id": "saga_crystal",
+    "name": "Saga Crystal",
+    "kind": "material",
+    "rarity": 4,
+    "description": "A crystal holding a fragment of a hero's legend. Needed for higher evolutions."
+  },
+  {
+    "id": "mythic_core",
+    "name": "Mythic Core",
+    "kind": "material",
+    "rarity": 5,
+    "description": "A pulsing core of pure mythic power. Needed for the final evolutions."
+  },
+  {
+    "id": "tome_minor",
+    "name": "Minor Tome of Insight",
+    "kind": "consumable",
+    "rarity": 1,
+    "xp": 150,
+    "description": "Grants 150 XP to a hero."
+  },
+  {
+    "id": "tome_greater",
+    "name": "Greater Tome of Insight",
+    "kind": "consumable",
+    "rarity": 3,
+    "xp": 900,
+    "description": "Grants 900 XP to a hero."
+  },
+  {
+    "id": "tome_grand",
+    "name": "Grand Tome of Insight",
+    "kind": "consumable",
+    "rarity": 4,
+    "xp": 8000,
+    "description": "Grants 8,000 XP to a hero."
+  },
+  {
+    "id": "tome_mythic",
+    "name": "Mythic Tome of Insight",
+    "kind": "consumable",
+    "rarity": 5,
+    "xp": 60000,
+    "description": "Grants 60,000 XP to a hero."
+  }
+]

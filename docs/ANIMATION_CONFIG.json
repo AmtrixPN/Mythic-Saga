@@ -1,0 +1,822 @@
+{
+  "schemaVersion": 1,
+  "updated": "2026-12-21",
+  "description": "Animation and motion defaults for Mythic Saga. Read by the engine; the human-readable spec is docs/ART_ANIMATION_SPEC.md. Frame indices are 0-based. Anchors and effectAnchors are fractions of the frame (0,0 = top-left). A registry entry's own animation block overrides these defaults. Durations in ms.",
+  "renderModes": {
+    "hd": [
+      "title",
+      "intro",
+      "menu",
+      "loading",
+      "quest_map",
+      "world_map",
+      "mission_prep",
+      "team",
+      "units",
+      "summon",
+      "forge",
+      "ui",
+      "cut_in",
+      "battle_ui"
+    ],
+    "pixel": [
+      "battle_sprites",
+      "battle_backgrounds",
+      "battle_vfx",
+      "village"
+    ],
+    "rule": "One mode per screen. Never show the same character as a pixel sprite and an HD illustration on one screen; the Saga Burst cut-in is a full-screen takeover and counts as its own screen."
+  },
+  "sprites": {
+    "hero": {
+      "frameSize": {
+        "t1_5": 96,
+        "t6_8": 128
+      },
+      "anchor": {
+        "t1_5": {
+          "x": 0.42,
+          "y": 0.917
+        },
+        "t6_8": {
+          "x": 0.42,
+          "y": 0.922
+        }
+      },
+      "bodyCenter": {
+        "t1_5": {
+          "x": 0.42,
+          "y": 0.583
+        },
+        "t6_8": {
+          "x": 0.42,
+          "y": 0.578
+        }
+      },
+      "headTop": {
+        "t1_5": 0.271,
+        "t6_8": 0.234
+      },
+      "facing": "right",
+      "fallback": "idle",
+      "animations": {
+        "idle": {
+          "frames": 6,
+          "fps": 8,
+          "loop": true,
+          "hitFrame": null,
+          "anchor": {
+            "x": 0.42,
+            "y": 0.917
+          },
+          "effectAnchor": null,
+          "fpsIf4Frames": 6
+        },
+        "move": {
+          "frames": 6,
+          "fps": 14,
+          "loop": false,
+          "hitFrame": null,
+          "anchor": {
+            "x": 0.42,
+            "y": 0.917
+          },
+          "effectAnchor": null
+        },
+        "attack": {
+          "frames": 6,
+          "fps": 12,
+          "loop": false,
+          "hitFrame": 3,
+          "anchor": {
+            "x": 0.42,
+            "y": 0.917
+          },
+          "effectAnchor": {
+            "x": 0.86,
+            "y": 0.52
+          }
+        },
+        "skill": {
+          "frames": 8,
+          "fps": 12,
+          "loop": false,
+          "hitFrame": 5,
+          "anchor": {
+            "x": 0.42,
+            "y": 0.917
+          },
+          "effectAnchor": {
+            "x": 0.82,
+            "y": 0.45
+          }
+        },
+        "burst": {
+          "frames": 12,
+          "fps": 14,
+          "loop": false,
+          "hitFrame": 8,
+          "anchor": {
+            "x": 0.42,
+            "y": 0.917
+          },
+          "effectAnchor": {
+            "x": 0.8,
+            "y": 0.4
+          }
+        },
+        "hurt": {
+          "frames": 3,
+          "fps": 12,
+          "loop": false,
+          "hitFrame": null,
+          "anchor": {
+            "x": 0.42,
+            "y": 0.917
+          },
+          "effectAnchor": null
+        },
+        "ko": {
+          "frames": 6,
+          "fps": 10,
+          "loop": false,
+          "hitFrame": null,
+          "anchor": {
+            "x": 0.42,
+            "y": 0.917
+          },
+          "effectAnchor": null,
+          "holdLast": true,
+          "koOpacity": 0.45,
+          "koGrayscale": 1
+        },
+        "victory": {
+          "frames": 8,
+          "fps": 10,
+          "loop": true,
+          "hitFrame": null,
+          "anchor": {
+            "x": 0.42,
+            "y": 0.917
+          },
+          "effectAnchor": null,
+          "loopFrom": 4
+        },
+        "revive": {
+          "frames": 8,
+          "fps": 12,
+          "loop": false,
+          "hitFrame": null,
+          "anchor": {
+            "x": 0.42,
+            "y": 0.917
+          },
+          "effectAnchor": null
+        }
+      }
+    },
+    "companion": {
+      "anchor": {
+        "x": 0.5,
+        "y": 0.92
+      },
+      "animations": {
+        "idle": {
+          "frames": 6,
+          "fps": 8,
+          "loop": true,
+          "hitFrame": null
+        },
+        "attack": {
+          "frames": 6,
+          "fps": 12,
+          "loop": false,
+          "hitFrame": 3,
+          "effectAnchor": {
+            "x": 0.85,
+            "y": 0.5
+          }
+        }
+      }
+    },
+    "enemy": {
+      "facing": "left",
+      "frameSize": {
+        "small": 96,
+        "large": 128,
+        "boss": 192,
+        "finale": 256
+      },
+      "anchor": {
+        "small": {
+          "x": 0.58,
+          "y": 0.917
+        },
+        "large": {
+          "x": 0.58,
+          "y": 0.922
+        },
+        "boss": {
+          "x": 0.57,
+          "y": 0.94
+        },
+        "finale": {
+          "x": 0.57,
+          "y": 0.9375
+        }
+      },
+      "animations": {
+        "idle": {
+          "frames": 4,
+          "fps": 6,
+          "loop": true,
+          "hitFrame": null,
+          "effectAnchor": null
+        },
+        "attack": {
+          "frames": 6,
+          "fps": 12,
+          "loop": false,
+          "hitFrame": 3,
+          "effectAnchor": {
+            "x": 0.14,
+            "y": 0.52
+          }
+        },
+        "hurt": {
+          "frames": 2,
+          "fps": 12,
+          "loop": false,
+          "hitFrame": null,
+          "effectAnchor": null
+        },
+        "ko": {
+          "frames": 5,
+          "fps": 12,
+          "loop": false,
+          "hitFrame": null,
+          "effectAnchor": null,
+          "holdLast": false
+        }
+      },
+      "bossAnimations": {
+        "idle": {
+          "frames": 6,
+          "fps": 8,
+          "loop": true,
+          "hitFrame": null,
+          "effectAnchor": null
+        },
+        "attack": {
+          "frames": 8,
+          "fps": 12,
+          "loop": false,
+          "hitFrame": 5,
+          "effectAnchor": {
+            "x": 0.18,
+            "y": 0.5
+          }
+        },
+        "skill": {
+          "frames": 10,
+          "fps": 12,
+          "loop": false,
+          "hitFrame": 6,
+          "effectAnchor": {
+            "x": 0.2,
+            "y": 0.45
+          }
+        },
+        "hurt": {
+          "frames": 3,
+          "fps": 12,
+          "loop": false,
+          "hitFrame": null,
+          "effectAnchor": null
+        },
+        "ko": {
+          "frames": 10,
+          "fps": 10,
+          "loop": false,
+          "hitFrame": null,
+          "effectAnchor": null,
+          "holdLast": false
+        }
+      }
+    }
+  },
+  "battle": {
+    "dash": {
+      "toTargetMs": 180,
+      "returnMs": 220,
+      "easingOut": "cubic-bezier(0.25, 0.8, 0.35, 1)",
+      "easingBack": "cubic-bezier(0.4, 0, 0.6, 1)",
+      "stopShortPx": 40
+    },
+    "hurt": {
+      "flashMs": 90,
+      "flashBrightness": 3,
+      "shakePx": 4,
+      "shakeMs": 180
+    },
+    "hitStopMs": {
+      "attack": 40,
+      "skill": 60,
+      "burst": 110,
+      "crit": 80
+    },
+    "screenShake": {
+      "skill": {
+        "px": 3,
+        "ms": 160
+      },
+      "burst": {
+        "px": 7,
+        "ms": 320
+      },
+      "bossAttack": {
+        "px": 5,
+        "ms": 240
+      }
+    },
+    "projectileTravelMs": 220,
+    "multiHitStaggerMs": 60,
+    "groundShadow": {
+      "widthRatio": 0.55,
+      "heightPx": 8,
+      "opacity": 0.35
+    },
+    "formation": {
+      "heroes": {
+        "xMin": 0.12,
+        "xMax": 0.4
+      },
+      "enemies": {
+        "xMin": 0.6,
+        "xMax": 0.88
+      },
+      "feetYMin": 0.58,
+      "feetYMax": 0.86,
+      "boss": {
+        "x": 0.72,
+        "y": 0.84
+      },
+      "floatTextZoneY": [
+        0.3,
+        0.55
+      ]
+    }
+  },
+  "vfx": {
+    "blend": "screen",
+    "types": {
+      "slash": {
+        "frameSize": [
+          128,
+          128
+        ],
+        "frames": 6,
+        "fps": 18,
+        "loop": false,
+        "spawn": "targetCenter",
+        "path": "assets/abilities/slash/{element}.png",
+        "id": "vfx.slash.{element}"
+      },
+      "impact": {
+        "frameSize": [
+          64,
+          64
+        ],
+        "frames": 5,
+        "fps": 14,
+        "loop": false,
+        "spawn": "targetCenter",
+        "path": "assets/abilities/hit/{element}.png",
+        "id": "vfx.hit.{element}"
+      },
+      "projectile": {
+        "frameSize": [
+          64,
+          32
+        ],
+        "frames": 4,
+        "fps": 16,
+        "loop": true,
+        "spawn": "attackerEffectAnchor",
+        "travelMs": 220,
+        "mirrorForEnemies": true,
+        "path": "assets/abilities/projectile/{element}.png",
+        "id": "vfx.projectile.{element}"
+      },
+      "burst": {
+        "frameSize": [
+          256,
+          256
+        ],
+        "frames": 10,
+        "fps": 16,
+        "loop": false,
+        "spawn": "enemyGroupCenter",
+        "path": "assets/abilities/burst/{element}.png",
+        "id": "vfx.burst.{element}"
+      },
+      "aura": {
+        "frameSize": [
+          96,
+          96
+        ],
+        "frameSizeT6": [
+          128,
+          128
+        ],
+        "frames": 8,
+        "fps": 10,
+        "loop": true,
+        "spawn": "feetAnchor",
+        "layer": "behind",
+        "minTier": 5,
+        "path": "assets/abilities/aura/{element}.png",
+        "id": "vfx.aura.{element}"
+      },
+      "heal": {
+        "frameSize": [
+          96,
+          128
+        ],
+        "frames": 10,
+        "fps": 14,
+        "loop": false,
+        "spawn": "feetAnchor",
+        "id": "vfx.heal"
+      },
+      "revive": {
+        "frameSize": [
+          128,
+          192
+        ],
+        "frames": 12,
+        "fps": 14,
+        "loop": false,
+        "spawn": "feetAnchor",
+        "id": "vfx.revive"
+      },
+      "buff": {
+        "frameSize": [
+          64,
+          96
+        ],
+        "frames": 8,
+        "fps": 14,
+        "loop": false,
+        "spawn": "feetAnchor",
+        "id": "vfx.buff"
+      },
+      "debuff": {
+        "frameSize": [
+          64,
+          96
+        ],
+        "frames": 8,
+        "fps": 14,
+        "loop": false,
+        "spawn": "headTop",
+        "id": "vfx.debuff"
+      }
+    },
+    "elements": {
+      "fire": {
+        "base": "#e8572a",
+        "light": "#ff8a4a",
+        "highlight": "#ffd27a",
+        "shadow": "#a8301c",
+        "deep": "#4a120c",
+        "glow": "#ffb347",
+        "hitFlash": "#ffb347",
+        "particles": "embers",
+        "slash": "flame crescent",
+        "projectile": "fireball"
+      },
+      "water": {
+        "base": "#3b8fd9",
+        "light": "#6fb8ff",
+        "highlight": "#d4f1ff",
+        "shadow": "#1f5a9e",
+        "deep": "#0c2444",
+        "glow": "#7fe3ff",
+        "hitFlash": "#7fe3ff",
+        "particles": "droplets",
+        "slash": "wave blade",
+        "projectile": "water orb"
+      },
+      "earth": {
+        "base": "#5fae4a",
+        "light": "#8fd46a",
+        "highlight": "#e8f5a0",
+        "shadow": "#356b2a",
+        "deep": "#142a12",
+        "glow": "#b6ff7a",
+        "hitFlash": "#b6ff7a",
+        "particles": "leaves and pebbles",
+        "slash": "leaf-and-stone arc",
+        "projectile": "seed pod"
+      },
+      "thunder": {
+        "base": "#e8c93a",
+        "light": "#ffe36a",
+        "highlight": "#fffbe0",
+        "shadow": "#a8841c",
+        "deep": "#3a2a5a",
+        "glow": "#fff27a",
+        "hitFlash": "#fff27a",
+        "particles": "sparks",
+        "slash": "zig-zag cut",
+        "projectile": "ball lightning"
+      },
+      "light": {
+        "base": "#f3ecc4",
+        "light": "#fffaf0",
+        "highlight": "#ffffff",
+        "shadow": "#c9a54a",
+        "deep": "#6a5326",
+        "glow": "#fff6c8",
+        "hitFlash": "#fff6c8",
+        "particles": "light feathers",
+        "slash": "white-gold crescent",
+        "projectile": "light arrow"
+      },
+      "dark": {
+        "base": "#8a52c9",
+        "light": "#b07fff",
+        "highlight": "#e6d4ff",
+        "shadow": "#4e2a7e",
+        "deep": "#1c0c30",
+        "glow": "#c86cff",
+        "hitFlash": "#c86cff",
+        "particles": "smoke wisps",
+        "slash": "violet tear",
+        "projectile": "shadow bolt"
+      }
+    }
+  },
+  "cutIn": {
+    "totalMs": 1400,
+    "angleDeg": -18,
+    "phases": [
+      {
+        "name": "bgIn",
+        "startMs": 0,
+        "durationMs": 120,
+        "easing": "cubic-bezier(0.2, 0, 0, 1)"
+      },
+      {
+        "name": "artSlideIn",
+        "startMs": 40,
+        "durationMs": 520,
+        "fromXPct": 40,
+        "toXPct": -4,
+        "fromScale": 1.15,
+        "toScale": 1.02,
+        "easing": "cubic-bezier(0.16, 1, 0.3, 1)"
+      },
+      {
+        "name": "artDrift",
+        "startMs": 560,
+        "durationMs": 540,
+        "toXPct": -8,
+        "toScale": 1.0,
+        "easing": "linear"
+      },
+      {
+        "name": "nameIn",
+        "startMs": 200,
+        "durationMs": 380,
+        "fromScale": 1.8,
+        "toScale": 1.0,
+        "easing": "cubic-bezier(0.34, 1.56, 0.64, 1)"
+      },
+      {
+        "name": "hold",
+        "startMs": 580,
+        "durationMs": 520
+      },
+      {
+        "name": "flash",
+        "startMs": 1100,
+        "durationMs": 160,
+        "peakOpacity": 1,
+        "easing": "cubic-bezier(0.4, 0, 1, 1)"
+      },
+      {
+        "name": "out",
+        "startMs": 1260,
+        "durationMs": 140,
+        "easing": "cubic-bezier(0, 0, 0.2, 1)"
+      }
+    ],
+    "speedLines": {
+      "scrollPeriodMs": 350
+    },
+    "safeArea": {
+      "figure": {
+        "x": [
+          0.15,
+          0.85
+        ],
+        "y": [
+          0.04,
+          0.72
+        ]
+      },
+      "nameBand": {
+        "y": [
+          0.66,
+          0.84
+        ]
+      }
+    },
+    "battleSpeedScales": false
+  },
+  "battleStart": {
+    "inMs": 350,
+    "holdMs": 1100,
+    "outMs": 250,
+    "inEasing": "cubic-bezier(0.2, 0.9, 0.3, 1.3)",
+    "outEasing": "cubic-bezier(0.4, 0, 1, 1)",
+    "outScale": 1.2,
+    "sigilOpacity": 0.5
+  },
+  "loading": {
+    "minimumMs": 1400,
+    "timeoutMs": 6000,
+    "fadeOutMs": 450,
+    "cardInMs": 500,
+    "artKenBurns": {
+      "durationMs": 8000,
+      "fromScale": 1.0,
+      "toScale": 1.06,
+      "panXPct": -2
+    },
+    "tipRotateMs": 5000,
+    "tipCrossfadeMs": 300,
+    "barFillEasing": "cubic-bezier(0.22, 1, 0.36, 1)",
+    "sigil": {
+      "opacity": 0.18,
+      "rotationPeriodMs": 90000
+    },
+    "layout": {
+      "art": [
+        0,
+        0.6
+      ],
+      "nameBanner": [
+        0.54,
+        0.64
+      ],
+      "tipPanel": [
+        0.68,
+        0.86
+      ],
+      "bar": [
+        0.9,
+        0.94
+      ]
+    }
+  },
+  "intro": {
+    "slideMs": 5500,
+    "crossfadeMs": 700,
+    "fromScale": 1.04,
+    "toScale": 1.1,
+    "panPct": 6,
+    "captionInDelayMs": 400,
+    "skippable": true
+  },
+  "sigil": {
+    "opacityRange": [
+      0.15,
+      0.25
+    ],
+    "rotationPeriodMs": 90000
+  },
+  "motion": {
+    "easing": {
+      "standard": "cubic-bezier(0.2, 0, 0, 1)",
+      "decelerate": "cubic-bezier(0, 0, 0.2, 1)",
+      "accelerate": "cubic-bezier(0.4, 0, 1, 1)",
+      "overshoot": "cubic-bezier(0.34, 1.56, 0.64, 1)",
+      "snappy": "cubic-bezier(0.16, 1, 0.3, 1)",
+      "linear": "linear"
+    },
+    "press": {
+      "downMs": 70,
+      "upMs": 140,
+      "scale": 0.96,
+      "translateYPx": 2,
+      "easingDown": "cubic-bezier(0.4, 0, 1, 1)",
+      "easingUp": "cubic-bezier(0.34, 1.56, 0.64, 1)"
+    },
+    "pop": {
+      "durationMs": 260,
+      "fromScale": 0.85,
+      "fromOpacity": 0,
+      "easing": "cubic-bezier(0.34, 1.56, 0.64, 1)"
+    },
+    "slide": {
+      "durationMs": 280,
+      "distancePx": 24,
+      "easing": "cubic-bezier(0.16, 1, 0.3, 1)",
+      "staggerMs": 60
+    },
+    "screenIn": {
+      "durationMs": 240,
+      "translateYPx": 6,
+      "easing": "cubic-bezier(0.2, 0, 0, 1)"
+    },
+    "modal": {
+      "inMs": 240,
+      "outMs": 160,
+      "backdropOpacity": 0.6,
+      "easingIn": "cubic-bezier(0.34, 1.56, 0.64, 1)",
+      "easingOut": "cubic-bezier(0.4, 0, 1, 1)"
+    },
+    "flash": {
+      "durationMs": 160,
+      "peakOpacity": 1,
+      "easing": "cubic-bezier(0.4, 0, 1, 1)"
+    },
+    "shake": {
+      "durationMs": 240,
+      "amplitudePx": 5,
+      "frequencyHz": 30,
+      "easing": "cubic-bezier(0.36, 0.07, 0.19, 0.97)"
+    },
+    "numberCountUp": {
+      "durationMs": 700,
+      "maxDurationMs": 1200,
+      "easing": "cubic-bezier(0.22, 1, 0.36, 1)"
+    },
+    "damageNumber": {
+      "popScale": 1.3,
+      "popMs": 120,
+      "risePx": 46,
+      "lifeMs": 1000,
+      "easing": "cubic-bezier(0, 0, 0.2, 1)",
+      "multiHitStaggerMs": 60,
+      "multiHitOffsetPx": 10
+    },
+    "barDrain": {
+      "durationMs": 300,
+      "trailDelayMs": 350,
+      "trailMs": 450,
+      "easing": "cubic-bezier(0.2, 0, 0, 1)"
+    },
+    "banner": {
+      "inMs": 350,
+      "holdMs": 1100,
+      "outMs": 250,
+      "easingIn": "cubic-bezier(0.2, 0.9, 0.3, 1.3)"
+    },
+    "stamp": {
+      "durationMs": 250,
+      "fromScale": 2,
+      "easing": "cubic-bezier(0.5, 0, 0.75, 0)",
+      "landShakePx": 2
+    },
+    "buttonSweep": {
+      "durationMs": 900,
+      "intervalMs": 2400,
+      "bandWidthPct": 18,
+      "angleDeg": 20,
+      "opacity": 0.25,
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
+    },
+    "startPulse": {
+      "periodMs": 1600,
+      "scale": [
+        1.0,
+        1.03
+      ],
+      "glowOpacity": [
+        0.4,
+        0.8
+      ],
+      "easing": "cubic-bezier(0.45, 0, 0.55, 1)"
+    },
+    "cardRise": {
+      "durationMs": 360,
+      "staggerMs": 60,
+      "translateYPx": 18,
+      "easing": "cubic-bezier(0.16, 1, 0.3, 1)"
+    },
+    "gaugeFullPulse": {
+      "periodMs": 800,
+      "easing": "cubic-bezier(0.45, 0, 0.55, 1)"
+    },
+    "tap": {
+      "vfxId": "vfx.tap",
+      "frames": 8,
+      "fps": 16
+    },
+    "reducedMotion": "Respect prefers-reduced-motion and the effects setting: skip shakes, cut-in speed lines, flashes and Ken Burns; keep fades at 120 ms."
+  }
+}

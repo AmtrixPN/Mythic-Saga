@@ -1,0 +1,84 @@
+/* Summoning ceremony (src/ui/summon). Everything that moves is its own layer and only changes
+   transform or opacity. */
+.summon-show { position: fixed; inset: 0; z-index: 55; overflow: hidden; background: #05080e; --omen: #58e0c8; outline: none; user-select: none; -webkit-user-select: none; }
+.ss-world, .ss-units, .ss-unit, .ss-flash { position: absolute; inset: 0; }
+.ss-fx { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+/* The global canvas rule is for pixel art; these are painted shapes. */
+.summon-show canvas { image-rendering: auto; }
+.ss-flash { pointer-events: none; opacity: 0; background: radial-gradient(circle at 50% 42%, #fff 30%, #fffbe6 60%, #f6e3a8); will-change: opacity; }
+
+/* ---- The gate: a 9:16 box that covers the stage, matching the 1080x1920 painting ---- */
+.ss-scene { position: absolute; top: 50%; left: 50%; width: max(100%, calc(var(--stage-h) * 9 / 16)); aspect-ratio: 9 / 16; translate: -50% -50%; transform-origin: 50% 45%; will-change: transform; }
+.ss-gate-art { position: absolute; inset: 0; z-index: 0; filter: none; image-rendering: auto; }
+.ss-night { position: absolute; inset: 0; background: linear-gradient(#070b24e0, #0a1838b0 45%, #050a1cd0); }
+.ss-doors { position: absolute; left: 16.48%; top: 17.08%; width: 67.04%; height: 55.73%; perspective: 900px; }
+/* Same arch as gate.ts draws: straight jambs up to 24%, then a shallow curve. */
+.ss-portal { position: absolute; inset: 0; clip-path: polygon(0 100%, 0 24%, 8% 15.4%, 18% 8.4%, 30% 3.2%, 40% .8%, 50% 0, 60% .8%, 70% 3.2%, 82% 8.4%, 92% 15.4%, 100% 24%, 100% 100%); background: radial-gradient(75% 60% at 50% 52%, #fff 18%, color-mix(in srgb, var(--omen) 45%, #fff) 48%, var(--omen) 78%, color-mix(in srgb, var(--omen) 55%, #04101a)); }
+.summon-show[data-omen="mythic"] .ss-portal { background: radial-gradient(75% 60% at 50% 52%, #fff 20%, #fff0b8 38%, #ffc83d 58%, #ff4f7a 82%, #7a2bd0); }
+/* Beams inside the opening, and mist that hides the hard edge where light meets the ground. */
+.ss-portal::before { content: ''; position: absolute; left: 50%; top: 50%; width: 170%; aspect-ratio: 1; translate: -50% -50%; background: repeating-conic-gradient(transparent 0, #ffffff70 3deg 5deg, transparent 9deg 17deg, #ffffff40 20deg 22deg, transparent 27deg 36deg); animation: ss-turn 24s linear infinite; will-change: transform; }
+.ss-mist { position: absolute; left: -14%; right: -14%; bottom: -5%; height: 13%; background: radial-gradient(50% 50% at 50% 50%, #ffffffc0, color-mix(in srgb, var(--omen) 25%, #ffffff60) 45%, transparent); opacity: 0; will-change: opacity; }
+.ss-leaf { position: absolute; top: 0; width: 50%; height: 100%; will-change: transform; backface-visibility: hidden; }
+.ss-leaf.l { left: 0; transform-origin: 0 50%; }
+.ss-leaf.r { right: 0; transform-origin: 100% 50%; }
+.ss-leaf-art, .ss-leaf-glow { position: absolute; inset: 0; width: 100%; height: 100%; }
+.ss-leaf-glow { opacity: 0; will-change: opacity; }
+.ss-chains { position: absolute; inset: 0; will-change: transform, opacity; }
+.ss-seam { position: absolute; left: 50%; top: 1%; bottom: 0; width: 46px; margin-left: -23px; opacity: 0; background: radial-gradient(50% 50% at 50% 50%, #fff, var(--omen) 25%, transparent 75%); will-change: opacity; }
+.ss-spill { position: absolute; left: -10%; right: -10%; top: 5%; bottom: 0; opacity: 0; background: radial-gradient(50% 45% at 50% 44%, color-mix(in srgb, var(--omen) 70%, transparent), transparent), radial-gradient(45% 16% at 50% 76%, #ffffffb0, transparent); will-change: opacity; }
+
+/* ---- A revealed unit ---- */
+.ss-unit { overflow: hidden; background: radial-gradient(circle at 50% 40%, color-mix(in srgb, var(--el) 45%, #0b1420), #05080e 75%); }
+.ss-backdrop { position: absolute; inset: 0; background: var(--bg, none) center top / cover no-repeat; }
+.ss-backdrop::after { content: ''; position: absolute; inset: 0; background: linear-gradient(#05080e88, transparent 18%, transparent 55%, #05080ee6 92%); }
+.ss-rays { position: absolute; left: 50%; top: 40%; width: 900px; height: 900px; margin: -450px 0 0 -450px; opacity: 0.55; border-radius: 50%; will-change: transform, opacity;
+  background: repeating-conic-gradient(transparent 0, color-mix(in srgb, var(--el) 65%, #fff) 3deg 6deg, transparent 9deg 18deg, color-mix(in srgb, var(--el) 80%, #fff) 21deg 23deg, transparent 27deg 36deg);
+  -webkit-mask: radial-gradient(circle, #000 10%, transparent 62%); mask: radial-gradient(circle, #000 10%, transparent 62%); animation: ss-turn 40s linear infinite; }
+.ss-unit.mythic .ss-rays { background: repeating-conic-gradient(transparent 0, #ffd36b 3deg 6deg, transparent 9deg 15deg, #ff6f91 19deg 23deg, transparent 27deg 33deg, #7fe8ff 37deg 41deg, transparent 45deg 51deg, #c79bff 55deg 58deg, transparent 63deg 72deg); }
+@keyframes ss-turn { to { transform: rotate(360deg); } }
+.ss-sigil { left: 50%; top: 40%; width: 400px; height: 400px; margin: -200px 0 0 -200px; }
+.ss-art { position: absolute; left: 0; right: 0; bottom: 205px; display: flex; justify-content: center; will-change: transform; }
+.ss-silhouette { position: absolute; inset: 0; display: flex; justify-content: center; will-change: opacity; }
+.ss-silhouette canvas { height: 100%; }
+.summon-show .ss-silhouette:empty { display: none; }
+
+.ss-info { position: absolute; left: 0; right: 0; bottom: 74px; height: 150px; }
+.ss-stars { position: absolute; left: 0; right: 0; top: 0; display: flex; justify-content: center; gap: 2px; }
+.ss-star { display: inline-block; font-size: 32px; line-height: 44px; width: 44px; height: 44px; margin: -4px -3px 0; text-align: center; color: #ffd55a; text-shadow: 0 2px 0 #000; }
+.ss-star.art { background: var(--star) center / contain no-repeat; }
+.ss-plate { position: absolute; left: 20px; right: 20px; top: 40px; height: 76px; padding: 0 30px 0 80px; display: flex; flex-direction: column; justify-content: center; background: linear-gradient(90deg, transparent, #05101ae6 20% 80%, transparent); }
+.ss-plate.art { background: var(--banner) center / 100% 100% no-repeat; }
+.ss-name { font-family: var(--font-display); font-weight: 900; font-size: 1.5rem; line-height: 1.05; color: #fff; text-shadow: 0 2px 0 #000; white-space: nowrap; }
+.ss-title { font-size: 0.85rem; font-weight: 800; color: #ffeab0; text-shadow: 0 1px 2px #000; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ss-el { position: absolute; right: 30px; top: 24px; }
+.ss-dupe { position: absolute; left: 0; right: 0; top: 122px; display: flex; justify-content: center; align-items: center; gap: 8px; font-weight: 800; font-size: 0.85rem; }
+.ss-tag { position: absolute; right: 26px; top: calc(100% - 270px); transform: rotate(-8deg); font-family: var(--font-display); font-weight: 900; font-size: 1.7rem; color: #ffe27a; -webkit-text-stroke: 5px #3a1206; paint-order: stroke fill; }
+.ss-tag.upgrade { color: #9dffd6; -webkit-text-stroke-color: #06302a; }
+.ss-count { position: absolute; left: 18px; top: calc(20px + var(--safe-top)); font-weight: 900; color: #f3d98a; text-shadow: 0 1px 2px #000; }
+
+.ss-hint { position: absolute; left: 0; right: 0; bottom: calc(30px + var(--safe-bottom)); text-align: center; pointer-events: none; font-family: var(--font-display); font-weight: 900; font-size: 1.05rem; color: #ffeab0; text-shadow: 0 2px 3px #000, 0 0 10px #000; opacity: 0; transition: opacity 0.25s; }
+.ss-hint.on { opacity: 1; }
+.ss-skip { position: absolute; right: 14px; top: calc(14px + var(--safe-top)); min-width: 72px; min-height: 40px; padding: 6px 16px; border-radius: 999px; border: 1px solid #f3d98a88; background: #05080ecc; color: #f3d98a; font: 700 14px var(--font-display); cursor: pointer; }
+
+/* ---- Everyone at once ---- */
+.ss-board { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; padding: 16px 12px; background: radial-gradient(circle at 50% 35%, #1d4a55, #0b1420 55%, #05080e); }
+.ss-board-title { margin: 0; font-size: 1.8rem; text-shadow: 0 2px 0 #000; position: relative; }
+.ss-board-sub { margin: 0 0 4px; font-weight: 800; color: #d8f4ec; position: relative; }
+.ss-grid { position: relative; display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px 6px; width: 100%; }
+.ss-card { min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 3px; }
+.ss-card-art { position: relative; width: 100%; aspect-ratio: 3 / 5; border-radius: 8px; border: 2px solid var(--omen); background: linear-gradient(color-mix(in srgb, var(--el) 70%, #0b1420), #0b1420); }
+.ss-card-art .bust { border-radius: 6px; }
+.ss-card.rare .ss-card-art { box-shadow: 0 0 10px var(--omen); }
+.ss-card.mythic .ss-card-art { border-color: #ffd36b; box-shadow: 0 0 0 1px #ff4f7a, 0 0 18px #ff4f7a; }
+.ss-card-el { position: absolute; left: 3px; top: 3px; }
+.ss-card-stars { position: absolute; left: 0; right: 0; bottom: 2px; display: flex; justify-content: center; }
+.ss-card-stars .ss-star { width: 24px; height: 24px; margin: 0 -3px; font-size: 16px; line-height: 24px; }
+.ss-card-tag { position: absolute; left: -2px; right: -2px; top: -9px; text-align: center; font-weight: 900; font-size: 0.78rem; color: #ffe27a; -webkit-text-stroke: 3px #3a1206; paint-order: stroke fill; }
+.ss-card-tag.upgrade { color: #9dffd6; -webkit-text-stroke-color: #06302a; }
+.ss-card-name { font-weight: 900; font-size: 0.8rem; text-shadow: 0 1px 2px #000; }
+.ss-card-conv { display: flex; flex-direction: column; gap: 2px; }
+.ss-card-conv .item-stack { font-size: 0.7rem; padding: 0 5px 0 2px; }
+.ss-card-conv .icon { height: 18px !important; width: 18px !important; background-size: contain !important; }
+.ss-ok { margin-top: 12px; position: relative; }
+
+@media (prefers-reduced-motion: reduce) { .ss-rays, .summon-show .sigil { animation: none !important; } }

@@ -1,0 +1,31 @@
+{
+  "_doc": "Soul stones dropped by monsters (Zane, 2026-12-21). Expanded by src/data/content.ts into item ids soul_<element>_<tier>_<quality>[_<trait>]. 6 elements x 5 sizes x cracked/clear/radiant (radiant stones carry one stat trait).",
+  "elements": {
+    "fire":    { "prefix": "Ember",   "color": "#e8452a", "colorName": "red" },
+    "water":   { "prefix": "Tide",    "color": "#3b8fd9", "colorName": "blue" },
+    "earth":   { "prefix": "Verdant", "color": "#4fb34a", "colorName": "green" },
+    "thunder": { "prefix": "Storm",   "color": "#f0cf2e", "colorName": "yellow" },
+    "light":   { "prefix": "Dawn",    "color": "#f6f1df", "colorName": "white" },
+    "dark":    { "prefix": "Shadow",  "color": "#8a52c9", "colorName": "purple" }
+  },
+  "tiers": [
+    { "tier": 1, "name": "Soul Mote",    "xp": 60,   "gold": 15,   "smith": 1,   "trait": 2,  "traitHp": 8 },
+    { "tier": 2, "name": "Soul Shard",   "xp": 250,  "gold": 60,   "smith": 4,   "trait": 5,  "traitHp": 20 },
+    { "tier": 3, "name": "Soul Stone",   "xp": 900,  "gold": 220,  "smith": 15,  "trait": 11, "traitHp": 45 },
+    { "tier": 4, "name": "Soul Crystal", "xp": 3000, "gold": 800,  "smith": 50,  "trait": 25, "traitHp": 100 },
+    { "tier": 5, "name": "Soul Heart",   "xp": 9000, "gold": 2500, "smith": 160, "trait": 55, "traitHp": 220 }
+  ],
+  "qualities": [
+    { "id": "cracked", "label": "Cracked", "value": 0.6, "note": "A flawed stone: less XP and gold." },
+    { "id": "clear",   "label": "Clear",   "value": 1.0, "note": "A clean stone." },
+    { "id": "radiant", "label": "Radiant", "value": 1.5, "note": "An enhanced stone: more XP and a permanent stat trait when infused." }
+  ],
+  "traits": {
+    "hp":  { "label": "Vital" },
+    "atk": { "label": "Fierce" },
+    "def": { "label": "Stalwart" },
+    "rec": { "label": "Mending" }
+  },
+  "elementMatchXp": 2,
+  "drops": { "chance": 0.5, "bossChance": 1, "levelsPerTier": 10, "bossTierBonus": 1, "cracked": 0.15, "radiant": 0.1, "bossRadiant": 0.3 }
+}
