@@ -1213,44 +1213,44 @@ Work through this batch first, in this order:
 
 - **Asset ID:** `hero.nerissa.t1.idle`
 - **Path:** `public/assets/heroes/nerissa/sprites/t1_idle.png`
-- **Size:** 384x96 px
+- **Size:** 576x96 px
 - **Format:** PNG, transparent background, pixel art (hard edges, no anti-aliasing blur)
-- **Animation:** 4 frames of 96x96, 6 fps, looping
+- **Animation:** 6 frames of 96x96, 8 fps, looping
 - **Priority:** P0
-- **Status:** integrated (awaiting Zane approval)
+- **Status:** delivered (idle refinement; awaiting reintegration and Zane approval)
 - **Description:** Nerissa the Tidecaller. Female cleric of the Water element. Hair: flowing deep-blue hair. Outfit: white and sea-blue vestments. Weapon: coral staff topped with a glowing pearl. Colours: ocean blue, aqua and pearl white. Effects: water, bubbles, frost and mist. Tier 1 look: Rookie cleric: plain, slightly worn version of the outfit (white and sea-blue vestments); simple coral staff topped with a glowing pearl; no aura. Starter unit shown on the new-player starter choice screen. Full-body combat sprite FACING RIGHT, idle loop.
 
 #### AR-107 · Talon T1: combat idle
 
 - **Asset ID:** `hero.talon.t1.idle`
 - **Path:** `public/assets/heroes/talon/sprites/t1_idle.png`
-- **Size:** 384x96 px
+- **Size:** 576x96 px
 - **Format:** PNG, transparent background, pixel art (hard edges, no anti-aliasing blur)
-- **Animation:** 4 frames of 96x96, 6 fps, looping
+- **Animation:** 6 frames of 96x96, 8 fps, looping
 - **Priority:** P0
-- **Status:** integrated (awaiting Zane approval)
+- **Status:** delivered (idle refinement; awaiting reintegration and Zane approval)
 - **Description:** Talon the Stormquill. Male ranger of the Lightning element. Hair: short dark hair. Outfit: yellow and violet leathers with a short dark cape. Weapon: lightning-charged longbow. Colours: electric yellow, violet and white. Effects: crackling sparks and forked lightning. Tier 1 look: Rookie ranger: plain, slightly worn version of the outfit (yellow and violet leathers with a short dark cape); simple lightning-charged longbow; no aura. Starter unit shown on the new-player starter choice screen. Full-body combat sprite FACING RIGHT, idle loop.
 
 #### AR-110 · Cassian T1: combat idle
 
 - **Asset ID:** `hero.cassian.t1.idle`
 - **Path:** `public/assets/heroes/cassian/sprites/t1_idle.png`
-- **Size:** 384x96 px
+- **Size:** 576x96 px
 - **Format:** PNG, transparent background, pixel art (hard edges, no anti-aliasing blur)
-- **Animation:** 4 frames of 96x96, 6 fps, looping
+- **Animation:** 6 frames of 96x96, 8 fps, looping
 - **Priority:** P0
-- **Status:** integrated (awaiting Zane approval)
+- **Status:** delivered (idle refinement; awaiting reintegration and Zane approval)
 - **Description:** Cassian the Dawnward. Male guardian of the Light Magic element. Hair: platinum hair. Outfit: white and gold plate. Weapon: sun-emblazoned tower shield and radiant mace. Colours: white, gold and soft sky blue. Effects: radiant light, halos and sparkles. Tier 1 look: Rookie guardian: plain, slightly worn version of the outfit (white and gold plate); simple sun-emblazoned tower shield and radiant mace; no aura. Starter unit shown on the new-player starter choice screen. Full-body combat sprite FACING RIGHT, idle loop.
 
 #### AR-113 · Nyx T1: combat idle
 
 - **Asset ID:** `hero.nyx.t1.idle`
 - **Path:** `public/assets/heroes/nyx/sprites/t1_idle.png`
-- **Size:** 384x96 px
+- **Size:** 576x96 px
 - **Format:** PNG, transparent background, pixel art (hard edges, no anti-aliasing blur)
-- **Animation:** 4 frames of 96x96, 6 fps, looping
+- **Animation:** 6 frames of 96x96, 8 fps, looping
 - **Priority:** P0
-- **Status:** integrated (awaiting Zane approval)
+- **Status:** delivered (idle refinement; awaiting reintegration and Zane approval)
 - **Description:** Nyx the Veilthorn. Female rogue of the Dark Magic element. Hair: silver hair. Outfit: deep-violet hooded cloak and half mask. Weapon: twin curved daggers trailing purple shadow. Colours: deep violet, black and crimson. Effects: shadow smoke, dark runes and purple flame. Tier 1 look: Rookie rogue: plain, slightly worn version of the outfit (deep-violet hooded cloak and half mask); simple twin curved daggers trailing purple shadow; no aura. Starter unit shown on the new-player starter choice screen. Full-body combat sprite FACING RIGHT, idle loop.
 
 ### Hero portraits
@@ -1535,11 +1535,11 @@ Summary: 84 assets. P0: 25, P1: 55, P2: 4.
 
 - **Asset ID:** `hero.aurelle.t1.idle`
 - **Path:** `public/assets/heroes/aurelle/sprites/t1_idle.png`
-- **Size:** 384x96 px
+- **Size:** 576x96 px
 - **Format:** PNG, transparent background, pixel art (hard edges, no anti-aliasing blur)
-- **Animation:** 4 frames of 96x96, 6 fps, looping
+- **Animation:** 6 frames of 96x96, 8 fps, looping
 - **Priority:** P0
-- **Status:** integrated (awaiting Zane approval)
+- **Status:** delivered (idle refinement; awaiting reintegration and Zane approval)
 - **Description:** Aurelle, tier 1 "Apprentice Summoner". Young druid apprentice. Long chestnut braid crowned with a small wildflower crown. Plain cream and leaf-green robe, bare feet with leaf wraps. Holds a small book of pressed flowers. Gentle, curious expression. Palette: chestnut hair (#8a5a33), cream robe (#e8e0c4), leaf green (#4f8f3a), blossom pink (#e58fb0), magic green glow (#7dffb0). REDESIGNED 2026-12-21: Aurelle is now a flower druid and must NOT resemble Amtrix (no blonde hair, no teal hood, no chains). Full-body combat sprite, 3/4 view FACING RIGHT, feet on the bottom row, gentle breathing/robe-sway idle loop. Companions are NOT drawn in this sheet (they are separate sprites).
 
 #### AR-002 · Aurelle T1 Apprentice Summoner: combat attack

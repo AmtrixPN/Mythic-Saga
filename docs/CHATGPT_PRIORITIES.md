@@ -92,6 +92,7 @@ gold frame. The game already uses this layout with the shared panel frame, so ea
 | later: one pixel village background per kingdom era (`bg.village.era1` to `era5`) | 640×360 | village view; Claude requests them when kingdom points are built |
 
 ### P8 · More characters (spec I, low priority)
+**P8B:** all five remaining starter T1 idle revisions delivered; six distinct frames each at 8fps. Zane approved Brann's motion direction; owner/device review of the new five pending. [Party idle preview](previews/starter_party_idle.gif). P9 is next per Claude.
 **Motion refinement:** six distinct waiting poses, new neutral matched across action strips. [Full combat motion concept](previews/brann_combat_motion.gif) for Claude's implementation; not runtime footage. Owner approval pending.
 **Zane's waiting idle:** revised Brann T1 `hero.brann.t1.idle` (AR-101): 6 frames @ 8 fps, infinite, matches pilot recovery. [Idle preview](previews/brann_t1_idle.gif). Claude to wire idle as default for every living unit waiting to attack and restore it after action states.
 **Brann T1 pilot delivered (7/7 strips, AR-264–270; 51 frames).** Awaiting Claude animation-state implementation, device QA and Zane approval before scaling to further units/evolutions. [Animated preview](previews/brann_t1_pilot.gif).

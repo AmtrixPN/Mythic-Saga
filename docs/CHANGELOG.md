@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-21 (Toronto): P8B starter idle refinement (ChatGPT)
+- P8B starter idle refinement: Zane approved Brann's visual motion direction. Delivered the other five T1 idle strips (AR-001,104,107,110,113), 30 distinct 96×96 poses, each 576×96 transparent PNG at 8fps looping. Nerissa: gentle pearl-staff shift, hair and bubbles; Talon: springy archer stance and bow sparks; Cassian: weighty shield brace and light spark; Nyx: agile crouch and cloak/dagger motion; Aurelle: gentle book/robe/braid and leaf motes, no companions. Checked exact sizes, 6 distinct frames per strip, hard alpha, <=24 opaque colors and y=88 bottom alignment; visually checked all sheets and a phase-offset six-hero group GIF (docs/previews/starter_party_idle.gif). Existing HD splash, pixel portraits, tier data and Brann assets unchanged. Slight movement/pose variation from generated art, actual APK layout/state transitions and owner QA pending. New action strips for these five require registered requests; continue latest Claude P9 battlefield/enemies/Brann normal attack next. No source, CSS, tests or data changed.
+
 ## 2026-12-22: 0.4.6 battle art and the first animated hero (Claude)
 - Merged ChatGPT's phases 6, 7 and 8 (PRs #13, #14, #15) and wired them in; statuses set to `integrated`.
 - Action strips: `src/ui/unit-anim.ts` (player) and `src/systems/animation.ts` (planning, reads ANIMATION_CONFIG.json). A unit uses `hero.<id>.t<n>.<state>` as soon as it is delivered. Order: crouch, dash, swing, damage on the hit frame, hit-stop, return, idle. KO holds and fades; victory loops from frame 4.
