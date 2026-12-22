@@ -27,6 +27,10 @@ Sizes, file paths and full descriptions are in [ASSET_REGISTRY.json](ASSET_REGIS
 | `icon.element.fire`, `.water`, `.earth`, `.thunder`, `.light`, `.dark` | 128×128 | element of every unit; now HD, not pixel |
 | `icon.currency.gems`, `icon.currency.gold`, `icon.currency.orbs` | 128×128 | gems, gold and the new soul orbs, one matching set |
 
+**Royal enamel refinement (Zane, 2026-12-22):** Phase 10A now has 14 refined frames, 9 unchanged icons, and 3 new compact controls. Zane approved the regal visual direction and requested the compact controls. Menus should use fine antique-gold L corners, low-contrast engraved shards/chains/sigils and deep teal, not cartoon-like flat slabs. Preserve cartoon/anime-styled characters separately. Optional Cormorant Garamond Bold (SIL OFL) font for title and meaningful button labels; retain existing readable body/numeric faces and original Mythic Saga Display as fallback. [Royal kit](previews/phase10a_royal_kit.jpg) · [Phone mock](previews/phase10a_royal_phone.jpg) · [Compact controls](previews/phase10a_compact_controls.jpg). All previews are illustrative, not runtime screenshots.
+
+Compact controls: `ui.kit.compact_back`, `ui.kit.compact_square`, `ui.kit.compact_round` are delivered. Render glyphs/text dynamically. Use visually compact frames, with generous invisible touch targets.
+
 ### B · Screen backdrops
 | Asset ids | Size | Where it shows |
 | --- | --- | --- |

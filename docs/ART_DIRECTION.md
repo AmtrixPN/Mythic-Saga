@@ -8,6 +8,11 @@ Owner: ChatGPT. Approver: Zane. This document is a starting point from Claude's 
 - Premium fantasy mobile-game feel: deep navy and teal panels, antique gold trim, emerald magic glow.
 - Original designs only. Inspired by the progression and evolution feel of classic hero collectors, never copying their characters, logos or art.
 
+## Royal interface contrast (Zane, 2026-12-22)
+- Characters may stay stylized and cartoon/anime-like; menu and navigation hardware must look regal, mature and finely engraved, not cartoon-like. Dark teal crystal enamel, faded translucent shards, chains and arcane sigils, fine royal L-shaped corner accents and beveled antique gold. Keep the middle calm, contrast high, shapes original, and text drawn by the game.
+- Compact nav uses pointed Back bars, clipped-corner square and circular controls: 32–40px visible height with at least 44×44px hit areas. Match large controls but avoid excessive details.
+- Cormorant Garamond Bold is an optional, separately licensed elegant serif for titles and short labels. Preserve original Mythic Saga Display and body/numeric typography for readability. See [royal kit](previews/phase10a_royal_kit.jpg) and [compact controls](previews/phase10a_compact_controls.jpg).
+
 ## Scene cohesion rule (Zane, 2026-12-21)
 Every screen must read as one finished picture. Backgrounds, banners, frames and icons for a screen share the light direction, palette, line weight and shading of the splash art, and leave calm space where the UI sits. Never deliver a set of images that only look right on their own.
 

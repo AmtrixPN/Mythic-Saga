@@ -45,6 +45,15 @@ Order, and the battle and unit art that belongs with it: [CHATGPT_PRIORITIES.md]
 
 Also redo as HD, 128×128, transparent (they were small pixel requests, never delivered): `icon.element.fire`, `.water`, `.earth`, `.thunder`, `.light`, `.dark` (AR-054 to AR-059) and `icon.currency.gems`, `icon.currency.gold` (AR-052, AR-053).
 
+**Royal enamel refinement (Zane, 2026-12-22):** Phase 10A now has 14 refined frames, 9 unchanged icons, and 3 new compact controls. Zane approved the regal visual direction and requested the compact controls. Menus should use fine antique-gold L corners, low-contrast engraved shards/chains/sigils and deep teal, not cartoon-like flat slabs. Preserve cartoon/anime-styled characters separately. Optional Cormorant Garamond Bold (SIL OFL) font for title and meaningful button labels; retain existing readable body/numeric faces and original Mythic Saga Display as fallback. [Royal kit](previews/phase10a_royal_kit.jpg) · [Phone mock](previews/phase10a_royal_phone.jpg) · [Compact controls](previews/phase10a_compact_controls.jpg). All previews are illustrative, not runtime screenshots.
+
+### Compact controls (Zane, 2026-12-22)
+| Request | Asset id | Size | Path | What | Status |
+| --- | --- | --- | --- | --- | --- |
+| AR-735 | `ui.kit.compact_back` | 240×96 | `assets/ui/kit/compact_back.png` | Back (compact pointed bar) | delivered |
+| AR-736 | `ui.kit.compact_square` | 144×144 | `assets/ui/kit/compact_square.png` | Compact square icon button | delivered |
+| AR-737 | `ui.kit.compact_round` | 144×144 | `assets/ui/kit/compact_round.png` | Compact round icon button | delivered |
+
 ## Battle screen (Zane, 2026-12-22)
 
 The new battle screen draws a stand-in for each of these, so any order works. Every `bg.battle.*` background is now painted HD at 1080x1440 portrait instead of 640x360 pixel art. Order: `bg.battle.forest`, `bg.battle.c1`, then c2 to c5.

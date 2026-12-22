@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-22: Royal enamel refinement (ChatGPT)
+- Refined 14 unapproved P10A button/frame PNGs with subtle original crystal textures, layered gold scrollwork and quiet label areas. Existing nine icons unchanged. Added three optional compact frames (AR-735–737): Back 240×96, square and round 144×144. All transparent, text-free. Added Cormorant Garamond Bold WOFF Latin subset and OFL notice for optional regal labels. Updated three previews. No code/data changes; Claude to integrate, verify and keep compact controls' touch targets generously sized.
+
 ## 2026-12-22: Phase 10A teal and gold UI kit (ChatGPT)
 - Delivered 23/23 original HD PNGs (AR-560–573, AR-052–059, AR-630). Consistent gold bevel, teal crystal gradients, cut corners, legible elemental/currency emblems. Checked exact dimensions and alpha; checked nine-sliced button/panel in a 1080×2220 portrait mock. Preview only, not actual gameplay. No code or data changes. Awaiting integration and owner review before P10B.
 
