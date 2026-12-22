@@ -1,6 +1,6 @@
 # Changelog
 
-## 2026-12-22: story campaign, six acts (Claude)
+## 2026-12-22: 0.4.8 story campaign, six acts (Claude)
 - 750 quests in 30 chapters and 150 areas, with 47 new normal enemies, 24 chapter bosses and 6 act bosses that change tactics as they weaken.
 - 122 story scenes before and after key battles, with a Story button on the map to watch them again. The settlement grows from Hamlet to Empire with each act.
 - Quest map has area pages with arrows; the world map has a page per act; the menu shows your act and chapter.

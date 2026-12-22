@@ -17,6 +17,9 @@ import { readBoosters } from './campaign';
 import { fmt, h, sleep } from '../dom';
 import type { Screen } from '../router';
 
+/** "Gorrakh, Warlord of the Broken Crown" is too long for a name tag: keep the part before the comma. */
+const shortName = (u: Unit) => u.name.split(',')[0];
+
 interface UnitView { root: HTMLElement; hp: HTMLElement; fx: HTMLElement; body: HTMLElement; unit: Unit; anim: UnitAnimator }
 interface CardView { root: HTMLElement; hp: HTMLElement; hpText?: HTMLElement; gauge: HTMLElement; skill: HTMLButtonElement; ult: HTMLButtonElement }
 
@@ -74,7 +77,7 @@ export const battleScreen: Screen = ({ navigate, params }) => {
     targetBar.hidden = !t;
     if (!t) return;
     targetEl.replaceChildren(elementIcon(t.element, 18));
-    targetName.textContent = t.boss ? t.name : `${t.name} Lv${t.level}`;
+    targetName.textContent = t.boss ? shortName(t) : `${t.name} Lv${t.level}`;
     targetFill.style.width = `${(t.hp / Math.max(1, t.maxHp)) * 100}%`;
   }
 
@@ -97,7 +100,7 @@ export const battleScreen: Screen = ({ navigate, params }) => {
     const root = h('div.unit', { class: `${u.side}${u.boss ? ' boss' : ''}`, dataset: { id: u.id }, style: { '--el': ELEMENT_COLORS[u.element] } as unknown as CSSStyleDeclaration },
       body,
       h('div.unit-hp', null, h('div.bar.hp', null, hpFill)),
-      isHero ? null : h('div.unit-label', null, elementIcon(u.element, 12), h('span', null, `${u.name}${u.boss ? '' : ` Lv${u.level}`}`)),
+      isHero ? null : h('div.unit-label', null, elementIcon(u.element, 12), h('span', null, `${shortName(u)}${u.boss ? '' : ` Lv${u.level}`}`)),
       h('div.reticle'), fx);
     if (!isHero) root.addEventListener('click', () => { target = u.id; refreshTargets(); });
     const v = { root, hp: hpFill, fx, body, unit: u, anim };
