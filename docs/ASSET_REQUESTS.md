@@ -27,22 +27,22 @@ Companion font delivered: `font.numbers` (WOFF/TTF) pairs with Mythic Saga Displ
 
 | Request | Asset id | Size | Path | What | Status |
 | --- | --- | --- | --- | --- | --- |
-| AR-302 | `ui.menu.header` | 1080×260 | `assets/ui/menu/header.png` | Main menu header bar (two-row wallet) | delivered |
-| AR-303 | `ui.menu.team_frame` | 1080×1200 | `assets/ui/menu/team_frame.png` | Team cards frame | delivered |
-| AR-304 | `ui.menu.quest_frame` | 1080×320 | `assets/ui/menu/quest_frame.png` | Quest banner frame | delivered |
-| AR-305 | `ui.menu.dock_button` | 216×240 | `assets/ui/menu/dock_button.png` | Dock button (teal) | delivered |
-| AR-306 | `ui.menu.dock_button_main` | 216×240 | `assets/ui/menu/dock_button_main.png` | Dock button (gold, Summon) | delivered |
-| AR-307 | `ui.menu.capsule` | 360×84 | `assets/ui/menu/capsule.png` | Currency capsule | delivered |
-| AR-308 | `icon.stat.hp` | 96×96 | `assets/icons/stats/hp.png` | Stat icon HP | delivered |
-| AR-309 | `icon.stat.atk` | 96×96 | `assets/icons/stats/atk.png` | Stat icon ATK | delivered |
-| AR-310 | `icon.stat.def` | 96×96 | `assets/icons/stats/def.png` | Stat icon DEF | delivered |
-| AR-311 | `icon.stat.rec` | 96×96 | `assets/icons/stats/rec.png` | Stat icon REC | delivered |
-| AR-312 | `bg.starter.fire` | 1080×1920 | `assets/backgrounds/starter_fire.png` | Starter backdrop fire | delivered |
-| AR-313 | `bg.starter.water` | 1080×1920 | `assets/backgrounds/starter_water.png` | Starter backdrop water | delivered |
-| AR-314 | `bg.starter.earth` | 1080×1920 | `assets/backgrounds/starter_earth.png` | Starter backdrop earth | delivered |
-| AR-315 | `bg.starter.thunder` | 1080×1920 | `assets/backgrounds/starter_thunder.png` | Starter backdrop thunder | delivered |
-| AR-316 | `bg.starter.light` | 1080×1920 | `assets/backgrounds/starter_light.png` | Starter backdrop light | delivered |
-| AR-317 | `bg.starter.dark` | 1080×1920 | `assets/backgrounds/starter_dark.png` | Starter backdrop dark | delivered |
+| AR-302 | `ui.menu.header` | 1080×260 | `assets/ui/menu/header.png` | Main menu header bar (two-row wallet) | integrated |
+| AR-303 | `ui.menu.team_frame` | 1080×1200 | `assets/ui/menu/team_frame.png` | Team cards frame | integrated |
+| AR-304 | `ui.menu.quest_frame` | 1080×320 | `assets/ui/menu/quest_frame.png` | Quest banner frame | integrated |
+| AR-305 | `ui.menu.dock_button` | 216×240 | `assets/ui/menu/dock_button.png` | Dock button (teal) | integrated |
+| AR-306 | `ui.menu.dock_button_main` | 216×240 | `assets/ui/menu/dock_button_main.png` | Dock button (gold, Summon) | integrated |
+| AR-307 | `ui.menu.capsule` | 360×84 | `assets/ui/menu/capsule.png` | Currency capsule | integrated |
+| AR-308 | `icon.stat.hp` | 96×96 | `assets/icons/stats/hp.png` | Stat icon HP | integrated |
+| AR-309 | `icon.stat.atk` | 96×96 | `assets/icons/stats/atk.png` | Stat icon ATK | integrated |
+| AR-310 | `icon.stat.def` | 96×96 | `assets/icons/stats/def.png` | Stat icon DEF | integrated |
+| AR-311 | `icon.stat.rec` | 96×96 | `assets/icons/stats/rec.png` | Stat icon REC | integrated |
+| AR-312 | `bg.starter.fire` | 1080×1920 | `assets/backgrounds/starter_fire.png` | Starter backdrop fire | integrated |
+| AR-313 | `bg.starter.water` | 1080×1920 | `assets/backgrounds/starter_water.png` | Starter backdrop water | integrated |
+| AR-314 | `bg.starter.earth` | 1080×1920 | `assets/backgrounds/starter_earth.png` | Starter backdrop earth | integrated |
+| AR-315 | `bg.starter.thunder` | 1080×1920 | `assets/backgrounds/starter_thunder.png` | Starter backdrop thunder | integrated |
+| AR-316 | `bg.starter.light` | 1080×1920 | `assets/backgrounds/starter_light.png` | Starter backdrop light | integrated |
+| AR-317 | `bg.starter.dark` | 1080×1920 | `assets/backgrounds/starter_dark.png` | Starter backdrop dark | integrated |
 
 ## Batch 6 (menus, intro, missions, UI kit; characters later)
 

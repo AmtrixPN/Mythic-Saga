@@ -1230,3 +1230,40 @@ html.font-mythic h1, html.font-mythic h2, html.font-mythic h3 { letter-spacing: 
 .skin-m-dockbtn .dock.dock-v2 .dock-btn::before { display: none; }
 .skin-m-dockbtn-main .dock.dock-v2 .dock-btn.main { background-image: var(--skin-m-dockbtn-main) !important; }
 .skin-m-capsule .hub-v2 .currency { border: 0; background: var(--skin-m-capsule) center / 100% 100% no-repeat; box-shadow: none; }
+
+/* ---- Batch 8 art fitted (0.4.5) ---- */
+/* Number font: values only. Titles stay on Mythic Saga Display, long text on Nunito. */
+html.font-numbers { --font-num: 'Mythic Saga Numbers', var(--font-display); }
+html.font-numbers .tx-value, html.font-numbers .amount, html.font-numbers .stat-cell b, html.font-numbers .hub-v2 .currency,
+html.font-numbers .level-badge, html.font-numbers .load-pct, html.font-numbers .hp-num, html.font-numbers .dmg, html.font-numbers .energy-timer,
+html.font-numbers .level-xp, html.font-numbers .camp-cost { font-family: var(--font-num); font-variant-numeric: tabular-nums; }
+/* Header art: circle socket at 11%/50%, name bar 19-53%, two wallet slots 55-87.5% (rows at 31.5% and 57.3%). */
+.skin-m-header .hub-v2 .hub-top { position: relative; display: block; margin: calc(4px + var(--safe-top)) 4px 0; padding: 0; height: auto; aspect-ratio: 1080 / 260; }
+.skin-m-header .hub-v2 .level-panel { position: absolute; inset: 0; border: 0; padding: 0; display: block; }
+.skin-m-header .hub-v2 .level-badge { position: absolute; left: 11%; top: 50%; width: 13%; height: auto; aspect-ratio: 1; transform: translate(-50%, -50%); border: 0; box-shadow: inset 0 0 12px #000a; background: radial-gradient(circle at 40% 35%, #2c8a7c, #0b3a3a 72%); font-size: 1.3rem; }
+.skin-m-header .hub-v2 .level-info { position: absolute; left: 21%; right: 49%; top: 25%; bottom: 20%; justify-content: center; gap: 3px; }
+.skin-m-header .hub-v2 .wallet-panel { position: absolute; left: 55%; right: 12.5%; top: 31.5%; bottom: 26.5%; display: block; }
+.skin-m-header .hub-v2 .wallet-row { position: absolute; left: 0; right: 0; height: 38.5%; display: flex; align-items: center; gap: 4px; }
+.skin-m-header .hub-v2 .wallet-row:first-child { top: 0; } .skin-m-header .hub-v2 .wallet-row:last-child { bottom: 0; }
+.skin-m-header .hub-v2 .currency { height: 100%; border: 0; background: none; box-shadow: none; padding: 0 4px 0 22px; font-size: 0.82rem; }
+.skin-m-header .hub-v2 .currencies .currency::after { width: 13px; height: 13px; font-size: 11px; right: 0; }
+.skin-m-header .hub-v2 .currencies .currency { padding-right: 16px; }
+.skin-m-header .hub-v2 .currencies .currency + .currency { border-left: 1px solid #f3d98a44; }
+.skin-m-header .hub-v2 .currency > .icon, .skin-m-header .hub-v2 .currency > .sprite, .skin-m-header .hub-v2 .currency > svg { left: -3px; width: 22px !important; height: 22px !important; }
+.skin-m-header .hub-v2 .currency.energy { grid-template-columns: auto 1fr auto; }
+.skin-m-header .hub-v2 .energy-meter { left: 22px; right: 4px; bottom: 0; height: 2px; }
+.skin-m-header .hub-v2 .settings-btn { position: absolute; right: -16.5%; top: 50%; transform: translateY(-50%); }
+/* Team frame, Quest frame, dock buttons: painted pieces at full size (their ratios match the boxes). */
+.skin-m-team .hub-v2 .team-frame { border: 0; border-image: none; background: var(--skin-m-team) center / 100% 100% no-repeat; padding: 5.5% 5% 5%; }
+.skin-m-quest .hub-v2 .mode-frame { border: 0; border-image: none; background: var(--skin-m-quest) center / 100% 100% no-repeat; padding: 3.2% 6%; }
+.skin-m-quest .hub-v2 .mode-frame .mode-track { border-radius: 40px; }
+.skin-m-dockbtn .dock.dock-v2 .dock-btn { border-radius: 0; padding: 8px 4px 9px; }
+/* Starter backdrop art: keep it the hero's stage, lightly darkened at the very bottom for the card. */
+.starter-theme.art { background-size: cover; background-position: center top; }
+.starter-theme.art::after { content: ''; position: absolute; inset: 0; background: linear-gradient(transparent 55%, #05080ecc 100%); }
+.starter-screen:has(.starter-theme.art) .starter-sigil { opacity: 0.12; }
+.skin-m-header .hub-v2 .wallet-row .currencies { flex-direction: row; align-items: stretch; height: 100%; gap: 0; }
+.skin-m-header .hub-v2 .wallet-row .currency { flex: 1; justify-content: flex-start; }
+.skin-m-team .hub-v2 .team-frame { padding: 6% 6% 5.5%; }
+.starter-theme.art::after { background: linear-gradient(#05080ecc, transparent 14%, transparent 55%, #05080ecc 100%); }
+.skin-m-header .hub-v2 .currencies .currency { padding-right: 18px; font-size: 0.78rem; }

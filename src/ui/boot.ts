@@ -175,11 +175,15 @@ export const SKIN_SLOTS = {
  * registry like any art; until it arrives (or if it fails) the --font-display stack falls back to Cinzel.
  */
 export function loadDisplayFont() {
-  const url = assets.url('font.display');
-  if (!url || typeof FontFace === 'undefined') return;
-  const face = new FontFace('Mythic Saga Display', `url("${url}") format("woff")`, { display: 'swap' });
-  face.load().then((f) => { document.fonts.add(f); document.documentElement.classList.add('font-mythic'); })
-    .catch(() => assets.markBroken('font.display'));
+  if (typeof FontFace === 'undefined') return;
+  // font.display: titles, buttons, names. font.numbers (Batch 8): currencies, stats, HP, timers.
+  for (const [id, family, cls] of [['font.display', 'Mythic Saga Display', 'font-mythic'], ['font.numbers', 'Mythic Saga Numbers', 'font-numbers']] as const) {
+    const url = assets.url(id);
+    if (!url) continue;
+    new FontFace(family, `url("${url}") format("woff")`, { display: 'swap' }).load()
+      .then((f) => { document.fonts.add(f); document.documentElement.classList.add(cls); })
+      .catch(() => assets.markBroken(id));
+  }
 }
 
 export function applySkin() {

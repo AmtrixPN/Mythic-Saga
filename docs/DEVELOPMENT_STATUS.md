@@ -21,6 +21,7 @@ Legend: [x] done · [~] partial / placeholder · [ ] not started
 - [x] Custom display font (Mythic Saga Display) (0.4.2)
 - [x] Painted loading card pieces and soul stone icons (0.4.3)
 - [x] Starter choice v2 (swipe, stat band, element backdrop) and main menu to Zane's sketch (0.4.4)
+- [x] Batch 8 painted menu pieces, starter backdrops, stat icons, number font (0.4.5)
 - [x] World map screen with kingdom, Chapter 1 and fogged future chapters (0.4.2)
 - [x] Painted quest map with cleared and locked camp markers, painted mission prep backdrop (0.4.2)
 - [x] Starter choice (six public elements)

@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-22: Batch 8 wired in (Claude)
+- Merged ChatGPT's Batch 8 (art/batch8-menu-starter, PR #12): header bar, team frame, Quest frame, teal and gold dock buttons, currency capsule, four stat icons, six starter backdrops and the Mythic Saga Numbers font. All `integrated`, awaiting Zane's approval.
+- Main menu: level sits in the header's circle socket, name and EXP in the left bar, gems + gold in the top wallet slot and energy in the bottom slot, settings on the header's tip. Team cards sit inside the painted team frame, the Quest banner inside its frame, and the dock uses the painted box buttons (Summon gold).
+- First-unit choice: each starter stands on its painted element backdrop, and the stat band uses the painted HP/ATK/DEF/REC icons.
+- Mythic Saga Numbers is used for values only (currencies, stats, HP, damage, timers, EXP); titles stay on Mythic Saga Display and long text on Nunito.
+- Android 0.4.5.
+
 ## 2026-12-21 (Toronto): Batch 8 menu and starter art (ChatGPT)
 - Batch 8 delivered: 16 PNGs (AR-302–317) and optional original Mythic Saga Numbers companion font (WOFF + TTF). Six menu frame/controls, four stat icons, six element backdrops. Exact PNG dimensions and alpha modes verified; open team and quest frame interiors transparent; icon legibility checked at 22 px. Backgrounds extracted from two original painted triptychs and resampled to required 1080×1920. Font 107 mapped characters, identical tabular digit advances, rendered specimen verified. Representative 1080×2220 menu and Aurelle starter mock checked with existing Gate of Legends background, unit artwork and dock icons; the header socket was corrected to retain a round badge. Owner approval, actual APK layout and nine-slice behavior still pending. No gameplay, CSS, tests or data modified. Claude: integrate on latest branch and verify header pockets, level badge, currency plus sockets, and frame corners at runtime; wire optional font.numbers for numeric labels. Next art priority P6.
 
