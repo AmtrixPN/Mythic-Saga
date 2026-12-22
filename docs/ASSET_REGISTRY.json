@@ -5230,9 +5230,9 @@
       },
       "priority": "P2",
       "batch": 6,
-      "status": "requested",
+      "status": "delivered",
       "approved": false,
-      "notes": "Zane work order P8 (characters, low for now). Engine support for these animation types is not built yet; it falls back to idle."
+      "notes": "Zane work order P8 (characters, low for now). Engine support for these animation types is not built yet; it falls back to idle. Phase 8 pilot: exact frame counts, hard-alpha shared <=24-color palette. Key-pose holds are deliberate; owner review and runtime support pending."
     },
     {
       "id": "hero.brann.t1.skill",
@@ -5255,9 +5255,9 @@
       },
       "priority": "P2",
       "batch": 6,
-      "status": "requested",
+      "status": "delivered",
       "approved": false,
-      "notes": "Zane work order P8 (characters, low for now). Engine support for these animation types is not built yet; it falls back to idle."
+      "notes": "Zane work order P8 (characters, low for now). Engine support for these animation types is not built yet; it falls back to idle. Phase 8 pilot: exact frame counts, hard-alpha shared <=24-color palette. Key-pose holds are deliberate; owner review and runtime support pending."
     },
     {
       "id": "hero.brann.t1.burst",
@@ -5280,9 +5280,9 @@
       },
       "priority": "P2",
       "batch": 6,
-      "status": "requested",
+      "status": "delivered",
       "approved": false,
-      "notes": "Zane work order P8 (characters, low for now). Engine support for these animation types is not built yet; it falls back to idle."
+      "notes": "Zane work order P8 (characters, low for now). Engine support for these animation types is not built yet; it falls back to idle. Phase 8 pilot: exact frame counts, hard-alpha shared <=24-color palette. Key-pose holds are deliberate; owner review and runtime support pending."
     },
     {
       "id": "hero.brann.t1.hurt",
@@ -5305,9 +5305,9 @@
       },
       "priority": "P2",
       "batch": 6,
-      "status": "requested",
+      "status": "delivered",
       "approved": false,
-      "notes": "Zane work order P8 (characters, low for now). Engine support for these animation types is not built yet; it falls back to idle."
+      "notes": "Zane work order P8 (characters, low for now). Engine support for these animation types is not built yet; it falls back to idle. Phase 8 pilot: exact frame counts, hard-alpha shared <=24-color palette. Key-pose holds are deliberate; owner review and runtime support pending."
     },
     {
       "id": "hero.brann.t1.ko",
@@ -5330,9 +5330,9 @@
       },
       "priority": "P2",
       "batch": 6,
-      "status": "requested",
+      "status": "delivered",
       "approved": false,
-      "notes": "Zane work order P8 (characters, low for now). Engine support for these animation types is not built yet; it falls back to idle."
+      "notes": "Zane work order P8 (characters, low for now). Engine support for these animation types is not built yet; it falls back to idle. Phase 8 pilot: exact frame counts, hard-alpha shared <=24-color palette. Key-pose holds are deliberate; owner review and runtime support pending."
     },
     {
       "id": "hero.brann.t1.victory",
@@ -5355,9 +5355,9 @@
       },
       "priority": "P2",
       "batch": 6,
-      "status": "requested",
+      "status": "delivered",
       "approved": false,
-      "notes": "Zane work order P8 (characters, low for now). Engine support for these animation types is not built yet; it falls back to idle."
+      "notes": "Zane work order P8 (characters, low for now). Engine support for these animation types is not built yet; it falls back to idle. Phase 8 pilot: exact frame counts, hard-alpha shared <=24-color palette. Key-pose holds are deliberate; owner review and runtime support pending."
     },
     {
       "id": "hero.brann.t1.revive",
@@ -5380,9 +5380,9 @@
       },
       "priority": "P2",
       "batch": 6,
-      "status": "requested",
+      "status": "delivered",
       "approved": false,
-      "notes": "Zane work order P8 (characters, low for now). Engine support for these animation types is not built yet; it falls back to idle."
+      "notes": "Zane work order P8 (characters, low for now). Engine support for these animation types is not built yet; it falls back to idle. Phase 8 pilot: exact frame counts, hard-alpha shared <=24-color palette. Key-pose holds are deliberate; owner review and runtime support pending."
     },
     {
       "id": "icon.nav.forge",

@@ -117,13 +117,13 @@ Full per-asset descriptions are in the registry entries below (`description` and
 | AR-261 | `vfx.slash.light` | 768×128 | `assets/abilities/slash/light.png` | Slash effect: light | delivered |
 | AR-262 | `vfx.slash.dark` | 768×128 | `assets/abilities/slash/dark.png` | Slash effect: dark | delivered |
 | AR-263 | `icon.kingdom_points` | 128×128 | `assets/icons/kingdom_points.png` | Kingdom points icon | delivered |
-| AR-264 | `hero.brann.t1.move` | 576×96 | `assets/heroes/brann/sprites/t1_move.png` | Brann T1 Ember Recruit: combat move | requested |
-| AR-265 | `hero.brann.t1.skill` | 768×96 | `assets/heroes/brann/sprites/t1_skill.png` | Brann T1 Ember Recruit: combat skill | requested |
-| AR-266 | `hero.brann.t1.burst` | 1152×96 | `assets/heroes/brann/sprites/t1_burst.png` | Brann T1 Ember Recruit: combat burst | requested |
-| AR-267 | `hero.brann.t1.hurt` | 288×96 | `assets/heroes/brann/sprites/t1_hurt.png` | Brann T1 Ember Recruit: combat hurt | requested |
-| AR-268 | `hero.brann.t1.ko` | 576×96 | `assets/heroes/brann/sprites/t1_ko.png` | Brann T1 Ember Recruit: combat ko | requested |
-| AR-269 | `hero.brann.t1.victory` | 768×96 | `assets/heroes/brann/sprites/t1_victory.png` | Brann T1 Ember Recruit: combat victory | requested |
-| AR-270 | `hero.brann.t1.revive` | 768×96 | `assets/heroes/brann/sprites/t1_revive.png` | Brann T1 Ember Recruit: combat revive | requested |
+| AR-264 | `hero.brann.t1.move` | 576×96 | `assets/heroes/brann/sprites/t1_move.png` | Brann T1 Ember Recruit: combat move | delivered |
+| AR-265 | `hero.brann.t1.skill` | 768×96 | `assets/heroes/brann/sprites/t1_skill.png` | Brann T1 Ember Recruit: combat skill | delivered |
+| AR-266 | `hero.brann.t1.burst` | 1152×96 | `assets/heroes/brann/sprites/t1_burst.png` | Brann T1 Ember Recruit: combat burst | delivered |
+| AR-267 | `hero.brann.t1.hurt` | 288×96 | `assets/heroes/brann/sprites/t1_hurt.png` | Brann T1 Ember Recruit: combat hurt | delivered |
+| AR-268 | `hero.brann.t1.ko` | 576×96 | `assets/heroes/brann/sprites/t1_ko.png` | Brann T1 Ember Recruit: combat ko | delivered |
+| AR-269 | `hero.brann.t1.victory` | 768×96 | `assets/heroes/brann/sprites/t1_victory.png` | Brann T1 Ember Recruit: combat victory | delivered |
+| AR-270 | `hero.brann.t1.revive` | 768×96 | `assets/heroes/brann/sprites/t1_revive.png` | Brann T1 Ember Recruit: combat revive | delivered |
 | AR-271 | `icon.nav.forge` | 192×192 | `assets/icons/nav_forge.png` | Nav icon: Forge (HD) | integrated |
 
 ## Batch 7: soul stone icons (Zane, 2026-12-21)

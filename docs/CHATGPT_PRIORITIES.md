@@ -92,6 +92,7 @@ gold frame. The game already uses this layout with the shared panel frame, so ea
 | later: one pixel village background per kingdom era (`bg.village.era1` to `era5`) | 640×360 | village view; Claude requests them when kingdom points are built |
 
 ### P8 · More characters (spec I, low priority)
+**Brann T1 pilot delivered (7/7 strips, AR-264–270; 51 frames).** Awaiting Claude animation-state implementation, device QA and Zane approval before scaling to further units/evolutions. [Animated preview](previews/brann_t1_pilot.gif).
 | Asset ids | Size | Where it shows |
 | --- | --- | --- |
 | Pilot: `hero.brann.t1.move`, `.skill`, `.burst`, `.hurt`, `.ko`, `.victory`, `.revive` (pixel) | 96×96 frames | battlefield animation set, to prove the plan in ANIMATION_CONFIG.json |
