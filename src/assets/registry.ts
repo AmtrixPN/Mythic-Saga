@@ -54,7 +54,12 @@ export class AssetRegistry {
     return [...this.entries.values()];
   }
 
-  /** URL of the delivered file, or null when the game should draw a placeholder. */
+  /**
+ * URL of the delivered file, or null when the game should draw a placeholder. Always absolute: the build
+ * uses a relative base ('./'), and a relative url() inside a CSS custom property resolves against the
+ * stylesheet that uses it (assets/index.css), which turned './assets/ui/x.png' into 'assets/assets/ui/x.png'
+ * and silently dropped every skin in the built game (APK and web copy) while dev looked fine.
+ */
   url(id: string): string | null {
     const e = this.entries.get(id);
     if (!e) {
@@ -62,7 +67,7 @@ export class AssetRegistry {
       return null;
     }
     if (!USABLE.includes(e.status) || this.broken.has(id)) return null;
-    return `${this.baseUrl}${e.path}`;
+    return absolute(`${this.baseUrl}${e.path}`);
   }
 
   markBroken(id: string) {
@@ -107,3 +112,9 @@ export const assetIds = {
   gear: (id: string) => `icon.gear.${id}`,
   expedition: (id: string) => `icon.expedition.${id}`,
 };
+
+/** Resolve a relative asset path against the page, so it means the same thing in any stylesheet. */
+function absolute(path: string): string {
+  if (typeof document === 'undefined' || /^[a-z]+:/i.test(path)) return path;
+  try { return new URL(path, document.baseURI).href; } catch { return path; }
+}

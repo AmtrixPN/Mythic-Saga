@@ -29,7 +29,7 @@ const DOCK: { key: string; label: string; route: string; color: string }[] = [
   { key: 'village', label: 'Village', route: 'village', color: '#b07a4a' },
   { key: 'units', label: 'Units', route: 'heroes', color: '#3b8fd9' },
   { key: 'summon', label: 'Summon', route: 'summon', color: '#8a52c9' },
-  { key: 'equipment', label: 'Forge', route: 'forge', color: '#9fb0c0' },
+  { key: 'forge', label: 'Forge', route: 'forge', color: '#9fb0c0' },
   { key: 'team', label: 'Team', route: 'team', color: '#c9a54a' },
 ];
 
@@ -62,7 +62,7 @@ function teamCard(o: OwnedHero | undefined, index: number, navigate: (p: string)
     h('span.card-el', null, elementIcon(def.element, 18)),
     index === 0 ? h('span.leader-crown', { 'aria-hidden': 'true' }, '♛') : null,
     h('span.card-stars', { 'aria-label': `Tier ${o.tier}` }, '★'.repeat(o.tier)),
-    h('b.card-name', null, def.name));
+    h('b.card-name.tx-name', null, def.name));
 }
 
 /**
@@ -184,21 +184,26 @@ export const menuScreen: Screen = ({ navigate }) => {
 
   const level = p.progress.summonerLevel ?? 1;
   const xp = p.progress.summonerXp ?? 0;
-  const el = h('main.screen.hub-screen', null,
+  const el = h('main.screen.hub-screen.hub-v2', null,
     menuBackdrop(),
     h('div.hub-motes', { 'aria-hidden': 'true' }, ...Array.from({ length: 14 }, (_, i) => h('span', { style: { left: `${(i * 37) % 100}%`, animationDelay: `${(i * 0.9) % 7}s`, animationDuration: `${7 + (i % 5)}s` } }))),
     h('header.hub-top', null,
       h('div.level-panel', null,
         h('span.level-badge', null, h('small', null, 'Lv'), String(level)),
         h('div.level-info', null,
-          h('span.player-name', null, p.profile.name),
-          h('div.bar.xp.level-bar', null, h('div.fill', { style: { width: `${(xp / xpToNext(level)) * 100}%` } })))),
+          h('span.player-name.tx-gold', null, p.profile.name),
+          h('div.bar.xp.level-bar', null, h('div.fill', { style: { width: `${(xp / xpToNext(level)) * 100}%` } })),
+          h('span.level-xp.tx-teal', null, `EXP ${xp} / ${xpToNext(level)}`))),
+      // Right side, two rows (Zane's sketch): gems and gold above, energy and settings below.
       h('div.wallet-panel', null,
-        h('div.wallet-stack', null, cur.el, energy.el),
-        h('button.btn.btn-icon.settings-btn', { onclick: () => openSettings(navigate), 'aria-label': 'Settings' }, '⚙'))),
-    h('section.team-strip', { 'aria-label': 'Your team' }, ...Array.from({ length: TEAM_SIZE }, (_, i) => teamCard(team[i], i, navigate))),
-    h('section.mode-carousel', null, track, dots),
-    h('nav.dock', null, ...DOCK.map((d) => h('button.dock-btn', { onclick: () => navigate(d.route) }, navIcon(d.key, d.label, d.color, 50), h('span', null, d.label)))),
+        h('div.wallet-row', null, cur.el),
+        h('div.wallet-row', null, energy.el,
+          h('button.btn.btn-icon.settings-btn', { onclick: () => openSettings(navigate), 'aria-label': 'Settings' }, '⚙')))),
+    h('div.team-frame.gframe', null,
+      h('section.team-strip', { 'aria-label': 'Your team' }, ...Array.from({ length: TEAM_SIZE }, (_, i) => teamCard(team[i], i, navigate)))),
+    h('section.mode-carousel', null, h('div.mode-frame.gframe', null, track), dots),
+    // Bottom bar: five real framed buttons (Summon raised and gold), not loose circle icons.
+    h('nav.dock.dock-v2', null, ...DOCK.map((d) => h('button.dock-btn', { class: d.key === 'summon' ? 'main' : '', onclick: () => navigate(d.route) }, navIcon(d.key, d.label, d.color, 44), h('span.tx-gold', null, d.label)))),
   );
   return { el, dispose: () => { cur.dispose(); energy.dispose(); } };
 };

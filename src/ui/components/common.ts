@@ -87,16 +87,19 @@ export function energyIcon(size = 18): HTMLElement {
 export function energyChip(): { el: HTMLElement; dispose: () => void } {
   const amount = h('span.amount');
   const timer = h('span.energy-timer');
+  const meter = h('span.energy-fill');
   const render = () => {
     const now = Date.now();
-    amount.textContent = `${currentEnergy(game.player, now)}/${maxEnergy(game.player)}`;
+    const cur = currentEnergy(game.player, now), max = maxEnergy(game.player);
+    amount.textContent = `${cur}/${max}`;
+    meter.style.width = `${Math.min(100, (cur / Math.max(1, max)) * 100)}%`;
     const ms = nextEnergyIn(game.player, now);
     timer.textContent = ms ? `${Math.floor(ms / 60000)}:${String(Math.floor((ms % 60000) / 1000)).padStart(2, '0')}` : 'Full';
   };
   render();
   const off = game.events.on('change', render);
   const id = setInterval(render, 1000);
-  return { el: h('div.currency.energy', null, energyIcon(22), h('span.energy-stack', null, amount, timer)), dispose: () => { off(); clearInterval(id); } };
+  return { el: h('div.currency.energy', null, energyIcon(22), h('span.energy-stack', null, amount, timer), h('span.energy-meter', { 'aria-hidden': 'true' }, meter)), dispose: () => { off(); clearInterval(id); } };
 }
 
 export function topBar(title: string, back?: () => void): { el: HTMLElement; dispose: () => void } {

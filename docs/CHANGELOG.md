@@ -1,5 +1,14 @@
 # Changelog
 
+## 2026-12-22: fixes from Zane's tablet test, starter screen v2, menu to Zane's sketch (Claude)
+- Fixed: in the built game (APK and web copy) every CSS-skinned piece of art was missing: START button frame, menu header, card frames, dock, map plates. Relative asset URLs inside CSS variables resolved against the stylesheet folder. The registry now returns absolute URLs.
+- Fixed: the Forge dock button used the old pixel icon (`icon.nav.equipment`); it now uses ChatGPT's HD `icon.nav.forge`.
+- Smoother on phones: the loader only preloads the UI kit, icons and title/menu art (not all ~70 MB); the START button no longer runs a looping brightness filter, and its light sweep moves with transform.
+- First-unit choice redesigned: one unit at a time, HD splash only, element-coloured backdrop and sigil, name banner with tier stars, stat band (HP/ATK/DEF/REC with icons), skill line, swipe or arrows to change, element dots, gold Choose button.
+- Main menu rebuilt to Zane's sketch: one framed header (level, name, EXP; gems + gold row, energy + settings row with currency capsules), one frame around the five team cards, a frame around the Quest banner, five box buttons edge to edge (Summon in gold). New text styles: gold, teal, value, name, crimson and violet.
+- Batch 8 art requests (AR-302–317) for matching painted pieces, stat icons and starter backdrops; hooks are wired.
+- Android 0.4.4.
+
 ## 2026-12-21: loading card pieces and soul stone icons wired in (Claude)
 - Merged ChatGPT's P5 (art/hd-loading-soul-stones, PR #11): loading name banner, star and tip panel (AR-234–236) and 30 soul stone icons (AR-272–301). All `integrated`, awaiting Zane's approval.
 - Loading screen: the unit's name and epithet sit in the painted banner, tier stars use the painted star (first lit, the rest dimmed), and tips sit in the painted tip panel under its divider.

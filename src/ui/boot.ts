@@ -84,7 +84,13 @@ export async function showLoadingScreen(): Promise<void> {
   stageEl().append(el);
   const cycle = setInterval(() => showTip(1), 4200);
 
-  const urls = [...new Set(assets.all().map((a) => assets.url(a.id)).filter((u): u is string => !!u))];
+  // Preload only what the first screens need (UI kit, icons, title and menu art). Splash tiers, maps, intro
+  // slides and backgrounds load when their screen opens: preloading all ~70 MB made phones (and the web copy
+  // inside the Claude app) stutter while dozens of 1080x1920 images decoded at once.
+  const FIRST = new Set(['bg.title_hd', 'bg.menu', 'ui.logo', 'ui.sigil']);
+  const urls = [...new Set(assets.all()
+    .filter((a) => FIRST.has(a.id) || a.category === 'ui' || a.category === 'icon')
+    .map((a) => assets.url(a.id)).filter((u): u is string => !!u))];
   let done = 0;
   let shown = 0;
   const set = (v: number) => { shown = Math.max(shown, v); fill.style.width = `${shown}%`; pct.textContent = `${shown.toFixed(2)}%`; };
@@ -152,10 +158,16 @@ export const SKIN_SLOTS = {
   'ui.frame.card': 'f-card',
   'ui.frame.item_slot': 'f-slot',
   'ui.bar.frame': 'f-bar',
-  'ui.menu.top_panel': 'm-top',
   'ui.menu.unit_card': 'm-card',
-  'ui.menu.dock': 'm-dock',
+  // Batch 8 (Zane's sketch): matching header, team frame, quest frame, dock buttons and currency capsule.
+  'ui.menu.header': 'm-header',
+  'ui.menu.team_frame': 'm-team',
+  'ui.menu.quest_frame': 'm-quest',
+  'ui.menu.dock_button': 'm-dockbtn',
+  'ui.menu.dock_button_main': 'm-dockbtn-main',
+  'ui.menu.capsule': 'm-capsule',
   'ui.map.plate': 'map-plate',
+  'ui.loading.name_banner': 'name-banner',
 } as const;
 
 /**
