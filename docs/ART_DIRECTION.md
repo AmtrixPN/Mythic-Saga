@@ -8,6 +8,9 @@ Owner: ChatGPT. Approver: Zane. This document is a starting point from Claude's 
 - Premium fantasy mobile-game feel: deep navy and teal panels, antique gold trim, emerald magic glow.
 - Original designs only. Inspired by the progression and evolution feel of classic hero collectors, never copying their characters, logos or art.
 
+## Pixel-art battlefield (Zane, 2026-12-22)
+**Owner direction update, 2026-12-22:** Zane preferred a detailed classic fantasy pixel-art battlefield rather than a smooth painted floor. ALL future `bg.battle.*` should be original crisp pixel scenery with rich terrain clusters, small grass/stone/dirt details and calm walkable space. Keep 1080×1440 opaque export, 270×360 working grid enlarged 4× nearest-neighbour; top 28% scenery, lower ground darker for existing runtime fade. HD royal UI and painted menu halls stay unchanged. Claude: disable canvas image smoothing for pixel-art battle backgrounds and test 130%→100% transform; preserve the existing smooth zoom animation itself.
+
 ## Royal interface contrast (Zane, 2026-12-22)
 - Characters may stay stylized and cartoon/anime-like; menu and navigation hardware must look regal, mature and finely engraved, not cartoon-like. Dark teal crystal enamel, faded translucent shards, chains and arcane sigils, fine royal L-shaped corner accents and beveled antique gold. Keep the middle calm, contrast high, shapes original, and text drawn by the game.
 - Compact nav uses pointed Back bars, clipped-corner square and circular controls: 32–40px visible height with at least 44×44px hit areas. Match large controls but avoid excessive details.
@@ -42,7 +45,7 @@ Face focus: keep the face in the top fifth of the canvas and record its position
 | Boss frame | 192×192 | idle 4, attack 6 |
 | Hero portrait | 96×96 | head and shoulders, transparent |
 | Splash art | 1024×1536 | illustration, transparent |
-| Battle background | 1080×1440 | opaque, HD painted; scenery in the top 28%, open ground below |
+| Battle background | 1080×1440 (270×360 native ×4) | opaque, rich pixel art; scenery in the top 28%, detailed but unobstructed terrain below |
 | Menu background | 640×360 | opaque; key content in the centre 360×360 for phones |
 | Icon | 32×32 | currencies, elements, items |
 | VFX | per request | horizontal sheets |

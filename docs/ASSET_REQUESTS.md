@@ -54,11 +54,13 @@ Also redo as HD, 128×128, transparent (they were small pixel requests, never de
 | AR-736 | `ui.kit.compact_square` | 144×144 | `assets/ui/kit/compact_square.png` | Compact square icon button | delivered |
 | AR-737 | `ui.kit.compact_round` | 144×144 | `assets/ui/kit/compact_round.png` | Compact round icon button | delivered |
 
-**Phase 10B delivered (4/4 opaque 1080×1920 PNGs, AR-574–577).** Original painted summon cathedral, units/barracks, forge at night and expedition map room at dawn, designed as one royal teal-and-gold kingdom. Important detail inset and quiet center for UI overlay. Reviewed in 1080×2220 portrait concept layouts, [four halls with royal UI](previews/phase10b_halls_with_ui.jpg), not gameplay footage. Awaiting Claude integration and Zane review before Phase 10C.
+**Phase 10B delivered (4/4 opaque 1080×1920 PNGs, AR-574–577).** Original painted summon cathedral, units/barracks, forge at night and expedition map room at dawn, designed as one royal teal-and-gold kingdom. Important detail inset and quiet center for UI overlay. Reviewed in 1080×2220 portrait concept layouts, [four halls with royal UI](previews/phase10b_halls_with_ui.jpg), not gameplay footage. Awaiting Claude integration; Zane approved moving to Phase 10C.
 
 ## Battle screen (Zane, 2026-12-22)
 
-The new battle screen draws a stand-in for each of these, so any order works. Every `bg.battle.*` background is now painted HD at 1080x1440 portrait instead of 640x360 pixel art. Order: `bg.battle.forest`, `bg.battle.c1`, then c2 to c5.
+**Owner direction update, 2026-12-22:** Zane preferred a detailed classic fantasy pixel-art battlefield rather than a smooth painted floor. ALL future `bg.battle.*` should be original crisp pixel scenery with rich terrain clusters, small grass/stone/dirt details and calm walkable space. Keep 1080×1440 opaque export, 270×360 working grid enlarged 4× nearest-neighbour; top 28% scenery, lower ground darker for existing runtime fade. HD royal UI and painted menu halls stay unchanged. Claude: disable canvas image smoothing for pixel-art battle backgrounds and test 130%→100% transform; preserve the existing smooth zoom animation itself.
+
+**Phase 10C delivered (9/9 PNGs).** Six pixel-art environments AR-044, 344, 350, 357, 365, 373 plus HD transparent sigil and two hollow health frames AR-600–602. [Gallery](previews/phase10c_battlefield_gallery.jpg) · [Battle mock at 100%](previews/phase10c_battle_zoom_out_mock.jpg) · [Mock at 130%](previews/phase10c_battle_zoom_in_mock.jpg). Existing starter sprites used for illustrative formation and enemy slots represented as placeholders; not game screenshots. Awaiting Claude integration and Zane review before P10D.
 
 #### AR-600 · Battle sigil field
 
@@ -67,7 +69,7 @@ The new battle screen draws a stand-in for each of these, so any order works. Ev
 - **Size:** 1080x1200 px
 - **Format:** PNG, transparent background, HD painted
 - **Priority:** P1
-- **Status:** requested
+- **Status:** delivered
 - **Description:** Large arcane circle that lies under the health panels: rings, runes and rays in muted silver-gold line art on transparent, with an empty diamond in the exact centre (about 170 px wide) where the game writes VS. Low contrast, since panels sit on top. HD, NOT pixel art.
 
 #### AR-601 · Battle panel frame: team
@@ -77,7 +79,7 @@ The new battle screen draws a stand-in for each of these, so any order works. Ev
 - **Size:** 534x198 px
 - **Format:** PNG, transparent background, HD painted
 - **Priority:** P1
-- **Status:** requested
+- **Status:** delivered
 - **Description:** Frame laid over each team health panel. Transparent and hollow in the middle: one crisp gold bevel, at most 14 px thick, with a teal enamel inner line and a small cut-corner accent at the top left. HD, NOT pixel art.
 
 #### AR-602 · Battle panel frame: enemy
@@ -87,7 +89,7 @@ The new battle screen draws a stand-in for each of these, so any order works. Ev
 - **Size:** 534x198 px
 - **Format:** PNG, transparent background, HD painted
 - **Priority:** P1
-- **Status:** requested
+- **Status:** delivered
 - **Description:** The same frame as ui.battle.panel_team, mirrored left to right, with a deep crimson enamel inner line instead of teal. HD, NOT pixel art.
 
 ## Batch 10: story campaign, six acts (Zane, 2026-12-22)
@@ -96,7 +98,7 @@ The new battle screen draws a stand-in for each of these, so any order works. Ev
 
 | Kind | Size | Style |
 | --- | --- | --- |
-| `bg.battle.cN` battle background | 1080×1440 | HD painted |
+| `bg.battle.cN` battle background | 1080×1440 (270×360 working grid) | Pixel art |
 | `map.chapter.N` quest map | 1080×1920 | HD painted |
 | `enemy.<id>.idle` normal enemy | 384×96, 4 frames of 96 | pixel, facing left |
 | `enemy.<boss>.idle` boss | 768×192, 4 frames of 192 | pixel, facing left |
@@ -2349,33 +2351,33 @@ Summary: 84 assets. P0: 25, P1: 55, P2: 4.
 - **Asset ID:** `bg.battle.forest`
 - **Path:** `public/assets/backgrounds/battle_forest.png`
 - **Size:** 1080x1440 px
-- **Format:** PNG, opaque, HD painted
+- **Format:** PNG, opaque, pixel art
 - **Animation:** Static image
 - **Priority:** P0
-- **Status:** requested
-- **Description:** Lush green forest clearing: tall trees with thick canopy, god-rays, soft grass with small flowers. Behind the tree line, a bit of an orc campsite: two or three hide tents, a small fire, a stake fence and a ragged red banner. Used by the first stages. Painted HD battle background, portrait 1080x1440, opaque. Scenery and horizon sit in the top 28%; from there down it is open, calm ground seen slightly from above, because five units stand on each side. The bottom 30% is plain ground: the game fades it to dark. Keep important detail 12% away from the edges, because the view starts zoomed in and slowly pulls out. One light source from the top centre. No characters, text or borders. NOT pixel art.
+- **Status:** delivered
+- **Description:** Lush green forest clearing: tall trees with thick canopy, god-rays, soft grass with small flowers. Behind the tree line, a bit of an orc campsite: two or three hide tents, a small fire, a stake fence and a ragged red banner. Used by the first stages. Detailed original fantasy pixel-art battlefield, portrait 1080x1440 opaque PNG (270x360 working pixel grid, nearest-neighbour integer 4x export). Scenery and horizon in top 28%; the open combat ground has natural, small, sparse pixel details (grass, stones, dirt, puddles or cinders appropriate to the biome), no large obstacles; bottom 30% darker and quieter for the runtime fade. Important detail 12% away from edges. Top-centre light. No fighters, text, or UI. No smoothing. Zane's latest direction supersedes the earlier painted-background style.
 
 #### AR-045 · Battle background: Brookside Ruins
 
 - **Asset ID:** `bg.battle.ruins`
 - **Path:** `public/assets/backgrounds/battle_ruins.png`
 - **Size:** 1080x1440 px
-- **Format:** PNG, opaque, HD painted
+- **Format:** PNG, opaque, pixel art
 - **Animation:** Static image
 - **Priority:** P1
 - **Status:** requested
-- **Description:** A shallow brook running through broken pillars and an old stone bridge, reeds, a waterfall in the distance. Used by stage 1-2. Painted HD battle background, portrait 1080x1440, opaque. Scenery and horizon sit in the top 28%; from there down it is open, calm ground seen slightly from above, because five units stand on each side. The bottom 30% is plain ground: the game fades it to dark. Keep important detail 12% away from the edges, because the view starts zoomed in and slowly pulls out. One light source from the top centre. No characters, text or borders. NOT pixel art.
+- **Description:** A shallow brook running through broken pillars and an old stone bridge, reeds, a waterfall in the distance. Used by stage 1-2. Detailed original fantasy pixel-art battlefield, portrait 1080x1440 opaque PNG (270x360 working pixel grid, nearest-neighbour integer 4x export). Scenery and horizon in top 28%; the open combat ground has natural, small, sparse pixel details (grass, stones, dirt, puddles or cinders appropriate to the biome), no large obstacles; bottom 30% darker and quieter for the runtime fade. Important detail 12% away from edges. Top-centre light. No fighters, text, or UI. No smoothing. Zane's latest direction supersedes the earlier painted-background style.
 
 #### AR-046 · Battle background: Ashen Hollow (boss)
 
 - **Asset ID:** `bg.battle.boss`
 - **Path:** `public/assets/backgrounds/battle_boss.png`
 - **Size:** 1080x1440 px
-- **Format:** PNG, opaque, HD painted
+- **Format:** PNG, opaque, pixel art
 - **Animation:** Static image
 - **Priority:** P1
 - **Status:** requested
-- **Description:** A scorched hollow of black ash and cracked earth with glowing magma veins, burnt trees and a sealed library gate in the back. Used by the chapter 1 boss. Painted HD battle background, portrait 1080x1440, opaque. Scenery and horizon sit in the top 28%; from there down it is open, calm ground seen slightly from above, because five units stand on each side. The bottom 30% is plain ground: the game fades it to dark. Keep important detail 12% away from the edges, because the view starts zoomed in and slowly pulls out. One light source from the top centre. No characters, text or borders. NOT pixel art.
+- **Description:** A scorched hollow of black ash and cracked earth with glowing magma veins, burnt trees and a sealed library gate in the back. Used by the chapter 1 boss. Detailed original fantasy pixel-art battlefield, portrait 1080x1440 opaque PNG (270x360 working pixel grid, nearest-neighbour integer 4x export). Scenery and horizon in top 28%; the open combat ground has natural, small, sparse pixel details (grass, stones, dirt, puddles or cinders appropriate to the biome), no large obstacles; bottom 30% darker and quieter for the runtime fade. Important detail 12% away from edges. Top-centre light. No fighters, text, or UI. No smoothing. Zane's latest direction supersedes the earlier painted-background style.
 
 ### UI
 

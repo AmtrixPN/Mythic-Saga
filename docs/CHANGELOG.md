@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-22: Phase 10C pixel-art battlefield (ChatGPT)
+- Zane redirected battle scenery from smooth HD painting to rich original pixel-art terrain. Delivered 6 revised 1080×1440 scenes, 270×360 working grid nearest-neighbour 4×, and 3 HD battle UI frames. Updated all remaining requested battlefield briefs to pixel art. Phase 10A/B remain HD. Checked image dimensions, center transparency, gallery and illustrative 100%/130% zoom mocks. No source changes. Claude to adapt backdrop sampling and validate actual battle UI and Android rendering.
+
 ## 2026-12-22: Phase 10B royal screen backgrounds (ChatGPT)
 - Delivered four original opaque HD painted backgrounds (AR-574–577): summoning hall, hero barracks, forge, expedition map room. Exported to exact 1080×1920 RGB PNG; visually checked no embedded text, characters or UI and produced illustrative full-portrait mocks using Phase 10A's frames and subtle text shadow. No code/data changes; owner and runtime review pending.
 
