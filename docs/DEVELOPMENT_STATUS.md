@@ -28,6 +28,7 @@ Legend: [x] done · [~] partial / placeholder · [ ] not started
 - [x] World map screen with kingdom, Chapter 1 and fogged future chapters (0.4.2)
 - [x] Painted quest map with cleared and locked camp markers, painted mission prep backdrop (0.4.2)
 - [x] Teal and gold menus, unit storage with enemy drops, spoils of war and two-sided battle screen (0.5.0)
+- [x] Painted royal menu kit and halls, pixel-art battlefields and health frames (0.5.1)
 - [x] Royal enamel kit, painted halls, compact controls and Cormorant Garamond titles (2026-12-22)
 - [x] Starter choice (six public elements)
 - [x] Main menu: team splash cards, swipeable mode carousel (Quest, Expeditions live; World Map, Dungeons, Raids coming soon), bottom dock
