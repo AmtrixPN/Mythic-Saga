@@ -1,6 +1,6 @@
 # Changelog
 
-## 2026-12-22: open-world forest to try (Claude, not released yet)
+## 2026-12-22: 0.5.4 open-world forest to try (Claude)
 - New **Explore** area, The Whispering Wilds: a forest seen from above. Steer the first unit of the team with a joystick; the other four follow and everyone attacks by themselves.
 - Hits and beaten enemies drop teal charge orbs. They fill the round special buttons beside the joystick. Press them yourself, or switch on Auto specials.
 - Auto play walks to every camp and chest it can see, clears them and then beats the boss. Hidden chests are left for the player.
