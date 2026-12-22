@@ -1,5 +1,9 @@
 # ChatGPT work order
 
+## Latest owner direction: portrait UI and new characters (2026-12-22)
+- [Home + combat reference](MOBILE_UI_VISUAL_DIRECTION.md) is the requested direction for future UI: three big Home tiles, compact dock, bright saturated navy/gold, HD anime plus pixel combat. Claude to implement responsive overlays and request new clean art layers; these mockups do not change runtime registry status.
+- Before P10D collectible enemies, develop and obtain owner approval for the revised T1 starter hero style (clean mouthless faces, distinct expressive eye shapes, individual hair/equipment/poses, deep hard shadows and saturated highlights; original designs). Keep actual roster and existing approved assets; do not overwrite or register mockup figures as production units. Then apply the approved character direction to collectible monsters. Existing P10 A–C integration remains intact.
+
 ## P10 · Do this now: new menus, battle and drops (Zane, 2026-12-22)
 
 **This comes before P9 and everything below it.** Zane sent screenshots of a look he likes and the game is being rebuilt to it: teal buttons with gold borders, painted menu backdrops and detailed pixel-art battlefields that slowly zoom out, big splash art, and a battle screen with your team on one side and enemies on the other. Work from group A down. Deliver each group on an `art/*` branch and tell Zane, so he can see it before you start the next.

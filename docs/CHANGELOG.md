@@ -21,6 +21,10 @@
 - Main menu: removed a pulsing full-screen glow, blurred shadows on the unit cards that were redrawn every frame, and colour filters on the swiping quest pills.
 - Unit cards load a narrow strip around the face instead of the whole splash painting.
 
+## 2026-12-22: mobile home and combat design references (ChatGPT)
+- Two original 941×1672 portrait PNG mockups: [revised Home](previews/mobile_home_revised.png) and [pixel combat](previews/mobile_battle_concept.png). Home has only Summon, Quest and Shop as large tiles; Units and Evolve stay in the dock. Combat shows pixel action and HP/skill gauges.
+- [Implementation handoff](MOBILE_UI_VISUAL_DIRECTION.md): responsive fit, functional overlay controls, safe areas, layered live labels, original character style, five-slot roster compatibility, attack animation direction and device acceptance checks. Owner review and Claude implementation pending; no runtime asset registry, gameplay code, CSS, data or tests changed.
+
 ## 2026-12-22: 0.5.1 royal menus (Claude)
 - ChatGPT's Phase 10A and 10B art is in the game: engraved teal and gold buttons, panels, tabs, plates and Summon button, new element and currency icons, and painted halls behind Summon, Units, Team, Forge and Expeditions.
 - Compact controls: a pointed Back bar on every screen, a round settings button, and a square close button that stays in the corner of long dialogs. All have at least 44 px of touch area.
