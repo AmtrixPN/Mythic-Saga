@@ -96,6 +96,8 @@ export const battleScreen: Screen = ({ navigate, params }) => {
     const fx = h('div.fx');
     const anim = new UnitAnimator(sprite, idleId, isHero ? 'hero' : u.boss ? 'boss' : 'enemy', size, speed);
     anim.preload();
+    // Start each idle at a different point, so the party doesn't bob in step.
+    if (anim.has('idle')) sprite.style.animationDelay = `${-Math.random() * 1.5}s`;
     const body = h('div.unit-body', null, ...companions, sprite);
     const root = h('div.unit', { class: `${u.side}${u.boss ? ' boss' : ''}`, dataset: { id: u.id }, style: { '--el': ELEMENT_COLORS[u.element] } as unknown as CSSStyleDeclaration },
       body,

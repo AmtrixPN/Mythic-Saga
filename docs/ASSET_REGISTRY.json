@@ -20,22 +20,22 @@
       "description": "Aurelle, tier 1 \"Apprentice Summoner\". Young druid apprentice. Long chestnut braid crowned with a small wildflower crown. Plain cream and leaf-green robe, bare feet with leaf wraps. Holds a small book of pressed flowers. Gentle, curious expression. Palette: chestnut hair (#8a5a33), cream robe (#e8e0c4), leaf green (#4f8f3a), blossom pink (#e58fb0), magic green glow (#7dffb0). REDESIGNED 2026-12-21: Aurelle is now a flower druid and must NOT resemble Amtrix (no blonde hair, no teal hood, no chains). Full-body combat sprite, 3/4 view FACING RIGHT, feet on the bottom row, gentle breathing/robe-sway idle loop. Companions are NOT drawn in this sheet (they are separate sprites).",
       "path": "assets/heroes/aurelle/sprites/t1_idle.png",
       "format": "png",
-      "width": 384,
+      "width": 576,
       "height": 96,
       "transparent": true,
       "pixelArt": true,
       "animation": {
-        "frames": 4,
+        "frames": 6,
         "frameWidth": 96,
         "frameHeight": 96,
-        "fps": 6,
+        "fps": 8,
         "loop": true
       },
       "priority": "P0",
       "batch": 1,
       "status": "integrated",
       "approved": false,
-      "notes": "Matched to T1 splash artwork; extracted from pixel atlas using nearest-neighbour. Dimensions, alpha, direction and visible baseline checked. Pending approval and runtime verification. Integrated by Claude 2026-12-21; awaiting Zane approval."
+      "notes": "Matched to T1 splash artwork; extracted from pixel atlas using nearest-neighbour. Dimensions, alpha, direction and visible baseline checked. Pending approval and runtime verification. Integrated by Claude 2026-12-21; awaiting Zane approval. Updated after Zane approved Brann's lively original sprite direction: six distinct 96x96 idle poses, 8fps infinite; hard alpha, <=24 opaque colors, grounded baseline aligned. Integrated in 0.4.10; awaiting owner review."
     },
     {
       "id": "hero.aurelle.t1.attack",
@@ -2218,22 +2218,22 @@
       "description": "Nerissa the Tidecaller. Female cleric of the Water element. Hair: flowing deep-blue hair. Outfit: white and sea-blue vestments. Weapon: coral staff topped with a glowing pearl. Colours: ocean blue, aqua and pearl white. Effects: water, bubbles, frost and mist. Tier 1 look: Rookie cleric: plain, slightly worn version of the outfit (white and sea-blue vestments); simple coral staff topped with a glowing pearl; no aura. Starter unit shown on the new-player starter choice screen. Full-body combat sprite FACING RIGHT, idle loop.",
       "path": "assets/heroes/nerissa/sprites/t1_idle.png",
       "format": "png",
-      "width": 384,
+      "width": 576,
       "height": 96,
       "transparent": true,
       "pixelArt": true,
       "animation": {
-        "frames": 4,
+        "frames": 6,
         "frameWidth": 96,
         "frameHeight": 96,
-        "fps": 6,
+        "fps": 8,
         "loop": true
       },
       "priority": "P0",
       "batch": 2,
       "status": "integrated",
       "approved": false,
-      "notes": "Matched to T1 splash artwork; extracted from pixel atlas using nearest-neighbour. Dimensions, alpha, direction and visible baseline checked. Pending approval and runtime verification. Integrated by Claude 2026-12-21; awaiting Zane approval."
+      "notes": "Matched to T1 splash artwork; extracted from pixel atlas using nearest-neighbour. Dimensions, alpha, direction and visible baseline checked. Pending approval and runtime verification. Integrated by Claude 2026-12-21; awaiting Zane approval. Updated after Zane approved Brann's lively original sprite direction: six distinct 96x96 idle poses, 8fps infinite; hard alpha, <=24 opaque colors, grounded baseline aligned. Integrated in 0.4.10; awaiting owner review."
     },
     {
       "id": "hero.nerissa.t1.portrait",
@@ -2283,22 +2283,22 @@
       "description": "Talon the Stormquill. Male ranger of the Lightning element. Hair: short dark hair. Outfit: yellow and violet leathers with a short dark cape. Weapon: lightning-charged longbow. Colours: electric yellow, violet and white. Effects: crackling sparks and forked lightning. Tier 1 look: Rookie ranger: plain, slightly worn version of the outfit (yellow and violet leathers with a short dark cape); simple lightning-charged longbow; no aura. Starter unit shown on the new-player starter choice screen. Full-body combat sprite FACING RIGHT, idle loop.",
       "path": "assets/heroes/talon/sprites/t1_idle.png",
       "format": "png",
-      "width": 384,
+      "width": 576,
       "height": 96,
       "transparent": true,
       "pixelArt": true,
       "animation": {
-        "frames": 4,
+        "frames": 6,
         "frameWidth": 96,
         "frameHeight": 96,
-        "fps": 6,
+        "fps": 8,
         "loop": true
       },
       "priority": "P0",
       "batch": 2,
       "status": "integrated",
       "approved": false,
-      "notes": "Matching T1 pixel artwork exported to registry dimensions with alpha; four-frame idle timing/visuals require runtime check; pending integration and owner approval. Integrated by Claude 2026-12-21; awaiting Zane approval."
+      "notes": "Matching T1 pixel artwork exported to registry dimensions with alpha; four-frame idle timing/visuals require runtime check; pending integration and owner approval. Integrated by Claude 2026-12-21; awaiting Zane approval. Updated after Zane approved Brann's lively original sprite direction: six distinct 96x96 idle poses, 8fps infinite; hard alpha, <=24 opaque colors, grounded baseline aligned. Integrated in 0.4.10; awaiting owner review."
     },
     {
       "id": "hero.talon.t1.portrait",
@@ -2348,22 +2348,22 @@
       "description": "Cassian the Dawnward. Male guardian of the Light Magic element. Hair: platinum hair. Outfit: white and gold plate. Weapon: sun-emblazoned tower shield and radiant mace. Colours: white, gold and soft sky blue. Effects: radiant light, halos and sparkles. Tier 1 look: Rookie guardian: plain, slightly worn version of the outfit (white and gold plate); simple sun-emblazoned tower shield and radiant mace; no aura. Starter unit shown on the new-player starter choice screen. Full-body combat sprite FACING RIGHT, idle loop.",
       "path": "assets/heroes/cassian/sprites/t1_idle.png",
       "format": "png",
-      "width": 384,
+      "width": 576,
       "height": 96,
       "transparent": true,
       "pixelArt": true,
       "animation": {
-        "frames": 4,
+        "frames": 6,
         "frameWidth": 96,
         "frameHeight": 96,
-        "fps": 6,
+        "fps": 8,
         "loop": true
       },
       "priority": "P0",
       "batch": 2,
       "status": "integrated",
       "approved": false,
-      "notes": "Matching T1 pixel artwork exported to registry dimensions with alpha; four-frame idle timing/visuals require runtime check; pending integration and owner approval. Integrated by Claude 2026-12-21; awaiting Zane approval."
+      "notes": "Matching T1 pixel artwork exported to registry dimensions with alpha; four-frame idle timing/visuals require runtime check; pending integration and owner approval. Integrated by Claude 2026-12-21; awaiting Zane approval. Updated after Zane approved Brann's lively original sprite direction: six distinct 96x96 idle poses, 8fps infinite; hard alpha, <=24 opaque colors, grounded baseline aligned. Integrated in 0.4.10; awaiting owner review."
     },
     {
       "id": "hero.cassian.t1.portrait",
@@ -2413,22 +2413,22 @@
       "description": "Nyx the Veilthorn. Female rogue of the Dark Magic element. Hair: silver hair. Outfit: deep-violet hooded cloak and half mask. Weapon: twin curved daggers trailing purple shadow. Colours: deep violet, black and crimson. Effects: shadow smoke, dark runes and purple flame. Tier 1 look: Rookie rogue: plain, slightly worn version of the outfit (deep-violet hooded cloak and half mask); simple twin curved daggers trailing purple shadow; no aura. Starter unit shown on the new-player starter choice screen. Full-body combat sprite FACING RIGHT, idle loop.",
       "path": "assets/heroes/nyx/sprites/t1_idle.png",
       "format": "png",
-      "width": 384,
+      "width": 576,
       "height": 96,
       "transparent": true,
       "pixelArt": true,
       "animation": {
-        "frames": 4,
+        "frames": 6,
         "frameWidth": 96,
         "frameHeight": 96,
-        "fps": 6,
+        "fps": 8,
         "loop": true
       },
       "priority": "P0",
       "batch": 2,
       "status": "integrated",
       "approved": false,
-      "notes": "Matching T1 pixel artwork exported to registry dimensions with alpha; four-frame idle timing/visuals require runtime check; pending integration and owner approval. Integrated by Claude 2026-12-21; awaiting Zane approval."
+      "notes": "Matching T1 pixel artwork exported to registry dimensions with alpha; four-frame idle timing/visuals require runtime check; pending integration and owner approval. Integrated by Claude 2026-12-21; awaiting Zane approval. Updated after Zane approved Brann's lively original sprite direction: six distinct 96x96 idle poses, 8fps infinite; hard alpha, <=24 opaque colors, grounded baseline aligned. Integrated in 0.4.10; awaiting owner review."
     },
     {
       "id": "hero.nyx.t1.portrait",
