@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-12-22: open-world forest to try (Claude, not released yet)
+- New **Explore** area, The Whispering Wilds: a forest seen from above. Steer the first unit of the team with a joystick; the other four follow and everyone attacks by themselves.
+- Hits and beaten enemies drop teal charge orbs. They fill the round special buttons beside the joystick. Press them yourself, or switch on Auto specials.
+- Auto play walks to every camp and chest it can see, clears them and then beats the boss. Hidden chests are left for the player.
+- Five camps, eight groups on the trails, six chests (three hidden), a gate that opens when all camps are cleared, and Vargul Tuskbreaker, whose heavy blows are marked in red first.
+- Units gain levels while you play. Gold, items, soul orbs and enemies that join are added to the save; they pay like the player's current quest.
+- Quests are unchanged. All forest art is a stand-in drawn by code; Batch 14 (AR-760 to AR-793) lists the real art.
+
 ## 2026-12-22: 0.5.3 ChatGPT's new home screen, in the game (Claude)
 - The main menu follows `docs/previews/mobile_home_revised.png`: a navy and gold header with portrait, EXP, stamina and full gold and gem counts; the team leader standing large in the scene; Summon, Quest and Shop tiles; and a Home, Units, Enhance, Evolve, Inventory, Menu bar. Everything is a real button with live values.
 - Enhance and Evolve open the unit storage with that job picked. Team, Village, Forge, Expeditions, World Map, Dungeons, Raids and Settings are under Menu. Village and Expeditions also sit at the right edge, with a badge only when something is ready to collect.

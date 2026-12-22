@@ -68,13 +68,13 @@ export function buildCutIn(u: Unit): HTMLElement {
 }
 
 /** The face fades in across the screen, the move is named, and a flash hands over to the pixel units. */
-export async function playCutIn(host: HTMLElement, panel: HTMLElement, moveName: string, onFlash: () => void) {
+export async function playCutIn(host: HTMLElement, panel: HTMLElement, moveName: string, onFlash: () => void, ms = cutInMs) {
   panel.querySelector('b')!.textContent = moveName;
-  panel.style.setProperty('--cut-ms', `${cutInMs}ms`);
+  panel.style.setProperty('--cut-ms', `${ms}ms`);
   host.append(panel);
-  await sleep(cutInMs * 0.86); // the flash is at full white here
+  await sleep(ms * 0.86); // the flash is at full white here
   onFlash();
-  await sleep(cutInMs * 0.14);
+  await sleep(ms * 0.14);
   panel.remove();
 }
 

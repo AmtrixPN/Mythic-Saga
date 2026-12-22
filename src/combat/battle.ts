@@ -70,6 +70,15 @@ export type BattleEvent =
 
 export type BattlePhase = 'player' | 'enemy' | 'victory' | 'defeat';
 
+/** One hit: elements, defence, a chance to crit and a little variance. Shared with the open world. */
+export function rollDamage(rng: Rng, from: { atk: number; element: Element; boost: number }, to: { def: number; element: Element }, power: number): { damage: number; crit: boolean; matchup: Matchup } {
+  const m = matchup(from.element, to.element);
+  const crit = rng() < CRIT_CHANCE;
+  const variance = 0.92 + rng() * 0.16;
+  const raw = from.atk * power * (300 / (300 + to.def)) * matchupMultiplier(m) * (crit ? CRIT_MULT : 1) * variance * (1 + from.boost);
+  return { damage: Math.max(1, Math.round(raw)), crit, matchup: m };
+}
+
 export class Battle {
   readonly heroes: Unit[];
   enemies: Unit[] = [];
@@ -361,13 +370,7 @@ export class Battle {
 
   private hit(actor: Unit, target: Unit, power: number, kind: ActionKind | 'enemy') {
     if (target.hp <= 0) return;
-    const m = matchup(actor.element, target.element);
-    const crit = this.rng() < CRIT_CHANCE;
-    const variance = 0.92 + this.rng() * 0.16;
-    const atk = this.stat(actor, 'atk');
-    const def = this.stat(target, 'def');
-    const raw = atk * power * (300 / (300 + def)) * matchupMultiplier(m) * (crit ? CRIT_MULT : 1) * variance * (1 + actor.damageBoost);
-    const damage = Math.max(1, Math.round(raw));
+    const { damage, crit, matchup: m } = rollDamage(this.rng, { atk: this.stat(actor, 'atk'), element: actor.element, boost: actor.damageBoost }, { def: this.stat(target, 'def'), element: target.element }, power);
     target.hp = Math.max(0, target.hp - damage);
     this.emit({ type: 'hit', actor: actor.id, target: target.id, damage, crit, matchup: m, hp: target.hp });
     if (actor.side === 'hero' && kind !== 'ultimate') this.addGauge(actor, GAUGE_PER_HIT_DEALT);

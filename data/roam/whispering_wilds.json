@@ -1,0 +1,58 @@
+{
+  "_doc": "The open-world forest (Zane, 2026-12-22). Positions and sizes are in tiles of 32 art pixels, y grows downwards. Everything outside the clearings and trails is forest. Enemy strength is relative to the player's team (see src/roam/sim.ts), and gold and XP are shares of the player's current quest.",
+  "id": "whispering_wilds",
+  "name": "The Whispering Wilds",
+  "size": { "w": 56, "h": 114 },
+  "seed": 77,
+  "start": { "x": 28, "y": 94 },
+  "clearings": [
+    { "x": 28, "y": 93, "r": 6.5 }, { "x": 29, "y": 78, "r": 6 }, { "x": 14, "y": 81, "r": 7.5 }, { "x": 43, "y": 72, "r": 7.5 },
+    { "x": 13, "y": 61, "r": 7.5 }, { "x": 29, "y": 58, "r": 8 }, { "x": 44, "y": 51, "r": 8 }, { "x": 14, "y": 41, "r": 7.5 },
+    { "x": 29, "y": 40, "r": 6 }, { "x": 29, "y": 19, "r": 9 }
+  ],
+  "trails": [
+    { "w": 2.2, "points": [[28, 93], [30, 86], [29, 78]] }, { "w": 2, "points": [[29, 78], [21, 81], [14, 81]] }, { "w": 2, "points": [[29, 78], [36, 76], [43, 72]] },
+    { "w": 1.9, "points": [[14, 81], [16, 71], [13, 61]] }, { "w": 2, "points": [[29, 78], [27, 68], [29, 58]] }, { "w": 1.9, "points": [[43, 72], [41, 62], [44, 51]] },
+    { "w": 1.8, "points": [[13, 61], [21, 58], [29, 58]] }, { "w": 1.8, "points": [[29, 58], [37, 56], [44, 51]] }, { "w": 2, "points": [[29, 58], [31, 49], [29, 40]] },
+    { "w": 1.9, "points": [[13, 61], [11, 51], [14, 41]] }, { "w": 1.8, "points": [[14, 41], [22, 42], [29, 40]] }, { "w": 1.8, "points": [[44, 51], [38, 43], [29, 40]] },
+    { "w": 2.1, "points": [[29, 40], [28, 33], [29, 19]] }
+  ],
+  "secrets": [
+    { "x": 5.5, "y": 71, "r": 2.7, "from": [10, 77] }, { "x": 51, "y": 62, "r": 2.7, "from": [47, 68] }, { "x": 48, "y": 35, "r": 2.9, "from": [46, 46] }
+  ],
+  "water": [{ "x": 31.5, "y": 59, "rx": 3.4, "ry": 2.1 }],
+  "gate": { "x": 28.4, "y": 30.5, "w": 6.5 },
+  "foes": {
+    "moss_slime": { "move": "hop", "hp": 0.7, "atk": 0.8, "speed": 62, "reach": 60, "every": 2.2 },
+    "orc_grunt": { "move": "melee", "hp": 1, "atk": 1, "speed": 92, "reach": 46, "every": 1.7 },
+    "orc_spearhand": { "move": "throw", "hp": 0.8, "atk": 0.9, "speed": 84, "reach": 210, "every": 2.3 },
+    "ember_imp": { "move": "lunge", "hp": 0.6, "atk": 0.8, "speed": 112, "reach": 105, "every": 1.9 },
+    "storm_wisp": { "move": "throw", "hp": 0.55, "atk": 0.7, "speed": 100, "reach": 180, "every": 1.8 },
+    "vargul_tuskbreaker": { "move": "boss", "hp": 17, "atk": 1.6, "speed": 74, "reach": 74, "every": 1.9 }
+  },
+  "camps": [
+    { "id": "mossy_hollow", "name": "Mossy Hollow", "x": 14, "y": 81, "foes": ["moss_slime", "moss_slime", "moss_slime", "moss_slime", "orc_grunt", "orc_grunt"], "tents": 1 },
+    { "id": "watchfire", "name": "Watchfire Camp", "x": 43, "y": 72, "foes": ["orc_grunt", "orc_grunt", "orc_grunt", "orc_spearhand", "orc_spearhand"], "tents": 2 },
+    { "id": "fallen_oak", "name": "Fallen Oak", "x": 13, "y": 61, "foes": ["ember_imp", "ember_imp", "ember_imp", "moss_slime", "moss_slime", "orc_grunt"], "tents": 1 },
+    { "id": "palisade", "name": "Palisade Camp", "x": 44, "y": 51, "foes": ["orc_grunt", "orc_grunt", "orc_grunt", "orc_grunt", "orc_spearhand", "orc_spearhand", "orc_spearhand"], "tents": 3 },
+    { "id": "stormglade", "name": "Stormglade", "x": 14, "y": 41, "foes": ["storm_wisp", "storm_wisp", "storm_wisp", "storm_wisp", "orc_grunt", "orc_grunt", "ember_imp"], "tents": 1 }
+  ],
+  "packs": [
+    { "x": 29, "y": 83, "foes": ["moss_slime", "moss_slime"] }, { "x": 28, "y": 68, "foes": ["orc_grunt", "ember_imp"] }, { "x": 42, "y": 62, "foes": ["orc_spearhand", "orc_grunt"] },
+    { "x": 26, "y": 57, "foes": ["moss_slime", "moss_slime", "storm_wisp"] }, { "x": 15.5, "y": 71, "foes": ["ember_imp", "moss_slime"] }, { "x": 12, "y": 51, "foes": ["storm_wisp", "orc_grunt"] },
+    { "x": 31, "y": 49, "foes": ["orc_grunt", "orc_spearhand"] }, { "x": 28, "y": 41, "foes": ["orc_grunt", "orc_grunt", "ember_imp"] }
+  ],
+  "boss": { "id": "tusk_hall", "name": "Tusk Hall", "x": 29, "y": 17.5, "foes": ["vargul_tuskbreaker", "orc_grunt", "orc_grunt"], "tents": 2, "helpers": ["orc_grunt", "orc_spearhand"], "helpersBelow": [0.6, 0.3] },
+  "chests": [
+    { "id": "trail", "x": 33.5, "y": 75.5, "items": [["tome_minor", 1], ["wood", 3]] },
+    { "id": "pond", "x": 24, "y": 54, "items": [["sigil_earth", 2], ["herb_tonic", 1]] },
+    { "id": "crossroads", "x": 32.5, "y": 37, "items": [["sigil_fire", 2], ["wood", 4]] },
+    { "id": "secret_hollow", "x": 5.2, "y": 69.8, "secret": true, "items": [["tome_minor", 2], ["sigil_earth", 3]] },
+    { "id": "secret_thicket", "x": 51.2, "y": 60.8, "secret": true, "items": [["grand_elixir", 1], ["sigil_thunder", 3]] },
+    { "id": "secret_glade", "x": 48.2, "y": 33.6, "secret": true, "items": [["saga_ember", 1], ["sigil_fire", 3], ["tome_minor", 1]] }
+  ],
+  "pay": { "killsGold": 0.6, "killsXp": 0.9, "campGold": 0.15, "campXp": 0.12, "bossGold": 0.6, "bossXp": 0.5, "chestGold": 0.12, "secretGold": 0.25 },
+  "campDrops": [{ "itemId": "sigil_earth", "qty": 1, "chance": 0.5 }, { "itemId": "wood", "qty": 2, "chance": 0.6 }],
+  "bossDrops": [{ "itemId": "tome_minor", "qty": 2, "chance": 1 }, { "itemId": "sigil_earth", "qty": 3, "chance": 1 }],
+  "bossFirstClear": { "gems": 50, "items": [{ "itemId": "sigil_earth", "qty": 3 }] }
+}

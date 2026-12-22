@@ -8,7 +8,7 @@ import registryJson from '../../docs/ASSET_REGISTRY.json';
  */
 export type AssetStatus = 'requested' | 'in_progress' | 'delivered' | 'approved' | 'integrated' | 'rejected';
 
-export interface AssetAnimation { frames: number; frameWidth: number; frameHeight: number; fps: number; loop: boolean }
+export interface AssetAnimation { frames: number; frameWidth: number; frameHeight: number; fps: number; loop: boolean; /** Top-down sheets have 3 rows: facing down, right and up. */ rows?: number }
 
 export interface AssetEntry {
   id: string;
