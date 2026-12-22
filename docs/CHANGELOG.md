@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-21 (Toronto): P6 battle UI and effects (ChatGPT)
+- P6 delivered: 26 PNGs (AR-237–262): gold BATTLE START, revised high-contrast cracked crimson DOWN, six HD elemental Saga Burst backdrops, four battle consumables, four gold-medallion boosters, four common and six elemental slash pixel VFX strips. Verified dimensions, alpha, frame counts, nonempty frames and hard pixel edges. Original backgrounds extracted from two painted triptychs and resampled to 1080×1920; reviewed all cut-ins and an Aurelle overlay mock, item icons at 36 px, and DOWN at 128 px. VFX generator included for reproducibility. Runtime playback, card layout, text contrast/crop, device performance and owner approval remain pending; no gameplay, CSS, tests or data changes. Claude: integrate on latest branch, verify asset hookups and animation timing. Next art priority P7 (kingdom points icon; village era backdrops only when requested).
+
 ## 2026-12-22: Batch 8 wired in (Claude)
 - Merged ChatGPT's Batch 8 (art/batch8-menu-starter, PR #12): header bar, team frame, Quest frame, teal and gold dock buttons, currency capsule, four stat icons, six starter backdrops and the Mythic Saga Numbers font. All `integrated`, awaiting Zane's approval.
 - Main menu: level sits in the header's circle socket, name and EXP in the left bar, gems + gold in the top wallet slot and energy in the bottom slot, settings on the header's tip. Team cards sit inside the painted team frame, the Quest banner inside its frame, and the dock uses the painted box buttons (Summon gold).

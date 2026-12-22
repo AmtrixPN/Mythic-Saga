@@ -4667,7 +4667,7 @@
       "pixelArt": false,
       "priority": "P1",
       "batch": 6,
-      "status": "requested",
+      "status": "delivered",
       "approved": false,
       "notes": "Zane work order P6 (battle UI). "
     },
@@ -4685,9 +4685,9 @@
       "pixelArt": false,
       "priority": "P1",
       "batch": 6,
-      "status": "requested",
+      "status": "delivered",
       "approved": false,
-      "notes": "Zane work order P6 (battle UI). "
+      "notes": "Zane work order P6 (battle UI).  Zane requested improved visual; high-contrast tilted cracked crimson plaque replaces flat rubber-stamp treatment. Owner review pending."
     },
     {
       "id": "ui.cutin.fire",
@@ -4703,7 +4703,7 @@
       "pixelArt": false,
       "priority": "P1",
       "batch": 6,
-      "status": "requested",
+      "status": "delivered",
       "approved": false,
       "notes": "Zane work order P6 (battle UI). "
     },
@@ -4721,7 +4721,7 @@
       "pixelArt": false,
       "priority": "P1",
       "batch": 6,
-      "status": "requested",
+      "status": "delivered",
       "approved": false,
       "notes": "Zane work order P6 (battle UI). "
     },
@@ -4739,7 +4739,7 @@
       "pixelArt": false,
       "priority": "P1",
       "batch": 6,
-      "status": "requested",
+      "status": "delivered",
       "approved": false,
       "notes": "Zane work order P6 (battle UI). "
     },
@@ -4757,7 +4757,7 @@
       "pixelArt": false,
       "priority": "P1",
       "batch": 6,
-      "status": "requested",
+      "status": "delivered",
       "approved": false,
       "notes": "Zane work order P6 (battle UI). "
     },
@@ -4775,7 +4775,7 @@
       "pixelArt": false,
       "priority": "P1",
       "batch": 6,
-      "status": "requested",
+      "status": "delivered",
       "approved": false,
       "notes": "Zane work order P6 (battle UI). "
     },
@@ -4793,7 +4793,7 @@
       "pixelArt": false,
       "priority": "P1",
       "batch": 6,
-      "status": "requested",
+      "status": "delivered",
       "approved": false,
       "notes": "Zane work order P6 (battle UI). "
     },
@@ -4811,7 +4811,7 @@
       "pixelArt": false,
       "priority": "P1",
       "batch": 6,
-      "status": "requested",
+      "status": "delivered",
       "approved": false,
       "notes": "Zane work order P6 (battle UI). Id format icon.item.<itemId> is what the game uses (assetIds.item)."
     },
@@ -4829,7 +4829,7 @@
       "pixelArt": false,
       "priority": "P1",
       "batch": 6,
-      "status": "requested",
+      "status": "delivered",
       "approved": false,
       "notes": "Zane work order P6 (battle UI). Id format icon.item.<itemId> is what the game uses (assetIds.item)."
     },
@@ -4847,7 +4847,7 @@
       "pixelArt": false,
       "priority": "P1",
       "batch": 6,
-      "status": "requested",
+      "status": "delivered",
       "approved": false,
       "notes": "Zane work order P6 (battle UI). Id format icon.item.<itemId> is what the game uses (assetIds.item)."
     },
@@ -4865,7 +4865,7 @@
       "pixelArt": false,
       "priority": "P1",
       "batch": 6,
-      "status": "requested",
+      "status": "delivered",
       "approved": false,
       "notes": "Zane work order P6 (battle UI). Id format icon.item.<itemId> is what the game uses (assetIds.item)."
     },
@@ -4883,7 +4883,7 @@
       "pixelArt": false,
       "priority": "P1",
       "batch": 6,
-      "status": "requested",
+      "status": "delivered",
       "approved": false,
       "notes": "Zane work order P6 (battle UI). Id format icon.item.<itemId> is what the game uses (assetIds.item)."
     },
@@ -4901,7 +4901,7 @@
       "pixelArt": false,
       "priority": "P1",
       "batch": 6,
-      "status": "requested",
+      "status": "delivered",
       "approved": false,
       "notes": "Zane work order P6 (battle UI). Id format icon.item.<itemId> is what the game uses (assetIds.item)."
     },
@@ -4919,7 +4919,7 @@
       "pixelArt": false,
       "priority": "P1",
       "batch": 6,
-      "status": "requested",
+      "status": "delivered",
       "approved": false,
       "notes": "Zane work order P6 (battle UI). Id format icon.item.<itemId> is what the game uses (assetIds.item)."
     },
@@ -4937,7 +4937,7 @@
       "pixelArt": false,
       "priority": "P1",
       "batch": 6,
-      "status": "requested",
+      "status": "delivered",
       "approved": false,
       "notes": "Zane work order P6 (battle UI). Id format icon.item.<itemId> is what the game uses (assetIds.item)."
     },
@@ -4962,7 +4962,7 @@
       },
       "priority": "P1",
       "batch": 6,
-      "status": "requested",
+      "status": "delivered",
       "approved": false,
       "notes": "Zane work order P6 (battle effects). "
     },
@@ -4987,7 +4987,7 @@
       },
       "priority": "P1",
       "batch": 6,
-      "status": "requested",
+      "status": "delivered",
       "approved": false,
       "notes": "Zane work order P6 (battle effects). "
     },
@@ -5012,7 +5012,7 @@
       },
       "priority": "P1",
       "batch": 6,
-      "status": "requested",
+      "status": "delivered",
       "approved": false,
       "notes": "Zane work order P6 (battle effects). "
     },
@@ -5037,7 +5037,7 @@
       },
       "priority": "P1",
       "batch": 6,
-      "status": "requested",
+      "status": "delivered",
       "approved": false,
       "notes": "Zane work order P6 (battle effects). "
     },
@@ -5062,7 +5062,7 @@
       },
       "priority": "P1",
       "batch": 6,
-      "status": "requested",
+      "status": "delivered",
       "approved": false,
       "notes": "Zane work order P6 (battle effects). "
     },
@@ -5087,7 +5087,7 @@
       },
       "priority": "P1",
       "batch": 6,
-      "status": "requested",
+      "status": "delivered",
       "approved": false,
       "notes": "Zane work order P6 (battle effects). "
     },
@@ -5112,7 +5112,7 @@
       },
       "priority": "P1",
       "batch": 6,
-      "status": "requested",
+      "status": "delivered",
       "approved": false,
       "notes": "Zane work order P6 (battle effects). "
     },
@@ -5137,7 +5137,7 @@
       },
       "priority": "P1",
       "batch": 6,
-      "status": "requested",
+      "status": "delivered",
       "approved": false,
       "notes": "Zane work order P6 (battle effects). "
     },
@@ -5162,7 +5162,7 @@
       },
       "priority": "P1",
       "batch": 6,
-      "status": "requested",
+      "status": "delivered",
       "approved": false,
       "notes": "Zane work order P6 (battle effects). "
     },
@@ -5187,7 +5187,7 @@
       },
       "priority": "P1",
       "batch": 6,
-      "status": "requested",
+      "status": "delivered",
       "approved": false,
       "notes": "Zane work order P6 (battle effects). "
     },

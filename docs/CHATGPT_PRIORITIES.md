@@ -73,6 +73,7 @@ gold frame. The game already uses this layout with the shared panel frame, so ea
 | `icon.soul.<fire\|water\|earth\|thunder\|light\|dark>.<1-5>` | 128×128 | soul stones dropped by monsters: bag, unit infusion, forge Temper, victory rewards. One family; red/blue/green/yellow/white/purple; sizes Mote, Shard, Stone, Crystal, Heart |
 
 ### P6 · Battle UI frames and effects (spec G)
+**Delivered by ChatGPT (26/26, AR-237–262).** Awaiting Claude integration and owner/device review. Next P7.
 | Asset ids | Size | Where it shows |
 | --- | --- | --- |
 | `ui.battle.start_banner` | 1024×384 | BATTLE START at the start of each battle |

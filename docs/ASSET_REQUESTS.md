@@ -90,32 +90,32 @@ Full per-asset descriptions are in the registry entries below (`description` and
 | AR-234 | `ui.loading.name_banner` | 900×180 | `assets/ui/loading/name_banner.png` | Loading name banner | integrated |
 | AR-235 | `ui.loading.star` | 96×96 | `assets/ui/loading/star.png` | Rarity star | integrated |
 | AR-236 | `ui.loading.tip_panel` | 960×420 | `assets/ui/loading/tip_panel.png` | Loading tip panel | integrated |
-| AR-237 | `ui.battle.start_banner` | 1024×384 | `assets/ui/battle/start_banner.png` | BATTLE START banner | requested |
-| AR-238 | `ui.battle.down_stamp` | 256×128 | `assets/ui/battle/down_stamp.png` | DOWN stamp | requested |
-| AR-239 | `ui.cutin.fire` | 1080×1920 | `assets/ui/cutin/fire.png` | Saga Burst cut-in background: fire | requested |
-| AR-240 | `ui.cutin.water` | 1080×1920 | `assets/ui/cutin/water.png` | Saga Burst cut-in background: water | requested |
-| AR-241 | `ui.cutin.earth` | 1080×1920 | `assets/ui/cutin/earth.png` | Saga Burst cut-in background: earth | requested |
-| AR-242 | `ui.cutin.thunder` | 1080×1920 | `assets/ui/cutin/thunder.png` | Saga Burst cut-in background: thunder | requested |
-| AR-243 | `ui.cutin.light` | 1080×1920 | `assets/ui/cutin/light.png` | Saga Burst cut-in background: light | requested |
-| AR-244 | `ui.cutin.dark` | 1080×1920 | `assets/ui/cutin/dark.png` | Saga Burst cut-in background: dark | requested |
-| AR-245 | `icon.item.herb_tonic` | 128×128 | `assets/icons/item_herb_tonic.png` | Item icon: Herb Tonic | requested |
-| AR-246 | `icon.item.grand_elixir` | 128×128 | `assets/icons/item_grand_elixir.png` | Item icon: Grand Elixir | requested |
-| AR-247 | `icon.item.phoenix_feather` | 128×128 | `assets/icons/item_phoenix_feather.png` | Item icon: Phoenix Feather | requested |
-| AR-248 | `icon.item.saga_ember` | 128×128 | `assets/icons/item_saga_ember.png` | Item icon: Saga Ember | requested |
-| AR-249 | `icon.item.booster_gold` | 128×128 | `assets/icons/item_booster_gold.png` | Item icon: Golden Charm | requested |
-| AR-250 | `icon.item.booster_xp` | 128×128 | `assets/icons/item_booster_xp.png` | Item icon: Scholar's Seal | requested |
-| AR-251 | `icon.item.booster_might` | 128×128 | `assets/icons/item_booster_might.png` | Item icon: War Horn | requested |
-| AR-252 | `icon.item.booster_ward` | 128×128 | `assets/icons/item_booster_ward.png` | Item icon: Iron Ward | requested |
-| AR-253 | `vfx.heal` | 960×128 | `assets/abilities/common/heal.png` | Heal effect | requested |
-| AR-254 | `vfx.revive` | 1536×192 | `assets/abilities/common/revive.png` | Revive effect (Phoenix Feather) | requested |
-| AR-255 | `vfx.buff` | 512×96 | `assets/abilities/common/buff.png` | Buff effect | requested |
-| AR-256 | `vfx.debuff` | 512×96 | `assets/abilities/common/debuff.png` | Debuff effect | requested |
-| AR-257 | `vfx.slash.fire` | 768×128 | `assets/abilities/slash/fire.png` | Slash effect: fire | requested |
-| AR-258 | `vfx.slash.water` | 768×128 | `assets/abilities/slash/water.png` | Slash effect: water | requested |
-| AR-259 | `vfx.slash.earth` | 768×128 | `assets/abilities/slash/earth.png` | Slash effect: earth | requested |
-| AR-260 | `vfx.slash.thunder` | 768×128 | `assets/abilities/slash/thunder.png` | Slash effect: thunder | requested |
-| AR-261 | `vfx.slash.light` | 768×128 | `assets/abilities/slash/light.png` | Slash effect: light | requested |
-| AR-262 | `vfx.slash.dark` | 768×128 | `assets/abilities/slash/dark.png` | Slash effect: dark | requested |
+| AR-237 | `ui.battle.start_banner` | 1024×384 | `assets/ui/battle/start_banner.png` | BATTLE START banner | delivered |
+| AR-238 | `ui.battle.down_stamp` | 256×128 | `assets/ui/battle/down_stamp.png` | DOWN stamp | delivered |
+| AR-239 | `ui.cutin.fire` | 1080×1920 | `assets/ui/cutin/fire.png` | Saga Burst cut-in background: fire | delivered |
+| AR-240 | `ui.cutin.water` | 1080×1920 | `assets/ui/cutin/water.png` | Saga Burst cut-in background: water | delivered |
+| AR-241 | `ui.cutin.earth` | 1080×1920 | `assets/ui/cutin/earth.png` | Saga Burst cut-in background: earth | delivered |
+| AR-242 | `ui.cutin.thunder` | 1080×1920 | `assets/ui/cutin/thunder.png` | Saga Burst cut-in background: thunder | delivered |
+| AR-243 | `ui.cutin.light` | 1080×1920 | `assets/ui/cutin/light.png` | Saga Burst cut-in background: light | delivered |
+| AR-244 | `ui.cutin.dark` | 1080×1920 | `assets/ui/cutin/dark.png` | Saga Burst cut-in background: dark | delivered |
+| AR-245 | `icon.item.herb_tonic` | 128×128 | `assets/icons/item_herb_tonic.png` | Item icon: Herb Tonic | delivered |
+| AR-246 | `icon.item.grand_elixir` | 128×128 | `assets/icons/item_grand_elixir.png` | Item icon: Grand Elixir | delivered |
+| AR-247 | `icon.item.phoenix_feather` | 128×128 | `assets/icons/item_phoenix_feather.png` | Item icon: Phoenix Feather | delivered |
+| AR-248 | `icon.item.saga_ember` | 128×128 | `assets/icons/item_saga_ember.png` | Item icon: Saga Ember | delivered |
+| AR-249 | `icon.item.booster_gold` | 128×128 | `assets/icons/item_booster_gold.png` | Item icon: Golden Charm | delivered |
+| AR-250 | `icon.item.booster_xp` | 128×128 | `assets/icons/item_booster_xp.png` | Item icon: Scholar's Seal | delivered |
+| AR-251 | `icon.item.booster_might` | 128×128 | `assets/icons/item_booster_might.png` | Item icon: War Horn | delivered |
+| AR-252 | `icon.item.booster_ward` | 128×128 | `assets/icons/item_booster_ward.png` | Item icon: Iron Ward | delivered |
+| AR-253 | `vfx.heal` | 960×128 | `assets/abilities/common/heal.png` | Heal effect | delivered |
+| AR-254 | `vfx.revive` | 1536×192 | `assets/abilities/common/revive.png` | Revive effect (Phoenix Feather) | delivered |
+| AR-255 | `vfx.buff` | 512×96 | `assets/abilities/common/buff.png` | Buff effect | delivered |
+| AR-256 | `vfx.debuff` | 512×96 | `assets/abilities/common/debuff.png` | Debuff effect | delivered |
+| AR-257 | `vfx.slash.fire` | 768×128 | `assets/abilities/slash/fire.png` | Slash effect: fire | delivered |
+| AR-258 | `vfx.slash.water` | 768×128 | `assets/abilities/slash/water.png` | Slash effect: water | delivered |
+| AR-259 | `vfx.slash.earth` | 768×128 | `assets/abilities/slash/earth.png` | Slash effect: earth | delivered |
+| AR-260 | `vfx.slash.thunder` | 768×128 | `assets/abilities/slash/thunder.png` | Slash effect: thunder | delivered |
+| AR-261 | `vfx.slash.light` | 768×128 | `assets/abilities/slash/light.png` | Slash effect: light | delivered |
+| AR-262 | `vfx.slash.dark` | 768×128 | `assets/abilities/slash/dark.png` | Slash effect: dark | delivered |
 | AR-263 | `icon.kingdom_points` | 128×128 | `assets/icons/kingdom_points.png` | Kingdom points icon | requested |
 | AR-264 | `hero.brann.t1.move` | 576×96 | `assets/heroes/brann/sprites/t1_move.png` | Brann T1 Ember Recruit: combat move | requested |
 | AR-265 | `hero.brann.t1.skill` | 768×96 | `assets/heroes/brann/sprites/t1_skill.png` | Brann T1 Ember Recruit: combat skill | requested |
