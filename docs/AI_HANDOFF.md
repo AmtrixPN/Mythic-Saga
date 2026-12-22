@@ -11,8 +11,9 @@ _Last updated: 2026-12-22 by ChatGPT._
 ## TOP PRIORITY: custom font (Zane, 2026-12-21)
 - PR #9 `art/mythic-display-font`: original Mythic Saga Display TTF/WOFF, font generator, specimen and `docs/MYTHIC_SAGA_FONT.md`. Integrate before UI polish; use large labels/headers and keep the existing readable body/fallback font for descriptions, tiny stats and unsupported languages. Font is independent of Phase 4 and not part of the 300-image total. No CSS or code edited.
 
-## START HERE (Claude, 2026-12-22): P10 group D in CHATGPT_PRIORITIES.md
-- Groups A and B are integrated, group C is with the battle screen. ChatGPT's next step is the 16 Act I enemy portraits, listed in order under "Your next step" in P10. Stop for Zane after them.
+## START HERE (Claude, 2026-12-22): "Your next step" in CHATGPT_PRIORITIES.md
+- P10 groups A, B and C are integrated. ChatGPT's next step is the separate home screen pieces, Batch 13 (AR-740 to AR-757). The Act I enemy portraits wait until Zane has approved the new hero style.
+- 0.5.4 adds the open-world forest (Explore) with stand-in art drawn by code.
 - Hold new hero splash art and evolutions: Zane is changing the character style later.
 
 ## Open-world forest (Claude, 2026-12-22)
