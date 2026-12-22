@@ -32,6 +32,11 @@ describe('narration', () => {
     expect(n.tell(hit('y', 80))!.detail).toBe('200 damage to 2 enemies');
     expect(n.tell({ type: 'ko', target: 'y' })!.detail).toContain('Gorrakh falls!');
   });
+  it('calls an enemy\'s basic move an attack, and names its specials', () => {
+    const n = new Narrator((id) => (id === 'x' ? { name: 'Orc Grunt', side: 'enemy', abilities: { attack: 'strike' } } : { name: 'Brann', side: 'hero' }));
+    expect(n.tell({ type: 'action', actor: 'x', abilityId: 'strike', name: 'Strike', kind: 'enemy', targets: ['a'] })!.main).toBe('Orc Grunt attacks Brann!');
+    expect(n.tell({ type: 'action', actor: 'x', abilityId: 'roar', name: 'War Roar', kind: 'enemy', targets: ['a'] })!.main).toBe('Orc Grunt used War Roar!');
+  });
   it('starts each action with a clean second line', () => {
     const n = make();
     n.tell({ type: 'action', actor: 'a', abilityId: 'z', name: 'Hit', kind: 'attack', targets: ['x'] });

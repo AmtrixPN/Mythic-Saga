@@ -11,7 +11,7 @@ export interface Spot {
 }
 
 export const MAX_PER_SIDE = 5;
-const BACK_Y = 41, FRONT_Y = 97;
+const BACK_Y = 46, FRONT_Y = 97;
 const BACK_SIZE = 68, FRONT_SIZE = 94, BOSS_SIZE = 172;
 /** Alternating columns, so neighbours overlap like a formation instead of standing in a queue. */
 const COLUMNS = [27, 13, 31, 14, 29];

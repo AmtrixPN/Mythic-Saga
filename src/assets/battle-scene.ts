@@ -94,6 +94,7 @@ export function paintScene(g: Ctx, id: string, w: number, h: number) {
   BACKLINES[s.back](g, s, r, w, hy, u);
   g.fillStyle = vertical(hy, h, [s.ground[0], s.ground[0], s.ground[1], s.ground[1]]);
   g.fillRect(0, hy, w, h - hy);
+  if (s.back === 'trees') for (let i = 0; i < 40; i++) foliage(g, r, r() * w, hy + 2 * u, 11 * u, [s.far, s.ground[1], s.ground[0]], 7);
   if (s.camp) camp(g, r, w, hy, u);
 
   // Broad patches of light and shade, flatter the further away they are.
@@ -158,11 +159,14 @@ function foliage(g: Ctx, r: () => number, x: number, y: number, size: number, to
 const BACKLINES: Record<Backline, (g: Ctx, s: Scene, r: () => number, w: number, hy: number, u: number) => void> = {
   trees(g, s, r, w, hy, u) {
     const dark = s.sky[0];
-    for (let i = 0; i < 17; i++) { g.globalAlpha = 0.45; tree(g, (i / 16) * w + (r() - 0.5) * 20 * u, hy, (4 + r() * 4) * u, 0, s.far, s.sky[1]); }
+    // Hazy woods behind: leaf clouds, then thin trunks, then undergrowth.
+    for (let i = 0; i < 44; i++) { g.globalAlpha = 0.5; foliage(g, r, r() * w, hy * (0.1 + r() * 0.62), 30 * u, [s.far, s.far, s.ground[0]], 9); }
+    for (let i = 0; i < 17; i++) { g.globalAlpha = 0.5; tree(g, (i / 16) * w + (r() - 0.5) * 20 * u, hy, (3 + r() * 4) * u, 0, dark, s.far); }
     g.globalAlpha = 1;
-    for (let i = 0; i < 16; i++) foliage(g, r, (i / 15) * w, hy - 4 * u, 20 * u, [s.far, s.ground[1], s.ground[0]], 12);
+    for (let i = 0; i < 30; i++) foliage(g, r, (i / 29) * w, hy - (4 + r() * 10) * u, 24 * u, [dark, s.far, s.ground[1], s.ground[0]], 16);
     for (const x of [0.02, 0.15, 0.3, 0.71, 0.86, 0.99]) tree(g, x * w, hy + (4 + r() * 10) * u, (9 + r() * 7) * u, 0, '#2a1c14', '#7a5a3a');
-    for (let i = 0; i < 12; i++) foliage(g, r, (i / 11) * w, 2 * u + Math.abs(i - 5.5) * 3 * u, 32 * u, [dark, s.far, s.ground[1], s.ground[0]], 20);
+    for (const x of [0.02, 0.15, 0.3, 0.71, 0.86, 0.99]) for (let k = 0; k < 3; k++) foliage(g, r, x * w + (r() - 0.5) * 50 * u, hy * (0.08 + r() * 0.34), 34 * u, [dark, s.far, s.ground[1], s.ground[0], s.grass?.[1] ?? s.ground[0]], 34);
+    for (let i = 0; i < 14; i++) foliage(g, r, (i / 13) * w, 2 * u + Math.abs(i - 6.5) * 4 * u, 38 * u, [dark, s.far, s.ground[1], s.ground[0]], 30);
   },
   peaks(g, s, r, w, hy, u) {
     for (let layer = 0; layer < 3; layer++) {

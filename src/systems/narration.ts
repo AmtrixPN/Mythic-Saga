@@ -6,7 +6,7 @@ import type { BattleEvent } from '../combat/battle';
  */
 export interface Narration { main: string; detail: string }
 
-interface Named { name: string; side: 'hero' | 'enemy' }
+interface Named { name: string; side: 'hero' | 'enemy'; abilities?: { attack: string } }
 
 const short = (name: string) => name.split(',')[0];
 
@@ -27,7 +27,8 @@ export class Narrator {
           `${[...new Set(e.enemies.map((u) => short(u.name)))].join(', ')} ${e.enemies.length > 1 ? 'appear' : 'appears'}`);
       case 'action': {
         const who = this.name(e.actor);
-        if (e.kind === 'attack') return this.say(e.targets.length === 1 ? `${who} attacks ${this.name(e.targets[0])}!` : `${who} attacks!`);
+        const basic = e.kind === 'attack' || (e.kind === 'enemy' && this.unit(e.actor)?.abilities?.attack === e.abilityId);
+        if (basic) return this.say(e.targets.length === 1 ? `${who} attacks ${this.name(e.targets[0])}!` : `${who} attacks!`);
         return this.say(e.kind === 'ultimate' ? `${who} unleashes ${e.name}!` : `${who} used ${e.name}!`);
       }
       case 'hit':

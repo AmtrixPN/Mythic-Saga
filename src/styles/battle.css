@@ -1,0 +1,205 @@
+/* Battle screen (Zane's 2026-12-22 direction): team left, enemies right, panels around a VS sigil, a text bar.
+   Smoothness rules for the Android web view:
+   - big layers only ever move with transform or opacity, and the backdrop is a canvas (see ui/battle/backdrop.ts);
+   - no filters, masks or blend modes on anything that covers a large area or never stops moving. */
+
+.battle-screen { height: var(--stage-h); min-height: 0; padding: 0; overflow: hidden; background: #04090f; --foe: #5a1420; --team: #0d4a50; }
+
+/* ---- Layers, back to front ---- */
+.bt-ground { position: absolute; inset: 0; z-index: 0; background: radial-gradient(90% 42% at 50% 72%, #1a2c38, #04090f); }
+.bt-ground .bt-sigil { left: 50%; bottom: -28px; width: 560px; height: 560px; margin-left: -280px; opacity: 0.4; animation: none; }
+.bt-ground .bt-sigil svg { animation: none; }
+.bt-vs { position: absolute; left: 50%; bottom: 200px; width: 62px; height: 62px; margin-left: -31px; display: grid; place-items: center; }
+.bt-vs::before { content: ''; position: absolute; inset: 7px; rotate: 45deg; background: #081620; border: 2px solid var(--gold); box-shadow: 0 0 0 3px #081620, 0 0 0 4px #c9a54a88; }
+.bt-vs b { position: relative; font: 900 1.35rem/1 var(--font-display); color: var(--gold-hi); }
+.bt-backdrop { position: absolute; left: 0; top: 0; z-index: 1; width: 100%; transform-origin: 50% 34%; will-change: transform; image-rendering: auto; pointer-events: none; }
+.bt-lower { position: absolute; left: 0; right: 0; z-index: 2; display: grid; grid-template-columns: 1fr 1fr; gap: 0 40px; padding: 0 6px 6px; }
+.bt-burst-bg { position: absolute; inset: 0; z-index: 3; visibility: hidden; background: #0b1420 center / cover no-repeat; }
+.bt-burst-bg::after { content: ''; position: absolute; inset: 0; background: linear-gradient(#0006, #0000 30%, #0000 60%, #000a); }
+.battlefield { position: absolute; left: 0; right: 0; top: 0; z-index: 4; pointer-events: none; }
+.bt-units { position: absolute; inset: 0; }
+.bt-burst-fx { position: absolute; inset: 0; z-index: 5; width: 100%; height: 100%; pointer-events: none; }
+.bt-hud { position: absolute; left: 0; right: 0; top: 0; z-index: 6; }
+.bt-text { position: absolute; left: 0; right: 0; bottom: 0; z-index: 7; }
+
+/* ---- Top: area plate, turn badge, controls ---- */
+.bt-hud { display: grid; grid-template-columns: 78px minmax(0, 1fr) 118px; align-items: start; gap: 4px; padding: calc(5px + var(--safe-top)) 5px 0; }
+.bt-hud::before { content: ''; position: absolute; inset: 0 0 auto; height: 92px; z-index: -1; background: linear-gradient(#04090fe0, #04090f00); pointer-events: none; }
+.bt-hud .btn.btn-small:not(.btn-icon) { min-height: 44px; }
+.bt-toggles { display: grid; grid-template-columns: 38px minmax(0, 1fr); gap: 2px; }
+.bt-toggles .btn { white-space: nowrap; font-size: 0.75rem !important; }
+.bt-title { display: flex; flex-direction: column; align-items: center; min-width: 0; padding: 2px 0; text-align: center; line-height: 1.12; text-shadow: var(--outline); }
+.bt-title small { font-size: 0.75rem; font-weight: 800; color: #a9dcd6; }
+.bt-title b { max-width: 100%; font: 900 1.02rem/1.1 var(--font-display); color: #fff; overflow: hidden; text-overflow: ellipsis; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+.bt-title .repeat-tag { font-size: 0.75rem; font-weight: 800; color: #8fe8d6; }
+.bt-turn { position: absolute; left: 50%; top: calc(56px + var(--safe-top)); width: 48px; height: 48px; margin-left: -24px; display: grid; place-items: center; }
+.bt-turn::before { content: ''; position: absolute; inset: 6px; rotate: 45deg; background: #082a30e0; border: 2px solid var(--gold); }
+.bt-turn div { position: relative; display: grid; justify-items: center; text-shadow: var(--outline); }
+.bt-turn b { font: 900 1.2rem/1 var(--font-num, var(--font-display)); color: #fff; }
+.bt-turn small { font-size: 0.66rem; line-height: 1; font-weight: 900; color: var(--gold-hi); }
+.bt-wave { position: absolute; right: 8px; top: calc(54px + var(--safe-top)); font-size: 0.82rem; font-weight: 900; color: #fff; text-shadow: var(--outline); }
+
+/* ---- Units on the field ---- */
+.unit { position: absolute; width: 0; height: 0; pointer-events: auto; }
+.unit-body { position: absolute; left: 0; bottom: 0; display: flex; align-items: flex-end; translate: -50% 0; will-change: transform; }
+.unit-body .companion { position: absolute; bottom: 0; }
+.unit-body .c-thornfang { right: -40%; z-index: 2; }
+.unit-body .c-bramblehorn { left: -45%; z-index: -1; }
+.unit-shadow { position: absolute; left: -30px; bottom: -5px; width: 60px; height: 14px; border-radius: 50%; background: radial-gradient(closest-side, #000a, #0000); }
+.unit.boss .unit-shadow { left: -70px; bottom: -9px; width: 140px; height: 30px; }
+.unit.enemy { cursor: pointer; }
+.unit.dashing { z-index: 120 !important; }
+.unit.entering .unit-body { animation: bt-enter 0.4s var(--ease-out) both; }
+@keyframes bt-enter { from { opacity: 0; transform: translateX(70px); } }
+.unit.casting .unit-body { animation: bt-cast 0.4s ease-in-out; }
+@keyframes bt-cast { 50% { transform: translateY(-10px); } }
+.unit.hurt .unit-sprite { animation-play-state: paused; }
+.unit.hurt .unit-body { animation: bt-hurt 0.25s; }
+@keyframes bt-hurt { 20% { opacity: 0.55; transform: translateX(5px); } 45% { opacity: 1; } 60% { opacity: 0.7; transform: translateX(-4px); } }
+.unit.ko .unit-body { opacity: 0; transition: opacity 0.35s; }
+.unit.ko .unit-shadow, .unit.ko .reticle { opacity: 0; }
+.unit.ko.ko-strip .unit-body { opacity: 1; }
+.unit.ko.ko-done .unit-body { opacity: var(--ko-opacity, 0.45); }
+.unit.ko { pointer-events: none; }
+.reticle { position: absolute; left: -34px; bottom: -8px; width: 68px; height: 20px; border: 3px solid #ff5a4a; border-radius: 50%; opacity: 0; pointer-events: none; }
+.unit.boss .reticle { left: -76px; bottom: -14px; width: 152px; height: 38px; }
+.unit.targeted .reticle { opacity: 1; }
+.move-tag { position: absolute; left: 0; bottom: 96px; z-index: 6; translate: -50% 0; min-width: 104px; padding: 5px 14px; text-align: center; white-space: nowrap; font: 900 0.95rem/1.1 var(--font-display); color: #fff; background: #06222af0; border: 2px solid var(--gold); border-radius: 4px; text-shadow: var(--outline); animation: bt-tag 0.18s var(--ease-out); }
+.unit.enemy .move-tag { translate: calc(-50% - 22px) 0; background: #3a0d16f0; }
+.unit.hero .move-tag { translate: calc(-50% + 26px) 0; }
+.unit.boss .move-tag { bottom: 178px; }
+@keyframes bt-tag { from { opacity: 0; transform: translateY(8px); } }
+
+.fx { position: absolute; left: -50px; bottom: 0; width: 100px; height: 88px; z-index: 5; pointer-events: none; display: flex; align-items: center; justify-content: center; }
+.unit.boss .fx { left: -80px; width: 160px; height: 160px; }
+.fx .vfx { position: absolute; }
+.fx .vfx.mirrored { transform: scaleX(-1); }
+.hit-flash { position: absolute; width: 90px; height: 90px; border-radius: 50%; background: radial-gradient(#fff, var(--el) 35%, transparent 70%); animation: bt-hitflash 0.35s ease-out forwards; }
+@keyframes bt-hitflash { from { transform: scale(0.3); opacity: 0.95; } to { transform: scale(1.3); opacity: 0; } }
+.float { position: absolute; translate: -50% 0; font-weight: 900; font-size: 1.2rem; text-shadow: 0 2px 0 #000, 0 0 4px #000; animation: bt-float 1s ease-out forwards; white-space: nowrap; }
+.float.dmg { color: #fff; } .float.weak { color: #ffcf4a; font-size: 1.45rem; } .float.resist { color: #b8c6d2; } .float.crit { color: #ff8a4d; font-size: 1.6rem; }
+.float.heal { color: var(--good); } .float.buff { color: #8fd0ff; font-size: 0.95rem; } .float.debuff { color: #ff9a9a; font-size: 0.95rem; }
+@keyframes bt-float { from { transform: translateY(0) scale(1.3); opacity: 1; } 60% { opacity: 1; } to { transform: translateY(-46px) scale(1); opacity: 0; } }
+.vfx-status { position: absolute; left: 50%; bottom: -4px; transform: translateX(-50%); z-index: 3; pointer-events: none; }
+.vfx-status.vfx-debuff { bottom: auto; top: -12%; }
+
+/* ---- Health panels ---- */
+.bt-list { display: flex; flex-direction: column; gap: 5px; min-height: 0; }
+.bt-list.team { height: 100%; }
+.bt-list.team .bt-panel { flex: 0 1 calc(20% - 4px); }
+.bt-right { display: flex; flex-direction: column; gap: 5px; min-height: 0; }
+.bt-list.enemies { flex: 1; }
+.bt-list.enemies .bt-panel { flex: 0 1 33.3%; max-height: 72px; }
+.bt-list.enemies .bt-panel.boss { flex-basis: 100%; max-height: 118px; }
+.bt-panel { position: relative; min-width: 0; min-height: 0; width: 100%; padding: 0; display: grid; align-items: stretch; overflow: hidden; font: inherit; color: #fff; text-align: left; border: 2px solid var(--gold); border-radius: 5px; user-select: none; touch-action: none; cursor: pointer; }
+.bt-panel.team { grid-template-columns: 46px minmax(0, 1fr) 48px; background: linear-gradient(90deg, #17767a, var(--team) 45%, #072c33); }
+.bt-panel.enemy { grid-template-columns: minmax(0, 1fr) 58px; background: linear-gradient(270deg, #8a2430, var(--foe) 45%, #2a0a12); }
+.bt-panel:active { filter: brightness(1.15); }
+.bt-face { position: relative; overflow: hidden; }
+.bt-face canvas { position: absolute; left: 50%; top: 50%; translate: -50% -50%; image-rendering: auto; }
+.bt-face .sprite { position: absolute; left: 50%; top: 50%; translate: -50% -50%; }
+.bt-panel.enemy > .bt-face .sprite { top: 0; translate: -50% -4%; }
+.bt-panel.boss > .bt-face { width: 78px; }
+.bt-panel.enemy.boss { grid-template-columns: minmax(0, 1fr) 78px; }
+.bt-info { position: relative; z-index: 1; min-width: 0; padding: 3px 4px; display: flex; flex-direction: column; justify-content: center; gap: 3px; }
+.bt-name { display: flex; align-items: center; gap: 3px; min-width: 0; font: 900 0.86rem/1.05 var(--font-display); text-shadow: var(--outline); }
+.bt-name span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.bt-panel.enemy .bt-name { justify-content: flex-end; }
+.bt-panel.enemy .bt-name span { white-space: normal; text-align: right; }
+.bt-panel.enemy .bt-info { padding-left: 7px; }
+.bt-row { display: flex; align-items: center; justify-content: space-between; gap: 4px; line-height: 1; }
+.bt-num { font: 900 0.78rem/1 var(--font-num, var(--font-body)); font-variant-numeric: tabular-nums; text-shadow: var(--outline); white-space: nowrap; }
+.bt-level { font-size: 0.75rem; font-weight: 900; color: #ffd9c8; text-shadow: var(--outline); }
+.bt-status { display: flex; gap: 3px; overflow: hidden; font-size: 0.62rem; font-weight: 900; text-shadow: var(--outline); }
+.bt-status .up { color: #9fe0ff; } .bt-status .down { color: #ffa0a0; }
+.bt-bar { position: relative; flex: none; height: 10px; overflow: hidden; background: #02080c; border: 1px solid #000; border-radius: 2px; box-shadow: 0 0 0 1px #ffffff40; }
+.bt-bar.burst { height: 7px; }
+.bt-panel.boss .bt-bar { height: 16px; }
+.bt-fill, .bt-trail { position: absolute; inset: 0; transform-origin: left; background: linear-gradient(#b8ff9a, #3fc83a 45%, #1a7a24); transition: transform 0.18s ease-out; }
+.bt-trail { background: #fff0c0; transition: transform 0.5s 0.25s ease-out; }
+.bt-panel.enemy .bt-fill, .bt-panel.enemy .bt-trail { transform-origin: right; }
+.bt-bar.mid .bt-fill { background: linear-gradient(#fff0a0, #f0b020 45%, #a86a10); }
+.bt-bar.low .bt-fill { background: linear-gradient(#ffb0a0, #f04030 45%, #901810); }
+.bt-bar.burst .bt-fill { background: linear-gradient(#e6d6ff, #a77bff 45%, #5a2fa0); }
+.bt-bar.burst.full .bt-fill { background: linear-gradient(90deg, #7fc4ff, #e8c8ff, #ffe9a8); }
+
+.bt-acts { position: relative; z-index: 1; display: grid; grid-template-rows: 1fr 1fr; gap: 1px; background: var(--gold); border-left: 1px solid var(--gold); }
+.bt-act { min-height: 0; padding: 0; border: 0; font: 900 0.78rem/1 var(--font-body); color: #fff; background: linear-gradient(#2a9a94, #0f5a5e); text-shadow: var(--outline); cursor: pointer; touch-action: none; }
+.bt-act.ult { background: linear-gradient(#a274f0, #55279c); }
+.bt-act:disabled { color: #9fb0b4; background: #0a2229; cursor: default; }
+.bt-act:active:not(:disabled) { filter: brightness(1.3); }
+.bt-panel.ready { border-color: #fff0b0; box-shadow: 0 0 0 2px #b88cff; }
+.bt-panel.acted > :not(.bt-flash) { opacity: 0.55; }
+.battle-screen.enemy-turn .bt-panel.acted > :not(.bt-flash) { opacity: 1; }
+.bt-panel.acting { border-color: #fff; }
+.bt-panel.targeted { border-color: #fff; box-shadow: 0 0 0 2px #ff5a4a; }
+.bt-panel.item-target { box-shadow: 0 0 0 3px #7dffb0; }
+.bt-panel.hit { animation: bt-panel-hit 0.24s; }
+@keyframes bt-panel-hit { 25% { transform: translateX(-4px); } 60% { transform: translateX(3px); } }
+.bt-panel.ko > :not(.ko-stamp) { opacity: 0.25; }
+.bt-panel.ko .ko-stamp { display: block; }
+
+/* The panel lights up with the move's name. */
+.bt-flash { position: absolute; inset: 0; z-index: 2; visibility: hidden; overflow: hidden; display: grid; grid-template-columns: 1fr 74px; align-items: center; opacity: 0; }
+.bt-flash b { position: relative; z-index: 1; padding: 0 2px 0 8px; text-align: center; font: 900 1.02rem/1.05 var(--font-display); color: #fff; text-shadow: 0 0 6px var(--glow), 0 2px 2px #000; }
+.bt-flash .bt-face { height: 100%; }
+.bt-panel.enemy .bt-flash { grid-template-columns: 1fr 74px; }
+.bt-flash::before, .bt-flash::after { content: ''; position: absolute; left: 0; right: 0; height: 5px; background: linear-gradient(90deg, transparent, #fff, var(--glow), #fff); }
+.bt-flash::before { top: 0; } .bt-flash::after { bottom: 0; }
+.bt-flash.skill { --glow: #4ab8ff; background: linear-gradient(90deg, #0a3a9a, #1e8cf0 55%, #a8e8ff); }
+.bt-flash.burst { --glow: #ffd36a; background: linear-gradient(90deg, #4a1a9a, var(--el) 60%, #fff0b0); }
+.bt-flash.foe { --glow: #ff8a4a; background: linear-gradient(90deg, #6a0c14, #e0402a 60%, #ffc890); }
+.bt-flash.on { visibility: visible; animation: bt-flash var(--flash-ms, 1100ms) ease-out both; }
+@keyframes bt-flash { 0% { opacity: 0; transform: translateX(-24%); } 12% { opacity: 1; transform: none; } 82% { opacity: 1; transform: none; } 100% { opacity: 0; transform: translateX(8%); } }
+
+/* ---- Items and End turn, under the enemies ---- */
+.bt-command { flex: none; display: grid; gap: 4px; }
+.bt-command .item-bar { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; padding: 0; }
+.bt-command .item-slot { display: grid; place-items: center; grid-template: none; height: 46px; padding: 0; border: 2px solid var(--gold); border-image: none; border-radius: 5px; background: linear-gradient(#17606a, #072c33); box-shadow: none; }
+.bt-command .item-slot .item-name { display: none; }
+.bt-command .item-slot .item-count { position: absolute; right: 2px; bottom: 1px; font-size: 0.82rem; }
+.bt-command .item-slot:disabled { filter: none; opacity: 0.5; }
+.bt-command .end-turn { width: 100%; min-height: 50px; font: 900 1.15rem/1 var(--font-display); }
+
+/* ---- Text bar ---- */
+.bt-text { display: flex; flex-direction: column; justify-content: center; gap: 1px; padding: 2px 16px calc(2px + var(--safe-bottom)); background: linear-gradient(#123138, #051418); border-top: 2px solid var(--gold); box-shadow: inset 0 2px 0 #c9a54a44; text-shadow: var(--outline); white-space: nowrap; }
+.bt-text b { font: 900 1.12rem/1.2 var(--font-body); color: #fff; overflow: hidden; text-overflow: ellipsis; }
+.bt-text span { min-height: 1.2em; font-size: 0.9rem; font-weight: 800; line-height: 1.2; color: var(--gold-hi); overflow: hidden; text-overflow: ellipsis; }
+
+/* ---- Wave and boss banners ---- */
+.bt-banner { position: absolute; left: 0; right: 0; top: 24%; padding: 12px 0; text-align: center; background: linear-gradient(90deg, #04161c00, #04161cf0 25%, #04161cf0 75%, #04161c00); animation: bt-banner 0.25s var(--ease-out); }
+.bt-banner b { font: 900 2.1rem/1 var(--font-display); color: var(--gold-hi); text-shadow: var(--outline); }
+.bt-banner.boss { background: linear-gradient(90deg, #3a081000, #5a0c18f0 25%, #5a0c18f0 75%, #3a081000); } .bt-banner.boss b { font-size: 2.8rem; color: #ffb09a; }
+.bt-banner.out { opacity: 0; transition: opacity 0.2s; }
+@keyframes bt-banner { from { opacity: 0; transform: translateX(-60px); } }
+
+/* ---- Saga Burst: the face fades in, then the whole screen is the battlefield ---- */
+.bt-cutin { position: absolute; inset: 0; overflow: hidden; }
+.bt-cutin-shade { position: absolute; inset: 0; background: #02060ae0; animation: bt-fade var(--cut-ms) linear both; }
+@keyframes bt-fade { 0% { opacity: 0; } 14% { opacity: 1; } 100% { opacity: 1; } }
+.bt-cutin-band { position: absolute; left: 0; right: 0; top: 20%; height: 330px; overflow: hidden; clip-path: polygon(0 11%, 100% 0, 100% 89%, 0 100%); background: linear-gradient(100deg, var(--el), #0b1420); animation: bt-band var(--cut-ms) var(--ease-out) both; }
+@keyframes bt-band { 0% { opacity: 0; transform: translateX(-100%); } 16% { opacity: 1; transform: none; } 100% { opacity: 1; transform: none; } }
+.bt-cutin-bg { position: absolute; inset: 0 -24px; background: center / cover no-repeat; animation: bt-drift var(--cut-ms) linear both; will-change: transform; }
+@keyframes bt-drift { from { transform: translateX(22px); } to { transform: translateX(-22px); } }
+.bt-cutin-edge { position: absolute; left: 0; right: 0; top: calc(20% - 5px); height: 340px; clip-path: polygon(0 11%, 100% 0, 100% 89%, 0 100%); background: linear-gradient(90deg, #8a6420, #fff0b0, #c9a54a); animation: bt-band var(--cut-ms) var(--ease-out) both; }
+.bt-cutin-art { position: absolute; inset: 0 -20px; will-change: transform, opacity; animation: bt-face var(--cut-ms) var(--ease-out) both; }
+.bt-cutin-art .bt-face { width: 100%; height: 100%; }
+@keyframes bt-face { 0%, 10% { opacity: 0; transform: translateX(90px); } 38% { opacity: 1; transform: translateX(6px); } 100% { opacity: 1; transform: translateX(-10px); } }
+.bt-cutin-name { position: absolute; left: 0; right: 0; top: calc(20% + 296px); padding: 0 16px; display: grid; justify-items: center; text-align: center; color: #fff; animation: bt-name var(--cut-ms) var(--ease-out) both; }
+.bt-cutin-name small { padding: 3px 18px; font: 900 1rem/1.2 var(--font-body); background: #06222af0; border: 2px solid var(--gold); border-radius: 4px; }
+.bt-cutin-name b { font: 900 2.3rem/1.05 var(--font-display); color: #fff6d8; text-shadow: 0 3px 0 #2a0a3a, 0 0 14px var(--el), 0 0 3px #000; }
+@keyframes bt-name { 0%, 22% { opacity: 0; transform: translateX(-60px); } 42%, 100% { opacity: 1; transform: none; } }
+.bt-cutin-flash { position: absolute; inset: 0; background: #fff; animation: bt-white var(--cut-ms) linear both; }
+@keyframes bt-white { 0%, 74% { opacity: 0; } 84%, 88% { opacity: 1; } 100% { opacity: 0; } }
+
+.battle-screen.bursting .bt-burst-bg { visibility: visible; }
+.battle-screen.bursting .bt-lower, .battle-screen.bursting .bt-hud, .battle-screen.bursting .bt-ground, .battle-screen.bursting .bt-backdrop { visibility: hidden; }
+.battle-screen.bursting .battlefield { transform: translateY(var(--burst-drop)) scale(1.18); }
+.battle-screen.bursting .unit.hero:not(.star) { visibility: hidden; }
+.battle-screen.bursting .unit.enemy { translate: -34px 0; }
+.battle-screen.bursting .unit.star { scale: 1.45; }
+.battle-screen.bursting .reticle, .battle-screen.bursting .unit-shadow { display: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .bt-panel.hit, .unit.hurt .unit-body, .unit.entering .unit-body, .bt-banner { animation: none; }
+}
