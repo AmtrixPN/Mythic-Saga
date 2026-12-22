@@ -249,6 +249,8 @@ export interface BannerDef {
   featuredShare: number;
   pool: string[];
   background: string;
+  /** Limited-time features: from `start`, each entry is featured for `days` days in turn, then the list repeats. */
+  rotation?: { start: string; days: number; features: { hero: string; name: string }[] };
 }
 
 /* ---------------------------------------------------------------- Village, expeditions, gear */

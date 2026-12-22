@@ -2,28 +2,11 @@ import { game } from '../../core/game';
 import { assetIds, assets } from '../../assets/registry';
 import { backgroundEl, spriteEl } from '../../assets/sprite';
 import { ELEMENT_COLORS } from '../../assets/placeholder';
-import { ELEMENT_LABEL, STAT_KEYS, type StatKey } from '../../data/types';
+import { ELEMENT_LABEL, STAT_KEYS } from '../../data/types';
 import { STARTER_IDS, addStarter } from '../../systems/player';
-import { confirmDialog, elementIcon, ornateButton, sigilEl } from '../components/common';
+import { STAT_LABEL, confirmDialog, elementIcon, ornateButton, sigilEl, statIcon } from '../components/common';
 import { h } from '../dom';
 import type { Screen } from '../router';
-
-/** Crisp vector stat glyphs until ChatGPT's HD `icon.stat.*` set lands. */
-const STAT_GLYPH: Record<StatKey, string> = {
-  hp: '<path d="M12 21s-7.5-4.6-9.3-9.4C1.4 8 3.6 4.5 7.1 4.5c2 0 3.6 1.1 4.9 2.9 1.3-1.8 2.9-2.9 4.9-2.9 3.5 0 5.7 3.5 4.4 7.1C19.5 16.4 12 21 12 21z"/>',
-  atk: '<path d="M19.5 3l1.5 1.5-9.8 9.8 1.6 1.6-1.4 1.4-1.6-1.6L6 19.5l-1.5-1.5 3.8-3.8-1.6-1.6 1.4-1.4 1.6 1.6L19.5 3z"/><path d="M4 17l3 3-2 1-2-2z"/>',
-  def: '<path d="M12 2l8 3v6c0 5-3.4 9.2-8 11-4.6-1.8-8-6-8-11V5l8-3z"/>',
-  rec: '<path d="M10 3h4v7h7v4h-7v7h-4v-7H3v-4h7z"/>',
-};
-const STAT_LABEL: Record<StatKey, string> = { hp: 'HP', atk: 'ATK', def: 'DEF', rec: 'REC' };
-
-function statIcon(stat: StatKey): HTMLElement {
-  const id = `icon.stat.${stat}`;
-  if (assets.url(id)) return spriteEl(id, { kind: 'icon', label: STAT_LABEL[stat], color: '#f3d98a' }, { height: 22, className: 'icon', alt: '' });
-  const s = h('span.stat-glyph', { class: stat, 'aria-hidden': 'true' });
-  s.innerHTML = `<svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill="currentColor">${STAT_GLYPH[stat]}</svg>`;
-  return s;
-}
 
 /**
  * New players choose their first unit, one per public element. One unit fills the screen at a time:
