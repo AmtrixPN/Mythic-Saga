@@ -342,7 +342,7 @@ Each `ui.cutin.<element>`: 1080×1920, opaque, HD painted, path `public/assets/u
 - Motion: pops in at 130 %, settles to 100 % in 120 ms, rises 46 px and fades over 1 s (`motion.damageNumber`). Multi-hit numbers stagger 60 ms and offset 10 px.
 
 ### G.7 Battlefield backgrounds (pixel art)
-640×360, opaque, pixel art, ids `bg.battle.<name>`, paths `public/assets/backgrounds/battle_<name>.png`. The game crops to about the centre 400×360.
+1080×1440 portrait, opaque, HD painted (changed 2026-12-22), ids `bg.battle.<name>`, paths `public/assets/backgrounds/battle_<name>.png`. Scenery in the top 28%, open ground below, plain ground in the bottom 30% (it fades to dark). The view starts at 130% zoom and pulls out, so keep detail 12% from the edges.
 | Band (from top) | Content |
 | --- | --- |
 | 0-28 % | sky and far scenery, medium detail |

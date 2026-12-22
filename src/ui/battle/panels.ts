@@ -95,7 +95,8 @@ export function teamPanel(u: Unit, stamp: HTMLElement, act: TeamPanelActions): T
       hp.el, h('div.bt-row', null, hpText, status), gauge.el),
     h('div.bt-acts', null, skill, ult),
     stamp);
-  if (!u.abilities.ultimate) gauge.el.style.visibility = 'hidden';
+  // Low-star recruits have no burst yet: the skill button takes the whole side.
+  if (!u.abilities.ultimate) { gauge.el.style.visibility = 'hidden'; ult.hidden = true; skill.style.gridRow = 'span 2'; }
   const view: TeamPanel = {
     root, skill, ult, ...shared(u, root, face, status),
     setHp(v) { hp.set(v / Math.max(1, u.maxHp)); hpText.textContent = `${fmt(Math.max(0, v))}/${fmt(u.maxHp)}`; },

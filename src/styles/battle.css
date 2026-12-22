@@ -9,6 +9,7 @@
 .bt-ground { position: absolute; inset: 0; z-index: 0; background: radial-gradient(90% 42% at 50% 72%, #1a2c38, #04090f); }
 .bt-ground .bt-sigil { left: 50%; bottom: -28px; width: 560px; height: 560px; margin-left: -280px; opacity: 0.4; animation: none; }
 .bt-ground .bt-sigil svg { animation: none; }
+.bt-sigil-art { position: absolute; left: 0; right: 0; bottom: 0; height: 467px; background: center / 100% 100% no-repeat; }
 .bt-vs { position: absolute; left: 50%; bottom: 200px; width: 62px; height: 62px; margin-left: -31px; display: grid; place-items: center; }
 .bt-vs::before { content: ''; position: absolute; inset: 7px; rotate: 45deg; background: #081620; border: 2px solid var(--gold); box-shadow: 0 0 0 3px #081620, 0 0 0 4px #c9a54a88; }
 .bt-vs b { position: relative; font: 900 1.35rem/1 var(--font-display); color: var(--gold-hi); }
@@ -138,6 +139,11 @@
 @keyframes bt-panel-hit { 25% { transform: translateX(-4px); } 60% { transform: translateX(3px); } }
 .bt-panel.ko > :not(.ko-stamp) { opacity: 0.25; }
 .bt-panel.ko .ko-stamp { display: block; }
+
+/* Painted frames, laid over the drawn border. */
+.art-team .bt-panel.team, .art-enemy .bt-panel.enemy { border-color: transparent; }
+.art-team .bt-panel.team::after, .art-enemy .bt-panel.enemy::after { content: ''; position: absolute; inset: -2px; z-index: 3; pointer-events: none; background: var(--panel-team) center / 100% 100% no-repeat; }
+.art-enemy .bt-panel.enemy::after { background-image: var(--panel-enemy); }
 
 /* The panel lights up with the move's name. */
 .bt-flash { position: absolute; inset: 0; z-index: 2; visibility: hidden; overflow: hidden; display: grid; grid-template-columns: 1fr 74px; align-items: center; opacity: 0; }

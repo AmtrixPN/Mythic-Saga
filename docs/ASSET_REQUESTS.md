@@ -44,13 +44,47 @@ Order, and the battle and unit art that belongs with it: [CHATGPT_PRIORITIES.md]
 
 Also redo as HD, 128×128, transparent (they were small pixel requests, never delivered): `icon.element.fire`, `.water`, `.earth`, `.thunder`, `.light`, `.dark` (AR-054 to AR-059) and `icon.currency.gems`, `icon.currency.gold` (AR-052, AR-053).
 
+## Battle screen (Zane, 2026-12-22)
+
+The new battle screen draws a stand-in for each of these, so any order works. Every `bg.battle.*` background is now painted HD at 1080x1440 portrait instead of 640x360 pixel art. Order: `bg.battle.forest`, `bg.battle.c1`, then c2 to c5.
+
+#### AR-600 · Battle sigil field
+
+- **Asset ID:** `ui.battle.sigil_field`
+- **Path:** `public/assets/ui/battle/sigil_field.png`
+- **Size:** 1080x1200 px
+- **Format:** PNG, transparent background, HD painted
+- **Priority:** P1
+- **Status:** requested
+- **Description:** Large arcane circle that lies under the health panels: rings, runes and rays in muted silver-gold line art on transparent, with an empty diamond in the exact centre (about 170 px wide) where the game writes VS. Low contrast, since panels sit on top. HD, NOT pixel art.
+
+#### AR-601 · Battle panel frame: team
+
+- **Asset ID:** `ui.battle.panel_team`
+- **Path:** `public/assets/ui/battle/panel_team.png`
+- **Size:** 534x198 px
+- **Format:** PNG, transparent background, HD painted
+- **Priority:** P1
+- **Status:** requested
+- **Description:** Frame laid over each team health panel. Transparent and hollow in the middle: one crisp gold bevel, at most 14 px thick, with a teal enamel inner line and a small cut-corner accent at the top left. HD, NOT pixel art.
+
+#### AR-602 · Battle panel frame: enemy
+
+- **Asset ID:** `ui.battle.panel_enemy`
+- **Path:** `public/assets/ui/battle/panel_enemy.png`
+- **Size:** 534x198 px
+- **Format:** PNG, transparent background, HD painted
+- **Priority:** P1
+- **Status:** requested
+- **Description:** The same frame as ui.battle.panel_team, mirrored left to right, with a deep crimson enamel inner line instead of teal. HD, NOT pixel art.
+
 ## Batch 10: story campaign, six acts (Zane, 2026-12-22)
 
 199 pictures, AR-344 to AR-542. **Work act by act and stop for Zane after Act I.** Everything has a stand-in in the game, so any order works and nothing breaks while pieces are missing. The full description, colours, size and file path of each picture are in `ASSET_REGISTRY.json` under the same id.
 
 | Kind | Size | Style |
 | --- | --- | --- |
-| `bg.battle.cN` battle background | 640×360 | pixel |
+| `bg.battle.cN` battle background | 1080×1440 | HD painted |
 | `map.chapter.N` quest map | 1080×1920 | HD painted |
 | `enemy.<id>.idle` normal enemy | 384×96, 4 frames of 96 | pixel, facing left |
 | `enemy.<boss>.idle` boss | 768×192, 4 frames of 192 | pixel, facing left |
@@ -2302,34 +2336,34 @@ Summary: 84 assets. P0: 25, P1: 55, P2: 4.
 
 - **Asset ID:** `bg.battle.forest`
 - **Path:** `public/assets/backgrounds/battle_forest.png`
-- **Size:** 640x360 px
-- **Format:** PNG, opaque, pixel art (hard edges, no anti-aliasing blur)
+- **Size:** 1080x1440 px
+- **Format:** PNG, opaque, HD painted
 - **Animation:** Static image
 - **Priority:** P0
 - **Status:** requested
-- **Description:** Mossy forest trail with giant roots, mushrooms, soft god-rays, a ruined stone archway. Used by stages 1-1 and 1-3. Pixel-art background, 640x360, opaque. Keep the important content inside the centre 360x360 so it can be cropped for portrait phones. Leave the lower third fairly flat and readable: units stand there.
+- **Description:** Lush green forest clearing: tall trees with thick canopy, god-rays, soft grass with small flowers. Behind the tree line, a bit of an orc campsite: two or three hide tents, a small fire, a stake fence and a ragged red banner. Used by the first stages. Painted HD battle background, portrait 1080x1440, opaque. Scenery and horizon sit in the top 28%; from there down it is open, calm ground seen slightly from above, because five units stand on each side. The bottom 30% is plain ground: the game fades it to dark. Keep important detail 12% away from the edges, because the view starts zoomed in and slowly pulls out. One light source from the top centre. No characters, text or borders. NOT pixel art.
 
 #### AR-045 · Battle background: Brookside Ruins
 
 - **Asset ID:** `bg.battle.ruins`
 - **Path:** `public/assets/backgrounds/battle_ruins.png`
-- **Size:** 640x360 px
-- **Format:** PNG, opaque, pixel art (hard edges, no anti-aliasing blur)
+- **Size:** 1080x1440 px
+- **Format:** PNG, opaque, HD painted
 - **Animation:** Static image
 - **Priority:** P1
 - **Status:** requested
-- **Description:** A shallow brook running through broken pillars and an old stone bridge, reeds, a waterfall in the distance. Used by stage 1-2. Pixel-art background, 640x360, opaque. Keep the important content inside the centre 360x360 so it can be cropped for portrait phones. Leave the lower third fairly flat and readable: units stand there.
+- **Description:** A shallow brook running through broken pillars and an old stone bridge, reeds, a waterfall in the distance. Used by stage 1-2. Painted HD battle background, portrait 1080x1440, opaque. Scenery and horizon sit in the top 28%; from there down it is open, calm ground seen slightly from above, because five units stand on each side. The bottom 30% is plain ground: the game fades it to dark. Keep important detail 12% away from the edges, because the view starts zoomed in and slowly pulls out. One light source from the top centre. No characters, text or borders. NOT pixel art.
 
 #### AR-046 · Battle background: Ashen Hollow (boss)
 
 - **Asset ID:** `bg.battle.boss`
 - **Path:** `public/assets/backgrounds/battle_boss.png`
-- **Size:** 640x360 px
-- **Format:** PNG, opaque, pixel art (hard edges, no anti-aliasing blur)
+- **Size:** 1080x1440 px
+- **Format:** PNG, opaque, HD painted
 - **Animation:** Static image
 - **Priority:** P1
 - **Status:** requested
-- **Description:** A scorched hollow of black ash and cracked earth with glowing magma veins, burnt trees and a sealed library gate in the back. Used by the chapter 1 boss. Pixel-art background, 640x360, opaque. Keep the important content inside the centre 360x360 so it can be cropped for portrait phones. Leave the lower third fairly flat and readable: units stand there.
+- **Description:** A scorched hollow of black ash and cracked earth with glowing magma veins, burnt trees and a sealed library gate in the back. Used by the chapter 1 boss. Painted HD battle background, portrait 1080x1440, opaque. Scenery and horizon sit in the top 28%; from there down it is open, calm ground seen slightly from above, because five units stand on each side. The bottom 30% is plain ground: the game fades it to dark. Keep important detail 12% away from the edges, because the view starts zoomed in and slowly pulls out. One light source from the top centre. No characters, text or borders. NOT pixel art.
 
 ### UI
 

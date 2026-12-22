@@ -37,7 +37,8 @@ Face focus: keep the face in the top fifth of the canvas and record its position
 | Boss frame | 192×192 | idle 4, attack 6 |
 | Hero portrait | 96×96 | head and shoulders, transparent |
 | Splash art | 1024×1536 | illustration, transparent |
-| Battle / menu background | 640×360 | opaque; key content in the centre 360×360 for phones |
+| Battle background | 1080×1440 | opaque, HD painted; scenery in the top 28%, open ground below |
+| Menu background | 640×360 | opaque; key content in the centre 360×360 for phones |
 | Icon | 32×32 | currencies, elements, items |
 | VFX | per request | horizontal sheets |
 | UI 9-slice frames | 48×48 (16 px corners), 48×24 (8 px corners) | |

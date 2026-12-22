@@ -22,6 +22,8 @@ Legend: [x] done · [~] partial / placeholder · [ ] not started
 - [x] Painted loading card pieces and soul stone icons (0.4.3)
 - [x] Starter choice v2 (swipe, stat band, element backdrop) and main menu to Zane's sketch (0.4.4)
 - [x] Batch 8 painted menu pieces, starter backdrops, stat icons, number font (0.4.5)
+- [x] Two-sided battle screen: health panels, zoom-out backdrops, VS sigil, burst cut-in, text bar (2026-12-22)
+- [~] Battle backgrounds: drawn stand-ins for every chapter until the painted ones arrive
 - [x] Battle art, elemental effects and hero action strips, Brann T1 pilot (0.4.6)
 - [x] World map screen with kingdom, Chapter 1 and fogged future chapters (0.4.2)
 - [x] Painted quest map with cleared and locked camp markers, painted mission prep backdrop (0.4.2)

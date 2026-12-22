@@ -12,6 +12,7 @@ _Last updated: 2026-12-21 by ChatGPT._
 - Hold new hero splash art and evolutions: Zane is changing the character style later.
 
 ## Art delivery progress
+- **Claude, 2026-12-22:** Battle screen rebuilt (`src/ui/battle/`, `src/styles/battle.css`). Battle backgrounds are now painted HD, 1080x1440 portrait; see "Battle screen" in ASSET_REQUESTS.md for the layout rules and three new frame pieces (AR-600 to AR-602). Start with `bg.battle.forest`.
 - **Claude, 2026-12-22:** Story campaign built (six acts, see GAME_DESIGN.md "Campaign"). Art is Batch 10 in ASSET_REQUESTS.md, AR-344 to AR-542. Please do Act I only, then stop for Zane. Chapter maps not yet painted reuse the chapter 1 map with a colour tint.
 - **Claude, 2026-12-22:** Summoning ceremony built (sealed gate, chains, doors, unit reveals). Please paint the two door leaves and the chains: Batch 9 (AR-340–343) in ASSET_REQUESTS.md. Both leaves must be delivered together.
 - **Claude, 2026-12-22 (0.4.10):** P8B starter idles merged and in the game, with a different starting frame per unit. Next art is P9 (enemies and battle backgrounds).

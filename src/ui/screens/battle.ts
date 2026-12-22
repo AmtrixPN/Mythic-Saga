@@ -603,9 +603,13 @@ export const battleScreen: Screen = ({ navigate, params }) => {
     teamList.append(panel.root);
   });
 
+  const groundSigil = () => {
+    const url = assets.url('ui.battle.sigil_field');
+    return url ? h('div.bt-sigil-art', { style: { backgroundImage: `url(${url})` } }) : sigilEl('bt-sigil');
+  };
   const chapter = game.db.chapters.get(stage.chapter);
   const el: HTMLElement = h('main.screen.battle-screen', null,
-    h('div.bt-ground', { 'aria-hidden': 'true' }, sigilEl('bt-sigil'), h('div.bt-vs', null, h('b', null, 'VS'))),
+    h('div.bt-ground', { 'aria-hidden': 'true' }, groundSigil(), h('div.bt-vs', null, h('b', null, 'VS'))),
     backdrop.el,
     h('div.bt-lower', { style: { height: `${lowerH}px`, bottom: `${TEXT_H}px` } },
       teamList,
@@ -622,6 +626,12 @@ export const battleScreen: Screen = ({ navigate, params }) => {
       waveLabel),
     logBar,
     overlay);
+
+  // Painted panel frames sit over the drawn ones once they are delivered.
+  for (const side of ['team', 'enemy']) {
+    const url = assets.url(`ui.battle.panel_${side}`);
+    if (url) { el.classList.add(`art-${side}`); el.style.setProperty(`--panel-${side}`, `url(${url})`); }
+  }
 
   // Fetch this battle's effects now, so nothing blinks in on first use.
   const foes = stage.waves.flatMap((w) => w.enemies.map((x) => game.db.enemy(x.enemyId)));
