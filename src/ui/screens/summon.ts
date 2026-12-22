@@ -1,14 +1,17 @@
 import { game } from '../../core/game';
-import { backgroundEl, spriteEl } from '../../assets/sprite';
-import { summon, type SummonResult } from '../../systems/gacha';
-import { currencyIcon, heroSplashEl, heroTile, itemStack, modal, topBar } from '../components/common';
-import { h, sleep } from '../dom';
+import { backgroundEl } from '../../assets/sprite';
+import { summon } from '../../systems/gacha';
+import { currencyIcon, heroSplashEl, modal, topBar } from '../components/common';
+import { h } from '../dom';
+import { playSummon, type SummonShow } from '../summon/show';
 import type { Screen } from '../router';
 
 export const summonScreen: Screen = ({ navigate }) => {
   const bar = topBar('Summon', () => navigate('menu'));
   const banner = [...game.db.banners.values()][0];
   const featured = banner.featured[0];
+  const topTier = Math.max(...Object.keys(banner.tierRates).map(Number));
+  let show: SummonShow | undefined;
   const pityEl = h('p.pity');
   const buttons = h('div.summon-buttons');
 
@@ -26,38 +29,9 @@ export const summonScreen: Screen = ({ navigate }) => {
     const results = game.update((p) => summon(game.db, p, banner.id, count, game.rng));
     if (typeof results === 'string') { game.toast('Not enough gems', 'bad'); return; }
     render();
-    await reveal(results);
-  }
-
-  async function reveal(results: SummonResult[]) {
-    const grid = h('div.summon-results');
-    const portal = h('div.portal', null, h('div.ring'), h('div.ring.r2'), h('div.pillar'));
-    let skip = false;
-    const doneBtn = h('button.btn.primary', { hidden: true, onclick: () => m.close() }, 'Continue');
-    const skipBtn = h('button.btn.btn-ghost', { onclick: () => { skip = true; } }, 'Skip');
-    const m = modal(h('div.summon-reveal', null, portal, grid, h('div.row.center', null, skipBtn, doneBtn)), { dismissable: false });
-    const best = Math.max(...results.map((r) => r.tier));
-    portal.classList.add(`tier-${best}`);
-    await sleep(skip ? 0 : 1300);
-    portal.classList.add('done');
-    for (const r of results) {
-      const def = game.db.hero(r.heroId);
-      const badge = r.outcome === 'new' ? 'NEW' : r.outcome === 'upgrade' ? 'TIER UP' : undefined;
-      const card = h('div.summon-card', { class: `tier-${r.tier}${r.featured ? ' featured' : ''}` },
-        h('div.card-inner', null,
-          h('div.card-back', null, spriteEl('ui.card_back', { kind: 'icon', label: '✦', color: '#1d5552', shape: 'square' }, { height: 96 })),
-          h('div.card-front', null, heroTile({ heroId: r.heroId, tier: r.tier }, { badge }),
-            r.outcome === 'duplicate' ? h('div.converted', null, h('small', null, 'Duplicate →'), ...r.converted.map((c) => itemStack(c))) : null)),
-        h('span.sr-only', null, `${def.name}, tier ${r.tier}`));
-      grid.append(card);
-      await sleep(skip ? 0 : 120);
-      card.classList.add('flipped');
-      if (!skip) await sleep(r.tier >= 3 ? 650 : 220);
-    }
-    skipBtn.hidden = true;
-    doneBtn.hidden = false;
-    const upgrades = results.filter((r) => r.outcome !== 'duplicate').length;
-    if (upgrades) game.toast(`${upgrades} hero${upgrades > 1 ? 'es' : ''} joined or grew stronger`, 'good');
+    show?.dispose();
+    show = playSummon(results, topTier);
+    await show.done;
   }
 
   function showRates() {
@@ -91,5 +65,5 @@ export const summonScreen: Screen = ({ navigate }) => {
           h('p.small', null, banner.description),
           h('button.btn.btn-ghost.btn-small', { onclick: showRates }, 'Rates and details'))),
       pityEl, buttons));
-  return { el, dispose: () => { off(); bar.dispose(); } };
+  return { el, dispose: () => { show?.dispose(); off(); bar.dispose(); } };
 };
