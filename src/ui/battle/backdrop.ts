@@ -3,6 +3,7 @@ import { paintScene } from '../../assets/battle-scene';
 import { motionOff } from '../motion';
 import { h } from '../dom';
 import { STAGE_W, stageScale } from '../stage';
+import { pixelCrop } from './pixel-crop';
 
 /**
  * The battlefield backdrop: starts close, slowly zooms out, and fades into the dark sigil area below.
@@ -22,7 +23,8 @@ export class Backdrop {
 
   /** `height` in stage units; `solid` is the share of it that is fully opaque before the fade starts. */
   constructor(id: string, height: number, solid = 0.6) {
-    const scale = Math.min(1080 / STAGE_W, Math.max(1, stageScale() * (window.devicePixelRatio || 1)));
+    const density = Math.max(1, stageScale() * (window.devicePixelRatio || 1));
+    const scale = Math.min(1080 / STAGE_W, density);
     this.el = h('canvas.bt-backdrop', { 'aria-hidden': 'true' });
     this.el.width = Math.round(STAGE_W * scale);
     this.el.height = Math.round(height * scale);
@@ -30,7 +32,15 @@ export class Backdrop {
     const url = assets.url(id);
     if (!url) { this.paint(solid, (g, w, ht) => paintScene(g, id, w, ht)); return; }
     const img = new Image();
+    const pixelArt = assets.get(id)?.pixelArt;
     img.onload = () => this.paint(solid, (g, w, ht) => {
+      if (pixelArt) {
+        const c = pixelCrop(img.width, img.height, STAGE_W, height, STAGE_W * density);
+        this.el.width = c.width; this.el.height = c.height;
+        g.imageSmoothingEnabled = false;
+        g.drawImage(img, c.sx, 0, c.sw, c.sh, 0, 0, c.width, c.height);
+        return;
+      }
       // Cover, anchored to the top so the scenery is never cropped away.
       const k = Math.max(w / img.width, ht / img.height);
       g.imageSmoothingQuality = 'high';
@@ -42,9 +52,9 @@ export class Backdrop {
 
   private paint(solid: number, draw: (g: CanvasRenderingContext2D, w: number, h: number) => void) {
     if (this.disposed) return;
-    const { width: w, height: ht } = this.el;
     const g = this.el.getContext('2d')!;
-    draw(g, w, ht);
+    draw(g, this.el.width, this.el.height);
+    const { width: w, height: ht } = this.el; // pixel art picks its own canvas size
     const fade = g.createLinearGradient(0, ht * solid, 0, ht);
     fade.addColorStop(0, '#000f'); fade.addColorStop(0.45, '#0009'); fade.addColorStop(1, '#0000');
     g.globalCompositeOperation = 'destination-in';
