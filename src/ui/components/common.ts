@@ -105,8 +105,8 @@ export function energyChip(): { el: HTMLElement; dispose: () => void } {
 export function topBar(title: string, back?: () => void): { el: HTMLElement; dispose: () => void } {
   const cur = currencyBar();
   const el = h('header.topbar', null,
-    back ? h('button.btn.btn-icon.back', { onclick: back, 'aria-label': 'Back' }, '‹') : h('span.spacer'),
-    h('h1.title', null, title),
+    back ? h('button.kit-diamond.back', { onclick: back, 'aria-label': 'Back' }, h('span.kd-glyph', null, '‹')) : h('span.spacer'),
+    h('h1.title', { class: title.length > 9 ? 'long' : '' }, title),
     cur.el);
   return { el, dispose: cur.dispose };
 }
@@ -207,21 +207,12 @@ export function sigilEl(className = ''): HTMLElement {
 }
 
 /**
- * Ornate call-to-action button: gold bevel, sword-hilt caps and a sigil gem, with a light sweep.
- * Uses ChatGPT's `ui.button.ornate_<variant>` art as a 9-slice frame once delivered; until then the
- * frame is drawn in CSS/SVG so it stays crisp at any scale (no pixel art on menu screens).
+ * Wide call-to-action button (title START, starter choice, summon results) in the teal and gold kit,
+ * with a light sweep. Crimson is the danger variant.
  */
 export function ornateButton(label: string, onclick: (e: Event) => void, variant: 'gold' | 'teal' | 'crimson' = 'gold', className = ''): HTMLButtonElement {
-  const hilt = (side: 'l' | 'r') => {
-    const s = h('span.ob-hilt', { class: side, 'aria-hidden': 'true' });
-    s.innerHTML = `<svg viewBox="0 0 40 60" xmlns="http://www.w3.org/2000/svg"><path d="M34 30 L14 30" stroke="#fff6d6" stroke-width="3" stroke-linecap="round"/><path d="M14 10 Q8 30 14 50" fill="none" stroke="#f3d98a" stroke-width="4" stroke-linecap="round"/><path d="M14 22 L4 30 L14 38 Z" fill="#7a5a1c" stroke="#f3d98a" stroke-width="2"/><circle cx="14" cy="30" r="4.5" fill="currentColor" stroke="#fff6d6" stroke-width="1.5"/></svg>`;
-    return s;
-  };
-  const art = assets.url(`ui.button.ornate_${variant}`);
-  const btn = h('button.ornate-btn', { class: `${variant} ${className} ${art ? 'art' : ''}`, onclick, type: 'button' },
-    hilt('l'), h('span.ob-label', null, label), hilt('r'), h('span.ob-sheen', { 'aria-hidden': 'true' })) as HTMLButtonElement;
-  if (art) btn.style.setProperty('--ob-art', `url("${art}")`);
-  return btn;
+  return h('button.ornate-btn', { class: `${variant} ${className}`, onclick, type: 'button' },
+    h('span.ob-label', null, label), h('span.ob-sheen', { 'aria-hidden': 'true' })) as HTMLButtonElement;
 }
 
 /**

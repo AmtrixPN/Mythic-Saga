@@ -5,6 +5,7 @@ import { content } from '../data/content';
 import { ELEMENT_COLORS } from '../assets/placeholder';
 import { sigilEl } from './components/common';
 import { spriteEl } from '../assets/sprite';
+import { applyKit } from './kit-art';
 import { logoEl } from './screens/title';
 import { h, sleep } from './dom';
 
@@ -141,19 +142,10 @@ export function initTapEffects() {
 export const SKIN_SLOTS = {
   // HD ornate UI kit (ChatGPT batch 6, P1). The older pixel-art skins (ui.skin.*) are out of style
   // since 0.3.7 (menus are HD only) and are no longer applied; their files stay in the repo.
-  'ui.button.ornate_gold': 'ob-gold',
-  'ui.button.ornate_gold_pressed': 'ob-gold-p',
-  'ui.button.ornate_gold_disabled': 'ob-gold-d',
-  'ui.button.ornate_teal': 'ob-teal',
-  'ui.button.ornate_teal_pressed': 'ob-teal-p',
-  'ui.button.ornate_teal_disabled': 'ob-teal-d',
-  'ui.button.ornate_crimson': 'ob-crimson',
-  'ui.button.ornate_crimson_pressed': 'ob-crimson-p',
-  'ui.button.ornate_crimson_disabled': 'ob-crimson-d',
+  // Buttons, panels, dialogs and titles come from the teal and gold kit (kit-art.ts) since 2026-12-22.
   'ui.button.round': 'round',
   'ui.button.round_pressed': 'round-p',
   'ui.frame.panel': 'f-panel',
-  'ui.frame.modal': 'f-modal',
   'ui.frame.ribbon': 'f-ribbon',
   'ui.frame.card': 'f-card',
   'ui.frame.item_slot': 'f-slot',
@@ -187,6 +179,7 @@ export function loadDisplayFont() {
 }
 
 export function applySkin() {
+  applyKit();
   const root = document.documentElement;
   for (const [id, name] of Object.entries(SKIN_SLOTS)) {
     const url = assets.url(id);
