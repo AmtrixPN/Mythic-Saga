@@ -2168,7 +2168,7 @@
       "batch": 2,
       "status": "delivered",
       "approved": false,
-      "notes": "Matched to T1 splash artwork; extracted from pixel atlas using nearest-neighbour. Dimensions, alpha, direction and visible baseline checked. Pending approval and runtime verification. Integrated by Claude 2026-12-21; awaiting Zane approval. Zane requested default battle-ready waiting loop. Reworked 4 distinct existing key poses into 6-frame breathing/ember loop (0,1,2,3,2,1); normalized hard alpha/palette and aligned feet. Frame 0 byte-identical to Phase 8 recovery frames. Revised asset awaits reintegration and owner approval."
+      "notes": "Matched to T1 splash artwork; extracted from pixel atlas using nearest-neighbour. Dimensions, alpha, direction and visible baseline checked. Pending approval and runtime verification. Integrated by Claude 2026-12-21; awaiting Zane approval. Zane requested default battle-ready waiting loop. Reworked 4 distinct existing key poses into 6-frame breathing/ember loop (0,1,2,3,2,1); normalized hard alpha/palette and aligned feet. Frame 0 byte-identical to Phase 8 recovery frames. Revised asset awaits reintegration and owner approval. Zane motion revision: new six-pose idle with stronger crouch/rise and cloth/sword energy movement; neutral updated in related action strips for exact entry/recovery continuity. Engine integration pending."
     },
     {
       "id": "hero.brann.t1.portrait",
@@ -5257,7 +5257,7 @@
       "batch": 6,
       "status": "delivered",
       "approved": false,
-      "notes": "Zane work order P8 (characters, low for now). Engine support for these animation types is not built yet; it falls back to idle. Phase 8 pilot: exact frame counts, hard-alpha shared <=24-color palette. Key-pose holds are deliberate; owner review and runtime support pending."
+      "notes": "Zane work order P8 (characters, low for now). Engine support for these animation types is not built yet; it falls back to idle. Phase 8 pilot: exact frame counts, hard-alpha shared <=24-color palette. Key-pose holds are deliberate; owner review and runtime support pending. Zane motion revision: new six-pose idle with stronger crouch/rise and cloth/sword energy movement; neutral updated in related action strips for exact entry/recovery continuity. Engine integration pending."
     },
     {
       "id": "hero.brann.t1.burst",
@@ -5282,7 +5282,7 @@
       "batch": 6,
       "status": "delivered",
       "approved": false,
-      "notes": "Zane work order P8 (characters, low for now). Engine support for these animation types is not built yet; it falls back to idle. Phase 8 pilot: exact frame counts, hard-alpha shared <=24-color palette. Key-pose holds are deliberate; owner review and runtime support pending."
+      "notes": "Zane work order P8 (characters, low for now). Engine support for these animation types is not built yet; it falls back to idle. Phase 8 pilot: exact frame counts, hard-alpha shared <=24-color palette. Key-pose holds are deliberate; owner review and runtime support pending. Zane motion revision: new six-pose idle with stronger crouch/rise and cloth/sword energy movement; neutral updated in related action strips for exact entry/recovery continuity. Engine integration pending."
     },
     {
       "id": "hero.brann.t1.hurt",
@@ -5307,7 +5307,7 @@
       "batch": 6,
       "status": "delivered",
       "approved": false,
-      "notes": "Zane work order P8 (characters, low for now). Engine support for these animation types is not built yet; it falls back to idle. Phase 8 pilot: exact frame counts, hard-alpha shared <=24-color palette. Key-pose holds are deliberate; owner review and runtime support pending."
+      "notes": "Zane work order P8 (characters, low for now). Engine support for these animation types is not built yet; it falls back to idle. Phase 8 pilot: exact frame counts, hard-alpha shared <=24-color palette. Key-pose holds are deliberate; owner review and runtime support pending. Zane motion revision: new six-pose idle with stronger crouch/rise and cloth/sword energy movement; neutral updated in related action strips for exact entry/recovery continuity. Engine integration pending."
     },
     {
       "id": "hero.brann.t1.ko",
@@ -5357,7 +5357,7 @@
       "batch": 6,
       "status": "delivered",
       "approved": false,
-      "notes": "Zane work order P8 (characters, low for now). Engine support for these animation types is not built yet; it falls back to idle. Phase 8 pilot: exact frame counts, hard-alpha shared <=24-color palette. Key-pose holds are deliberate; owner review and runtime support pending."
+      "notes": "Zane work order P8 (characters, low for now). Engine support for these animation types is not built yet; it falls back to idle. Phase 8 pilot: exact frame counts, hard-alpha shared <=24-color palette. Key-pose holds are deliberate; owner review and runtime support pending. Zane motion revision: new six-pose idle with stronger crouch/rise and cloth/sword energy movement; neutral updated in related action strips for exact entry/recovery continuity. Engine integration pending."
     },
     {
       "id": "hero.brann.t1.revive",
@@ -5382,7 +5382,7 @@
       "batch": 6,
       "status": "delivered",
       "approved": false,
-      "notes": "Zane work order P8 (characters, low for now). Engine support for these animation types is not built yet; it falls back to idle. Phase 8 pilot: exact frame counts, hard-alpha shared <=24-color palette. Key-pose holds are deliberate; owner review and runtime support pending."
+      "notes": "Zane work order P8 (characters, low for now). Engine support for these animation types is not built yet; it falls back to idle. Phase 8 pilot: exact frame counts, hard-alpha shared <=24-color palette. Key-pose holds are deliberate; owner review and runtime support pending. Zane motion revision: new six-pose idle with stronger crouch/rise and cloth/sword energy movement; neutral updated in related action strips for exact entry/recovery continuity. Engine integration pending."
     },
     {
       "id": "icon.nav.forge",
