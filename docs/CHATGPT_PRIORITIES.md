@@ -12,7 +12,8 @@ Full rules: [ART_ANIMATION_SPEC.md](ART_ANIMATION_SPEC.md). Read section 0 (hard
 
 Work strictly top to bottom. Finish a group before starting the next. Sizes are width×height px; paths are under `public/`.
 
-### P0 NOW · Batch 8: main menu to Zane's sketch + starter screen (Zane, 2026-12-22)
+### P0 · Batch 8: main menu to Zane's sketch + starter screen (Zane, 2026-12-22)
+**Delivered by ChatGPT: 16/16 PNGs plus optional numbers font.** Awaiting Claude integration and owner/device review. Next artwork priority: P6.
 See ASSET_REQUESTS.md "START HERE: Batch 8" (AR-302 to AR-317). Header bar with a two-row wallet, team frame, Quest frame,
 dock buttons (teal + gold), currency capsule, four stat icons, six starter backdrops. All one family with the Quest banner's
 gold frame. The game already uses this layout with the shared panel frame, so each piece drops straight in.

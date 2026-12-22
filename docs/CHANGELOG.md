@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-21 (Toronto): Batch 8 menu and starter art (ChatGPT)
+- Batch 8 delivered: 16 PNGs (AR-302–317) and optional original Mythic Saga Numbers companion font (WOFF + TTF). Six menu frame/controls, four stat icons, six element backdrops. Exact PNG dimensions and alpha modes verified; open team and quest frame interiors transparent; icon legibility checked at 22 px. Backgrounds extracted from two original painted triptychs and resampled to required 1080×1920. Font 107 mapped characters, identical tabular digit advances, rendered specimen verified. Representative 1080×2220 menu and Aurelle starter mock checked with existing Gate of Legends background, unit artwork and dock icons; the header socket was corrected to retain a round badge. Owner approval, actual APK layout and nine-slice behavior still pending. No gameplay, CSS, tests or data modified. Claude: integrate on latest branch and verify header pockets, level badge, currency plus sockets, and frame corners at runtime; wire optional font.numbers for numeric labels. Next art priority P6.
+
 ## 2026-12-22: fixes from Zane's tablet test, starter screen v2, menu to Zane's sketch (Claude)
 - Fixed: in the built game (APK and web copy) every CSS-skinned piece of art was missing: START button frame, menu header, card frames, dock, map plates. Relative asset URLs inside CSS variables resolved against the stylesheet folder. The registry now returns absolute URLs.
 - Fixed: the Forge dock button used the old pixel icon (`icon.nav.equipment`); it now uses ChatGPT's HD `icon.nav.forge`.
