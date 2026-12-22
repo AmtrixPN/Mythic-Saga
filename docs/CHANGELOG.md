@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-12-22: 0.4.7 summoning ceremony (Claude)
+- Summoning now opens the sealed Gate of Legends: tap, the sigil charges, the chains burst, the doors swing open and the unit steps out of the light as a silhouette, then takes colour with its own element effects, name banner and stars.
+- The sigil's colour announces the best result before the doors open: teal (tier 1), gold (tier 2), crimson with a prismatic light (the banner's top tier). Rules in `src/systems/summonShow.ts`. Rates and results are unchanged; results are saved before the show starts.
+- ×10: one opening, ten souls fly out, new and top-tier units get the full reveal, the rest go by quickly, then a summary of all ten. Tap to move on, Skip to jump to the end.
+- Units are shown as HD splash art only. With effects off or reduced motion the result is shown at once.
+- New code in `src/ui/summon/` and `src/styles/summon.css`; only transform and opacity are animated, and particles share one capped canvas.
+- Art requests AR-340–343 (painted doors, chains, seal). Drawn stand-ins until then.
+
 ## 2026-12-22: 0.4.6 battle art and the first animated hero (Claude)
 - Merged ChatGPT's phases 6, 7 and 8 (PRs #13, #14, #15) and wired them in; statuses set to `integrated`.
 - Action strips: `src/ui/unit-anim.ts` (player) and `src/systems/animation.ts` (planning, reads ANIMATION_CONFIG.json). A unit uses `hero.<id>.t<n>.<state>` as soon as it is delivered. Order: crouch, dash, swing, damage on the hit frame, hit-stop, return, idle. KO holds and fades; victory loops from frame 4.

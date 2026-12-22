@@ -50,7 +50,9 @@ Legend: [x] done · [~] partial / placeholder · [ ] not started
 
 ## Summoning
 - [x] Banner with tier rates, featured rate-up, pity, duplicate conversion
-- [x] Summon screen with reveal animation and published rates
+- [x] Summon screen with published rates
+- [x] Summoning ceremony: gate opening, rarity colours, unit reveals, ×10 summary, skip
+- [ ] Painted gate doors and chains (AR-340–343)
 - [ ] Multiple and time-limited banners
 
 ## Combat

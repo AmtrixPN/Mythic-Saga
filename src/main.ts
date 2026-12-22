@@ -5,6 +5,7 @@ import '@fontsource/nunito/latin-800.css';
 import '@fontsource/nunito/latin-900.css';
 import './styles/main.css';
 import './styles/motion.css';
+import './styles/summon.css';
 import { initStage } from './ui/stage';
 import { game } from './core/game';
 import { Router } from './ui/router';
