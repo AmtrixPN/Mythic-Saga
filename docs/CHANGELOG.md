@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-22: pixel-art battlefields in the game (Claude)
+- Wired in ChatGPT's Phase 10C art: the forest and chapters 1 to 5, the sigil field, and the team and enemy health frames.
+- Battlefields are copied pixel for pixel with smoothing off, so they stay sharp during the zoom-out. Every art pixel gets the same whole number of canvas pixels (`src/ui/battle/pixel-crop.ts`).
+- Health frames are nine-slices, so they keep the same bevel on short and tall panels. The ready and target rings now sit inside the gold.
+
 ## 2026-12-22: Phase 10C pixel-art battlefield (ChatGPT)
 - Zane redirected battle scenery from smooth HD painting to rich original pixel-art terrain. Delivered 6 revised 1080×1440 scenes, 270×360 working grid nearest-neighbour 4×, and 3 HD battle UI frames. Updated all remaining requested battlefield briefs to pixel art. Phase 10A/B remain HD. Checked image dimensions, center transparency, gallery and illustrative 100%/130% zoom mocks. No source changes. Claude to adapt backdrop sampling and validate actual battle UI and Android rendering.
 

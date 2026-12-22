@@ -1007,7 +1007,7 @@
       "pixelArt": true,
       "priority": "P0",
       "batch": 1,
-      "status": "delivered",
+      "status": "integrated",
       "approved": false,
       "notes": " Owner direction 2026-12-22: native-scale pixel-art grounds and scenery; keep exact 1080x1440 file size. Claude: use nearest-neighbour canvas draw for these assets. P10C delivered, 270x360 pixel grid enlarged 4x; scene and ground details retained."
     },
@@ -6376,7 +6376,7 @@
       "pixelArt": true,
       "priority": "P0",
       "batch": 10,
-      "status": "delivered",
+      "status": "integrated",
       "approved": false,
       "notes": " Owner direction 2026-12-22: native-scale pixel-art grounds and scenery; keep exact 1080x1440 file size. Claude: use nearest-neighbour canvas draw for these assets. P10C delivered, 270x360 pixel grid enlarged 4x; scene and ground details retained."
     },
@@ -6512,7 +6512,7 @@
       "pixelArt": true,
       "priority": "P1",
       "batch": 10,
-      "status": "delivered",
+      "status": "integrated",
       "approved": false,
       "notes": " Owner direction 2026-12-22: native-scale pixel-art grounds and scenery; keep exact 1080x1440 file size. Claude: use nearest-neighbour canvas draw for these assets. P10C delivered, 270x360 pixel grid enlarged 4x; scene and ground details retained."
     },
@@ -6666,7 +6666,7 @@
       "pixelArt": true,
       "priority": "P1",
       "batch": 10,
-      "status": "delivered",
+      "status": "integrated",
       "approved": false,
       "notes": " Owner direction 2026-12-22: native-scale pixel-art grounds and scenery; keep exact 1080x1440 file size. Claude: use nearest-neighbour canvas draw for these assets. P10C delivered, 270x360 pixel grid enlarged 4x; scene and ground details retained."
     },
@@ -6845,7 +6845,7 @@
       "pixelArt": true,
       "priority": "P1",
       "batch": 10,
-      "status": "delivered",
+      "status": "integrated",
       "approved": false,
       "notes": " Owner direction 2026-12-22: native-scale pixel-art grounds and scenery; keep exact 1080x1440 file size. Claude: use nearest-neighbour canvas draw for these assets. P10C delivered, 270x360 pixel grid enlarged 4x; scene and ground details retained."
     },
@@ -7024,7 +7024,7 @@
       "pixelArt": true,
       "priority": "P1",
       "batch": 10,
-      "status": "delivered",
+      "status": "integrated",
       "approved": false,
       "notes": " Owner direction 2026-12-22: native-scale pixel-art grounds and scenery; keep exact 1080x1440 file size. Claude: use nearest-neighbour canvas draw for these assets. P10C delivered, 270x360 pixel grid enlarged 4x; scene and ground details retained."
     },
@@ -11039,7 +11039,7 @@
       "pixelArt": false,
       "priority": "P1",
       "batch": 11,
-      "status": "delivered",
+      "status": "integrated",
       "approved": false,
       "notes": " P10C delivered; exact-size transparent frame/sigil, center hollow for runtime text/bars."
     },
@@ -11057,7 +11057,7 @@
       "pixelArt": false,
       "priority": "P1",
       "batch": 11,
-      "status": "delivered",
+      "status": "integrated",
       "approved": false,
       "notes": " P10C delivered; exact-size transparent frame/sigil, center hollow for runtime text/bars."
     },
@@ -11075,7 +11075,7 @@
       "pixelArt": false,
       "priority": "P1",
       "batch": 11,
-      "status": "delivered",
+      "status": "integrated",
       "approved": false,
       "notes": " P10C delivered; exact-size transparent frame/sigil, center hollow for runtime text/bars."
     },

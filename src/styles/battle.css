@@ -140,10 +140,19 @@
 .bt-panel.ko > :not(.ko-stamp) { opacity: 0.25; }
 .bt-panel.ko .ko-stamp { display: block; }
 
-/* Painted frames, laid over the drawn border. */
-.art-team .bt-panel.team, .art-enemy .bt-panel.enemy { border-color: transparent; }
-.art-team .bt-panel.team::after, .art-enemy .bt-panel.enemy::after { content: ''; position: absolute; inset: -2px; z-index: 3; pointer-events: none; background: var(--panel-team) center / 100% 100% no-repeat; }
-.art-enemy .bt-panel.enemy::after { background-image: var(--panel-enemy); }
+/* Painted frames, laid over the drawn border as nine-slices so tall and short panels keep the same bevel.
+   The clip follows the frame's cut corner. Ready, target and item rings move inside the frame, so the gold stays whole. */
+.art-team .bt-panel.team, .art-enemy .bt-panel.enemy { --ring: transparent; border-color: transparent; border-radius: 3px; box-shadow: none; }
+.art-team .bt-panel.team { --cut: polygon(0 7px, 7px 0, 100% 0, 100% 100%, 0 100%); clip-path: var(--cut); }
+.art-enemy .bt-panel.enemy { --cut: polygon(0 0, calc(100% - 7px) 0, 100% 7px, 100% 100%, 0 100%); clip-path: var(--cut); }
+.art-team .bt-panel.team::after, .art-enemy .bt-panel.enemy::after { content: ''; position: absolute; inset: -2px; z-index: 3; pointer-events: none; border: 10px solid transparent; border-image: var(--panel-team) 30 / 10px stretch; }
+.art-enemy .bt-panel.enemy::after { border-image-source: var(--panel-enemy); }
+.art-team .bt-panel.team::before, .art-enemy .bt-panel.enemy::before { content: ''; position: absolute; inset: 2px; z-index: 3; pointer-events: none; border: 2px solid var(--ring); }
+.art-team .bt-panel.team.ready { --ring: #c79bff; }
+.art-enemy .bt-panel.enemy.targeted { --ring: #ff6f5c; }
+.art-enemy .bt-panel.enemy.targeted::before { border-width: 3px; }
+.art-team .bt-panel.team.acting { --ring: #fff; }
+.art-team .bt-panel.team.item-target { --ring: #7dffb0; }
 
 /* The panel lights up with the move's name. */
 .bt-flash { position: absolute; inset: 0; z-index: 2; visibility: hidden; overflow: hidden; display: grid; grid-template-columns: 1fr 74px; align-items: center; opacity: 0; }

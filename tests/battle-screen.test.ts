@@ -3,6 +3,7 @@ import { formation } from '../src/systems/formation';
 import { Narrator } from '../src/systems/narration';
 import { db } from './helpers';
 import { sceneFor } from '../src/assets/battle-scene';
+import { PIXEL_GRID, pixelCrop } from '../src/ui/battle/pixel-crop';
 
 describe('formation', () => {
   it('keeps the team left and the enemies right, back to front', () => {
@@ -52,5 +53,20 @@ describe('battle scenery', () => {
   it('puts an orc camp in the first forest', () => {
     expect(sceneFor('bg.battle.forest')).toMatchObject({ back: 'trees', camp: true });
     expect(sceneFor('bg.battle.c1')).toMatchObject({ back: 'trees', camp: true });
+  });
+});
+
+describe('pixel-art battlefields', () => {
+  it('gives every art pixel the same whole number of canvas pixels, without going past the picture', () => {
+    for (const [height, physical] of [[560, 360], [696, 1081], [736, 1344]]) {
+      const c = pixelCrop(1080, 1440, 420, height, physical);
+      expect(c.width / c.cell).toBe(c.sw / PIXEL_GRID);
+      expect(c.height / c.cell).toBe(c.sh / PIXEL_GRID);
+      expect(c.sx % PIXEL_GRID).toBe(0);
+      expect(c.sx + c.sw).toBeLessThanOrEqual(1080);
+      expect(c.sh).toBeLessThanOrEqual(1440);
+      expect(c.width / c.height).toBeCloseTo(420 / height, 1);
+      expect(c.cell).toBeLessThanOrEqual(5);
+    }
   });
 });
