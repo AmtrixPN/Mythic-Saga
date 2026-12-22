@@ -108,6 +108,9 @@ export const assetIds = {
   soul: (element: string, tier: number) => `icon.soul.${element}.${tier}`,
   currency: (c: 'gems' | 'gold') => `icon.currency.${c}`,
   hitVfx: (el: string) => `vfx.hit.${el}`,
+  slashVfx: (el: string) => `vfx.slash.${el}`,
+  /** Painted Saga Burst backdrop per element. */
+  cutIn: (el: string) => `ui.cutin.${el}`,
   building: (id: string, level: number) => `building.${id}.l${level}`,
   gear: (id: string) => `icon.gear.${id}`,
   expedition: (id: string) => `icon.expedition.${id}`,

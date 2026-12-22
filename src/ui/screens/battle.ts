@@ -8,6 +8,8 @@ import { currentEnergy, spendEnergy } from '../../systems/energy';
 import { XP_PER_ENERGY, addSummonerXp } from '../../systems/account';
 import { confirmDialog, currencyIcon, elementIcon, heroPortrait, heroSplashEl, itemIcon, itemStack, modal, sigilEl } from '../components/common';
 import { ITEM_CARRY_MAX } from '../../systems/rewards';
+import { UnitAnimator, dashOffset, preloadArt } from '../unit-anim';
+import { battleMotion, cutInMs, koLook } from '../../systems/animation';
 import { countUp, shake, staggerIn } from '../motion';
 import { soulConfig } from '../../data/content';
 import type { ItemDef } from '../../data/types';
@@ -15,7 +17,7 @@ import { readBoosters } from './campaign';
 import { fmt, h, sleep } from '../dom';
 import type { Screen } from '../router';
 
-interface UnitView { root: HTMLElement; hp: HTMLElement; fx: HTMLElement; unit: Unit }
+interface UnitView { root: HTMLElement; hp: HTMLElement; fx: HTMLElement; body: HTMLElement; unit: Unit; anim: UnitAnimator }
 interface CardView { root: HTMLElement; hp: HTMLElement; hpText?: HTMLElement; gauge: HTMLElement; skill: HTMLButtonElement; ult: HTMLButtonElement }
 
 export const battleScreen: Screen = ({ navigate, params }) => {
@@ -50,7 +52,7 @@ export const battleScreen: Screen = ({ navigate, params }) => {
 
   const views = new Map<string, UnitView>();
   const cards = new Map<string, CardView>();
-  const heroSide = h('div.side.heroes');
+  const heroSide = h('div.side.heroes', { class: battle.heroes.length > 4 ? 'full' : '' });
   const enemySide = h('div.side.enemies');
   const callout = h('div.callout');
   const waveLabel = h('span.wave');
@@ -80,21 +82,25 @@ export const battleScreen: Screen = ({ navigate, params }) => {
   function unitView(u: Unit): UnitView {
     const isHero = u.side === 'hero';
     // Sizes are in stage units (the stage is always 420 wide, see ui/stage.ts).
-    const size = u.boss ? 150 : isHero ? 78 : 72;
+    const size = u.boss ? 150 : isHero ? (battle.heroes.length > 4 ? 72 : 78) : 72;
+    const idleId = isHero ? bestTierAsset(assetIds.heroIdle, u.defId, u.tier!) : assetIds.enemyIdle(u.defId);
     const sprite = isHero
-      ? spriteEl(bestTierAsset(assetIds.heroIdle, u.defId, u.tier!), { kind: 'hero', heroId: u.defId, tier: u.tier! }, { height: size, className: 'unit-sprite' })
-      : spriteEl(assetIds.enemyIdle(u.defId), { kind: 'enemy', enemyId: u.defId }, { height: size, className: 'unit-sprite' });
+      ? spriteEl(idleId, { kind: 'hero', heroId: u.defId, tier: u.tier! }, { height: size, className: 'unit-sprite' })
+      : spriteEl(idleId, { kind: 'enemy', enemyId: u.defId }, { height: size, className: 'unit-sprite' });
     const companions = isHero ? game.db.heroTier(u.defId, u.tier!).companions.map((c) =>
       spriteEl(assetIds.companion(u.defId, c), { kind: 'companion', heroId: u.defId, companionId: c }, { height: (c === 'bramblehorn' ? 72 : 52) * (size / 96), className: `companion c-${c}` })) : [];
     const hpFill = h('div.fill');
     const fx = h('div.fx');
+    const anim = new UnitAnimator(sprite, idleId, isHero ? 'hero' : u.boss ? 'boss' : 'enemy', size, speed);
+    anim.preload();
+    const body = h('div.unit-body', null, ...companions, sprite);
     const root = h('div.unit', { class: `${u.side}${u.boss ? ' boss' : ''}`, dataset: { id: u.id }, style: { '--el': ELEMENT_COLORS[u.element] } as unknown as CSSStyleDeclaration },
-      h('div.unit-body', null, ...companions, sprite),
+      body,
       h('div.unit-hp', null, h('div.bar.hp', null, hpFill)),
       isHero ? null : h('div.unit-label', null, elementIcon(u.element, 12), h('span', null, `${u.name}${u.boss ? '' : ` Lv${u.level}`}`)),
       h('div.reticle'), fx);
     if (!isHero) root.addEventListener('click', () => { target = u.id; refreshTargets(); });
-    const v = { root, hp: hpFill, fx, unit: u };
+    const v = { root, hp: hpFill, fx, body, unit: u, anim };
     setHp(v, u.hp, u.maxHp);
     return v;
   }
@@ -124,7 +130,7 @@ export const battleScreen: Screen = ({ navigate, params }) => {
         h('div.bar.hp', null, hp),
         h('div.gauge-row', null, h('span.gauge-tag', null, 'SAGA BURST'), h('div.bar.gauge', null, gauge))),
       h('div.card-actions', null, skill, ult),
-      h('span.ko-stamp', { 'aria-hidden': 'true' }, 'DOWN'));
+      downStamp());
     setHp({ hp, hpText }, u.hp, u.maxHp);
     gauge.style.width = `${(u.gauge / GAUGE_MAX) * 100}%`;
     return { root, hp, hpText, gauge, skill, ult };
@@ -185,12 +191,70 @@ export const battleScreen: Screen = ({ navigate, params }) => {
     flash.style.setProperty('--el', ELEMENT_COLORS[element as keyof typeof ELEMENT_COLORS] ?? '#fff');
     v.fx.append(flash);
     setTimeout(() => flash.remove(), 400);
-    const id = vfxId && assets.url(vfxId) ? vfxId : assets.url(assetIds.hitVfx(element)) ? assetIds.hitVfx(element) : null;
-    if (id) {
-      const s = spriteEl(id, { kind: 'icon', label: '', color: '#fff' }, { height: 110, className: 'vfx' });
-      v.fx.append(s);
-      setTimeout(() => s.remove(), 900);
+    const own = [vfxId, assetIds.slashVfx(element), assetIds.hitVfx(element)].find((id): id is string => !!id && !!assets.url(id));
+    if (own) spawnVfx(own, v.fx, v.unit.boss ? 170 : 110, v.unit.side === 'hero' ? 'vfx mirrored' : 'vfx');
+  }
+
+  /** Play a one-shot effect strip at the battle speed and remove it when it ends. */
+  function spawnVfx(id: string, host: HTMLElement, height: number, className: string) {
+    const a = assets.get(id)?.animation;
+    if (!a || !assets.url(id)) return;
+    const s = spriteEl(id, { kind: 'icon', label: '', color: '#fff' }, { height, className });
+    const ms = (a.frames / a.fps) * 1000 / speed();
+    s.style.animationDuration = `${ms}ms`;
+    host.append(s);
+    setTimeout(() => s.remove(), ms);
+  }
+
+  /** Heal, revive, buff and debuff effects stand on the unit's feet (debuff falls from the head). One of each at a time. */
+  function statusVfx(kind: 'heal' | 'revive' | 'buff' | 'debuff', v: UnitView) {
+    if (!game.player.settings.effects || v.body.querySelector(`.vfx-${kind}`)) return;
+    const height = { heal: 104, revive: 156, buff: 78, debuff: 78 }[kind];
+    spawnVfx(`vfx.${kind}`, v.body, v.unit.boss ? height * 1.5 : height, `vfx vfx-status vfx-${kind}`);
+  }
+
+  // ---- unit motion
+  /** Acting units finish their swing and walk home in the background; the next action waits for this. */
+  let settling: Promise<unknown> = Promise.resolve();
+
+  /**
+   * Run up, swing, and resolve at the contact frame. Units with a move strip dash to the target;
+   * others swing on the spot. Returns false when the unit has no action strip (the CSS step covers it).
+   */
+  async function swing(v: UnitView, kind: ActionKind | 'enemy', targets: UnitView[]): Promise<boolean> {
+    const clip = v.anim.clip(kind === 'ultimate' ? 'burst' : kind === 'skill' ? 'skill' : 'attack');
+    if (!clip) return false;
+    // Plain attacks are the most common action, so they play brisker than skills.
+    const rate = kind === 'attack' ? 1.35 : 1;
+    const foes = targets.filter((t) => t.unit.side !== v.unit.side);
+    const dashes = foes.length > 0 && v.anim.has('move');
+    const { dash, hitStopMs } = battleMotion;
+    if (dashes) {
+      const { totalMs } = v.anim.timing('move', rate);
+      const to = dashOffset(v.body, foes[Math.floor((foes.length - 1) / 2)].body);
+      const run = v.anim.play('move', { rate, hold: true });
+      await sleep(totalMs / 3); // crouch first, then leap
+      v.root.classList.add('dashing');
+      v.body.style.transition = `transform ${dash.toTargetMs / speed()}ms ${dash.easingOut}`;
+      v.body.style.transform = `translate(${to.x}px, ${to.y}px)`;
+      await run;
     }
+    const { hitMs } = v.anim.timing(clip, rate);
+    const done = v.anim.play(clip, { rate, hold: true });
+    await sleep(hitMs);
+    const stop = v.anim.hitStop(hitStopMs[kind === 'ultimate' ? 'burst' : kind === 'skill' ? 'skill' : 'attack']);
+    settling = Promise.all([done, stop]).then(async () => {
+      if (dashes) {
+        const back = dash.returnMs / speed();
+        v.body.style.transition = `transform ${back}ms ${dash.easingBack}`;
+        v.body.style.transform = '';
+        v.anim.idle();
+        await sleep(back);
+        v.root.classList.remove('dashing');
+        v.body.style.transition = '';
+      } else v.anim.idle();
+    });
+    return true;
   }
 
   async function play(events: BattleEvent[]) {
@@ -208,19 +272,28 @@ export const battleScreen: Screen = ({ navigate, params }) => {
         case 'action': {
           const v = views.get(e.actor);
           if (!v) break;
-          v.root.classList.add('acting');
+          await settling;
           if (e.kind !== 'attack') log(`${v.unit.name}'s ${e.name}!`);
           if (e.kind === 'ultimate' && v.unit.side === 'hero') await cutIn(v.unit, e.name);
-          if (e.kind === 'skill' || e.kind === 'ultimate' || (e.kind === 'enemy' && v.unit.boss)) {
-            callout.textContent = e.name;
-            callout.className = `callout show ${e.kind}`;
-            if (e.kind === 'ultimate') document.querySelector('.battlefield')?.classList.add('ult-flash');
-            await wait(e.kind === 'ultimate' ? 800 : 500);
-            callout.className = 'callout';
-            document.querySelector('.battlefield')?.classList.remove('ult-flash');
-          } else await wait(180);
-          for (const t of e.targets) { const tv = views.get(t); if (tv && tv.unit.side !== v.unit.side) playVfx(e.vfx, tv, v.unit.element); }
-          setTimeout(() => v.root.classList.remove('acting'), 350 / speed());
+          const titled = e.kind === 'skill' || e.kind === 'ultimate' || (e.kind === 'enemy' && v.unit.boss);
+          // The cut-in already showed the burst's name.
+          const named = titled && !(e.kind === 'ultimate' && v.unit.side === 'hero' && game.player.settings.effects);
+          if (named) { callout.textContent = e.name; callout.className = `callout show ${e.kind}`; }
+          const field = document.querySelector('.battlefield');
+          const targets = e.targets.map((t) => views.get(t)).filter((t): t is UnitView => !!t);
+          if (await swing(v, e.kind, targets)) {
+            // Contact frame reached: the effects and the damage land now.
+            if (e.kind === 'ultimate') { field?.classList.add('ult-flash'); setTimeout(() => field?.classList.remove('ult-flash'), 800 / speed()); }
+            if (named) setTimeout(() => { callout.className = 'callout'; }, 250 / speed());
+          } else {
+            v.root.classList.add('acting');
+            if (e.kind === 'ultimate') field?.classList.add('ult-flash');
+            await wait(e.kind === 'ultimate' ? 800 : titled ? 500 : 180);
+            if (named) callout.className = 'callout';
+            field?.classList.remove('ult-flash');
+            setTimeout(() => v.root.classList.remove('acting'), 350 / speed());
+          }
+          for (const tv of targets) if (tv.unit.side !== v.unit.side) playVfx(e.vfx, tv, v.unit.element);
           break;
         }
         case 'hit': {
@@ -231,6 +304,7 @@ export const battleScreen: Screen = ({ navigate, params }) => {
           if (card) setHp(card, e.hp, v.unit.maxHp);
           floatText(v, `${fmt(e.damage)}${e.crit ? '!' : ''}`, `dmg ${e.matchup} ${e.crit ? 'crit' : ''}`);
           v.root.classList.remove('hurt'); void v.root.offsetWidth; v.root.classList.add('hurt');
+          if (!v.root.classList.contains('ko')) void v.anim.play('hurt');
           { const bf = document.querySelector<HTMLElement>('.battlefield'); if (bf && (e.crit || e.damage >= v.unit.maxHp * 0.3)) shake(bf, e.crit ? 7 : 5, 260); }
           await wait(e.crit ? 110 : 70);
           break;
@@ -242,12 +316,16 @@ export const battleScreen: Screen = ({ navigate, params }) => {
           const card = cards.get(e.target);
           if (card) setHp(card, e.hp, v.unit.maxHp);
           floatText(v, `+${fmt(e.amount)}`, 'heal');
+          statusVfx('heal', v);
           await wait(60);
           break;
         }
         case 'buff': {
           const v = views.get(e.target);
-          if (v) floatText(v, `${e.stat.toUpperCase()} ${e.amount > 0 ? '▲' : '▼'}`, e.amount > 0 ? 'buff' : 'debuff');
+          if (v) {
+            floatText(v, `${e.stat.toUpperCase()} ${e.amount > 0 ? '▲' : '▼'}`, e.amount > 0 ? 'buff' : 'debuff');
+            statusVfx(e.amount > 0 ? 'buff' : 'debuff', v);
+          }
           break;
         }
         case 'gauge': {
@@ -262,18 +340,24 @@ export const battleScreen: Screen = ({ navigate, params }) => {
         case 'revive': {
           const v = views.get(e.target);
           if (!v) break;
-          v.root.classList.remove('ko');
+          v.root.classList.remove('ko', 'ko-strip', 'ko-done');
           setHp(v, e.hp, v.unit.maxHp);
           const card = cards.get(e.target);
           if (card) setHp(card, e.hp, v.unit.maxHp);
           floatText(v, 'REVIVED', 'heal');
           log(`${v.unit.name} is back on their feet!`);
-          await wait(300);
+          statusVfx('revive', v);
+          if (v.anim.has('revive')) await v.anim.play('revive'); else await wait(assets.url('vfx.revive') ? 700 : 300);
           break;
         }
         case 'ko': {
           const v = views.get(e.target);
           v?.root.classList.add('ko');
+          // With a KO strip the unit falls and stays down, faded, instead of vanishing.
+          if (v && v.unit.side === 'hero' && v.anim.has('ko')) {
+            v.root.classList.add('ko-strip');
+            void v.anim.play('ko', { hold: true }).then(() => v.root.classList.toggle('ko-done', v.root.classList.contains('ko')));
+          }
           if (v) log(`${v.unit.name} fell`);
           // A defeated monster drops a glint of soul in its element colour (the real drop is rolled on victory).
           if (v && v.unit.side === 'enemy' && game.player.settings.effects) {
@@ -285,7 +369,10 @@ export const battleScreen: Screen = ({ navigate, params }) => {
           break;
         }
         case 'victory':
-          await wait(500);
+          await settling;
+          for (const u of battle.aliveHeroes()) void views.get(u.id)?.anim.victory();
+          await wait(battle.aliveHeroes().some((u) => views.get(u.id)?.anim.has('victory')) ? 1300 : 500);
+          if (disposed) return;
           showVictory();
           return;
         case 'defeat':
@@ -437,19 +524,35 @@ export const battleScreen: Screen = ({ navigate, params }) => {
   }
 
   // ------------------------------------------------------------------ presentation
+  /** The painted element backdrop, or the drawn speed lines until it is delivered. */
+  function cutInBackdrop(element: string): HTMLElement {
+    const url = assets.url(assetIds.cutIn(element));
+    return url ? h('div.cutin-bg', { style: { backgroundImage: `url(${url})` } }) : h('div.cutin-lines');
+  }
+
+  function downStamp(): HTMLElement {
+    const id = 'ui.battle.down_stamp';
+    return assets.url(id)
+      ? h('span.ko-stamp.art', { 'aria-hidden': 'true' }, spriteEl(id, { kind: 'icon', label: 'DOWN', color: '#ff5a4a' }, { height: 58 }))
+      : h('span.ko-stamp', { 'aria-hidden': 'true' }, 'DOWN');
+  }
+
   /** Full-screen Saga Burst cut-in: the unit's splash art over element speed lines, then a flash. */
   async function cutIn(u: Unit, name: string) {
     if (!game.player.settings.effects) return;
     const art = h('div.cutin-art', null, heroSplashEl(u.defId, u.tier!, 520));
     const panel = h('div.cutin', { style: { '--el': ELEMENT_COLORS[u.element] } as unknown as CSSStyleDeclaration },
-      h('div.cutin-lines'), art, h('div.cutin-name', null, name), h('div.cutin-flash'));
+      cutInBackdrop(u.element), art, h('div.cutin-name', null, name), h('div.cutin-flash'));
     overlay.append(panel);
-    await wait(1150);
+    await sleep(cutInMs); // the cut-in keeps its own pace at 2x speed
     panel.remove();
   }
 
   async function battleStart() {
-    const banner = h('div.battle-start', null, sigilEl('battle-start-sigil'), h('b', null, 'BATTLE START'));
+    const id = 'ui.battle.start_banner';
+    const banner = assets.url(id)
+      ? h('div.battle-start.art', null, spriteEl(id, { kind: 'icon', label: 'BATTLE START', color: '#f3d98a' }, { height: 154, alt: 'Battle start' }))
+      : h('div.battle-start', null, sigilEl('battle-start-sigil'), h('b', null, 'BATTLE START'));
     overlay.append(banner);
     log('I sense the presence of enemies…');
     await wait(1100);
@@ -481,6 +584,13 @@ export const battleScreen: Screen = ({ navigate, params }) => {
   // End turn sits in the card grid's free cell, so the cards keep their full size.
   commandBar.append(h('div.end-cell', null, endBtn));
 
+  // Fetch this battle's effects now, so nothing blinks in on first use.
+  preloadArt([
+    ...['heal', 'revive', 'buff', 'debuff'].map((k) => `vfx.${k}`),
+    ...[...new Set([...battle.heroes, ...battle.enemies].map((u) => u.element))].map(assetIds.slashVfx),
+    ...(game.player.settings.effects ? [...new Set(battle.heroes.filter((u) => u.abilities.ultimate).map((u) => u.element))].map(assetIds.cutIn) : []),
+  ]);
+  document.documentElement.style.setProperty('--ko-opacity', String(koLook.opacity));
   if (boosters.length) game.toast(`Boosters active: ${boosters.map((id) => game.db.item(id).name).join(', ')}`, 'good');
   const opening = battle.start();
   requestAnimationFrame(() => void battleStart().then(() => { log('Tap a unit to attack · swipe up for Saga Burst'); return run(opening); }));

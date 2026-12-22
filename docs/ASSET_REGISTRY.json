@@ -2153,22 +2153,22 @@
       "description": "Brann the Ashforged. Male warrior of the Fire element. Hair: short spiky auburn hair. Outfit: crimson tabard over dark iron plate. Weapon: flaming greatsword. Colours: crimson, ember orange and gold. Effects: flames, embers and heat shimmer. Tier 1 look: Rookie warrior: plain, slightly worn version of the outfit (crimson tabard over dark iron plate); simple flaming greatsword; no aura. Starter unit shown on the new-player starter choice screen. Full-body combat sprite FACING RIGHT, idle loop.",
       "path": "assets/heroes/brann/sprites/t1_idle.png",
       "format": "png",
-      "width": 384,
+      "width": 576,
       "height": 96,
       "transparent": true,
       "pixelArt": true,
       "animation": {
-        "frames": 4,
+        "frames": 6,
         "frameWidth": 96,
         "frameHeight": 96,
-        "fps": 6,
+        "fps": 8,
         "loop": true
       },
       "priority": "P0",
       "batch": 2,
       "status": "integrated",
       "approved": false,
-      "notes": "Matched to T1 splash artwork; extracted from pixel atlas using nearest-neighbour. Dimensions, alpha, direction and visible baseline checked. Pending approval and runtime verification. Integrated by Claude 2026-12-21; awaiting Zane approval."
+      "notes": "Matched to T1 splash artwork; extracted from pixel atlas using nearest-neighbour. Dimensions, alpha, direction and visible baseline checked. Pending approval and runtime verification. Integrated by Claude 2026-12-21; awaiting Zane approval. Zane requested default battle-ready waiting loop. Reworked 4 distinct existing key poses into 6-frame breathing/ember loop (0,1,2,3,2,1); normalized hard alpha/palette and aligned feet. Frame 0 byte-identical to Phase 8 recovery frames. Revised asset awaits reintegration and owner approval. Zane motion revision: new six-pose idle with stronger crouch/rise and cloth/sword energy movement; neutral updated in related action strips for exact entry/recovery continuity. Engine integration pending."
     },
     {
       "id": "hero.brann.t1.portrait",
@@ -4667,7 +4667,7 @@
       "pixelArt": false,
       "priority": "P1",
       "batch": 6,
-      "status": "requested",
+      "status": "integrated",
       "approved": false,
       "notes": "Zane work order P6 (battle UI). "
     },
@@ -4685,9 +4685,9 @@
       "pixelArt": false,
       "priority": "P1",
       "batch": 6,
-      "status": "requested",
+      "status": "integrated",
       "approved": false,
-      "notes": "Zane work order P6 (battle UI). "
+      "notes": "Zane work order P6 (battle UI).  Zane requested improved visual; high-contrast tilted cracked crimson plaque replaces flat rubber-stamp treatment. Owner review pending."
     },
     {
       "id": "ui.cutin.fire",
@@ -4703,7 +4703,7 @@
       "pixelArt": false,
       "priority": "P1",
       "batch": 6,
-      "status": "requested",
+      "status": "integrated",
       "approved": false,
       "notes": "Zane work order P6 (battle UI). "
     },
@@ -4721,7 +4721,7 @@
       "pixelArt": false,
       "priority": "P1",
       "batch": 6,
-      "status": "requested",
+      "status": "integrated",
       "approved": false,
       "notes": "Zane work order P6 (battle UI). "
     },
@@ -4739,7 +4739,7 @@
       "pixelArt": false,
       "priority": "P1",
       "batch": 6,
-      "status": "requested",
+      "status": "integrated",
       "approved": false,
       "notes": "Zane work order P6 (battle UI). "
     },
@@ -4757,7 +4757,7 @@
       "pixelArt": false,
       "priority": "P1",
       "batch": 6,
-      "status": "requested",
+      "status": "integrated",
       "approved": false,
       "notes": "Zane work order P6 (battle UI). "
     },
@@ -4775,7 +4775,7 @@
       "pixelArt": false,
       "priority": "P1",
       "batch": 6,
-      "status": "requested",
+      "status": "integrated",
       "approved": false,
       "notes": "Zane work order P6 (battle UI). "
     },
@@ -4793,7 +4793,7 @@
       "pixelArt": false,
       "priority": "P1",
       "batch": 6,
-      "status": "requested",
+      "status": "integrated",
       "approved": false,
       "notes": "Zane work order P6 (battle UI). "
     },
@@ -4811,7 +4811,7 @@
       "pixelArt": false,
       "priority": "P1",
       "batch": 6,
-      "status": "requested",
+      "status": "integrated",
       "approved": false,
       "notes": "Zane work order P6 (battle UI). Id format icon.item.<itemId> is what the game uses (assetIds.item)."
     },
@@ -4829,7 +4829,7 @@
       "pixelArt": false,
       "priority": "P1",
       "batch": 6,
-      "status": "requested",
+      "status": "integrated",
       "approved": false,
       "notes": "Zane work order P6 (battle UI). Id format icon.item.<itemId> is what the game uses (assetIds.item)."
     },
@@ -4847,7 +4847,7 @@
       "pixelArt": false,
       "priority": "P1",
       "batch": 6,
-      "status": "requested",
+      "status": "integrated",
       "approved": false,
       "notes": "Zane work order P6 (battle UI). Id format icon.item.<itemId> is what the game uses (assetIds.item)."
     },
@@ -4865,7 +4865,7 @@
       "pixelArt": false,
       "priority": "P1",
       "batch": 6,
-      "status": "requested",
+      "status": "integrated",
       "approved": false,
       "notes": "Zane work order P6 (battle UI). Id format icon.item.<itemId> is what the game uses (assetIds.item)."
     },
@@ -4883,7 +4883,7 @@
       "pixelArt": false,
       "priority": "P1",
       "batch": 6,
-      "status": "requested",
+      "status": "integrated",
       "approved": false,
       "notes": "Zane work order P6 (battle UI). Id format icon.item.<itemId> is what the game uses (assetIds.item)."
     },
@@ -4901,7 +4901,7 @@
       "pixelArt": false,
       "priority": "P1",
       "batch": 6,
-      "status": "requested",
+      "status": "integrated",
       "approved": false,
       "notes": "Zane work order P6 (battle UI). Id format icon.item.<itemId> is what the game uses (assetIds.item)."
     },
@@ -4919,7 +4919,7 @@
       "pixelArt": false,
       "priority": "P1",
       "batch": 6,
-      "status": "requested",
+      "status": "integrated",
       "approved": false,
       "notes": "Zane work order P6 (battle UI). Id format icon.item.<itemId> is what the game uses (assetIds.item)."
     },
@@ -4937,7 +4937,7 @@
       "pixelArt": false,
       "priority": "P1",
       "batch": 6,
-      "status": "requested",
+      "status": "integrated",
       "approved": false,
       "notes": "Zane work order P6 (battle UI). Id format icon.item.<itemId> is what the game uses (assetIds.item)."
     },
@@ -4962,7 +4962,7 @@
       },
       "priority": "P1",
       "batch": 6,
-      "status": "requested",
+      "status": "integrated",
       "approved": false,
       "notes": "Zane work order P6 (battle effects). "
     },
@@ -4987,7 +4987,7 @@
       },
       "priority": "P1",
       "batch": 6,
-      "status": "requested",
+      "status": "integrated",
       "approved": false,
       "notes": "Zane work order P6 (battle effects). "
     },
@@ -5012,7 +5012,7 @@
       },
       "priority": "P1",
       "batch": 6,
-      "status": "requested",
+      "status": "integrated",
       "approved": false,
       "notes": "Zane work order P6 (battle effects). "
     },
@@ -5037,7 +5037,7 @@
       },
       "priority": "P1",
       "batch": 6,
-      "status": "requested",
+      "status": "integrated",
       "approved": false,
       "notes": "Zane work order P6 (battle effects). "
     },
@@ -5062,7 +5062,7 @@
       },
       "priority": "P1",
       "batch": 6,
-      "status": "requested",
+      "status": "integrated",
       "approved": false,
       "notes": "Zane work order P6 (battle effects). "
     },
@@ -5087,7 +5087,7 @@
       },
       "priority": "P1",
       "batch": 6,
-      "status": "requested",
+      "status": "integrated",
       "approved": false,
       "notes": "Zane work order P6 (battle effects). "
     },
@@ -5112,7 +5112,7 @@
       },
       "priority": "P1",
       "batch": 6,
-      "status": "requested",
+      "status": "integrated",
       "approved": false,
       "notes": "Zane work order P6 (battle effects). "
     },
@@ -5137,7 +5137,7 @@
       },
       "priority": "P1",
       "batch": 6,
-      "status": "requested",
+      "status": "integrated",
       "approved": false,
       "notes": "Zane work order P6 (battle effects). "
     },
@@ -5162,7 +5162,7 @@
       },
       "priority": "P1",
       "batch": 6,
-      "status": "requested",
+      "status": "integrated",
       "approved": false,
       "notes": "Zane work order P6 (battle effects). "
     },
@@ -5187,7 +5187,7 @@
       },
       "priority": "P1",
       "batch": 6,
-      "status": "requested",
+      "status": "integrated",
       "approved": false,
       "notes": "Zane work order P6 (battle effects). "
     },
@@ -5205,7 +5205,7 @@
       "pixelArt": false,
       "priority": "P2",
       "batch": 6,
-      "status": "requested",
+      "status": "delivered",
       "approved": false,
       "notes": "Zane work order P7 (village and kingdom). "
     },
@@ -5230,9 +5230,34 @@
       },
       "priority": "P2",
       "batch": 6,
+      "status": "integrated",
+      "approved": false,
+      "notes": "Zane work order P8 (characters, low for now). Engine support for these animation types is not built yet; it falls back to idle. Phase 8 pilot: exact frame counts, hard-alpha shared <=24-color palette. Key-pose holds are deliberate; owner review and runtime support pending."
+    },
+    {
+      "id": "hero.brann.t1.attack",
+      "request": "AR-318",
+      "name": "Brann T1 Ember Recruit: combat attack",
+      "category": "hero_sprite",
+      "description": "Normal attack: quick one-handed ember slash from the idle stance. 6 frames of 96x96 at 12fps, facing right, contact on frame 3 (counted from 0), last frame returns to idle frame 0. Same body scale, feet line and palette as the idle strip.",
+      "path": "assets/heroes/brann/sprites/t1_attack.png",
+      "format": "png",
+      "width": 576,
+      "height": 96,
+      "transparent": true,
+      "pixelArt": true,
+      "animation": {
+        "frames": 6,
+        "frameWidth": 96,
+        "frameHeight": 96,
+        "fps": 12,
+        "loop": false
+      },
+      "priority": "P2",
+      "batch": 6,
       "status": "requested",
       "approved": false,
-      "notes": "Zane work order P8 (characters, low for now). Engine support for these animation types is not built yet; it falls back to idle."
+      "notes": "The game reuses the skill strip until this is delivered."
     },
     {
       "id": "hero.brann.t1.skill",
@@ -5255,9 +5280,9 @@
       },
       "priority": "P2",
       "batch": 6,
-      "status": "requested",
+      "status": "integrated",
       "approved": false,
-      "notes": "Zane work order P8 (characters, low for now). Engine support for these animation types is not built yet; it falls back to idle."
+      "notes": "Zane work order P8 (characters, low for now). Engine support for these animation types is not built yet; it falls back to idle. Phase 8 pilot: exact frame counts, hard-alpha shared <=24-color palette. Key-pose holds are deliberate; owner review and runtime support pending. Zane motion revision: new six-pose idle with stronger crouch/rise and cloth/sword energy movement; neutral updated in related action strips for exact entry/recovery continuity. Engine integration pending."
     },
     {
       "id": "hero.brann.t1.burst",
@@ -5280,9 +5305,9 @@
       },
       "priority": "P2",
       "batch": 6,
-      "status": "requested",
+      "status": "integrated",
       "approved": false,
-      "notes": "Zane work order P8 (characters, low for now). Engine support for these animation types is not built yet; it falls back to idle."
+      "notes": "Zane work order P8 (characters, low for now). Engine support for these animation types is not built yet; it falls back to idle. Phase 8 pilot: exact frame counts, hard-alpha shared <=24-color palette. Key-pose holds are deliberate; owner review and runtime support pending. Zane motion revision: new six-pose idle with stronger crouch/rise and cloth/sword energy movement; neutral updated in related action strips for exact entry/recovery continuity. Engine integration pending."
     },
     {
       "id": "hero.brann.t1.hurt",
@@ -5305,9 +5330,9 @@
       },
       "priority": "P2",
       "batch": 6,
-      "status": "requested",
+      "status": "integrated",
       "approved": false,
-      "notes": "Zane work order P8 (characters, low for now). Engine support for these animation types is not built yet; it falls back to idle."
+      "notes": "Zane work order P8 (characters, low for now). Engine support for these animation types is not built yet; it falls back to idle. Phase 8 pilot: exact frame counts, hard-alpha shared <=24-color palette. Key-pose holds are deliberate; owner review and runtime support pending. Zane motion revision: new six-pose idle with stronger crouch/rise and cloth/sword energy movement; neutral updated in related action strips for exact entry/recovery continuity. Engine integration pending."
     },
     {
       "id": "hero.brann.t1.ko",
@@ -5330,9 +5355,9 @@
       },
       "priority": "P2",
       "batch": 6,
-      "status": "requested",
+      "status": "integrated",
       "approved": false,
-      "notes": "Zane work order P8 (characters, low for now). Engine support for these animation types is not built yet; it falls back to idle."
+      "notes": "Zane work order P8 (characters, low for now). Engine support for these animation types is not built yet; it falls back to idle. Phase 8 pilot: exact frame counts, hard-alpha shared <=24-color palette. Key-pose holds are deliberate; owner review and runtime support pending."
     },
     {
       "id": "hero.brann.t1.victory",
@@ -5355,9 +5380,9 @@
       },
       "priority": "P2",
       "batch": 6,
-      "status": "requested",
+      "status": "integrated",
       "approved": false,
-      "notes": "Zane work order P8 (characters, low for now). Engine support for these animation types is not built yet; it falls back to idle."
+      "notes": "Zane work order P8 (characters, low for now). Engine support for these animation types is not built yet; it falls back to idle. Phase 8 pilot: exact frame counts, hard-alpha shared <=24-color palette. Key-pose holds are deliberate; owner review and runtime support pending. Zane motion revision: new six-pose idle with stronger crouch/rise and cloth/sword energy movement; neutral updated in related action strips for exact entry/recovery continuity. Engine integration pending."
     },
     {
       "id": "hero.brann.t1.revive",
@@ -5380,9 +5405,9 @@
       },
       "priority": "P2",
       "batch": 6,
-      "status": "requested",
+      "status": "integrated",
       "approved": false,
-      "notes": "Zane work order P8 (characters, low for now). Engine support for these animation types is not built yet; it falls back to idle."
+      "notes": "Zane work order P8 (characters, low for now). Engine support for these animation types is not built yet; it falls back to idle. Phase 8 pilot: exact frame counts, hard-alpha shared <=24-color palette. Key-pose holds are deliberate; owner review and runtime support pending. Zane motion revision: new six-pose idle with stronger crouch/rise and cloth/sword energy movement; neutral updated in related action strips for exact entry/recovery continuity. Engine integration pending."
     },
     {
       "id": "icon.nav.forge",

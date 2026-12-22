@@ -73,6 +73,7 @@ gold frame. The game already uses this layout with the shared panel frame, so ea
 | `icon.soul.<fire\|water\|earth\|thunder\|light\|dark>.<1-5>` | 128×128 | soul stones dropped by monsters: bag, unit infusion, forge Temper, victory rewards. One family; red/blue/green/yellow/white/purple; sizes Mote, Shard, Stone, Crystal, Heart |
 
 ### P6 · Battle UI frames and effects (spec G)
+**Delivered by ChatGPT (26/26, AR-237–262).** Awaiting Claude integration and owner/device review. Next P7.
 | Asset ids | Size | Where it shows |
 | --- | --- | --- |
 | `ui.battle.start_banner` | 1024×384 | BATTLE START at the start of each battle |
@@ -84,15 +85,27 @@ gold frame. The game already uses this layout with the shared panel frame, so ea
 | `vfx.slash.<element>` ×6 (pixel) | 6 frames of 128×128 | battlefield attack slashes |
 
 ### P7 · Village and kingdom (spec H)
+**Current request delivered (1/1, AR-263).** Five era backgrounds deferred until Claude registers requests. Owner and runtime review pending.
 | Asset ids | Size | Where it shows |
 | --- | --- | --- |
 | `icon.kingdom_points` (HD) | 128×128 | kingdom points counter in menus |
 | later: one pixel village background per kingdom era (`bg.village.era1` to `era5`) | 640×360 | village view; Claude requests them when kingdom points are built |
 
 ### P8 · More characters (spec I, low priority)
+**Motion refinement:** six distinct waiting poses, new neutral matched across action strips. [Full combat motion concept](previews/brann_combat_motion.gif) for Claude's implementation; not runtime footage. Owner approval pending.
+**Zane's waiting idle:** revised Brann T1 `hero.brann.t1.idle` (AR-101): 6 frames @ 8 fps, infinite, matches pilot recovery. [Idle preview](previews/brann_t1_idle.gif). Claude to wire idle as default for every living unit waiting to attack and restore it after action states.
+**Brann T1 pilot delivered (7/7 strips, AR-264–270; 51 frames).** Awaiting Claude animation-state implementation, device QA and Zane approval before scaling to further units/evolutions. [Animated preview](previews/brann_t1_pilot.gif).
 | Asset ids | Size | Where it shows |
 | --- | --- | --- |
 | Pilot: `hero.brann.t1.move`, `.skill`, `.burst`, `.hurt`, `.ko`, `.victory`, `.revive` (pixel) | 96×96 frames | battlefield animation set, to prove the plan in ANIMATION_CONFIG.json |
 | then splash, portraits and sprites for the other units, tier by tier | per ART_DIRECTION.md | everywhere |
+
+### P9 · Battlefield (do this next)
+The heroes, effects and cut-ins are finished art, but enemies and battle backgrounds are still blocky placeholders. All ids, sizes and descriptions are already in ASSET_REGISTRY.json.
+| Asset ids | Where it shows |
+| --- | --- |
+| `enemy.moss_slime.idle`, `enemy.ember_imp.idle`, `enemy.brook_crab.idle`, `enemy.storm_wisp.idle`, `enemy.grave_thrall.idle`, `enemy.cindermaw.idle`, `enemy.cindermaw.attack` (pixel, facing left) | battlefield |
+| `bg.battle.forest`, `bg.battle.ruins`, `bg.battle.boss` (pixel, 640×360) | behind the battle |
+| `hero.brann.t1.attack` (pixel, 6 frames of 96×96, contact on frame 3, same body scale as idle) | Brann's normal attack |
 
 When you finish an asset: set its `status` to `delivered` in ASSET_REGISTRY.json, add a CHANGELOG line, and tick it here.
