@@ -1,6 +1,6 @@
 # Changelog
 
-## 2026-12-22: gentler first chapter (Claude)
+## 2026-12-22: 0.4.9 gentler first chapter (Claude)
 - Chapter 1 enemies start at 75% of their earlier strength and reach full strength at the chapter boss, so a new team no longer gets stuck at The Open Gate.
 - Play time measured again with twelve simulated players instead of three (see GAME_DESIGN.md "Play time").
 
