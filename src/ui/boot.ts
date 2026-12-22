@@ -3,16 +3,14 @@ import { game } from '../core/game';
 import { assetIds, assets } from '../assets/registry';
 import { content } from '../data/content';
 import { ELEMENT_COLORS } from '../assets/placeholder';
-import { sigilEl } from './components/common';
+import { compactButton, namePlate } from './components/kit';
 import { spriteEl } from '../assets/sprite';
-import { applyKit } from './kit-art';
 import { logoEl } from './screens/title';
 import { h, sleep } from './dom';
 
 /**
- * Presentation layer that every screen shares: the boot loading screen, the tap sparkle and the
- * UI skin. All three read art from the registry, so ChatGPT can replace the CSS placeholders by
- * delivering files (see docs/ASSET_REQUESTS.md, batch 3) without code changes.
+ * Presentation layer that every screen shares: the boot loading screen, the tap sparkle and
+ * the fonts. All of them read art from the registry.
  */
 
 export const TIPS = [
@@ -39,12 +37,11 @@ function loadingHero() {
 }
 
 /**
- * Boot loading screen: a full-bleed HD splash card on the unit's element colour with a faded sigil,
- * a slanted name banner with stars, a framed progress bar with a two-decimal percentage, and a tips
- * panel the player can page through. Preloads every delivered image, then fades out.
+ * Boot loading screen: a full-bleed HD splash card on the unit's element colour 
+ * a name plate, a tips panel the player can page through and a thin progress bar. Preloads every delivered image, then fades out.
  */
 export async function showLoadingScreen(): Promise<void> {
-  const fill = h('div.load-fill');
+  const fill = h('div.fill');
   const pct = h('span.load-pct', null, '0.00%');
   const hero = loadingHero();
   const color = hero ? ELEMENT_COLORS[hero.element] : '#58e0c8';
@@ -55,42 +52,24 @@ export async function showLoadingScreen(): Promise<void> {
     tipText.classList.remove('swap'); void tipText.offsetWidth; tipText.classList.add('swap');
     tipText.textContent = TIPS[tipAt];
   };
-  const stars = hero ? Math.min(8, Math.max(3, hero.tiers.length)) : 0;
-  // ChatGPT's loading card pieces (P5): name banner, star and tip panel. CSS falls back to drawn frames without them.
-  const starArt = assets.url('ui.loading.star');
-  const bannerArt = assets.url('ui.loading.name_banner');
-  const tipArt = assets.url('ui.loading.tip_panel');
-  const artVars: Record<string, string> = {};
-  if (starArt) artVars['--l-star'] = `url("${starArt}")`;
-  if (bannerArt) artVars['--l-banner'] = `url("${bannerArt}")`;
-  if (tipArt) artVars['--l-tips'] = `url("${tipArt}")`;
-  const el = h('div.loading-screen.v2', { role: 'progressbar', 'aria-label': 'Loading', class: [bannerArt ? 'art-banner' : '', tipArt ? 'art-tips' : ''].join(' '), style: { '--el': color, ...artVars } as unknown as CSSStyleDeclaration },
-    h('div.load-backdrop'),
-    sigilEl('load-sigil'),
-    hero ? h('div.load-art', null, spriteEl(assetIds.heroSplash(hero.id, 1), { kind: 'splash', heroId: hero.id, tier: 1 }, { height: 560, className: 'splash', alt: hero.name })) : null,
-    h('div.load-logo', null, logoEl(64)),
-    hero ? h('div.load-name', null,
-      h('div.ln-stars', { 'aria-label': `Tier 1 of ${stars}` }, ...(starArt
-        ? Array.from({ length: stars }, (_, i) => h('span.ln-star', { class: i === 0 ? 'on' : 'off' }))
-        : [h('span.on', null, '★'), h('span.off', null, '★'.repeat(stars - 1))])),
-      h('div.ln-name', null, hero.name),
-      h('div.ln-title', null, hero.epithet ?? '')) : null,
-    h('div.load-bottom', null,
-      h('div.load-tips', null,
-        h('button.tip-arrow', { 'aria-label': 'Previous tip', onclick: () => showTip(-1) }, '‹'),
-        h('div.tip-body', null, h('span.tip-label', null, 'Tip'), tipText),
-        h('button.tip-arrow', { 'aria-label': 'Next tip', onclick: () => showTip(1) }, '›')),
-      h('div.load-bar', null, fill, h('div.load-frame')),
-      h('div.load-row', null, h('span.load-text', null, 'Loading…'), pct)));
+  const tipBtn = (d: -1 | 1) => compactButton('square', d < 0 ? '‹' : '›', d < 0 ? 'Previous tip' : 'Next tip', () => showTip(d));
+  const el = h('div.loading-screen.ld', { role: 'progressbar', 'aria-label': 'Loading', style: { '--el': color } as unknown as CSSStyleDeclaration },
+    hero ? h('div.ld-art', null, spriteEl(assetIds.heroSplash(hero.id, 1), { kind: 'splash', heroId: hero.id, tier: 1 }, { height: 560, className: 'splash', alt: hero.name })) : null,
+    h('div.ld-logo', null, logoEl(84)),
+    h('div.ld-foot', null,
+      hero ? namePlate(hero.name, hero.element) : null,
+      h('div.panel.ld-tips', null, tipBtn(-1), tipText, tipBtn(1)),
+      h('div.bar.xp.ld-bar', null, fill),
+      h('div.ld-row', null, h('span', null, 'Loading'), pct)));
   stageEl().append(el);
   const cycle = setInterval(() => showTip(1), 4200);
 
   // Preload only what the first screens need (UI kit, icons, title and menu art). Splash tiers, maps, intro
   // slides and backgrounds load when their screen opens: preloading all ~70 MB made phones (and the web copy
   // inside the Claude app) stutter while dozens of 1080x1920 images decoded at once.
-  const FIRST = new Set(['bg.title_hd', 'bg.menu', 'ui.logo', 'ui.sigil']);
+  const FIRST = new Set(['bg.title_hd', assets.url('bg.menu_hall') ? 'bg.menu_hall' : 'bg.expedition_hall', 'ui.logo', 'ui.sigil']);
   const urls = [...new Set(assets.all()
-    .filter((a) => FIRST.has(a.id) || (a.category === 'ui' && !a.id.startsWith('ui.cutin.')) || a.category === 'icon')
+    .filter((a) => FIRST.has(a.id) || a.id.startsWith('ui.kit.') || a.id.startsWith('ui.modepill.') || a.category === 'icon')
     .map((a) => assets.url(a.id)).filter((u): u is string => !!u))];
   let done = 0;
   let shown = 0;
@@ -136,33 +115,6 @@ export function initTapEffects() {
 }
 
 /**
- * UI skin slots. Each id is a 9-slice PNG in the registry. When delivered, its URL becomes a CSS
- * variable and the html element gets a class, which swaps the CSS-drawn frame for the art.
- */
-export const SKIN_SLOTS = {
-  // HD ornate UI kit (ChatGPT batch 6, P1). The older pixel-art skins (ui.skin.*) are out of style
-  // since 0.3.7 (menus are HD only) and are no longer applied; their files stay in the repo.
-  // Buttons, panels, dialogs and titles come from the teal and gold kit (kit-art.ts) since 2026-12-22.
-  'ui.button.round': 'round',
-  'ui.button.round_pressed': 'round-p',
-  'ui.frame.panel': 'f-panel',
-  'ui.frame.ribbon': 'f-ribbon',
-  'ui.frame.card': 'f-card',
-  'ui.frame.item_slot': 'f-slot',
-  'ui.bar.frame': 'f-bar',
-  'ui.menu.unit_card': 'm-card',
-  // Batch 8 (Zane's sketch): matching header, team frame, quest frame, dock buttons and currency capsule.
-  'ui.menu.header': 'm-header',
-  'ui.menu.team_frame': 'm-team',
-  'ui.menu.quest_frame': 'm-quest',
-  'ui.menu.dock_button': 'm-dockbtn',
-  'ui.menu.dock_button_main': 'm-dockbtn-main',
-  'ui.menu.capsule': 'm-capsule',
-  'ui.map.plate': 'map-plate',
-  'ui.loading.name_banner': 'name-banner',
-} as const;
-
-/**
  * Custom display font (ChatGPT's Mythic Saga Display, registry id font.display). Loaded through the
  * registry like any art; until it arrives (or if it fails) the --font-display stack falls back to Cinzel.
  */
@@ -179,19 +131,6 @@ export function loadDisplayFont() {
     new FontFace(family, `url("${url}") format("woff")`, { display: 'swap', ...extra } as FontFaceDescriptors).load()
       .then((f) => { document.fonts.add(f); document.documentElement.classList.add(cls); })
       .catch(() => assets.markBroken(id));
-  }
-}
-
-export function applySkin() {
-  applyKit();
-  const root = document.documentElement;
-  for (const [id, name] of Object.entries(SKIN_SLOTS)) {
-    const url = assets.url(id);
-    if (!url) continue;
-    const probe = new Image();
-    probe.onload = () => { root.style.setProperty(`--skin-${name}`, `url("${url}")`); root.classList.add(`skin-${name}`); };
-    probe.onerror = () => assets.markBroken(id);
-    probe.src = url;
   }
 }
 

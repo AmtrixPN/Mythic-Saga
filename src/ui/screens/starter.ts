@@ -4,7 +4,8 @@ import { backgroundEl, spriteEl } from '../../assets/sprite';
 import { ELEMENT_COLORS } from '../../assets/placeholder';
 import { ELEMENT_LABEL, STAT_KEYS } from '../../data/types';
 import { STARTER_IDS, addStarter } from '../../systems/player';
-import { STAT_LABEL, confirmDialog, elementIcon, ornateButton, sigilEl, statIcon } from '../components/common';
+import { STAT_LABEL, confirmDialog, elementIcon, ornateButton, statIcon, tierStars } from '../components/common';
+import { compactButton, namePlate } from '../components/kit';
 import { h } from '../dom';
 import type { Screen } from '../router';
 
@@ -17,20 +18,18 @@ export const starterScreen: Screen = ({ navigate }) => {
   if (game.player.heroes.length) { navigate('menu'); return { el: h('main.screen') }; }
   let at = 0;
   const stage = h('div.starter-stage');
-  const info = h('section.starter-card');
-  const dots = h('div.starter-dots', null, ...STARTER_IDS.map((id, i) => h('button.starter-dot', {
+  const info = h('section.st-card');
+  const dots = h('div.chips.st-chips', null, ...STARTER_IDS.map((id, i) => h('button.chip', {
     'aria-label': game.db.hero(id).name, onclick: () => go(i - at),
-    style: { '--el': ELEMENT_COLORS[game.db.hero(id).element] } as unknown as CSSStyleDeclaration,
-  }, elementIcon(game.db.hero(id).element, 18))));
+  }, elementIcon(game.db.hero(id).element, 24))));
+  const arrow = (d: -1 | 1) => { const b = compactButton('square', d < 0 ? '‹' : '›', d < 0 ? 'Previous unit' : 'Next unit', () => go(d)); b.classList.add('st-arrow', d < 0 ? 'prev' : 'next'); return b; };
   const themed = h('div.starter-theme');
   const el = h('main.screen.starter-screen', null,
-    backgroundEl('bg.summon_altar'), themed, sigilEl('starter-sigil'),
+    backgroundEl('bg.summon_altar'), themed,
     h('h1.starter-title', null, 'Choose your first unit'),
     stage,
-    h('button.starter-arrow.prev', { 'aria-label': 'Previous unit', onclick: () => go(-1) }, '‹'),
-    h('button.starter-arrow.next', { 'aria-label': 'Next unit', onclick: () => go(1) }, '›'),
-    info, dots,
-    h('div.starter-cta', null, ornateButton('Choose', () => choose(), 'gold', 'starter-choose')));
+    arrow(-1), arrow(1),
+    h('div.st-foot', null, info, dots, ornateButton('Choose', () => choose(), 'gold', 'starter-choose')));
 
   function render(dir = 0) {
     const id = STARTER_IDS[at];
@@ -51,13 +50,10 @@ export const starterScreen: Screen = ({ navigate }) => {
 
     const skill = t.abilities.skill ? game.db.ability(t.abilities.skill) : null;
     const leader = t.abilities.leader ? game.db.ability(t.abilities.leader) : null;
-    const stars = Math.max(1, d.tiers.length);
     const parts: (HTMLElement | null)[] = [
-      h('div.starter-banner', null,
-        h('div.sb-stars', { 'aria-label': `Evolves to tier ${stars}` }, ...Array.from({ length: stars }, (_, i) => h('span', { class: i === 0 ? 'on' : '' }, '★'))),
-        h('div.sb-name', null, d.name),
-        h('div.sb-title', null, `${d.epithet}`)),
-      h('div.starter-kicker', null, elementIcon(d.element, 16), h('span', null, `${ELEMENT_LABEL[d.element]} · ${d.heroClass}`)),
+      namePlate(d.name, d.element),
+      h('p.st-kicker', null, `${d.epithet} · ${ELEMENT_LABEL[d.element]} ${d.heroClass}`),
+      tierStars(1, Math.max(1, d.tiers.length)),
       h('div.stat-band', null, ...STAT_KEYS.map((k) => h('div.stat-cell', { class: k }, statIcon(k), h('b', null, String(t.baseStats[k])), h('small', null, STAT_LABEL[k])))),
       skill ? h('p.starter-skill', null, h('b', null, skill.name), ` ${skill.description}`) : null,
       leader ? h('p.starter-skill.leader', null, h('b', null, `Leader: ${leader.name}`), ` ${leader.description}`) : null,

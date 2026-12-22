@@ -36,32 +36,24 @@
 @keyframes m-stagger { from { opacity: 0; translate: 0 12px; } to { opacity: 1; translate: 0 0; } }
 
 /* ---- Press feedback: uses the `scale` property so existing `transform`s are untouched ---- */
-.btn, .dock-btn, .chip, .item-slot, .booster, .seg, .camp, .team-card, .hero-tile, .mode-card {
+.btn, .chip, .item-slot, .booster, .seg, .camp {
   transition: scale 140ms var(--ease-pop), filter 120ms ease-out;
   -webkit-tap-highlight-color: transparent;
 }
-.btn:active, .dock-btn:active, .chip:active, .item-slot:active, .booster:active, .seg:active,
-.camp:active, .team-card:active, .hero-tile:active, .mode-card:active {
+.btn:active, .chip:active, .item-slot:active, .booster:active, .seg:active,
+.camp:active {
   scale: 0.96; transition-duration: 70ms; transition-timing-function: ease-out;
 }
 .btn:disabled:active, .btn[disabled]:active { scale: 1; }
 
 /* ---- Ambient polish ---- */
 @media (hover: hover) {
-  .btn:not(:disabled):hover, .dock-btn:hover { filter: brightness(1.12) drop-shadow(0 0 6px #e6c25a66); }
+  .btn:not(:disabled):hover { filter: brightness(1.12) drop-shadow(0 0 6px #e6c25a66); }
 }
-.btn:not(:disabled):active, .dock-btn:active { filter: brightness(1.2) drop-shadow(0 0 8px #ffe08a88); }
-
-.shimmer { position: relative; overflow: hidden; }
-.shimmer::after {
-  content: ''; position: absolute; top: 0; left: 0; width: 40%; height: 100%; pointer-events: none;
-  background: linear-gradient(105deg, transparent, #ffffff40, transparent);
-  translate: -150% 0; animation: m-shimmer 3.2s ease-in-out infinite;
-}
-@keyframes m-shimmer { 0%, 55% { translate: -150% 0; } 100% { translate: 350% 0; } }
+.btn:not(:disabled):active { filter: brightness(1.2) drop-shadow(0 0 8px #ffe08a88); }
 
 @media (prefers-reduced-motion: reduce) {
   .screen.screen-enter, .screen-leaving, .modal-backdrop, .modal-backdrop > .modal, .toast, .toast.out,
-  .pop-in, .stagger-in, .shimmer::after { animation: none !important; }
-  .btn, .dock-btn, .chip, .item-slot, .booster, .seg, .camp, .team-card, .hero-tile, .mode-card { transition: none; }
+  .pop-in, .stagger-in { animation: none !important; }
+  .btn, .chip, .item-slot, .booster, .seg, .camp { transition: none; }
 }

@@ -24,7 +24,7 @@ export const forgeScreen: Screen = ({ navigate }) => {
     if (tab === 'temper') { body.replaceChildren(temperPanel(render)); return; }
     if (tab === 'craft') {
       body.replaceChildren(
-        smith ? h('p.small', null, `Blacksmith level ${smith}. Upgrade it in the village to unlock stronger recipes.`)
+        smith ? h('p.forge-note', null, `Blacksmith level ${smith}. Upgrade it in the village to unlock stronger recipes.`)
           : h('div.panel.notice', null, h('p', null, 'Build a Blacksmith in your village to start crafting.'), h('button.btn.primary', { onclick: () => navigate('village') }, 'Go to village')),
         ...GEAR_SLOTS.map((slot) => h('section.panel', null, h('h3', null, SLOT_LABEL[slot]),
           ...[...game.db.equipment.values()].filter((g) => g.slot === slot).map((g) => {
@@ -36,7 +36,7 @@ export const forgeScreen: Screen = ({ navigate }) => {
                 h('b', { style: { color: rarityColor(g.rarity) } }, g.name),
                 h('p.small', null, statText(g)),
                 locked ? h('p.small', null, `Needs Blacksmith level ${g.blacksmith}`) : costRow(g.recipe.gold, g.recipe.items)),
-              h('button.btn', { class: check.ok ? 'primary' : '', disabled: !check.ok, onclick: () => {
+              h('button.btn.btn-small', { class: check.ok ? 'primary' : '', disabled: !check.ok, onclick: () => {
                 const r = game.update((p) => craft(game.db, p, g.id));
                 if (r.ok) game.toast(`Crafted ${g.name}`, 'good');
               } }, 'Craft'));
@@ -45,9 +45,10 @@ export const forgeScreen: Screen = ({ navigate }) => {
       const owned = [...game.db.equipment.values()].filter((g) => (game.player.gear[g.id] ?? 0) > 0);
       body.replaceChildren(owned.length
         ? h('section.panel', null, ...owned.map((g) => h('div.recipe', null, gearIcon(g, 40),
-            h('div.recipe-info', null, h('b', { style: { color: rarityColor(g.rarity) } }, g.name), h('p.small', null, `${SLOT_LABEL[g.slot]} · ${statText(g)}`), h('p.small', null, g.description)),
-            h('span.small', null, `${game.player.gear[g.id]} owned · ${equippedCount(game.player, g.id)} equipped · ${availableGear(game.player, g.id)} free`))),
-            h('p.small', null, 'Equip gear from a unit\'s page: Units → pick a unit → Equipment.'))
+            h('div.recipe-info', null, h('b', { style: { color: rarityColor(g.rarity) } }, g.name), h('p.small', null, `${SLOT_LABEL[g.slot]} · ${statText(g)}`), h('p.small', null, g.description),
+              h('p.small.owned', null, `${equippedCount(game.player, g.id)} equipped · ${availableGear(game.player, g.id)} free`)),
+            h('b.sr-qty', null, `×${game.player.gear[g.id]}`))),
+            h('p.small', null, 'Equip gear from the Gear tab on a unit\'s page.'))
         : h('div.panel.notice', null, h('p', null, 'You have not crafted any gear yet.')));
     }
   }

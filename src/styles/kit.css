@@ -8,12 +8,7 @@
   /* Small text over busy art still needs a soft edge to stay readable. */
   --outline: 0 1px 1px #050e13f2, 0 0 2px #050e13d9; }
 html.font-royal { --font-display: 'Cormorant Garamond', 'Mythic Saga Numbers', 'Mythic Saga Display', Georgia, serif; }
-h1, h2, h3, .title, .card-name, .tile-name, .plot-name { font-weight: 700; letter-spacing: 0.015em; color: var(--ivory); text-shadow: var(--royal-shadow); }
-.tx-gold, .dock.dock-v2 .dock-btn span.tx-gold { background: none; color: var(--ivory); filter: none; font-weight: 700; text-shadow: var(--royal-shadow) !important; }
-.dock.dock-v2 .dock-btn span.tx-gold { font-size: 0.92rem; letter-spacing: 0.01em; }
-.dock.dock-v2 .dock-btn.main span.tx-gold { background: none; color: #1a0e02; filter: none; font-size: 0.84rem; text-shadow: none !important; }
-.hub-v2 .team-card .card-name { bottom: 12px; font-size: 0.84rem; letter-spacing: 0; }
-.tx-name, .tx-value, .hub-v2 .currency { -webkit-text-stroke: 0; text-shadow: var(--outline); }
+h1, h2, h3, .title { font-weight: 700; letter-spacing: 0.015em; color: var(--ivory); text-shadow: var(--royal-shadow); }
 
 /* ---- Buttons: 480x128 art, 40 px slices ---- */
 .btn:not(.btn-icon) { border: 14px solid transparent; border-image: var(--kit-button) 40 fill / 14px stretch; border-radius: 0; background: none; box-shadow: none; padding: 0 4px; min-height: 48px;
@@ -23,7 +18,7 @@ h1, h2, h3, .title, .card-name, .tile-name, .plot-name { font-weight: 700; lette
 .btn.btn-ghost { border-image-source: var(--kit-button-quiet); }
 .btn:not(.btn-icon):disabled { border-image-source: var(--kit-button-disabled); opacity: 1; filter: none; color: #aeb9bd; }
 .btn:active:not(:disabled) { transform: translateY(2px); box-shadow: none; }
-.btn.btn-small:not(.btn-icon), .card-actions .btn:not(.btn-icon) { border-width: 11px; border-image-width: 11px; min-height: 40px; padding: 0 2px; font-size: 0.95rem; }
+.btn.btn-small:not(.btn-icon) { border-width: 11px; border-image-width: 11px; min-height: 40px; padding: 0 2px; font-size: 0.95rem; }
 .btn.big { min-height: 58px; font-size: 1.25rem; }
 
 /* Title START and other wide buttons. */
@@ -157,8 +152,7 @@ html.font-numbers .kc-value.num { font-family: var(--font-num); }
 .summon-screen .screen-bg.hd-scene::before { background: linear-gradient(#04141a80, transparent 25%); }
 
 /* Main menu settings: the round compact control, over the older skinned sizes. */
-.hub-v2 .settings-btn.kit-compact, .skin-m-header .hub-v2 .settings-btn.kit-compact { width: 32px; height: 32px; min-height: 0; margin: 0; font-size: 1rem; }
-.skin-m-header .hub-v2 .settings-btn.kit-compact { right: -18%; top: calc(50% - 14px); }
+
 .settings-btn.kit-compact::after { inset: -8px; }
 
 /* Forge tabs stand on their own gold rule. */
@@ -175,4 +169,4 @@ html.font-numbers .kc-value.num { font-family: var(--font-num); }
 .story-box { padding: 0; background: none; border: 20px solid transparent; border-image: var(--kit-panel) 60 fill / 20px stretch; border-radius: 0; box-shadow: none; }
 
 /* Cormorant sits taller than the old face on the starter banner. */
-.sb-name { font-size: 1.2rem; line-height: 1; }
+

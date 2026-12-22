@@ -3,7 +3,6 @@ import { assets } from '../../assets/registry';
 import { backgroundEl, spriteEl } from '../../assets/sprite';
 import { h } from '../dom';
 import { ornateButton, sigilEl } from '../components/common';
-import { menuBackdrop } from './menu';
 import { introAvailable } from './intro';
 import type { Screen } from '../router';
 
@@ -20,7 +19,7 @@ export const titleScreen: Screen = ({ navigate }) => {
   // vector gate scene with Amtrix's HD splash. Never mix pixel art into this screen.
   const hd = assets.url('bg.title_hd');
   const el = h('main.screen.title-screen', { class: hd ? 'has-key-art' : '', onkeydown: (e: KeyboardEvent) => { if (e.key === 'Enter' || e.key === ' ') start(); } },
-    hd ? backgroundEl('bg.title_hd') : menuBackdrop(),
+    hd ? backgroundEl('bg.title_hd') : backgroundEl('bg.menu'),
     h('div.title-vignette'),
     h('div.title-logo', null, logoEl(140), h('p.tagline', null, 'A saga of heroes, summons and legends')),
     hd ? h('div.title-art') : h('div.title-art', null, sigilEl('title-sigil'),

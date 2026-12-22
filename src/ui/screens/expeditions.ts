@@ -5,7 +5,8 @@ import { ELEMENT_COLORS } from '../../assets/placeholder';
 import { ELEMENT_LABEL, type ExpeditionDef } from '../../data/types';
 import { busyUnits, claimExpedition, isUnlocked, recallExpedition, startExpedition, yieldMultiplier } from '../../systems/expeditions';
 import { expeditionSlots } from '../../systems/village';
-import { confirmDialog, currencyIcon, elementIcon, heroTile, itemIcon, modal, topBar, menuScene } from '../components/common';
+import { confirmDialog, currencyIcon, elementIcon, itemIcon, modal, topBar, menuScene } from '../components/common';
+import { unitCell } from '../components/units';
 import { formatDuration, minutesLabel } from '../components/village';
 import { fmt, h } from '../dom';
 import type { Screen } from '../router';
@@ -30,12 +31,12 @@ export const expeditionsScreen: Screen = ({ navigate }) => {
       const done = now >= a.endsAt;
       const pct = Math.min(100, ((now - a.startedAt) / (a.endsAt - a.startedAt)) * 100);
       return h('div.exp-active', { class: done ? 'done' : '' },
-        u ? heroTile(u) : null,
+        u ? unitCell(u) : h('span'),
         h('div.exp-info', null, h('b', null, e.name),
           h('div.bar.xp', null, h('div.fill', { dataset: { tick: a.id }, style: { width: `${pct}%` } })),
           h('span.small', { dataset: { left: a.id } }, done ? 'Returned! Claim the haul.' : `Back in ${formatDuration(a.endsAt - now)}`)),
-        done ? h('button.btn.primary', { onclick: () => claim(a.id) }, 'Claim')
-          : h('button.btn.btn-ghost', { onclick: () => confirmDialog(`Recall ${u ? game.db.hero(u.heroId).name : 'this unit'}? Nothing will be gathered.`, 'Recall', () => game.update((pp) => recallExpedition(pp, a.id))) }, 'Recall'));
+        done ? h('button.btn.btn-small.primary', { onclick: () => claim(a.id) }, 'Claim')
+          : h('button.btn.btn-small.btn-ghost', { onclick: () => confirmDialog(`Recall ${u ? game.db.hero(u.heroId).name : 'this unit'}? Nothing will be gathered.`, 'Recall', () => game.update((pp) => recallExpedition(pp, a.id))) }, 'Recall'));
     });
     const free = Math.max(0, slots - p.expeditions.active.length);
     activeEl.replaceChildren(
@@ -68,16 +69,14 @@ export const expeditionsScreen: Screen = ({ navigate }) => {
     const m = modal(h('div.unit-picker', null,
       h('h2', null, `Send a unit to ${e.name}`),
       h('p.small', null, `${minutesLabel(e.minutes)} trip. ${ELEMENT_LABEL[e.affinity]} units bring back 50% more, and each evolution tier adds 10%. Units can still fight while away.`),
-      h('div.hero-grid', null, ...units.map((u) => heroTile(u, {
-        badge: busy.has(u.uid) ? 'Away' : `×${yieldMultiplier(game.db, p, e.id, u.uid).toFixed(1)}`,
-        dim: busy.has(u.uid),
+      h('div.unit-grid', null, ...units.map((u) => unitCell(u, {
+        blocked: busy.has(u.uid) ? 'Away' : undefined, note: `×${yieldMultiplier(game.db, p, e.id, u.uid).toFixed(1)}`,
         onClick: busy.has(u.uid) ? undefined : () => {
           const r = game.update((pp) => startExpedition(game.db, pp, e.id, u.uid, Date.now()));
           if (r.ok) game.toast(`${game.db.hero(u.heroId).name} set out for ${e.name}`, 'good');
           m.close();
         },
-      }))),
-      h('button.btn.btn-ghost', { onclick: () => m.close() }, 'Cancel')), { closeX: true });
+      })))), { closeX: true });
   }
 
   function claim(id: string) {

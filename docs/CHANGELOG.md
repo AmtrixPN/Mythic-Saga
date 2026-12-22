@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-22: one gothic look on every screen (Claude)
+- Every screen and dialog now uses three materials: ChatGPT's painted frames, dark sunken fields with a hairline gold edge, and a darkened painted hall (`src/styles/royal.css`). Names and labels use the royal lettering.
+- New main menu: level diamond, one ruled purse, five tall team cards, framed mode banners and one dark dock with a larger Summon.
+- Village on open ground with larger buildings and name plates; ruled mission prep with Depart always in view; Team shows tall cards, tap one to make it the leader; simpler settings with developer tools folded away.
+- New loading and first-unit screens. Dialogs have one close button.
+- Enemies without art are dark shapes with glowing eyes. Evolutions without art show the last finished form in shadow.
+- Removed about half of `main.css` and the old menu, frame and loading skins.
 ## 2026-12-22: Smaller app and a smoother main menu (Claude)
 - The build now ships WebP copies of the art made from the PNGs in `public/` (`tools/art/`): game files went from 112 MB to 26 MB. Pixel art is lossless; painted art is high quality lossy. The PNG originals are untouched, and new art is shrunk by every build without extra steps.
 - Main menu: removed a pulsing full-screen glow, blurred shadows on the unit cards that were redrawn every frame, and colour filters on the swiping quest pills.

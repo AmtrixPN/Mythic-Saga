@@ -1,5 +1,5 @@
 import { game } from '../../core/game';
-import { assetIds } from '../../assets/registry';
+import { assetIds, assets, bestTierAsset } from '../../assets/registry';
 import { spriteEl } from '../../assets/sprite';
 import { ELEMENT_COLORS } from '../../assets/placeholder';
 import { ELEMENT_LABEL, STAT_KEYS, type HeroTierDef } from '../../data/types';
@@ -32,7 +32,7 @@ export function abilityList(tier: HeroTierDef, heroId: string) {
     ...tier.companions.map((cid) => {
       const c = def.companions.find((x) => x.id === cid)!;
       return h('div.ability', null, h('span.kind.companion', null, 'Companion'),
-        h('div.companion-row', null, spriteEl(assetIds.companion(heroId, cid), { kind: 'companion', heroId, companionId: cid }, { height: 48 }),
+        h('div.companion-row', null, assets.url(assetIds.companion(heroId, cid)) ? spriteEl(assetIds.companion(heroId, cid), { kind: 'companion', heroId, companionId: cid }, { height: 48 }) : null,
           h('div', null, h('b', null, c.name), h('p', null, `${c.description} Adds ${c.bonusHits} hits to skills and ultimates.`))));
     }));
 }
@@ -97,7 +97,7 @@ export const heroScreen: Screen = ({ navigate, params, has }) => {
   }
   render();
 
-  const el = h('main.screen.unit-screen', { style: { '--el': ELEMENT_COLORS[def.element] } as unknown as CSSStyleDeclaration },
+  const el = h('main.screen.unit-screen', { class: assets.url(bestTierAsset(assetIds.heroSplash, def.id, o.tier)) ? '' : 'no-art', style: { '--el': ELEMENT_COLORS[def.element] } as unknown as CSSStyleDeclaration },
     elementScene(def.element), art,
     h('button.unit-restore', { onclick: () => el.classList.remove('art-only'), 'aria-label': 'Show details' }),
     backButton(() => navigate('heroes')),
@@ -129,7 +129,7 @@ export function openLevelUp(o: OwnedHero, onChange: () => void, feed?: () => voi
       h('p.small', { class: atMax ? 'good' : '' }, atMax ? (o.tier < game.db.hero(o.heroId).tiers.length ? 'Max level reached. Evolve to go further.' : 'Max level at the final evolution.') : `${fmt(o.xp)} / ${fmt(need)} XP, max level ${max}`),
       h('h3', null, 'Tomes'), h('div.soul-list', null, ...tomes),
       ...soulSection(o, refresh),
-      h('div.us-actions', null, h('button.btn.btn-ghost', { onclick: () => m.close() }, 'Close'), feed ? h('button.btn.primary', { onclick: () => { m.close(); feed(); } }, 'Feed units') : null),
+      feed ? h('div.us-actions', null, h('button.btn.primary', { onclick: () => { m.close(); feed(); } }, 'Feed units')) : null,
     ].filter((n): n is HTMLElement => !!n));
   };
   const refresh = () => { render(); onChange(); };
@@ -203,13 +203,18 @@ export const evolveScreen: Screen = ({ navigate, params }) => {
     body.replaceChildren(
       h('section.panel', null, h('h3', null, `${def.name}'s evolution path`), track),
       h('section.panel.evo-preview', null,
-        h('div.splash-wrap', null, splash(o!.heroId, preview, 260, true)),
+        previewArt(),
         h('div', null,
-          h('h3', null, `Tier ${preview}: ${pt.name}`), tierStars(preview, def.tiers.length),
-          h('p.small', null, preview > o!.tier ? 'Not yet unlocked' : preview === o!.tier ? 'Current form' : 'Past form'),
-          h('p.small', null, `Max level ${pt.maxLevel}, with ${fmt(pt.maxStats.hp)} HP and ${fmt(pt.maxStats.atk)} ATK`),
+          h('h3', null, pt.name), tierStars(preview, def.tiers.length),
+          h('p.small', null, `${preview > o!.tier ? 'Not yet unlocked' : preview === o!.tier ? 'Current form' : 'Past form'}. Max level ${pt.maxLevel}, with ${fmt(pt.maxStats.hp)} HP and ${fmt(pt.maxStats.atk)} ATK.`),
           abilityList(pt, o!.heroId))),
       req);
+  }
+
+  /** The previewed form. Until its own art is painted, the closest finished form stands in as a shadow. */
+  function previewArt(): HTMLElement {
+    const ready = !!assets.url(assetIds.heroSplash(o!.heroId, preview)) || !assets.url(bestTierAsset(assetIds.heroSplash, o!.heroId, preview));
+    return h('div.splash-wrap', { class: ready ? '' : 'to-come' }, splash(o!.heroId, preview, 260, ready), ready ? null : h('span.small', null, 'Art still to come'));
   }
 
   async function doEvolve() {
@@ -218,11 +223,11 @@ export const evolveScreen: Screen = ({ navigate, params }) => {
     if (!result.ok) { game.toast('Cannot evolve yet', 'bad'); return; }
     const stage = h('div.evo-stage');
     const m = modal(h('div.evo-sequence', null, stage), { dismissable: false });
-    stage.append(splash(o!.heroId, fromTier, 300, true));
+    stage.append(splash(o!.heroId, fromTier, 300));
     await sleep(700);
     stage.classList.add('flash');
     await sleep(900);
-    stage.replaceChildren(splash(o!.heroId, o!.tier, 300, true));
+    stage.replaceChildren(splash(o!.heroId, o!.tier, 300));
     stage.classList.remove('flash');
     stage.classList.add('reveal');
     const t = game.db.heroTier(o!.heroId, o!.tier);

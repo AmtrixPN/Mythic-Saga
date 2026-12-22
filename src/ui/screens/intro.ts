@@ -68,7 +68,7 @@ export const introScreen: Screen = ({ navigate }) => {
   },
     h('div.intro-stage', null, ...layers),
     h('div.intro-shade'),
-    h('button.intro-skip', { onclick: (e: Event) => { e.stopPropagation(); clearTimeout(timer); done(); } }, 'Skip'),
+    h('button.btn.btn-small.btn-ghost.intro-skip', { onclick: (e: Event) => { e.stopPropagation(); clearTimeout(timer); done(); } }, 'Skip'),
     h('div.intro-bottom', null, caption, dots, next));
 
   queueMicrotask(() => show(0));
