@@ -72,9 +72,17 @@ function strip(f: Fill): string {
   return svg(560, 120, GOLD + fill(f), `<path d="${d(0)}" fill="url(#g)"/><path d="${d(8)}" fill="#041318"/><path d="${d(12)}" fill="url(#f)"/>${gem(526, 60, 26)}`);
 }
 
+/** Compact controls: pointed Back bar, cut-corner square, circle. */
+function compact(w: number, h: number, shape: (i: number) => string): string {
+  return svg(w, h, GOLD + fill(TEAL), `<path d="${shape(2)}" fill="#1c1204"/><path d="${shape(4)}" fill="url(#g)"/><path d="${shape(12)}" fill="url(#f)"/>`);
+}
+const compactBack = compact(240, 96, (i) => `M${i} 48L${32 + i / 2} ${i}H${224 - i / 2}L${240 - i} ${16 + i / 2}V${80 - i / 2}L${224 - i / 2} ${96 - i}H${32 + i / 2}Z`);
+const compactRound = compact(144, 144, (i) => `M${i} 72A${72 - i} ${72 - i} 0 1 1 ${144 - i} 72A${72 - i} ${72 - i} 0 1 1 ${i} 72Z`);
+
 export const KIT: Record<string, string> = {
   button: button(TEAL), button_primary: button(BRIGHT), button_danger: button(CRIMSON), button_quiet: button(DEEP), button_disabled: button(SLATE, true),
   panel: panel(DEEP), tab: tab(DEEP, false), tab_on: tab(BRIGHT, true), diamond: diamond(TEAL), cta: cta(BRIGHT), cta_disabled: cta(SLATE), title: title(TEAL), plate: plate(DEEP), strip: strip(DEEP),
+  compact_back: compactBack, compact_square: compact(144, 144, (i) => cut(144, 144, i, 18)), compact_round: compactRound,
 };
 
 export function applyKit() {

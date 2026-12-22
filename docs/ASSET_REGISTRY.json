@@ -1154,7 +1154,7 @@
       "pixelArt": false,
       "priority": "P0",
       "batch": 11,
-      "status": "delivered",
+      "status": "integrated",
       "approved": false,
       "notes": "Re-specified as HD on 2026-12-22 (Batch 11): menus are HD only."
     },
@@ -1172,7 +1172,7 @@
       "pixelArt": false,
       "priority": "P0",
       "batch": 11,
-      "status": "delivered",
+      "status": "integrated",
       "approved": false,
       "notes": "Re-specified as HD on 2026-12-22 (Batch 11): menus are HD only."
     },
@@ -1190,7 +1190,7 @@
       "pixelArt": false,
       "priority": "P0",
       "batch": 11,
-      "status": "delivered",
+      "status": "integrated",
       "approved": false,
       "notes": "Re-specified as HD on 2026-12-22 (Batch 11): menus are HD only."
     },
@@ -1208,7 +1208,7 @@
       "pixelArt": false,
       "priority": "P0",
       "batch": 11,
-      "status": "delivered",
+      "status": "integrated",
       "approved": false,
       "notes": "Re-specified as HD on 2026-12-22 (Batch 11): menus are HD only."
     },
@@ -1226,7 +1226,7 @@
       "pixelArt": false,
       "priority": "P0",
       "batch": 11,
-      "status": "delivered",
+      "status": "integrated",
       "approved": false,
       "notes": "Re-specified as HD on 2026-12-22 (Batch 11): menus are HD only."
     },
@@ -1244,7 +1244,7 @@
       "pixelArt": false,
       "priority": "P0",
       "batch": 11,
-      "status": "delivered",
+      "status": "integrated",
       "approved": false,
       "notes": "Re-specified as HD on 2026-12-22 (Batch 11): menus are HD only."
     },
@@ -1262,7 +1262,7 @@
       "pixelArt": false,
       "priority": "P0",
       "batch": 11,
-      "status": "delivered",
+      "status": "integrated",
       "approved": false,
       "notes": "Re-specified as HD on 2026-12-22 (Batch 11): menus are HD only."
     },
@@ -1280,7 +1280,7 @@
       "pixelArt": false,
       "priority": "P0",
       "batch": 11,
-      "status": "delivered",
+      "status": "integrated",
       "approved": false,
       "notes": "Re-specified as HD on 2026-12-22 (Batch 11): menus are HD only."
     },
@@ -5205,7 +5205,7 @@
       "pixelArt": false,
       "priority": "P2",
       "batch": 6,
-      "status": "delivered",
+      "status": "integrated",
       "approved": false,
       "notes": "Zane work order P7 (village and kingdom). "
     },
@@ -5966,6 +5966,24 @@
       "status": "integrated",
       "approved": false,
       "notes": "Soul stones (Zane, 2026-12-21). Id format icon.soul.<element>.<size> (assetIds.soul). Shown in the bag, unit infusion panel, forge Temper tab and victory rewards."
+    },
+    {
+      "id": "font.royal",
+      "request": "P10A royal font",
+      "name": "Cormorant Garamond Bold",
+      "category": "font",
+      "description": "Open-licensed (SIL OFL) royal serif for titles, short labels, section headings and nameplates (docs/ROYAL_UI_TYPOGRAPHY.md). Digits come from font.numbers, because this face only has old-style figures.",
+      "path": "assets/fonts/cormorant_garamond_bold.woff",
+      "format": "woff",
+      "width": 0,
+      "height": 0,
+      "transparent": true,
+      "pixelArt": false,
+      "priority": "P0",
+      "batch": 11,
+      "status": "integrated",
+      "approved": false,
+      "notes": "Licence: public/assets/fonts/cormorant_garamond_OFL.txt. Fallback: font.display."
     },
     {
       "id": "font.display",
@@ -10708,7 +10726,7 @@
       "slice": 40,
       "priority": "P0",
       "batch": 11,
-      "status": "delivered",
+      "status": "integrated",
       "approved": false,
       "notes": "Batch 11. The game draws a vector stand-in with the same canvas and insets (src/ui/kit-art.ts) and swaps this file in once delivered. Royal refinement approved as visual direction by Zane: fine L-shaped engraved corner accents, deeper enamel, faded original crystal/chain/sigil texture; exact original dimensions and insets preserved. Replaced first-pass unapproved art."
     },
@@ -10727,7 +10745,7 @@
       "slice": 40,
       "priority": "P0",
       "batch": 11,
-      "status": "delivered",
+      "status": "integrated",
       "approved": false,
       "notes": "Batch 11. The game draws a vector stand-in with the same canvas and insets (src/ui/kit-art.ts) and swaps this file in once delivered. Royal refinement approved as visual direction by Zane: fine L-shaped engraved corner accents, deeper enamel, faded original crystal/chain/sigil texture; exact original dimensions and insets preserved. Replaced first-pass unapproved art."
     },
@@ -10746,7 +10764,7 @@
       "slice": 40,
       "priority": "P0",
       "batch": 11,
-      "status": "delivered",
+      "status": "integrated",
       "approved": false,
       "notes": "Batch 11. The game draws a vector stand-in with the same canvas and insets (src/ui/kit-art.ts) and swaps this file in once delivered. Royal refinement approved as visual direction by Zane: fine L-shaped engraved corner accents, deeper enamel, faded original crystal/chain/sigil texture; exact original dimensions and insets preserved. Replaced first-pass unapproved art."
     },
@@ -10765,7 +10783,7 @@
       "slice": 40,
       "priority": "P0",
       "batch": 11,
-      "status": "delivered",
+      "status": "integrated",
       "approved": false,
       "notes": "Batch 11. The game draws a vector stand-in with the same canvas and insets (src/ui/kit-art.ts) and swaps this file in once delivered. Royal refinement approved as visual direction by Zane: fine L-shaped engraved corner accents, deeper enamel, faded original crystal/chain/sigil texture; exact original dimensions and insets preserved. Replaced first-pass unapproved art."
     },
@@ -10784,7 +10802,7 @@
       "slice": 40,
       "priority": "P0",
       "batch": 11,
-      "status": "delivered",
+      "status": "integrated",
       "approved": false,
       "notes": "Batch 11. The game draws a vector stand-in with the same canvas and insets (src/ui/kit-art.ts) and swaps this file in once delivered. Royal refinement approved as visual direction by Zane: fine L-shaped engraved corner accents, deeper enamel, faded original crystal/chain/sigil texture; exact original dimensions and insets preserved. Replaced first-pass unapproved art."
     },
@@ -10803,7 +10821,7 @@
       "slice": 60,
       "priority": "P0",
       "batch": 11,
-      "status": "delivered",
+      "status": "integrated",
       "approved": false,
       "notes": "Batch 11. The game draws a vector stand-in with the same canvas and insets (src/ui/kit-art.ts) and swaps this file in once delivered. Royal refinement approved as visual direction by Zane: fine L-shaped engraved corner accents, deeper enamel, faded original crystal/chain/sigil texture; exact original dimensions and insets preserved. Replaced first-pass unapproved art."
     },
@@ -10822,7 +10840,7 @@
       "slice": 36,
       "priority": "P0",
       "batch": 11,
-      "status": "delivered",
+      "status": "integrated",
       "approved": false,
       "notes": "Batch 11. The game draws a vector stand-in with the same canvas and insets (src/ui/kit-art.ts) and swaps this file in once delivered. Royal refinement approved as visual direction by Zane: fine L-shaped engraved corner accents, deeper enamel, faded original crystal/chain/sigil texture; exact original dimensions and insets preserved. Replaced first-pass unapproved art."
     },
@@ -10841,7 +10859,7 @@
       "slice": 36,
       "priority": "P0",
       "batch": 11,
-      "status": "delivered",
+      "status": "integrated",
       "approved": false,
       "notes": "Batch 11. The game draws a vector stand-in with the same canvas and insets (src/ui/kit-art.ts) and swaps this file in once delivered. Royal refinement approved as visual direction by Zane: fine L-shaped engraved corner accents, deeper enamel, faded original crystal/chain/sigil texture; exact original dimensions and insets preserved. Replaced first-pass unapproved art."
     },
@@ -10859,7 +10877,7 @@
       "pixelArt": false,
       "priority": "P0",
       "batch": 11,
-      "status": "delivered",
+      "status": "integrated",
       "approved": false,
       "notes": "Batch 11. The game draws a vector stand-in with the same canvas and insets (src/ui/kit-art.ts) and swaps this file in once delivered. Royal refinement approved as visual direction by Zane: fine L-shaped engraved corner accents, deeper enamel, faded original crystal/chain/sigil texture; exact original dimensions and insets preserved. Replaced first-pass unapproved art."
     },
@@ -10877,7 +10895,7 @@
       "pixelArt": false,
       "priority": "P0",
       "batch": 11,
-      "status": "delivered",
+      "status": "integrated",
       "approved": false,
       "notes": "Batch 11. The game draws a vector stand-in with the same canvas and insets (src/ui/kit-art.ts) and swaps this file in once delivered. Royal refinement approved as visual direction by Zane: fine L-shaped engraved corner accents, deeper enamel, faded original crystal/chain/sigil texture; exact original dimensions and insets preserved. Replaced first-pass unapproved art."
     },
@@ -10895,7 +10913,7 @@
       "pixelArt": false,
       "priority": "P0",
       "batch": 11,
-      "status": "delivered",
+      "status": "integrated",
       "approved": false,
       "notes": "Batch 11. The game draws a vector stand-in with the same canvas and insets (src/ui/kit-art.ts) and swaps this file in once delivered. Royal refinement approved as visual direction by Zane: fine L-shaped engraved corner accents, deeper enamel, faded original crystal/chain/sigil texture; exact original dimensions and insets preserved. Replaced first-pass unapproved art."
     },
@@ -10913,7 +10931,7 @@
       "pixelArt": false,
       "priority": "P0",
       "batch": 11,
-      "status": "delivered",
+      "status": "integrated",
       "approved": false,
       "notes": "Batch 11. The game draws a vector stand-in with the same canvas and insets (src/ui/kit-art.ts) and swaps this file in once delivered. Royal refinement approved as visual direction by Zane: fine L-shaped engraved corner accents, deeper enamel, faded original crystal/chain/sigil texture; exact original dimensions and insets preserved. Replaced first-pass unapproved art."
     },
@@ -10931,7 +10949,7 @@
       "pixelArt": false,
       "priority": "P0",
       "batch": 11,
-      "status": "delivered",
+      "status": "integrated",
       "approved": false,
       "notes": "Batch 11. The game draws a vector stand-in with the same canvas and insets (src/ui/kit-art.ts) and swaps this file in once delivered. Royal refinement approved as visual direction by Zane: fine L-shaped engraved corner accents, deeper enamel, faded original crystal/chain/sigil texture; exact original dimensions and insets preserved. Replaced first-pass unapproved art."
     },
@@ -10949,7 +10967,7 @@
       "pixelArt": false,
       "priority": "P0",
       "batch": 11,
-      "status": "delivered",
+      "status": "integrated",
       "approved": false,
       "notes": "Batch 11. The game draws a vector stand-in with the same canvas and insets (src/ui/kit-art.ts) and swaps this file in once delivered. Royal refinement approved as visual direction by Zane: fine L-shaped engraved corner accents, deeper enamel, faded original crystal/chain/sigil texture; exact original dimensions and insets preserved. Replaced first-pass unapproved art."
     },
@@ -10967,7 +10985,7 @@
       "pixelArt": false,
       "priority": "P0",
       "batch": 11,
-      "status": "delivered",
+      "status": "integrated",
       "approved": false,
       "notes": "Batch 11. The game shows an existing backdrop until this is delivered. P10B: original AI-painted environment, exported as opaque 1080×1920 RGB PNG; center crop from portrait masterpiece, 114% zoom safe composition. Reviewed in an illustrative 1080×2220 layout with royal UI; actual runtime review pending."
     },
@@ -10985,7 +11003,7 @@
       "pixelArt": false,
       "priority": "P1",
       "batch": 11,
-      "status": "delivered",
+      "status": "integrated",
       "approved": false,
       "notes": "Batch 11. The game shows an existing backdrop until this is delivered. P10B: original AI-painted environment, exported as opaque 1080×1920 RGB PNG; center crop from portrait masterpiece, 114% zoom safe composition. Reviewed in an illustrative 1080×2220 layout with royal UI; actual runtime review pending."
     },
@@ -11003,7 +11021,7 @@
       "pixelArt": false,
       "priority": "P2",
       "batch": 11,
-      "status": "delivered",
+      "status": "integrated",
       "approved": false,
       "notes": "Batch 11. The game shows an existing backdrop until this is delivered. P10B: original AI-painted environment, exported as opaque 1080×1920 RGB PNG; center crop from portrait masterpiece, 114% zoom safe composition. Reviewed in an illustrative 1080×2220 layout with royal UI; actual runtime review pending."
     },
@@ -11021,7 +11039,7 @@
       "pixelArt": false,
       "priority": "P2",
       "batch": 11,
-      "status": "delivered",
+      "status": "integrated",
       "approved": false,
       "notes": "Batch 11. The game shows an existing backdrop until this is delivered. P10B: original AI-painted environment, exported as opaque 1080×1920 RGB PNG; center crop from portrait masterpiece, 114% zoom safe composition. Reviewed in an illustrative 1080×2220 layout with royal UI; actual runtime review pending."
     },
@@ -11093,7 +11111,7 @@
       "pixelArt": false,
       "priority": "P1",
       "batch": 12,
-      "status": "delivered",
+      "status": "integrated",
       "approved": false,
       "notes": ""
     },
@@ -12983,7 +13001,7 @@
       "pixelArt": false,
       "priority": "P0",
       "batch": 11,
-      "status": "delivered",
+      "status": "integrated",
       "approved": false,
       "notes": "Optional P10A compact control requested by Zane. Claude to wire asset id and dynamic glyph/label; no gameplay change."
     },
@@ -13001,7 +13019,7 @@
       "pixelArt": false,
       "priority": "P0",
       "batch": 11,
-      "status": "delivered",
+      "status": "integrated",
       "approved": false,
       "notes": "Optional P10A compact control requested by Zane. Claude to wire asset id and dynamic glyph/label; no gameplay change."
     },
@@ -13019,7 +13037,7 @@
       "pixelArt": false,
       "priority": "P0",
       "batch": 11,
-      "status": "delivered",
+      "status": "integrated",
       "approved": false,
       "notes": "Optional P10A compact control requested by Zane. Claude to wire asset id and dynamic glyph/label; no gameplay change."
     }

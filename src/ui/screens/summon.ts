@@ -112,7 +112,7 @@ export const summonScreen: Screen = ({ navigate }) => {
       h('p.small', null, `If ${banner.pity - 1} summons in a row miss the featured unit, the next one is the featured unit at tier ${topTier}. Your count carries over when the featured unit changes.`),
       h('p.small', null, 'Duplicates of a unit you own turn into sigils and Saga Crystals. A duplicate at a higher tier than your copy raises your copy to that tier instead.'),
       h('p.small', null, `Pool: ${banner.pool.map((id) => game.db.hero(id).name).join(', ')}.`),
-      h('div.us-actions', null, h('button.btn.btn-ghost', { onclick: () => m.close() }, 'Close'))));
+      h('div.us-actions', null, h('button.btn.btn-ghost', { onclick: () => m.close() }, 'Close'))), { closeX: true });
   }
 
   render();

@@ -7,7 +7,7 @@ import { TEAM_SIZE, type OwnedHero } from '../../systems/player';
 import { canEvolve, evolve, heroStats, useTomes, xpToNext } from '../../systems/progression';
 import { infuseRoom, infuseSoul, ownedSouls, soulXpFor } from '../../systems/soulstones';
 import { STAT_LABEL, elementScene, heroBustEl, heroSplashEl, itemIcon, itemStack, modal, soulIcon, statBar, statIcon, tierStars, topBar } from '../components/common';
-import { diamondButton, namePlate, tabRow, valueCell } from '../components/kit';
+import { backButton, diamondButton, namePlate, tabRow, valueCell } from '../components/kit';
 import { fmt, h, sleep } from '../dom';
 import type { Screen } from '../router';
 import { gearSlots } from '../components/gear';
@@ -100,7 +100,7 @@ export const heroScreen: Screen = ({ navigate, params, has }) => {
   const el = h('main.screen.unit-screen', { style: { '--el': ELEMENT_COLORS[def.element] } as unknown as CSSStyleDeclaration },
     elementScene(def.element), art,
     h('button.unit-restore', { onclick: () => el.classList.remove('art-only'), 'aria-label': 'Show details' }),
-    diamondButton('‹', 'Back', () => navigate('heroes'), 'Back'),
+    backButton(() => navigate('heroes')),
     diamondButton('⌕', 'View art', () => el.classList.add('art-only'), 'View art'),
     h('div.unit-bottom', null,
       namePlate(def.name, def.element),
@@ -113,7 +113,7 @@ export const heroScreen: Screen = ({ navigate, params, has }) => {
 /** Level up dialog: tomes and soul stones, plus feeding other units when that screen exists. */
 export function openLevelUp(o: OwnedHero, onChange: () => void, feed?: () => void) {
   const body = h('div.levelup');
-  const m = modal(body, { className: 'levelup-modal' });
+  const m = modal(body, { className: 'levelup-modal', closeX: true });
   const render = () => {
     const max = game.db.heroTier(o.heroId, o.tier).maxLevel;
     const atMax = o.level >= max;

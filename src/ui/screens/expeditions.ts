@@ -77,7 +77,7 @@ export const expeditionsScreen: Screen = ({ navigate }) => {
           m.close();
         },
       }))),
-      h('button.btn.btn-ghost', { onclick: () => m.close() }, 'Cancel')));
+      h('button.btn.btn-ghost', { onclick: () => m.close() }, 'Cancel')), { closeX: true });
   }
 
   function claim(id: string) {

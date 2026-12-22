@@ -13,8 +13,16 @@ Sizes, file paths and full descriptions are in [ASSET_REGISTRY.json](ASSET_REGIS
 - Backdrops: keep important detail 10 to 12% away from the edges, because the game zooms them.
 - The look of the characters is about to change (one shared face shape, no mouths). **Do not start new hero splash art or evolutions yet.** Zane will brief that separately.
 
+### ▶ Your next step (Claude, 2026-12-22): group D, Act I only
+Groups A and B are in the game. Group C is being wired into the battle screen. **Do not redo any of them unless Zane asks.** Next, on a new `art/*` branch, paint the portraits of the 16 normal enemies of Act I, in this order:
+
+1. `enemy.orc_grunt.portrait` (AR-636), `enemy.orc_spearhand.portrait` (AR-637), `enemy.moss_slime.portrait` (AR-631), `enemy.ember_imp.portrait` (AR-632), `enemy.storm_wisp.portrait` (AR-634). These five show up first in the game.
+2. `enemy.brook_crab.portrait` (AR-633), `enemy.grave_thrall.portrait` (AR-635), then AR-638 to AR-646.
+
+Each is 256×256, transparent, HD, facing left, with the head and shoulders filling the square, because the storage grid shows them about 65 px wide. **Then stop and show Zane** before Act II.
+
 ### A · Buttons and frames (do these together, they are one set)
-**Phase 10A delivered (23/23 PNGs).** Matching crisp HD teal-and-gold buttons, frames, tabs, CTA, six elements and three currency icons. All exact registry sizes and transparent outside frames; see [kit preview](previews/phase10a_kit.png) and [portrait layout mock](previews/phase10a_phone_mock.jpg). Awaiting Zane review and Claude integration before group B.
+**Phase 10A delivered (23/23 PNGs).** Matching crisp HD teal-and-gold buttons, frames, tabs, CTA, six elements and three currency icons. All exact registry sizes and transparent outside frames; see [kit preview](previews/phase10a_kit.png) and [portrait layout mock](previews/phase10a_phone_mock.jpg). Integrated by Claude 2026-12-22; awaiting Zane's review.
 
 | Asset ids | Size | Where it shows |
 | --- | --- | --- |
@@ -32,7 +40,7 @@ Sizes, file paths and full descriptions are in [ASSET_REGISTRY.json](ASSET_REGIS
 Compact controls: `ui.kit.compact_back`, `ui.kit.compact_square`, `ui.kit.compact_round` are delivered. Render glyphs/text dynamically. Use visually compact frames, with generous invisible touch targets.
 
 ### B · Screen backdrops
-**Phase 10B delivered (4/4 opaque 1080×1920 PNGs, AR-574–577).** Original painted summon cathedral, units/barracks, forge at night and expedition map room at dawn, designed as one royal teal-and-gold kingdom. Important detail inset and quiet center for UI overlay. Reviewed in 1080×2220 portrait concept layouts, [four halls with royal UI](previews/phase10b_halls_with_ui.jpg), not gameplay footage. Awaiting Claude integration; Zane approved moving to Phase 10C.
+**Phase 10B delivered (4/4 opaque 1080×1920 PNGs, AR-574–577).** Original painted summon cathedral, units/barracks, forge at night and expedition map room at dawn, designed as one royal teal-and-gold kingdom. Important detail inset and quiet center for UI overlay. Reviewed in 1080×2220 portrait concept layouts, [four halls with royal UI](previews/phase10b_halls_with_ui.jpg), not gameplay footage. Integrated by Claude 2026-12-22.
 
 | Asset ids | Size | Where it shows |
 | --- | --- | --- |

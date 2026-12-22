@@ -35,7 +35,7 @@
 .storage-count .full { color: var(--bad); }
 .storage-hint { margin: 0; text-align: center; font-weight: 700; }
 .storage-actions { display: flex; gap: 4px; }
-.storage-foot .storage-actions .btn { flex: 1 1 auto; min-width: 0; padding-inline: 2px; font-size: 0.86rem; letter-spacing: 0; white-space: nowrap; }
+.storage-foot .storage-actions .btn { flex: 1 1 auto; min-width: 0; padding-inline: 0; font-size: 1rem; letter-spacing: 0; white-space: nowrap; }
 
 .feed-tip { margin: 0; text-align: center; font-size: 0.85rem; font-weight: 700; text-shadow: var(--outline); }
 .feed-head { display: grid; grid-template-columns: 92px 1fr; gap: 12px; align-items: center; }

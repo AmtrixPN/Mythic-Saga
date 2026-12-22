@@ -1,3 +1,4 @@
+import { tabRow } from '../components/kit';
 import { game } from '../../core/game';
 import { GEAR_SLOTS } from '../../data/types';
 import { availableGear, canCraft, craft, equippedCount } from '../../systems/crafting';
@@ -16,14 +17,10 @@ export const forgeScreen: Screen = ({ navigate }) => {
   const res = resourceStrip();
   const body = h('div.forge-body');
   let tab: 'craft' | 'owned' | 'temper' = 'craft';
-  const tabs = h('div.tabs');
+  const tabs = tabRow<'craft' | 'owned' | 'temper'>([['craft', 'Craft'], ['owned', 'My gear'], ['temper', 'Temper']], tab, (k) => { tab = k; render(); });
 
   function render() {
     const smith = buildingLevel(game.player, 'blacksmith');
-    tabs.replaceChildren(
-      h('button.tab', { class: tab === 'craft' ? 'active' : '', onclick: () => { tab = 'craft'; render(); } }, 'Craft'),
-      h('button.tab', { class: tab === 'owned' ? 'active' : '', onclick: () => { tab = 'owned'; render(); } }, 'My gear'),
-      h('button.tab', { class: tab === 'temper' ? 'active' : '', onclick: () => { tab = 'temper'; render(); } }, 'Temper'));
     if (tab === 'temper') { body.replaceChildren(temperPanel(render)); return; }
     if (tab === 'craft') {
       body.replaceChildren(

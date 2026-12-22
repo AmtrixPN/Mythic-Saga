@@ -1,3 +1,4 @@
+import { compactButton } from '../components/kit';
 import { stageScale } from '../stage';
 import { addEnergy } from '../../systems/energy';
 import { game } from '../../core/game';
@@ -187,6 +188,8 @@ export const menuScreen: Screen = ({ navigate }) => {
 
   const level = p.progress.summonerLevel ?? 1;
   const xp = p.progress.summonerXp ?? 0;
+  const settingsBtn = compactButton('round', '⚙\uFE0E', 'Settings', () => openSettings(navigate));
+  settingsBtn.classList.add('settings-btn');
   const el = h('main.screen.hub-screen.hub-v2', null,
     menuBackdrop(),
     h('div.hub-motes', { 'aria-hidden': 'true' }, ...Array.from({ length: 14 }, (_, i) => h('span', { style: { left: `${(i * 37) % 100}%`, animationDelay: `${(i * 0.9) % 7}s`, animationDuration: `${7 + (i % 5)}s` } }))),
@@ -201,7 +204,7 @@ export const menuScreen: Screen = ({ navigate }) => {
       h('div.wallet-panel', null,
         h('div.wallet-row', null, cur.el),
         h('div.wallet-row', null, energy.el,
-          h('button.btn.btn-icon.settings-btn', { onclick: () => openSettings(navigate), 'aria-label': 'Settings' }, '⚙')))),
+          settingsBtn))),
     h('div.team-frame.gframe', null,
       h('section.team-strip', { 'aria-label': 'Your team' }, ...Array.from({ length: TEAM_SIZE }, (_, i) => teamCard(team[i], i, navigate)))),
     h('section.mode-carousel', null, h('div.mode-frame.gframe', null, track), dots),
@@ -214,7 +217,7 @@ export const menuScreen: Screen = ({ navigate }) => {
 /** Quick look at materials and resources. Opened from the Units screen. */
 export function openBag() {
   const body = h('div.bag');
-  const m = modal(body);
+  const m = modal(body, { closeX: true });
   function render() {
     const items = [...game.db.items.values()].filter((it) => !it.soul && (game.player.inventory[it.id] ?? 0) > 0);
     const souls = ownedSouls(game.db, game.player);
@@ -265,5 +268,5 @@ function openSettings(navigate: (p: string) => void) {
       h('button.btn', { onclick: () => { game.update((p) => { for (const def of game.db.heroes.values()) { const owned = p.heroes.find((x) => x.heroId === def.id); if (owned) owned.tier = TIER_COUNT as 8; } }); game.toast('Owned heroes set to tier 8', 'good'); } }, 'Tier 8 preview'),
     ),
     h('button.btn.primary.close', { onclick: () => m.close() }, 'Close'),
-  ));
+  ), { closeX: true });
 }
