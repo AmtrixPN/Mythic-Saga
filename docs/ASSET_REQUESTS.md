@@ -116,7 +116,7 @@ Full per-asset descriptions are in the registry entries below (`description` and
 | AR-260 | `vfx.slash.thunder` | 768×128 | `assets/abilities/slash/thunder.png` | Slash effect: thunder | delivered |
 | AR-261 | `vfx.slash.light` | 768×128 | `assets/abilities/slash/light.png` | Slash effect: light | delivered |
 | AR-262 | `vfx.slash.dark` | 768×128 | `assets/abilities/slash/dark.png` | Slash effect: dark | delivered |
-| AR-263 | `icon.kingdom_points` | 128×128 | `assets/icons/kingdom_points.png` | Kingdom points icon | requested |
+| AR-263 | `icon.kingdom_points` | 128×128 | `assets/icons/kingdom_points.png` | Kingdom points icon | delivered |
 | AR-264 | `hero.brann.t1.move` | 576×96 | `assets/heroes/brann/sprites/t1_move.png` | Brann T1 Ember Recruit: combat move | requested |
 | AR-265 | `hero.brann.t1.skill` | 768×96 | `assets/heroes/brann/sprites/t1_skill.png` | Brann T1 Ember Recruit: combat skill | requested |
 | AR-266 | `hero.brann.t1.burst` | 1152×96 | `assets/heroes/brann/sprites/t1_burst.png` | Brann T1 Ember Recruit: combat burst | requested |

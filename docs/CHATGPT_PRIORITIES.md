@@ -85,6 +85,7 @@ gold frame. The game already uses this layout with the shared panel frame, so ea
 | `vfx.slash.<element>` ×6 (pixel) | 6 frames of 128×128 | battlefield attack slashes |
 
 ### P7 · Village and kingdom (spec H)
+**Current request delivered (1/1, AR-263).** Five era backgrounds deferred until Claude registers requests. Owner and runtime review pending.
 | Asset ids | Size | Where it shows |
 | --- | --- | --- |
 | `icon.kingdom_points` (HD) | 128×128 | kingdom points counter in menus |
