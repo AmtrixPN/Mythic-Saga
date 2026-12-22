@@ -1,4 +1,4 @@
-import { createHash } from 'node:crypto';
+import { createHash, randomUUID } from 'node:crypto';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import sharp from 'sharp';
@@ -84,7 +84,8 @@ export async function shrinkCached(root: string, f: ShipFile): Promise<Buffer> {
   const out = await shrink(png, f);
   await fs.mkdir(path.dirname(file), { recursive: true });
   // Written beside and renamed, so an interrupted build never leaves half a file.
-  await fs.writeFile(`${file}.${process.pid}`, out);
-  await fs.rename(`${file}.${process.pid}`, file);
+  const part = `${file}.${randomUUID()}`;
+  await fs.writeFile(part, out);
+  await fs.rename(part, file);
   return out;
 }

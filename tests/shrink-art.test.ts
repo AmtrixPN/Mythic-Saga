@@ -1,9 +1,10 @@
 import fs from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
 import sharp from 'sharp';
 import { describe, expect, it } from 'vitest';
 import registry from '../docs/ASSET_REGISTRY.json';
-import { BUST_SPAN, bustOf, shipList, shipRegistry, shrink, type RegistryAsset } from '../tools/art/shrink';
+import { BUST_SPAN, bustOf, shipList, shipRegistry, shrink, shrinkCached, type RegistryAsset } from '../tools/art/shrink';
 
 const assets = registry.assets as unknown as RegistryAsset[];
 const original = (p: string) => fs.readFileSync(path.join(__dirname, '..', 'public', p));
@@ -41,5 +42,16 @@ describe('art shrinking', () => {
       expect(b.x + b.w, a.id).toBeLessThanOrEqual(1);
       expect(Math.abs(b.x + BUST_SPAN / 2 - a.focus!.x / 100), a.id).toBeLessThan(0.002);
     }
+  });
+
+  it('copes with two identical pictures being made at the same moment', async () => {
+    const root = fs.mkdtempSync(path.join(os.tmpdir(), 'shrink-'));
+    fs.mkdirSync(path.join(root, 'public'));
+    const png = await sharp({ create: { width: 32, height: 32, channels: 4, background: '#3a7a3a' } }).png().toBuffer();
+    const files = Array.from({ length: 12 }, (_, i) => ({ from: `${i}.png`, to: `${i}.webp`, pixelArt: true }));
+    for (const f of files) fs.writeFileSync(path.join(root, 'public', f.from), png);
+    const made = await Promise.all(files.map((f) => shrinkCached(root, f)));
+    fs.rmSync(root, { recursive: true });
+    expect(made.every((b) => b.equals(made[0]))).toBe(true);
   });
 });
