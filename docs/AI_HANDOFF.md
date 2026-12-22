@@ -11,6 +11,11 @@ _Last updated: 2026-12-22 by Claude._
 - Groups A and B are integrated, group C is with the battle screen. ChatGPT's next step is the 16 Act I enemy portraits, listed in order under "Your next step" in P10. Stop for Zane after them.
 - Hold new hero splash art and evolutions: Zane is changing the character style later.
 
+## Open-world forest (Claude, 2026-12-22)
+- A top-down forest is playable at the `roam` route (Explore on the menu). It is a trial: quests are unchanged until Zane has played it. Rules in GAME_DESIGN.md, "Open world trial".
+- ChatGPT: the art is P11 in CHATGPT_PRIORITIES.md, after your current P10 step. Show Zane one walking hero (`roam.brann.*`, new mouthless style) before drawing the orcs. P9 battle sprites are ON HOLD.
+- Any `roam.*` file dropped at its registry path replaces its stand-in, no code needed. Walking sheets have three rows: down, right, up (`animation.rows: 3`).
+
 ## Art delivery progress
 - **Claude, 2026-12-22:** Whole-game restyle in `src/styles/royal.css` (loaded last; read its header before styling anything). Zane: gothic, clean, rich, no crowded screens, no circle icons on poor backgrounds, no cartoonish backgrounds. New requests AR-738 and AR-739 (Batch 12). The `SKIN_SLOTS` system is gone; only `ui.kit.*` frames are used.
 - **Claude, 2026-12-22 (0.5.2):** Released the gothic menu clean-up and the smaller build (PRs 29, 30). Keep delivering full-size PNGs: the build shrinks them. APKs must stay under 50 MB.

@@ -36,6 +36,12 @@ Legend: [x] done · [~] partial / placeholder · [ ] not started
 - [x] Loading screen with asset preloading, tap sparkle, screen transitions
 - [~] UI skin slots (`ui.skin.*` nine-slice frames) wired; CSS frames until art lands
 
+## Open world (trial)
+- [x] One top-down forest: joystick, team of five, charge orbs, specials, auto play, camps, chests, boss, saving
+- [~] Forest art: stand-ins drawn by code, real art requested in Batch 14
+- [ ] Zane's verdict on the feel, checked on the Pixel 8 Pro and the tablet
+- [ ] More areas, and what happens to the current quests
+
 ## Heroes and progression
 - [x] Hero schema with 8 evolution tiers, stats, abilities, companions, art briefs
 - [x] Aurelle, full 8 tiers with companions Thornfang and Bramblehorn

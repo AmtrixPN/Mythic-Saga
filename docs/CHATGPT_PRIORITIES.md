@@ -76,7 +76,28 @@ Beaten enemies can join the player, so each needs a face for the storage grid an
 | then `enemy.<id>.portrait` for the normal enemies of Acts II to VI | 256×256 | same. Stop for Zane after Act I |
 | later: `enemy.<id>.splash` | 1024×1536, transparent | unit detail screen |
 
-After P10, go on with P9. Its battle backgrounds follow the new size and style in group C.
+After P10, go on with P11. P9 is on hold.
+
+## P11 · Open-world forest (Zane, 2026-12-22)
+
+Zane chose to try one forest area where you walk around with a joystick, seen from above, with a team of five, camps, chests and a boss. It is playable now with stand-ins drawn by code. Sizes, paths and full descriptions are in [ASSET_REQUESTS.md](ASSET_REQUESTS.md), Batch 14 (AR-760 to AR-793). Work through the steps in this order, each on its own `art/*` branch.
+
+**When to start:** after the step marked "Your next step" in P10, unless Zane says otherwise.
+
+**Rules for all of it**
+- Draw pixel art at its final size, not enlarged. The game shows 560 pixels across the screen and does the enlarging.
+- Seen from above at a slant, light from the top left, same greens as `bg.battle.forest`. Clear dark rims, because things overlap.
+- Calm ground, stronger figures. Bright teal is only for charge orbs, and red circles on the ground are only for danger.
+
+| Step | Asset ids | What it changes |
+| --- | --- | --- |
+| **1 · The place** | `roam.ground.grass`, `.dirt`, `.forest`, `.water`, then `roam.prop.tree`, `.bush`, `.rock`, `.stump`, `.tent`, `.fire`, `.banner`, `.crate`, `.totem`, `.gate`, `.chest` | the whole forest, its camps and chests |
+| **2a · One hero** | `roam.brann.walk`, `roam.brann.attack`, `roam.brann.idle` | the walking hero. **Then stop and show Zane.** He is the sample for the new character style: cartoon-anime, one shared face shape, no mouth |
+| **2b · Three orcs**, once Zane likes 2a | `roam.orc_grunt.*`, `roam.orc_spearhand.*`, `roam.vargul_tuskbreaker.*` (walk, attack, idle) | the most common enemies and the boss |
+| **3 · Small things** | `roam.prop.charge`, `.gold`, `.heart`, `.item`, `roam.ui.stick`, `roam.ui.knob`, `icon.home.explore` | orbs, loot, joystick, menu icon |
+| **4 · Everyone else** | not requested yet | only when Zane likes how the forest feels |
+
+Look at `docs/previews/mobile_battle_concept.png` on the branch `art/mobile-home-combat-visual-direction` for the body shapes: small, big heads, clear hair, clothes and weapons.
 
 ## P0 · Typography (Zane's new top priority)
 **Custom Mythic Saga Display font delivered in independent [PR #9](https://github.com/AmtrixPN/Mythic-Saga/pull/9).** Claude: integrate first; use for major headers, buttons and names; retain readable body/fallback typography. Font files, original source and specimen are included in that PR. Verify on Android and desktop. No art registry count assigned to font.
@@ -180,6 +201,8 @@ gold frame. The game already uses this layout with the shared panel frame, so ea
 | then splash, portraits and sprites for the other units, tier by tier | per ART_DIRECTION.md | everywhere |
 
 ### P9 · Battlefield (after P10)
+**ON HOLD (Zane, 2026-12-22): do not draw the battle sprites or battle backgrounds below for now.** Zane is trying an open-world forest (P11) that may replace these battles. Enemy portraits in P10 group D are still useful, because collected enemies show them in the menus.
+
 The heroes, effects and cut-ins are finished art, but enemies and battle backgrounds are still blocky placeholders. All ids, sizes and descriptions are already in ASSET_REGISTRY.json.
 | Asset ids | Where it shows |
 | --- | --- |

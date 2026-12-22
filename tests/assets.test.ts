@@ -25,7 +25,7 @@ describe('asset registry', () => {
     for (const a of registry.assets) {
       if (!('animation' in a) || !a.animation) continue;
       expect(a.width, a.id).toBe(a.animation.frames * a.animation.frameWidth);
-      expect(a.height, a.id).toBe(a.animation.frameHeight);
+      expect(a.height, a.id).toBe(a.animation.frameHeight * ('rows' in a.animation ? a.animation.rows : 1));
     }
   });
 

@@ -3882,6 +3882,350 @@ Zane wants every screen gothic, clean and rich, with no cartoonish backgrounds. 
 - **Status:** requested
 - **Description:** Portrait village ground behind the seven village buildings, at blue dusk: dark moss and trodden earth paths with lanterns, a stream at one edge, pine trees and a low stone wall around the border. Crisp original pixel art on a 270x480 working grid enlarged 4x nearest-neighbour, matching the building sprites. Leave flat, quiet clearings at 18%, 50% and 82% across, and 27%, 51% and 76% down, because buildings stand there. Muted deep greens and teals, no bright lime grass. Opaque, no buildings, no characters, no text.
 
+## Batch 14: the open-world forest (Zane, 2026-12-22)
+
+Zane is trying a top-down forest you walk through with a joystick. It runs with simple stand-ins drawn by code. The order of work is P11 in [CHATGPT_PRIORITIES.md](CHATGPT_PRIORITIES.md).
+
+#### AR-760 · Forest ground: clearing grass
+
+- **Asset ID:** `roam.ground.grass`
+- **Path:** `public/assets/roam/ground/grass.png`
+- **Size:** 256x256 px
+- **Format:** PNG, opaque, pixel art
+- **Priority:** P1
+- **Status:** requested
+- **Description:** Crisp original pixel art at its FINAL size: one drawn pixel is one pixel, never enlarged. Seen from above at a slant (you see tops and fronts), light from the top left, hard edges, no soft glow. Match bg.battle.forest. Short, calm forest grass in muted mid greens, a few blades, clover and tiny stones. Units and red danger circles must stand out clearly on it, so keep the contrast low. The square must repeat without a visible seam on all four sides, with no single eye-catching detail that would show the repeat. Opaque.
+
+#### AR-761 · Forest ground: trodden trail
+
+- **Asset ID:** `roam.ground.dirt`
+- **Path:** `public/assets/roam/ground/dirt.png`
+- **Size:** 256x256 px
+- **Format:** PNG, opaque, pixel art
+- **Priority:** P1
+- **Status:** requested
+- **Description:** Crisp original pixel art at its FINAL size: one drawn pixel is one pixel, never enlarged. Seen from above at a slant (you see tops and fronts), light from the top left, hard edges, no soft glow. Match bg.battle.forest. Packed brown earth with small stones and faint footprints. The game blends its edge into the grass by itself. The square must repeat without a visible seam on all four sides, with no single eye-catching detail that would show the repeat. Opaque.
+
+#### AR-762 · Forest ground: dark undergrowth
+
+- **Asset ID:** `roam.ground.forest`
+- **Path:** `public/assets/roam/ground/forest.png`
+- **Size:** 256x256 px
+- **Format:** PNG, opaque, pixel art
+- **Priority:** P1
+- **Status:** requested
+- **Description:** Crisp original pixel art at its FINAL size: one drawn pixel is one pixel, never enlarged. Seen from above at a slant (you see tops and fronts), light from the top left, hard edges, no soft glow. Match bg.battle.forest. Very dark green floor of ferns, roots and fallen leaves, seen between the trees where nobody can walk. Clearly darker than the grass. The square must repeat without a visible seam on all four sides, with no single eye-catching detail that would show the repeat. Opaque.
+
+#### AR-763 · Forest ground: pond water
+
+- **Asset ID:** `roam.ground.water`
+- **Path:** `public/assets/roam/ground/water.png`
+- **Size:** 256x256 px
+- **Format:** PNG, opaque, pixel art
+- **Priority:** P1
+- **Status:** requested
+- **Description:** Crisp original pixel art at its FINAL size: one drawn pixel is one pixel, never enlarged. Seen from above at a slant (you see tops and fronts), light from the top left, hard edges, no soft glow. Match bg.battle.forest. Still, deep teal pond water with small ripples and a few lily leaves. The square must repeat without a visible seam on all four sides, with no single eye-catching detail that would show the repeat. Opaque.
+
+#### AR-764 · Forest trees
+
+- **Asset ID:** `roam.prop.tree`
+- **Path:** `public/assets/roam/props/tree.png`
+- **Size:** 448x136 px (4 frames of 112x136, different versions, not an animation)
+- **Format:** PNG, transparent background, pixel art
+- **Priority:** P1
+- **Status:** requested
+- **Description:** Crisp original pixel art at its FINAL size: one drawn pixel is one pixel, never enlarged. Seen from above at a slant (you see tops and fronts), light from the top left, hard edges, no soft glow. Match bg.battle.forest. Four different forest trees side by side: three broad leafy ones and one pine, with dark dense leaf clusters lit at the top left and a short thick trunk. Hundreds of them stand close together and overlap, so each needs a clear dark rim and none may be bright lime. Transparent, standing on the ground 4 px above the bottom edge, centred. No drawn ground shadow.
+
+#### AR-765 · Forest bushes
+
+- **Asset ID:** `roam.prop.bush`
+- **Path:** `public/assets/roam/props/bush.png`
+- **Size:** 156x40 px (3 frames of 52x40, different versions, not an animation)
+- **Format:** PNG, transparent background, pixel art
+- **Priority:** P1
+- **Status:** requested
+- **Description:** Crisp original pixel art at its FINAL size: one drawn pixel is one pixel, never enlarged. Seen from above at a slant (you see tops and fronts), light from the top left, hard edges, no soft glow. Match bg.battle.forest. Three low bushes with a few small flowers: yellow, purple and white. Transparent, standing on the ground 4 px above the bottom edge, centred. No drawn ground shadow.
+
+#### AR-766 · Forest rocks
+
+- **Asset ID:** `roam.prop.rock`
+- **Path:** `public/assets/roam/props/rock.png`
+- **Size:** 192x40 px (4 frames of 48x40, different versions, not an animation)
+- **Format:** PNG, transparent background, pixel art
+- **Priority:** P1
+- **Status:** requested
+- **Description:** Crisp original pixel art at its FINAL size: one drawn pixel is one pixel, never enlarged. Seen from above at a slant (you see tops and fronts), light from the top left, hard edges, no soft glow. Match bg.battle.forest. Four mossy grey rocks of different shapes. Transparent, standing on the ground 4 px above the bottom edge, centred. No drawn ground shadow.
+
+#### AR-767 · Tree stumps
+
+- **Asset ID:** `roam.prop.stump`
+- **Path:** `public/assets/roam/props/stump.png`
+- **Size:** 192x40 px (4 frames of 48x40, different versions, not an animation)
+- **Format:** PNG, transparent background, pixel art
+- **Priority:** P1
+- **Status:** requested
+- **Description:** Crisp original pixel art at its FINAL size: one drawn pixel is one pixel, never enlarged. Seen from above at a slant (you see tops and fronts), light from the top left, hard edges, no soft glow. Match bg.battle.forest. Four old tree stumps, one with an axe mark and one with mushrooms. Transparent, standing on the ground 4 px above the bottom edge, centred. No drawn ground shadow.
+
+#### AR-768 · Orc tents
+
+- **Asset ID:** `roam.prop.tent`
+- **Path:** `public/assets/roam/props/tent.png`
+- **Size:** 336x96 px (3 frames of 112x96, different versions, not an animation)
+- **Format:** PNG, transparent background, pixel art
+- **Priority:** P1
+- **Status:** requested
+- **Description:** Crisp original pixel art at its FINAL size: one drawn pixel is one pixel, never enlarged. Seen from above at a slant (you see tops and fronts), light from the top left, hard edges, no soft glow. Match bg.battle.forest. Three orc hide tents: stitched skins over crossed poles, dark open entrance at the front. Brown, red-brown and olive. Transparent, standing on the ground 4 px above the bottom edge, centred. No drawn ground shadow.
+
+#### AR-769 · Camp fire
+
+- **Asset ID:** `roam.prop.fire`
+- **Path:** `public/assets/roam/props/fire.png`
+- **Size:** 192x56 px (4 frames of 48x56, 9 fps)
+- **Format:** PNG, transparent background, pixel art
+- **Priority:** P1
+- **Status:** requested
+- **Description:** Crisp original pixel art at its FINAL size: one drawn pixel is one pixel, never enlarged. Seen from above at a slant (you see tops and fronts), light from the top left, hard edges, no soft glow. Match bg.battle.forest. One camp fire in a ring of stones, four flame poses that loop. Transparent, standing on the ground 4 px above the bottom edge, centred. No drawn ground shadow.
+
+#### AR-770 · Orc banners
+
+- **Asset ID:** `roam.prop.banner`
+- **Path:** `public/assets/roam/props/banner.png`
+- **Size:** 96x112 px (2 frames of 48x112, different versions, not an animation)
+- **Format:** PNG, transparent background, pixel art
+- **Priority:** P1
+- **Status:** requested
+- **Description:** Crisp original pixel art at its FINAL size: one drawn pixel is one pixel, never enlarged. Seen from above at a slant (you see tops and fronts), light from the top left, hard edges, no soft glow. Match bg.battle.forest. Two orc banners on wooden poles: a torn red cloth with crossed gold bones for normal camps, and one with a pale boar skull for the chieftain. Transparent, standing on the ground 4 px above the bottom edge, centred. No drawn ground shadow.
+
+#### AR-771 · Crates and barrels
+
+- **Asset ID:** `roam.prop.crate`
+- **Path:** `public/assets/roam/props/crate.png`
+- **Size:** 144x36 px (4 frames of 36x36, different versions, not an animation)
+- **Format:** PNG, transparent background, pixel art
+- **Priority:** P1
+- **Status:** requested
+- **Description:** Crisp original pixel art at its FINAL size: one drawn pixel is one pixel, never enlarged. Seen from above at a slant (you see tops and fronts), light from the top left, hard edges, no soft glow. Match bg.battle.forest. Barrel, crate, barrel, crate. They break when the team walks into them. Transparent, standing on the ground 4 px above the bottom edge, centred. No drawn ground shadow.
+
+#### AR-772 · Orc totem
+
+- **Asset ID:** `roam.prop.totem`
+- **Path:** `public/assets/roam/props/totem.png`
+- **Size:** 48x96 px
+- **Format:** PNG, transparent background, pixel art
+- **Priority:** P1
+- **Status:** requested
+- **Description:** Crisp original pixel art at its FINAL size: one drawn pixel is one pixel, never enlarged. Seen from above at a slant (you see tops and fronts), light from the top left, hard edges, no soft glow. Match bg.battle.forest. A carved wooden totem with a horned pale skull and red and yellow bands. Transparent, standing on the ground 4 px above the bottom edge, centred. No drawn ground shadow.
+
+#### AR-773 · Palisade gate
+
+- **Asset ID:** `roam.prop.gate`
+- **Path:** `public/assets/roam/props/gate.png`
+- **Size:** 220x84 px
+- **Format:** PNG, transparent background, pixel art
+- **Priority:** P1
+- **Status:** requested
+- **Description:** Crisp original pixel art at its FINAL size: one drawn pixel is one pixel, never enlarged. Seen from above at a slant (you see tops and fronts), light from the top left, hard edges, no soft glow. Match bg.battle.forest. A wide closed gate of sharpened logs with two cross beams and a red shield with a skull in the middle. It vanishes when every camp is beaten. Transparent, standing on the ground 4 px above the bottom edge, centred. No drawn ground shadow.
+
+#### AR-774 · Treasure chests
+
+- **Asset ID:** `roam.prop.chest`
+- **Path:** `public/assets/roam/props/chest.png`
+- **Size:** 192x48 px (4 frames of 48x48, different versions, not an animation)
+- **Format:** PNG, transparent background, pixel art
+- **Priority:** P1
+- **Status:** requested
+- **Description:** Crisp original pixel art at its FINAL size: one drawn pixel is one pixel, never enlarged. Seen from above at a slant (you see tops and fronts), light from the top left, hard edges, no soft glow. Match bg.battle.forest. Four pictures in this order: wooden chest closed, the same chest open, teal and gold treasure chest closed, the same one open. Open chests show gold. Transparent, standing on the ground 4 px above the bottom edge, centred. No drawn ground shadow.
+
+#### AR-775 · Brann: top-down walk
+
+- **Asset ID:** `roam.brann.walk`
+- **Path:** `public/assets/roam/units/brann/walk.png`
+- **Size:** 576x288 px (6 frames of 96x96, 3 rows: down, right, up, 10 fps)
+- **Format:** PNG, transparent background, pixel art
+- **Priority:** P1
+- **Status:** requested
+- **Description:** Crisp original pixel art at its FINAL size, never enlarged. Seen from above at a slant like a classic farming or adventure game. A sheet of THREE ROWS: top row facing the viewer (down), middle row facing RIGHT, bottom row facing away (up). The game mirrors the middle row for left. Feet stand 8 px above the bottom of every frame, always centred, same body size in every sheet, hard transparent edges, no drawn shadow. Walking loop with a clear step, swinging arms and moving hair, cloth or straps. Brann in the NEW character style: small cartoon-anime body with a large head, the shared simple face shape with expressive eyes and NO MOUTH. Recognisable by spiky red-brown hair, dark steel shoulder plates, red cloth with a gold flame and his big sword. This is the sample for all heroes: show Zane before drawing any other hero.
+
+#### AR-776 · Brann: top-down attack
+
+- **Asset ID:** `roam.brann.attack`
+- **Path:** `public/assets/roam/units/brann/attack.png`
+- **Size:** 576x288 px (6 frames of 96x96, 3 rows: down, right, up, 14 fps)
+- **Format:** PNG, transparent background, pixel art
+- **Priority:** P1
+- **Status:** requested
+- **Description:** Crisp original pixel art at its FINAL size, never enlarged. Seen from above at a slant like a classic farming or adventure game. A sheet of THREE ROWS: top row facing the viewer (down), middle row facing RIGHT, bottom row facing away (up). The game mirrors the middle row for left. Feet stand 8 px above the bottom of every frame, always centred, same body size in every sheet, hard transparent edges, no drawn shadow. One attack: wind back on frames 1 and 2, hit on frame 3, follow through and recover on 4 to 6. No slash effect, the game adds it. Brann in the NEW character style: small cartoon-anime body with a large head, the shared simple face shape with expressive eyes and NO MOUTH. Recognisable by spiky red-brown hair, dark steel shoulder plates, red cloth with a gold flame and his big sword. This is the sample for all heroes: show Zane before drawing any other hero.
+
+#### AR-777 · Brann: top-down idle
+
+- **Asset ID:** `roam.brann.idle`
+- **Path:** `public/assets/roam/units/brann/idle.png`
+- **Size:** 384x288 px (4 frames of 96x96, 3 rows: down, right, up, 5 fps)
+- **Format:** PNG, transparent background, pixel art
+- **Priority:** P1
+- **Status:** requested
+- **Description:** Crisp original pixel art at its FINAL size, never enlarged. Seen from above at a slant like a classic farming or adventure game. A sheet of THREE ROWS: top row facing the viewer (down), middle row facing RIGHT, bottom row facing away (up). The game mirrors the middle row for left. Feet stand 8 px above the bottom of every frame, always centred, same body size in every sheet, hard transparent edges, no drawn shadow. Standing loop: breathing, small sway. Brann in the NEW character style: small cartoon-anime body with a large head, the shared simple face shape with expressive eyes and NO MOUTH. Recognisable by spiky red-brown hair, dark steel shoulder plates, red cloth with a gold flame and his big sword. This is the sample for all heroes: show Zane before drawing any other hero.
+
+#### AR-778 · Orc Grunt: top-down walk
+
+- **Asset ID:** `roam.orc_grunt.walk`
+- **Path:** `public/assets/roam/units/orc_grunt/walk.png`
+- **Size:** 576x288 px (6 frames of 96x96, 3 rows: down, right, up, 10 fps)
+- **Format:** PNG, transparent background, pixel art
+- **Priority:** P1
+- **Status:** requested
+- **Description:** Crisp original pixel art at its FINAL size, never enlarged. Seen from above at a slant like a classic farming or adventure game. A sheet of THREE ROWS: top row facing the viewer (down), middle row facing RIGHT, bottom row facing away (up). The game mirrors the middle row for left. Feet stand 8 px above the bottom of every frame, always centred, same body size in every sheet, hard transparent edges, no drawn shadow. Walking loop with a clear step, swinging arms and moving hair, cloth or straps. A stocky green orc with a red crest, tusks, patched leather and fur armour and a chipped axe. Same small big-headed proportions as Brann, readable at a glance from its red crest. Main colours #6f8f4a, #4a3524, accent #d9d0a0.
+
+#### AR-779 · Orc Grunt: top-down attack
+
+- **Asset ID:** `roam.orc_grunt.attack`
+- **Path:** `public/assets/roam/units/orc_grunt/attack.png`
+- **Size:** 576x288 px (6 frames of 96x96, 3 rows: down, right, up, 14 fps)
+- **Format:** PNG, transparent background, pixel art
+- **Priority:** P1
+- **Status:** requested
+- **Description:** Crisp original pixel art at its FINAL size, never enlarged. Seen from above at a slant like a classic farming or adventure game. A sheet of THREE ROWS: top row facing the viewer (down), middle row facing RIGHT, bottom row facing away (up). The game mirrors the middle row for left. Feet stand 8 px above the bottom of every frame, always centred, same body size in every sheet, hard transparent edges, no drawn shadow. One attack: wind back on frames 1 and 2, hit on frame 3, follow through and recover on 4 to 6. No slash effect, the game adds it. A stocky green orc with a red crest, tusks, patched leather and fur armour and a chipped axe. Same small big-headed proportions as Brann, readable at a glance from its red crest. Main colours #6f8f4a, #4a3524, accent #d9d0a0.
+
+#### AR-780 · Orc Grunt: top-down idle
+
+- **Asset ID:** `roam.orc_grunt.idle`
+- **Path:** `public/assets/roam/units/orc_grunt/idle.png`
+- **Size:** 384x288 px (4 frames of 96x96, 3 rows: down, right, up, 5 fps)
+- **Format:** PNG, transparent background, pixel art
+- **Priority:** P1
+- **Status:** requested
+- **Description:** Crisp original pixel art at its FINAL size, never enlarged. Seen from above at a slant like a classic farming or adventure game. A sheet of THREE ROWS: top row facing the viewer (down), middle row facing RIGHT, bottom row facing away (up). The game mirrors the middle row for left. Feet stand 8 px above the bottom of every frame, always centred, same body size in every sheet, hard transparent edges, no drawn shadow. Standing loop: breathing, small sway. A stocky green orc with a red crest, tusks, patched leather and fur armour and a chipped axe. Same small big-headed proportions as Brann, readable at a glance from its red crest. Main colours #6f8f4a, #4a3524, accent #d9d0a0.
+
+#### AR-781 · Orc Spearhand: top-down walk
+
+- **Asset ID:** `roam.orc_spearhand.walk`
+- **Path:** `public/assets/roam/units/orc_spearhand/walk.png`
+- **Size:** 576x288 px (6 frames of 96x96, 3 rows: down, right, up, 10 fps)
+- **Format:** PNG, transparent background, pixel art
+- **Priority:** P1
+- **Status:** requested
+- **Description:** Crisp original pixel art at its FINAL size, never enlarged. Seen from above at a slant like a classic farming or adventure game. A sheet of THREE ROWS: top row facing the viewer (down), middle row facing RIGHT, bottom row facing away (up). The game mirrors the middle row for left. Feet stand 8 px above the bottom of every frame, always centred, same body size in every sheet, hard transparent edges, no drawn shadow. Walking loop with a clear step, swinging arms and moving hair, cloth or straps. A lean green orc in a boar-hide hood with a bundle of throwing spears; its attack is a throw. Must look different from the Grunt at a glance. Main colours #7f9a55, #5a4630, accent #c9d3dc.
+
+#### AR-782 · Orc Spearhand: top-down attack
+
+- **Asset ID:** `roam.orc_spearhand.attack`
+- **Path:** `public/assets/roam/units/orc_spearhand/attack.png`
+- **Size:** 576x288 px (6 frames of 96x96, 3 rows: down, right, up, 14 fps)
+- **Format:** PNG, transparent background, pixel art
+- **Priority:** P1
+- **Status:** requested
+- **Description:** Crisp original pixel art at its FINAL size, never enlarged. Seen from above at a slant like a classic farming or adventure game. A sheet of THREE ROWS: top row facing the viewer (down), middle row facing RIGHT, bottom row facing away (up). The game mirrors the middle row for left. Feet stand 8 px above the bottom of every frame, always centred, same body size in every sheet, hard transparent edges, no drawn shadow. One attack: wind back on frames 1 and 2, hit on frame 3, follow through and recover on 4 to 6. No slash effect, the game adds it. A lean green orc in a boar-hide hood with a bundle of throwing spears; its attack is a throw. Must look different from the Grunt at a glance. Main colours #7f9a55, #5a4630, accent #c9d3dc.
+
+#### AR-783 · Orc Spearhand: top-down idle
+
+- **Asset ID:** `roam.orc_spearhand.idle`
+- **Path:** `public/assets/roam/units/orc_spearhand/idle.png`
+- **Size:** 384x288 px (4 frames of 96x96, 3 rows: down, right, up, 5 fps)
+- **Format:** PNG, transparent background, pixel art
+- **Priority:** P1
+- **Status:** requested
+- **Description:** Crisp original pixel art at its FINAL size, never enlarged. Seen from above at a slant like a classic farming or adventure game. A sheet of THREE ROWS: top row facing the viewer (down), middle row facing RIGHT, bottom row facing away (up). The game mirrors the middle row for left. Feet stand 8 px above the bottom of every frame, always centred, same body size in every sheet, hard transparent edges, no drawn shadow. Standing loop: breathing, small sway. A lean green orc in a boar-hide hood with a bundle of throwing spears; its attack is a throw. Must look different from the Grunt at a glance. Main colours #7f9a55, #5a4630, accent #c9d3dc.
+
+#### AR-784 · Vargul Tuskbreaker: top-down walk
+
+- **Asset ID:** `roam.vargul_tuskbreaker.walk`
+- **Path:** `public/assets/roam/units/vargul_tuskbreaker/walk.png`
+- **Size:** 1056x528 px (6 frames of 176x176, 3 rows: down, right, up, 10 fps)
+- **Format:** PNG, transparent background, pixel art
+- **Priority:** P1
+- **Status:** requested
+- **Description:** Crisp original pixel art at its FINAL size, never enlarged. Seen from above at a slant like a classic farming or adventure game. A sheet of THREE ROWS: top row facing the viewer (down), middle row facing RIGHT, bottom row facing away (up). The game mirrors the middle row for left. Feet stand 8 px above the bottom of every frame, always centred, same body size in every sheet, hard transparent edges, no drawn shadow. Walking loop with a clear step, swinging arms and moving hair, cloth or straps. The forest boss: a huge orc chieftain with one broken tusk, a boar-skull helm and a palisade log as a club, about twice as tall as the Grunt. His attack is a heavy overhead slam. Main colours #6f8a3f, #4a2f1f, accent #e8dcc0.
+
+#### AR-785 · Vargul Tuskbreaker: top-down attack
+
+- **Asset ID:** `roam.vargul_tuskbreaker.attack`
+- **Path:** `public/assets/roam/units/vargul_tuskbreaker/attack.png`
+- **Size:** 1056x528 px (6 frames of 176x176, 3 rows: down, right, up, 14 fps)
+- **Format:** PNG, transparent background, pixel art
+- **Priority:** P1
+- **Status:** requested
+- **Description:** Crisp original pixel art at its FINAL size, never enlarged. Seen from above at a slant like a classic farming or adventure game. A sheet of THREE ROWS: top row facing the viewer (down), middle row facing RIGHT, bottom row facing away (up). The game mirrors the middle row for left. Feet stand 8 px above the bottom of every frame, always centred, same body size in every sheet, hard transparent edges, no drawn shadow. One attack: wind back on frames 1 and 2, hit on frame 3, follow through and recover on 4 to 6. No slash effect, the game adds it. The forest boss: a huge orc chieftain with one broken tusk, a boar-skull helm and a palisade log as a club, about twice as tall as the Grunt. His attack is a heavy overhead slam. Main colours #6f8a3f, #4a2f1f, accent #e8dcc0.
+
+#### AR-786 · Vargul Tuskbreaker: top-down idle
+
+- **Asset ID:** `roam.vargul_tuskbreaker.idle`
+- **Path:** `public/assets/roam/units/vargul_tuskbreaker/idle.png`
+- **Size:** 704x528 px (4 frames of 176x176, 3 rows: down, right, up, 5 fps)
+- **Format:** PNG, transparent background, pixel art
+- **Priority:** P1
+- **Status:** requested
+- **Description:** Crisp original pixel art at its FINAL size, never enlarged. Seen from above at a slant like a classic farming or adventure game. A sheet of THREE ROWS: top row facing the viewer (down), middle row facing RIGHT, bottom row facing away (up). The game mirrors the middle row for left. Feet stand 8 px above the bottom of every frame, always centred, same body size in every sheet, hard transparent edges, no drawn shadow. Standing loop: breathing, small sway. The forest boss: a huge orc chieftain with one broken tusk, a boar-skull helm and a palisade log as a club, about twice as tall as the Grunt. His attack is a heavy overhead slam. Main colours #6f8a3f, #4a2f1f, accent #e8dcc0.
+
+#### AR-787 · Charge orb
+
+- **Asset ID:** `roam.prop.charge`
+- **Path:** `public/assets/roam/props/charge.png`
+- **Size:** 80x20 px (4 frames of 20x20, 9 fps)
+- **Format:** PNG, transparent background, pixel art
+- **Priority:** P2
+- **Status:** requested
+- **Description:** Crisp original pixel art at its FINAL size: one drawn pixel is one pixel, never enlarged. Seen from above at a slant (you see tops and fronts), light from the top left, hard edges, no soft glow. Match bg.battle.forest. A small bright TEAL spark of energy that twinkles, dark rim. It fills the special attacks. It must never look like the purple soul orb currency. Transparent, standing on the ground 4 px above the bottom edge, centred. No drawn ground shadow.
+
+#### AR-788 · Gold coin on the ground
+
+- **Asset ID:** `roam.prop.gold`
+- **Path:** `public/assets/roam/props/gold.png`
+- **Size:** 64x16 px (4 frames of 16x16, 9 fps)
+- **Format:** PNG, transparent background, pixel art
+- **Priority:** P2
+- **Status:** requested
+- **Description:** Crisp original pixel art at its FINAL size: one drawn pixel is one pixel, never enlarged. Seen from above at a slant (you see tops and fronts), light from the top left, hard edges, no soft glow. Match bg.battle.forest. A spinning gold coin. Transparent, standing on the ground 4 px above the bottom edge, centred. No drawn ground shadow.
+
+#### AR-789 · Healing heart
+
+- **Asset ID:** `roam.prop.heart`
+- **Path:** `public/assets/roam/props/heart.png`
+- **Size:** 36x18 px (2 frames of 18x18, 3 fps)
+- **Format:** PNG, transparent background, pixel art
+- **Priority:** P2
+- **Status:** requested
+- **Description:** Crisp original pixel art at its FINAL size: one drawn pixel is one pixel, never enlarged. Seen from above at a slant (you see tops and fronts), light from the top left, hard edges, no soft glow. Match bg.battle.forest. A small red heart that bobs. Restores health. Transparent, standing on the ground 4 px above the bottom edge, centred. No drawn ground shadow.
+
+#### AR-790 · Dropped item
+
+- **Asset ID:** `roam.prop.item`
+- **Path:** `public/assets/roam/props/item.png`
+- **Size:** 40x20 px (2 frames of 20x20, 3 fps)
+- **Format:** PNG, transparent background, pixel art
+- **Priority:** P2
+- **Status:** requested
+- **Description:** Crisp original pixel art at its FINAL size: one drawn pixel is one pixel, never enlarged. Seen from above at a slant (you see tops and fronts), light from the top left, hard edges, no soft glow. Match bg.battle.forest. A small tied loot pouch with a purple shimmer that bobs. Transparent, standing on the ground 4 px above the bottom edge, centred. No drawn ground shadow.
+
+#### AR-791 · Joystick ring
+
+- **Asset ID:** `roam.ui.stick`
+- **Path:** `public/assets/roam/ui/stick.png`
+- **Size:** 384x384 px
+- **Format:** PNG, transparent background, smooth HD art
+- **Priority:** P2
+- **Status:** requested
+- **Description:** Crisp HD art in the royal teal and gold kit style (docs/ROYAL_UI_TYPOGRAPHY.md), transparent, no text, not cartoon-like. A thin round antique-gold ring with small arrow points up, down, left and right and a dark teal see-through centre (about 55% opaque), so the forest shows through. Shown at 128 px.
+
+#### AR-792 · Joystick knob
+
+- **Asset ID:** `roam.ui.knob`
+- **Path:** `public/assets/roam/ui/knob.png`
+- **Size:** 192x192 px
+- **Format:** PNG, transparent background, smooth HD art
+- **Priority:** P2
+- **Status:** requested
+- **Description:** Crisp HD art in the royal teal and gold kit style (docs/ROYAL_UI_TYPOGRAPHY.md), transparent, no text, not cartoon-like. A round teal crystal button with a slim gold rim, the part under the thumb. Shown at 64 px, fills the square.
+
+#### AR-793 · Explore button icon
+
+- **Asset ID:** `icon.home.explore`
+- **Path:** `public/assets/icons/home/explore.png`
+- **Size:** 192x192 px
+- **Format:** PNG, transparent background, smooth HD art
+- **Priority:** P2
+- **Status:** requested
+- **Description:** Crisp HD art in the royal teal and gold kit style (docs/ROYAL_UI_TYPOGRAPHY.md), transparent, no text, not cartoon-like. A small compass over a forest path, for the Explore button on the main menu. Same weight as the other menu icons.
+
 ## Upcoming batches (not requested yet)
 
 - Starter units tiers 2-3, Amtrix tiers 2-8 and his two spectral shadow wolves, separate missile/sigil/impact VFX sheets.

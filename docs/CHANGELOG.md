@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-12-22: open-world forest to try (Claude, not released yet)
+- New **Explore** area, The Whispering Wilds: a forest seen from above. Steer the first unit of the team with a joystick; the other four follow and everyone attacks by themselves.
+- Hits and beaten enemies drop teal charge orbs. They fill the round special buttons beside the joystick. Press them yourself, or switch on Auto specials.
+- Auto play walks to every camp and chest it can see, clears them and then beats the boss. Hidden chests are left for the player.
+- Five camps, eight groups on the trails, six chests (three hidden), a gate that opens when all camps are cleared, and Vargul Tuskbreaker, whose heavy blows are marked in red first.
+- Units gain levels while you play. Gold, items, soul orbs and enemies that join are added to the save; they pay like the player's current quest.
+- Quests are unchanged. All forest art is a stand-in drawn by code; Batch 14 (AR-760 to AR-793) lists the real art.
+
 ## 2026-12-22: 0.5.2 one gothic look on every screen (Claude)
 - Every screen and dialog now uses three materials: ChatGPT's painted frames, dark sunken fields with a hairline gold edge, and a darkened painted hall (`src/styles/royal.css`). Names and labels use the royal lettering.
 - New main menu: level diamond, one ruled purse, five tall team cards, framed mode banners and one dark dock with a larger Summon.

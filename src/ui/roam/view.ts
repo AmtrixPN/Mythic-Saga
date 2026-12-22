@@ -19,7 +19,7 @@ interface Ring { x: number; y: number; t: number; life: number; r: number; color
 interface Ghost { art: UnitArt; x: number; y: number; t: number; left: boolean; boss: boolean }
 type NoteStyle = 'hit' | 'crit' | 'weak' | 'hurt' | 'heal' | 'level';
 const NOTE: Record<NoteStyle, [string, string]> = { hit: ['#ffffff', '#1a1420'], crit: ['#ffd84a', '#6a1c08'], weak: ['#ff9a3a', '#4a1208'], hurt: ['#ff6a5a', '#3a0810'], heal: ['#8af08a', '#0c3a18'], level: ['#fff0a0', '#0a4a4a'] };
-const GLYPHS = '0123456789,+!LEVUP ';
+const GLYPHS = '0123456789,+!ABCDEFGHIJKLMNOPQRSTUVWXYZ ';
 
 export class RoamView {
   readonly canvas = document.createElement('canvas');
@@ -84,6 +84,8 @@ export class RoamView {
     if (this.slow > 0.55 && this.k > 1) { this.k--; this.slow = 0; this.size(this.stage.w, this.stage.h); }
   }
 
+  /** A special's name over the unit that uses it, for auto mode, where a big cut-in would hide the fight. */
+  shout(id: string, name: string) { const u = this.sim.team.find((x) => x.id === id); if (u) this.note(u.x, u.y - 100, name.toUpperCase(), 'level', false); }
   snap() { const l = this.sim.leader; this.camX = l.x; this.camY = l.y; }
   /** Stage position to world position. */
   toWorld(x: number, y: number) { const s = VIEW_W / this.stage.w; return { x: this.left() + x * s, y: this.top() + y * s }; }
@@ -244,7 +246,8 @@ export class RoamView {
     const clip = art.clips[want] ?? art.clips[want === 'walk' ? 'idle' : 'attack'] ?? art.clips.idle!;
     const strike = want === 'attack';
     let frame: number;
-    if (strike && clip !== art.clips.idle) frame = Math.min(clip.n - 1, Math.floor((u.t / 0.4) * clip.n));
+    if (want === 'windup' && clip === art.clips.attack) frame = u.t > 0.15 && clip.n > 2 ? 1 : 0;
+    else if (strike && clip !== art.clips.idle) frame = Math.min(clip.n - 1, Math.floor((u.t / 0.4) * clip.n));
     else frame = Math.floor(this.time * clip.fps + u.x * 0.002) % clip.n;
     // Units without their own walk or swing get a hop in the step and a lunge in the swing.
     let ox = 0, oy = 0, squash = 1;

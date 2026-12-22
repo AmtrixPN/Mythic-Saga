@@ -38,6 +38,16 @@ Beaten enemies can join the player as real units, called recruits. All numbers a
 - **Soul orbs:** a currency (like Karma in Brave Frontier, assumed by Claude) from every quest and from disenchanting. They evolve recruits and buy storage slots. Soul stones stay as they were.
 - **Storage:** 200 recruits, expandable to 500. Heroes take no room. When storage is full, a drop turns into soul orbs.
 
+## Open world trial: The Whispering Wilds (Zane, 2026-12-22)
+Zane wants questing to become a top-down open world and chose to try **one forest area first**. Quests stay as they are until Zane decides. The trial has to answer one question: do moving and fighting feel good on a phone?
+- **Control:** a joystick at the bottom middle (or a thumb anywhere on the field) steers the first unit of the team. The other four follow. Everyone attacks whatever is in reach. Tapping an enemy makes the team attack it first.
+- **Charge orbs** drop from hits and beaten enemies and fill every special (`CHARGE_MAX`, `ORB_CHARGE` in `src/roam/sim.ts`). They are a fight pickup, teal, and have nothing to do with soul orbs (purple, a currency).
+- **Specials:** one button per unit beside the joystick, using the unit's burst (or skill). Manual specials show the cut-in for under a second and pause the world. Auto specials show only the name.
+- **Auto play:** nearest camp or visible chest first, boss last. Touching the joystick takes over at any time.
+- **Danger:** heavy attacks are marked with a red circle first. A fallen unit returns after 11 seconds; if all five fall, the team restarts at the last cleared camp, keeps everything, and the remaining enemies are a little weaker.
+- **Claude's choices, open for Zane:** entering costs no energy during the trial, the whole area pays like the player's current quest, enemy strength follows the team's strength, camps are back on the next visit, and the boss gives 50 gems the first time.
+- **Data and code:** `data/roam/whispering_wilds.json` (map, camps, pay), `src/roam/` (rules, no DOM), `src/ui/roam/` and `src/ui/screens/roam.ts` (drawing and controls).
+
 ## Core loop
 Summon heroes → build a team of 5 → clear campaign stages → earn gold, XP, gems and materials → level and evolve heroes → take on harder stages, dungeons and bosses.
 

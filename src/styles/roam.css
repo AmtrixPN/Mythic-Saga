@@ -8,8 +8,9 @@
 
 .roam-stick { position: absolute; left: 146px; bottom: 28px; width: 128px; height: 128px; border-radius: 50%; pointer-events: none; opacity: 0.66; will-change: transform; background: radial-gradient(circle, #0b3a40b8 0 56%, #06222ad9 57% 88%, transparent 89%) center / 100% 100% no-repeat; box-shadow: inset 0 0 0 3px var(--gold), inset 0 0 0 5px #1c1204, inset 0 0 0 6px #f3d98a66; }
 .roam-stick.on { opacity: 0.95; }
-.roam-stick.art { background-color: transparent; box-shadow: none; }
+.roam-stick.art { background: center / 100% 100% no-repeat; box-shadow: none; }
 .roam-knob { position: absolute; left: 35px; top: 35px; width: 58px; height: 58px; border-radius: 50%; will-change: transform; background: radial-gradient(circle at 38% 30%, #9ff5e6, #2aa79c 38%, #0b5a5e 78%); box-shadow: 0 0 0 3px var(--gold), 0 0 0 4px #1c1204, 0 4px 8px #0009; }
+.roam-knob.art { background: center / 100% 100% no-repeat; box-shadow: none; }
 
 .roam-special { position: absolute; padding: 0; border: 0; border-radius: 50%; background: #06222a; cursor: pointer; touch-action: none; box-shadow: 0 0 0 2px #1c1204, 0 4px 8px #0009; }
 .roam-special::before { content: ''; position: absolute; inset: -7px; border-radius: 50%; opacity: 0; background: radial-gradient(circle, transparent 60%, #7ffcf0 64%, #7ffcf000 74%); }
@@ -63,3 +64,5 @@
 .roam-load-sigil { position: static; width: 150px; height: 150px; color: var(--gold); }
 .roam-load-bar { width: 230px; height: 12px; padding: 2px; background: #03141a; border: 2px solid var(--gold); border-radius: 4px; } .roam-load-bar i { display: block; height: 100%; background: linear-gradient(#7ffcf0, #1b8f88); transform: scaleX(0); transform-origin: left; }
 @media (prefers-reduced-motion: reduce) { .roam-special.ready::before { animation: none; } }
+
+.result .spoil-joined .row .unit-cell { flex: 0 0 70px; }

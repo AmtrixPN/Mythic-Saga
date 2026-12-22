@@ -160,7 +160,7 @@ export const releaseRoamArt = () => loaded.clear();
 async function loadClip(id: string): Promise<Clip | undefined> {
   const img = await load(id), a = assets.get(id)?.animation;
   if (!img || !a) return undefined;
-  return { img, fw: a.frameWidth, fh: a.frameHeight, n: a.frames, fps: a.fps, from: 0, rows: img.height >= a.frameHeight * 3 };
+  return { img, fw: a.frameWidth, fh: a.frameHeight, n: a.frames, fps: a.fps, from: 0, rows: a.rows === 3 };
 }
 
 /** Art for one unit: ChatGPT's walking sheets, else the battle strips, else a stand-in. */

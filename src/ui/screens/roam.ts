@@ -85,6 +85,8 @@ export const roamScreen: Screen = ({ navigate }) => {
     h('div.roam-toggles', null, autoBtn, specialBtn), mapBtn, bossBar, feed, banner, overlay, loading);
   const ring = assets.url('roam.ui.stick');
   if (ring) { stick.el.classList.add('art'); stick.el.style.backgroundImage = `url(${ring})`; }
+  const knob = assets.url('roam.ui.knob');
+  if (knob) { const k = stick.el.firstElementChild as HTMLElement; k.classList.add('art'); k.style.backgroundImage = `url(${knob})`; }
 
   let bannerTimer = 0;
   function say(title: string, text = '') {
@@ -99,7 +101,7 @@ export const roamScreen: Screen = ({ navigate }) => {
     while (feed.children.length > 4) feed.firstElementChild!.remove();
     setTimeout(() => row.classList.add('out'), 2300); setTimeout(() => row.remove(), 2700);
   }
-  const showCamps = () => { campCount.textContent = sim.won ? 'done' : sim.cleared.slice(0, bossAt).every(Boolean) ? 'Boss' : `${sim.cleared.slice(0, bossAt).filter(Boolean).length}/${bossAt}`; };
+  const showCamps = () => { campCount.textContent = `${sim.cleared.slice(0, bossAt).filter(Boolean).length}/${bossAt}`; };
   showCamps();
 
   // ------------------------------------------------------------------ what happens in the world
@@ -107,7 +109,8 @@ export const roamScreen: Screen = ({ navigate }) => {
   async function showSpecial(id: string, name: string) {
     const u = sim.team.find((x) => x.id === id)!;
     // The big face stops the world, so it is kept for specials the player pressed.
-    if (motionOff() || sim.input.autoSpecials) { say(name, u.name); return; }
+    if (sim.input.autoSpecials) { view.shout(id, name); return; }
+    if (motionOff()) { say(name, u.name); return; }
     cutting = true;
     const panel = cutIns.get(id) ?? buildCutIn(u.unit);
     cutIns.set(id, panel);
@@ -175,7 +178,7 @@ export const roamScreen: Screen = ({ navigate }) => {
       total.items.size ? h('section', null, h('h3', null, 'Items found'), h('div.row.center', null, ...[...total.items].map(([itemId, qty]) => itemStack({ itemId, qty })))) : null,
       hidden ? h('p.small', null, `${hidden} hidden ${hidden === 1 ? 'chest is' : 'chests are'} still out there.`) : null,
       h('div.spoil-actions', null,
-        h('button.btn', { onclick: () => { m.close(); paused = false; } }, 'Keep exploring'),
+        h('button.btn', { onclick: () => { m.close(); paused = false; } }, 'Explore on'),
         h('button.btn.primary', { onclick: () => { m.close(); navigate('menu'); } }, 'Done'))), { dismissable: false });
   }
 
