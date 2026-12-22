@@ -6,9 +6,9 @@ import { ornateButton, sigilEl } from '../components/common';
 import { introAvailable } from './intro';
 import type { Screen } from '../router';
 
-export function logoEl(height = 120): HTMLElement {
-  return assets.url('ui.logo')
-    ? spriteEl('ui.logo', { kind: 'icon', label: 'MS', color: '#c9a54a' }, { height, className: 'logo-img', alt: 'Mythic Saga' })
+export function logoEl(height = 120, id = 'ui.logo'): HTMLElement {
+  return assets.url(id)
+    ? spriteEl(id, { kind: 'icon', label: 'MS', color: '#c9a54a' }, { height, className: 'logo-img', alt: 'Mythic Saga' })
     : h('div.logo-text', null, h('span.l1', null, 'Mythic'), h('span.l2', null, 'Saga'));
 }
 

@@ -114,6 +114,8 @@ export const assetIds = {
   heroAttack: (heroId: string, tier: number) => { const e = recruitEnemyId(heroId); return e ? `enemy.${e}.attack` : `hero.${heroId}.t${tier}.attack`; },
   heroPortrait: (heroId: string, tier: number) => { const e = recruitEnemyId(heroId); return e ? `enemy.${e}.portrait` : `hero.${heroId}.t${tier}.portrait`; },
   heroSplash: (heroId: string, tier: number) => { const e = recruitEnemyId(heroId); return e ? `enemy.${e}.splash` : `hero.${heroId}.t${tier}.splash`; },
+  /** Optional cut-out made for the home screen; the splash is used without it. */
+  heroHome: (heroId: string, tier: number) => `hero.${heroId}.t${tier}.home`,
   companion: (heroId: string, companionId: string) => `hero.${heroId}.companion.${companionId}.idle`,
   enemyIdle: (enemyId: string) => `enemy.${enemyId}.idle`,
   enemyAttack: (enemyId: string) => `enemy.${enemyId}.attack`,

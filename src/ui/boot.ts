@@ -6,6 +6,7 @@ import { ELEMENT_COLORS } from '../assets/placeholder';
 import { compactButton, namePlate } from './components/kit';
 import { spriteEl } from '../assets/sprite';
 import { logoEl } from './screens/title';
+import { homeScene } from './screens/menu';
 import { h, sleep } from './dom';
 
 /**
@@ -67,9 +68,9 @@ export async function showLoadingScreen(): Promise<void> {
   // Preload only what the first screens need (UI kit, icons, title and menu art). Splash tiers, maps, intro
   // slides and backgrounds load when their screen opens: preloading all ~70 MB made phones (and the web copy
   // inside the Claude app) stutter while dozens of 1080x1920 images decoded at once.
-  const FIRST = new Set(['bg.title_hd', assets.url('bg.menu_hall') ? 'bg.menu_hall' : 'bg.expedition_hall', 'ui.logo', 'ui.sigil']);
+  const FIRST = new Set(['bg.title_hd', homeScene(), 'ui.menu.header', 'ui.logo', 'ui.logo_crest', 'ui.sigil']);
   const urls = [...new Set(assets.all()
-    .filter((a) => FIRST.has(a.id) || a.id.startsWith('ui.kit.') || a.id.startsWith('ui.modepill.') || a.category === 'icon')
+    .filter((a) => FIRST.has(a.id) || a.id.startsWith('ui.kit.') || a.category === 'icon')
     .map((a) => assets.url(a.id)).filter((u): u is string => !!u))];
   let done = 0;
   let shown = 0;

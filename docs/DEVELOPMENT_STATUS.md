@@ -32,7 +32,7 @@ Legend: [x] done · [~] partial / placeholder · [ ] not started
 - [x] Painted royal menu kit and halls, pixel-art battlefields and health frames (0.5.1)
 - [x] Royal enamel kit, painted halls, compact controls and Cormorant Garamond titles (2026-12-22)
 - [x] Starter choice (six public elements)
-- [x] Main menu: team splash cards, swipeable mode carousel (Quest, Expeditions live; World Map, Dungeons, Raids coming soon), bottom dock
+- [x] Home screen to ChatGPT's design: leader, three tiles, six-tab bar (stand-in art until Batch 13; no shop yet)
 - [x] Loading screen with asset preloading, tap sparkle, screen transitions
 - [~] UI skin slots (`ui.skin.*` nine-slice frames) wired; CSS frames until art lands
 

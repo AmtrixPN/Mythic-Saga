@@ -11,13 +11,15 @@ import type { Screen } from '../router';
 import { openBag } from './menu';
 
 /** What a tap on a unit does. */
-type Mode = 'open' | 'feed' | 'disenchant' | 'lock';
+type Mode = 'open' | 'feed' | 'evolve' | 'disenchant' | 'lock';
 const KEEP_LABEL: Record<KeepReason, string> = { hero: 'Hero', team: 'Team', expedition: 'Away', locked: 'Locked' };
 
 /** Unit storage: every hero and every enemy that joined, in one portrait grid. */
-export const heroesScreen: Screen = ({ navigate }) => {
-  const bar = topBar('Units', () => navigate('menu'));
-  let mode: Mode = 'open';
+export const heroesScreen: Screen = ({ navigate, params }) => {
+  // The home screen's Enhance and Evolve tabs open the storage with that job already picked.
+  const job: Mode | null = params[0] === 'feed' || params[0] === 'evolve' ? params[0] : null;
+  const bar = topBar(job === 'feed' ? 'Enhance' : job ? 'Evolve' : 'Units', () => navigate('menu'));
+  let mode: Mode = job ?? 'open';
   let picked: string[] = [];
   const grid = h('div.unit-grid');
   const codex = h('div.unit-grid.codex');
@@ -34,6 +36,7 @@ export const heroesScreen: Screen = ({ navigate }) => {
   function tap(u: OwnedHero) {
     if (mode === 'open') { navigate(`hero/${u.uid}`); return; }
     if (mode === 'feed') { navigate(`feed/${u.uid}`); return; }
+    if (mode === 'evolve') { navigate(`evolve/${u.uid}`); return; }
     if (mode === 'lock') { game.update(() => { u.locked = !u.locked; }); render(); return; }
     picked = picked.includes(u.uid) ? picked.filter((x) => x !== u.uid) : [...picked, u.uid];
     render();
@@ -45,6 +48,7 @@ export const heroesScreen: Screen = ({ navigate }) => {
     let blocked: string | undefined;
     if (mode === 'disenchant') { const why = keepReason(p, u, busy); blocked = why ? KEEP_LABEL[why] : undefined; }
     if (mode === 'feed' && atMaxLevel(game.db, u)) blocked = 'Max Lv';
+    if (mode === 'evolve' && u.tier >= game.db.hero(u.heroId).tiers.length) blocked = 'Max tier';
     if (mode === 'lock' && !isRecruit(u)) blocked = 'Hero';
     return unitCell(u, { tag, blocked, order: picked.indexOf(u.uid) + 1, onClick: blocked ? undefined : () => tap(u) });
   }
@@ -81,9 +85,9 @@ export const heroesScreen: Screen = ({ navigate }) => {
       count.prepend(h('button.btn.btn-small', { onclick: openBag }, 'Items'));
       return;
     }
-    const cancel = h('button.btn', { onclick: () => setMode('open') }, mode === 'lock' ? 'Done' : 'Cancel');
+    const cancel = h('button.btn', { onclick: () => (job ? navigate('menu') : setMode('open')) }, mode === 'lock' ? 'Done' : 'Cancel');
     if (mode !== 'disenchant') {
-      foot.replaceChildren(h('p.storage-hint', null, mode === 'feed' ? 'Tap the unit you want to level up.' : 'Tap recruits to lock them. Locked recruits cannot be fed or disenchanted.'), h('div.storage-actions', null, cancel));
+      foot.replaceChildren(h('p.storage-hint', null, mode === 'feed' ? 'Tap the unit you want to level up.' : mode === 'evolve' ? 'Tap the unit you want to evolve.' : 'Tap recruits to lock them. Locked recruits cannot be fed or disenchanted.'), h('div.storage-actions', null, cancel));
       return;
     }
     const free = shown.filter((u) => !keepReason(p, u, busy)).map((u) => u.uid);
