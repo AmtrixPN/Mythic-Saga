@@ -16,6 +16,248 @@ Requests from Claude (game development) to ChatGPT (art and creative design).
 Statuses: `requested` → `in_progress` → `delivered` → `approved` → `integrated` (or `rejected`, with a note).
 Priority: **P0** = needed for the playable slice, **P1** = next, **P2** = nice to have.
 
+## Batch 10: story campaign, six acts (Zane, 2026-12-22)
+
+199 pictures, AR-344 to AR-542. **Work act by act and stop for Zane after Act I.** Everything has a stand-in in the game, so any order works and nothing breaks while pieces are missing. The full description, colours, size and file path of each picture are in `ASSET_REGISTRY.json` under the same id.
+
+| Kind | Size | Style |
+| --- | --- | --- |
+| `bg.battle.cN` battle background | 640×360 | pixel |
+| `map.chapter.N` quest map | 1080×1920 | HD painted |
+| `enemy.<id>.idle` normal enemy | 384×96, 4 frames of 96 | pixel, facing left |
+| `enemy.<boss>.idle` boss | 768×192, 4 frames of 192 | pixel, facing left |
+| `enemy.<boss>.attack` boss | 1152×192, 6 frames of 192 | pixel, facing left |
+| `story.<boss>` boss portrait in story scenes | 1024×1280, transparent | HD painted |
+
+### Act 1 (P1, 36 pictures)
+
+| Request | Asset id | Name |
+| --- | --- | --- |
+| AR-344 | `bg.battle.c1` | Battle background: The Whispering Wilds |
+| AR-345 | `enemy.orc_grunt.idle` | Orc Grunt: combat idle |
+| AR-346 | `enemy.orc_spearhand.idle` | Orc Spearhand: combat idle |
+| AR-347 | `enemy.vargul_tuskbreaker.idle` | Vargul Tuskbreaker: combat idle |
+| AR-348 | `enemy.vargul_tuskbreaker.attack` | Vargul Tuskbreaker: combat attack |
+| AR-349 | `story.vargul_tuskbreaker` | Vargul Tuskbreaker: story portrait |
+| AR-350 | `bg.battle.c2` | Battle background: The Duskmire |
+| AR-351 | `map.chapter.2` | Quest map: Chapter 2, The Duskmire |
+| AR-352 | `enemy.bog_lurker.idle` | Bog Lurker: combat idle |
+| AR-353 | `enemy.mire_witch.idle` | Mire Witch: combat idle |
+| AR-354 | `enemy.old_mother_sallow.idle` | Old Mother Sallow: combat idle |
+| AR-355 | `enemy.old_mother_sallow.attack` | Old Mother Sallow: combat attack |
+| AR-356 | `story.old_mother_sallow` | Old Mother Sallow: story portrait |
+| AR-357 | `bg.battle.c3` | Battle background: Ironroot Reach |
+| AR-358 | `map.chapter.3` | Quest map: Chapter 3, Ironroot Reach |
+| AR-359 | `enemy.orc_brute.idle` | Orc Brute: combat idle |
+| AR-360 | `enemy.dire_boar.idle` | Dire Boar: combat idle |
+| AR-361 | `enemy.war_drummer.idle` | War Drummer: combat idle |
+| AR-362 | `enemy.grukk_the_siegewright.idle` | Grukk the Siegewright: combat idle |
+| AR-363 | `enemy.grukk_the_siegewright.attack` | Grukk the Siegewright: combat attack |
+| AR-364 | `story.grukk_the_siegewright` | Grukk the Siegewright: story portrait |
+| AR-365 | `bg.battle.c4` | Battle background: Cinderpeak Foothills |
+| AR-366 | `map.chapter.4` | Quest map: Chapter 4, Cinderpeak Foothills |
+| AR-367 | `enemy.cinder_hound.idle` | Cinder Hound: combat idle |
+| AR-368 | `enemy.orc_shaman.idle` | Orc Shaman: combat idle |
+| AR-369 | `enemy.ironhide_troll.idle` | Ironhide Troll: combat idle |
+| AR-370 | `enemy.ysha_ashspeaker.idle` | Ysha Ashspeaker: combat idle |
+| AR-371 | `enemy.ysha_ashspeaker.attack` | Ysha Ashspeaker: combat attack |
+| AR-372 | `story.ysha_ashspeaker` | Ysha Ashspeaker: story portrait |
+| AR-373 | `bg.battle.c5` | Battle background: Warlord's Crown |
+| AR-374 | `map.chapter.5` | Quest map: Chapter 5, Warlord's Crown |
+| AR-375 | `enemy.orc_warguard.idle` | Orc Warguard: combat idle |
+| AR-376 | `enemy.gorrakh.idle` | Gorrakh, Warlord of the Broken Crown: combat idle |
+| AR-377 | `enemy.gorrakh.attack` | Gorrakh, Warlord of the Broken Crown: combat attack |
+| AR-378 | `story.gorrakh` | Gorrakh, Warlord of the Broken Crown: story portrait |
+| AR-540 | `story.maelis` | Elder Maelis: story portrait |
+
+### Act 2 (P2, 36 pictures)
+
+| Request | Asset id | Name |
+| --- | --- | --- |
+| AR-379 | `bg.battle.c6` | Battle background: Saltwind Shore |
+| AR-380 | `map.chapter.6` | Quest map: Chapter 6, Saltwind Shore |
+| AR-381 | `enemy.drowned_sailor.idle` | Drowned Sailor: combat idle |
+| AR-382 | `enemy.reef_crawler.idle` | Reef Crawler: combat idle |
+| AR-383 | `enemy.gull_harpy.idle` | Gull Harpy: combat idle |
+| AR-384 | `enemy.captain_brackjaw.idle` | Captain Brackjaw: combat idle |
+| AR-385 | `enemy.captain_brackjaw.attack` | Captain Brackjaw: combat attack |
+| AR-386 | `story.captain_brackjaw` | Captain Brackjaw: story portrait |
+| AR-387 | `bg.battle.c7` | Battle background: The Sunken Causeway |
+| AR-388 | `map.chapter.7` | Quest map: Chapter 7, The Sunken Causeway |
+| AR-389 | `enemy.tide_wisp.idle` | Tide Wisp: combat idle |
+| AR-390 | `enemy.coral_golem.idle` | Coral Golem: combat idle |
+| AR-391 | `enemy.the_twin_wardens.idle` | The Twin Wardens: combat idle |
+| AR-392 | `enemy.the_twin_wardens.attack` | The Twin Wardens: combat attack |
+| AR-393 | `story.the_twin_wardens` | The Twin Wardens: story portrait |
+| AR-394 | `bg.battle.c8` | Battle background: Pearl Sanctum |
+| AR-395 | `map.chapter.8` | Quest map: Chapter 8, Pearl Sanctum |
+| AR-396 | `enemy.pearl_acolyte.idle` | Pearl Acolyte: combat idle |
+| AR-397 | `enemy.siren.idle` | Lost Siren: combat idle |
+| AR-398 | `enemy.abbess_ondine.idle` | Abbess Ondine: combat idle |
+| AR-399 | `enemy.abbess_ondine.attack` | Abbess Ondine: combat attack |
+| AR-400 | `story.abbess_ondine` | Abbess Ondine: story portrait |
+| AR-401 | `bg.battle.c9` | Battle background: The Thunder Trench |
+| AR-402 | `map.chapter.9` | Quest map: Chapter 9, The Thunder Trench |
+| AR-403 | `enemy.abyss_eel.idle` | Abyss Eel: combat idle |
+| AR-404 | `enemy.trench_knight.idle` | Trench Knight: combat idle |
+| AR-405 | `enemy.kelvarax_the_deep_coil.idle` | Kelvarax, the Deep Coil: combat idle |
+| AR-406 | `enemy.kelvarax_the_deep_coil.attack` | Kelvarax, the Deep Coil: combat attack |
+| AR-407 | `story.kelvarax_the_deep_coil` | Kelvarax, the Deep Coil: story portrait |
+| AR-408 | `bg.battle.c10` | Battle background: Maravel, the Drowned City |
+| AR-409 | `map.chapter.10` | Quest map: Chapter 10, Maravel, the Drowned City |
+| AR-410 | `enemy.queen_maravel.idle` | Queen Maravel, the Tide That Remembers: combat idle |
+| AR-411 | `enemy.queen_maravel.attack` | Queen Maravel, the Tide That Remembers: combat attack |
+| AR-412 | `story.queen_maravel` | Queen Maravel, the Tide That Remembers: story portrait |
+| AR-541 | `icon.item.tome_grand` | Item icon: Grand Tome of Insight |
+| AR-542 | `icon.item.tome_mythic` | Item icon: Mythic Tome of Insight |
+
+### Act 3 (P2, 32 pictures)
+
+| Request | Asset id | Name |
+| --- | --- | --- |
+| AR-413 | `bg.battle.c11` | Battle background: Galehome Rise |
+| AR-414 | `map.chapter.11` | Quest map: Chapter 11, Galehome Rise |
+| AR-415 | `enemy.sky_raider.idle` | Sky Raider: combat idle |
+| AR-416 | `enemy.cloud_ram.idle` | Cloud Ram: combat idle |
+| AR-417 | `enemy.old_ironfeather.idle` | Old Ironfeather: combat idle |
+| AR-418 | `enemy.old_ironfeather.attack` | Old Ironfeather: combat attack |
+| AR-419 | `story.old_ironfeather` | Old Ironfeather: story portrait |
+| AR-420 | `bg.battle.c12` | Battle background: The Broken Isles |
+| AR-421 | `map.chapter.12` | Quest map: Chapter 12, The Broken Isles |
+| AR-422 | `enemy.rune_sentinel.idle` | Rune Sentinel: combat idle |
+| AR-423 | `enemy.wind_dancer.idle` | Wind Dancer: combat idle |
+| AR-424 | `enemy.the_lodestone_king.idle` | The Lodestone King: combat idle |
+| AR-425 | `enemy.the_lodestone_king.attack` | The Lodestone King: combat attack |
+| AR-426 | `story.the_lodestone_king` | The Lodestone King: story portrait |
+| AR-427 | `bg.battle.c13` | Battle background: Stormwarden Citadel |
+| AR-428 | `map.chapter.13` | Quest map: Chapter 13, Stormwarden Citadel |
+| AR-429 | `enemy.stormwarden.idle` | Stormwarden: combat idle |
+| AR-430 | `enemy.thunder_drake.idle` | Thunder Drake: combat idle |
+| AR-431 | `enemy.marshal_coriande.idle` | Marshal Coriande: combat idle |
+| AR-432 | `enemy.marshal_coriande.attack` | Marshal Coriande: combat attack |
+| AR-433 | `story.marshal_coriande` | Marshal Coriande: story portrait |
+| AR-434 | `bg.battle.c14` | Battle background: The Hushed Eye |
+| AR-435 | `map.chapter.14` | Quest map: Chapter 14, The Hushed Eye |
+| AR-436 | `enemy.echo_shade.idle` | Echo Shade: combat idle |
+| AR-437 | `enemy.the_unspoken.idle` | The Unspoken: combat idle |
+| AR-438 | `enemy.the_unspoken.attack` | The Unspoken: combat attack |
+| AR-439 | `story.the_unspoken` | The Unspoken: story portrait |
+| AR-440 | `bg.battle.c15` | Battle background: Throne of Thunder |
+| AR-441 | `map.chapter.15` | Quest map: Chapter 15, Throne of Thunder |
+| AR-442 | `enemy.vaelkor.idle` | Vaelkor, the Stormbound Tyrant: combat idle |
+| AR-443 | `enemy.vaelkor.attack` | Vaelkor, the Stormbound Tyrant: combat attack |
+| AR-444 | `story.vaelkor` | Vaelkor, the Stormbound Tyrant: story portrait |
+
+### Act 4 (P3, 32 pictures)
+
+| Request | Asset id | Name |
+| --- | --- | --- |
+| AR-445 | `bg.battle.c16` | Battle background: The Glass Desert |
+| AR-446 | `map.chapter.16` | Quest map: Chapter 16, The Glass Desert |
+| AR-447 | `enemy.dune_stalker.idle` | Dune Stalker: combat idle |
+| AR-448 | `enemy.sand_shaper.idle` | Sand Shaper: combat idle |
+| AR-449 | `enemy.the_mirage_vizier.idle` | The Mirage Vizier: combat idle |
+| AR-450 | `enemy.the_mirage_vizier.attack` | The Mirage Vizier: combat attack |
+| AR-451 | `story.the_mirage_vizier` | The Mirage Vizier: story portrait |
+| AR-452 | `bg.battle.c17` | Battle background: Kharzun, City of Kilns |
+| AR-453 | `map.chapter.17` | Quest map: Chapter 17, Kharzun, City of Kilns |
+| AR-454 | `enemy.furnace_thrall.idle` | Furnace Thrall: combat idle |
+| AR-455 | `enemy.brass_legionary.idle` | Brass Legionary: combat idle |
+| AR-456 | `enemy.forgemistress_ozma.idle` | Forgemistress Ozma: combat idle |
+| AR-457 | `enemy.forgemistress_ozma.attack` | Forgemistress Ozma: combat attack |
+| AR-458 | `story.forgemistress_ozma` | Forgemistress Ozma: story portrait |
+| AR-459 | `bg.battle.c18` | Battle background: The Obsidian March |
+| AR-460 | `map.chapter.18` | Quest map: Chapter 18, The Obsidian March |
+| AR-461 | `enemy.magma_brute.idle` | Magma Brute: combat idle |
+| AR-462 | `enemy.general_tarrask.idle` | General Tarrask: combat idle |
+| AR-463 | `enemy.general_tarrask.attack` | General Tarrask: combat attack |
+| AR-464 | `story.general_tarrask` | General Tarrask: story portrait |
+| AR-465 | `bg.battle.c19` | Battle background: The Phoenix Graves |
+| AR-466 | `map.chapter.19` | Quest map: Chapter 19, The Phoenix Graves |
+| AR-467 | `enemy.ash_revenant.idle` | Ash Revenant: combat idle |
+| AR-468 | `enemy.flame_oracle.idle` | Flame Oracle: combat idle |
+| AR-469 | `enemy.the_last_phoenix.idle` | The Last Phoenix: combat idle |
+| AR-470 | `enemy.the_last_phoenix.attack` | The Last Phoenix: combat attack |
+| AR-471 | `story.the_last_phoenix` | The Last Phoenix: story portrait |
+| AR-472 | `bg.battle.c20` | Battle background: The Ember Throne |
+| AR-473 | `map.chapter.20` | Quest map: Chapter 20, The Ember Throne |
+| AR-474 | `enemy.ashkaroth.idle` | Ashkaroth, the Emperor Who Burns: combat idle |
+| AR-475 | `enemy.ashkaroth.attack` | Ashkaroth, the Emperor Who Burns: combat attack |
+| AR-476 | `story.ashkaroth` | Ashkaroth, the Emperor Who Burns: story portrait |
+
+### Act 5 (P3, 32 pictures)
+
+| Request | Asset id | Name |
+| --- | --- | --- |
+| AR-477 | `bg.battle.c21` | Battle background: The Pilgrim Road |
+| AR-478 | `map.chapter.21` | Quest map: Chapter 21, The Pilgrim Road |
+| AR-479 | `enemy.gilded_zealot.idle` | Gilded Zealot: combat idle |
+| AR-480 | `enemy.lantern_monk.idle` | Lantern Monk: combat idle |
+| AR-481 | `enemy.censer_bearer.idle` | Censer Bearer: combat idle |
+| AR-482 | `enemy.prelate_aumond.idle` | Prelate Aumond: combat idle |
+| AR-483 | `enemy.prelate_aumond.attack` | Prelate Aumond: combat attack |
+| AR-484 | `story.prelate_aumond` | Prelate Aumond: story portrait |
+| AR-485 | `bg.battle.c22` | Battle background: Aurelion, the Shining City |
+| AR-486 | `map.chapter.22` | Quest map: Chapter 22, Aurelion, the Shining City |
+| AR-487 | `enemy.seraph_guard.idle` | Seraph Guard: combat idle |
+| AR-488 | `enemy.mirror_saint.idle` | Mirror Saint: combat idle |
+| AR-489 | `enemy.the_choir_of_one.idle` | The Choir of One: combat idle |
+| AR-490 | `enemy.the_choir_of_one.attack` | The Choir of One: combat attack |
+| AR-491 | `story.the_choir_of_one` | The Choir of One: story portrait |
+| AR-492 | `bg.battle.c23` | Battle background: The Undercroft |
+| AR-493 | `map.chapter.23` | Quest map: Chapter 23, The Undercroft |
+| AR-494 | `enemy.grief_wraith.idle` | Grief Wraith: combat idle |
+| AR-495 | `enemy.the_sum_of_sorrows.idle` | The Sum of Sorrows: combat idle |
+| AR-496 | `enemy.the_sum_of_sorrows.attack` | The Sum of Sorrows: combat attack |
+| AR-497 | `story.the_sum_of_sorrows` | The Sum of Sorrows: story portrait |
+| AR-498 | `bg.battle.c24` | Battle background: The Seraph Heights |
+| AR-499 | `map.chapter.24` | Quest map: Chapter 24, The Seraph Heights |
+| AR-500 | `enemy.sun_lion.idle` | Sun Lion: combat idle |
+| AR-501 | `enemy.ser_halvard.idle` | Ser Halvard, Gate of Dawn: combat idle |
+| AR-502 | `enemy.ser_halvard.attack` | Ser Halvard, Gate of Dawn: combat attack |
+| AR-503 | `story.ser_halvard` | Ser Halvard, Gate of Dawn: story portrait |
+| AR-504 | `bg.battle.c25` | Battle background: The Everlight |
+| AR-505 | `map.chapter.25` | Quest map: Chapter 25, The Everlight |
+| AR-506 | `enemy.ilyrane.idle` | Ilyrane, the Merciless Dawn: combat idle |
+| AR-507 | `enemy.ilyrane.attack` | Ilyrane, the Merciless Dawn: combat attack |
+| AR-508 | `story.ilyrane` | Ilyrane, the Merciless Dawn: story portrait |
+
+### Act 6 (P3, 31 pictures)
+
+| Request | Asset id | Name |
+| --- | --- | --- |
+| AR-509 | `bg.battle.c26` | Battle background: The Blank Marches |
+| AR-510 | `map.chapter.26` | Quest map: Chapter 26, The Blank Marches |
+| AR-511 | `enemy.ink_hound.idle` | Ink Hound: combat idle |
+| AR-512 | `enemy.hollow_soldier.idle` | Hollow Soldier: combat idle |
+| AR-513 | `enemy.the_erased_king.idle` | The Erased King: combat idle |
+| AR-514 | `enemy.the_erased_king.attack` | The Erased King: combat attack |
+| AR-515 | `story.the_erased_king` | The Erased King: story portrait |
+| AR-516 | `bg.battle.c27` | Battle background: The Moonless Wood |
+| AR-517 | `map.chapter.27` | Quest map: Chapter 27, The Moonless Wood |
+| AR-518 | `enemy.nightmare_stag.idle` | Nightmare Stag: combat idle |
+| AR-519 | `enemy.moon_eater.idle` | Moon-Eater: combat idle |
+| AR-520 | `enemy.the_huntress_unnamed.idle` | The Huntress Unnamed: combat idle |
+| AR-521 | `enemy.the_huntress_unnamed.attack` | The Huntress Unnamed: combat attack |
+| AR-522 | `story.the_huntress_unnamed` | The Huntress Unnamed: story portrait |
+| AR-523 | `bg.battle.c28` | Battle background: The Scriptorium |
+| AR-524 | `map.chapter.28` | Quest map: Chapter 28, The Scriptorium |
+| AR-525 | `enemy.quill_wraith.idle` | Quill Wraith: combat idle |
+| AR-526 | `enemy.the_grand_errata.idle` | The Grand Errata: combat idle |
+| AR-527 | `enemy.the_grand_errata.attack` | The Grand Errata: combat attack |
+| AR-528 | `story.the_grand_errata` | The Grand Errata: story portrait |
+| AR-529 | `bg.battle.c29` | Battle background: The Hollow Host |
+| AR-530 | `map.chapter.29` | Quest map: Chapter 29, The Hollow Host |
+| AR-531 | `enemy.void_colossus.idle` | Void Colossus: combat idle |
+| AR-532 | `enemy.amtrix_shadow.idle` | The Shadow of Amtrix: combat idle |
+| AR-533 | `enemy.amtrix_shadow.attack` | The Shadow of Amtrix: combat attack |
+| AR-534 | `story.amtrix_shadow` | The Shadow of Amtrix: story portrait |
+| AR-535 | `bg.battle.c30` | Battle background: The Last Page |
+| AR-536 | `map.chapter.30` | Quest map: Chapter 30, The Last Page |
+| AR-537 | `enemy.morvane.idle` | Morvane, the Unwriter: combat idle |
+| AR-538 | `enemy.morvane.attack` | Morvane, the Unwriter: combat attack |
+| AR-539 | `story.morvane` | Morvane, the Unwriter: story portrait |
+
 ## Batch 9: painted doors for the summoning gate (Claude, 2026-12-22)
 Zane asked for summoning animations with a Brave Frontier-style opening. Claude built them in code: the Gate of Legends
 (`bg.menu`) stands sealed at night, its chains burst, the doors swing open and the unit steps out of the light. The doors

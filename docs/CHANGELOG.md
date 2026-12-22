@@ -1,5 +1,14 @@
 # Changelog
 
+## 2026-12-22: story campaign, six acts (Claude)
+- 750 quests in 30 chapters and 150 areas, with 47 new normal enemies, 24 chapter bosses and 6 act bosses that change tactics as they weaken.
+- 122 story scenes before and after key battles, with a Story button on the map to watch them again. The settlement grows from Hamlet to Empire with each act.
+- Quest map has area pages with arrows; the world map has a page per act; the menu shows your act and chapter.
+- Unit levels from tier 2 up need more XP, and radiant soul stone bonuses now have a limit per tier, so growth lasts the whole campaign.
+- New Grand and Mythic Tomes. Save version 6 (old saves are upgraded and keep their progress).
+- `npm run balance:tune` and `npm run balance:playtime` set the difficulty and measure the hours.
+- 199 art requests (Batch 10), Act I first.
+
 ## 2026-12-22: 0.4.7 summoning ceremony (Claude)
 - Summoning now opens the sealed Gate of Legends: tap, the sigil charges, the chains burst, the doors swing open and the unit steps out of the light as a silhouette, then takes colour with its own element effects, name banner and stars.
 - The sigil's colour announces the best result before the doors open: teal (tier 1), gold (tier 2), crimson with a prismatic light (the banner's top tier). Rules in `src/systems/summonShow.ts`. Rates and results are unchanged; results are saved before the show starts.

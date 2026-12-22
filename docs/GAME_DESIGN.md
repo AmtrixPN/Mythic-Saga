@@ -89,7 +89,24 @@ Requires max level for the current tier, gold, element sigils, then Saga Crystal
 New players: 500 gems, 2,000 gold, Aurelle T1, 5 minor tomes, 3 earth sigils. Stages give gold, hero XP, drops and a one-time first-clear bonus with gems.
 
 ## Campaign
-Chapter 1, The Whispering Wilds: 1-1 Mossy Trail, 1-2 Brookside Ruins, 1-3 Shadowed Grove, 1-4 Ashen Hollow (boss: Cindermaw, the Ashen Drake, Fire). Balance targets are enforced by tests: the starter hero alone clears 1-1, a fresh tier-1 team loses to the boss, a levelled tier-2 team beats it.
+Six acts of five chapters. A chapter is 25 quests in five areas; each area ends in an elite camp and each chapter in a boss. That is 750 quests, 24 chapter bosses and 6 act bosses. Content is in `data/campaign` (places and names), `data/enemies/campaign_act_N.json`, `data/story` (scenes) and `data/stages/chapter_1.json` (the four handmade opening quests). `src/data/campaign.ts` turns it into stages.
+
+| Act | Chapters | Act boss | Settlement |
+| --- | --- | --- | --- |
+| I · The Orc Frontier | The Whispering Wilds, The Duskmire, Ironroot Reach, Cinderpeak Foothills, Warlord's Crown | Gorrakh, Warlord of the Broken Crown | Hamlet to Village |
+| II · The Drowned Coast | Saltwind Shore, The Sunken Causeway, Pearl Sanctum, The Thunder Trench, Maravel, the Drowned City | Queen Maravel, the Tide That Remembers | Village to Town |
+| III · The Shattered Sky | Galehome Rise, The Broken Isles, Stormwarden Citadel, The Hushed Eye, Throne of Thunder | Vaelkor, the Stormbound Tyrant | Town to City |
+| IV · The Ember Throne | The Glass Desert, Kharzun, City of Kilns, The Obsidian March, The Phoenix Graves, The Ember Throne | Ashkaroth, the Emperor Who Burns | City to Kingdom |
+| V · The Gilded Dawn | The Pilgrim Road, Aurelion, the Shining City, The Undercroft, The Seraph Heights, The Everlight | Ilyrane, the Merciless Dawn | Kingdom to High Kingdom |
+| VI · The Unwritten Dark | The Blank Marches, The Moonless Wood, The Scriptorium, The Hollow Host, The Last Page | Morvane, the Unwriter | High Kingdom to Empire |
+
+**Story.** The Mythic Saga is the book that remembers the world. Morvane, the Unwriter, has torn six pages out of it, and whatever stood on them is being forgotten: people go hollow and their lands go blank. The orcs who burned the village were refugees from that. Each act wins back one page and puts one starter in the foreground (Aurelle, Nerissa, Talon, Brann, Cassian, Nyx). Amtrix walks beside the party as a guide with a secret: Morvane was his teacher. This part of Amtrix's past is a proposal by Claude and Zane may change it; it lives only in `data/story`. Amtrix still cannot be obtained by players.
+
+**Bosses.** Bosses change tactics when their HP falls below set marks (`phases`): chapter bosses once, act bosses twice, Morvane three times. Each phase opens with its own move.
+
+**Play time.** `npm run balance:playtime` plays the real battle, XP, soul stone, evolution and summon code from start to finish and adds up on-screen time. The player it models uses normal auto choices, plays new quests at 1x with about two seconds of thought per turn, and farms its best quest at 2x only after losing. Three such players needed 336, 342 and 348 hours; 40 to 45 hours of that is winning each quest once, 75 to 80 is lost attempts and the rest is farming and upgrading. Playing everything on 2x auto and skipping the story takes about 260 hours. The model does not use village, gear, expeditions, battle items or boosters (they make a player faster) and does not count time spent in those screens. Energy refills at 480 a day, so with level-up refills the 65,000 to 75,000 energy this takes is roughly three to five months of daily play.
+
+**Tuning.** `npm run balance:tune` rewrites the enemy strengths in `data/campaign/balance.json`. Run it, then the play time check, after changing XP, stats, enemies or rewards.
 
 ## Planned (not in the slice)
-Equipment, dungeons with energy, more chapters, daily quests, accounts and cloud saves, audio.
+Equipment, dungeons with energy, daily quests, accounts and cloud saves, audio.

@@ -108,4 +108,13 @@ The heroes, effects and cut-ins are finished art, but enemies and battle backgro
 | `bg.battle.forest`, `bg.battle.ruins`, `bg.battle.boss` (pixel, 640×360) | behind the battle |
 | `hero.brann.t1.attack` (pixel, 6 frames of 96×96, contact on frame 3, same body scale as idle) | Brann's normal attack |
 
+**P9 continued: story campaign, Act I (Batch 10 in ASSET_REQUESTS.md).** The game now has six acts. Do Act I first, then stop for Zane before Acts II to VI.
+| Asset ids | Where it shows |
+| --- | --- |
+| `enemy.orc_grunt.idle`, `enemy.orc_spearhand.idle`, `enemy.bog_lurker.idle`, `enemy.mire_witch.idle`, `enemy.orc_brute.idle`, `enemy.dire_boar.idle`, `enemy.war_drummer.idle`, `enemy.cinder_hound.idle`, `enemy.orc_shaman.idle`, `enemy.ironhide_troll.idle`, `enemy.orc_warguard.idle` (pixel, facing left) | battlefield |
+| `enemy.vargul_tuskbreaker.idle`, `enemy.vargul_tuskbreaker.attack`, `enemy.old_mother_sallow.idle`, `enemy.old_mother_sallow.attack`, `enemy.grukk_the_siegewright.idle`, `enemy.grukk_the_siegewright.attack`, `enemy.ysha_ashspeaker.idle`, `enemy.ysha_ashspeaker.attack`, `enemy.gorrakh.idle`, `enemy.gorrakh.attack` (pixel, facing left) | boss battles |
+| `bg.battle.c1`, `bg.battle.c2`, `bg.battle.c3`, `bg.battle.c4`, `bg.battle.c5` (pixel, 640×360) | behind the battle |
+| `map.chapter.2`, `map.chapter.3`, `map.chapter.4`, `map.chapter.5` (HD, 1080×1920) | quest map |
+| `story.vargul_tuskbreaker`, `story.old_mother_sallow`, `story.grukk_the_siegewright`, `story.ysha_ashspeaker`, `story.gorrakh`, `story.maelis` (HD, transparent) | story scenes |
+
 When you finish an asset: set its `status` to `delivered` in ASSET_REGISTRY.json, add a CHANGELOG line, and tick it here.

@@ -69,7 +69,9 @@ Legend: [x] done · [~] partial / placeholder · [ ] not started
 
 ## Content
 - [x] Chapter 1: 4 stages including a boss (Cindermaw)
-- [ ] Chapter 2+
+- [x] Story campaign: 6 acts, 30 chapters, 150 areas, 750 quests, 24 chapter bosses, 6 act bosses with phases, 122 story scenes
+- [x] Simulated play time over 300 hours (`npm run balance:playtime`)
+- [ ] Campaign art, Batch 10 (placeholders until then)
 - [ ] Dungeons (energy, material farming)
 - [ ] Daily quests and login rewards
 

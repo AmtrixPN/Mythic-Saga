@@ -1305,7 +1305,9 @@ html.font-numbers .level-xp, html.font-numbers .camp-cost { font-family: var(--f
 .story-top { position: absolute; z-index: 3; left: 0; right: 0; top: 0; display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; padding: calc(12px + var(--safe-top)) 14px 0; }
 .story-top h2 { margin: 2px 0 0; color: var(--gold-hi); text-shadow: var(--outline); }
 .story-art { position: absolute; z-index: 1; left: 0; right: 0; top: 90px; bottom: 250px; display: flex; align-items: flex-end; justify-content: center; }
-.story-art.bust-art .bust { position: relative; width: 300px; height: 100%; max-height: 430px; overflow: hidden; -webkit-mask-image: linear-gradient(#000 78%, transparent); mask-image: linear-gradient(#000 78%, transparent); }
+.story-art.bust-art .bust { position: relative; width: 100%; height: 100%; max-height: 560px; overflow: hidden; -webkit-mask-image: linear-gradient(#000 78%, transparent); mask-image: linear-gradient(#000 78%, transparent); }
+.story-art.bust-art .bust-img { --z: 2; top: min(0px, calc(26cqh - var(--fy) * var(--z) * var(--ar) * 100cqw)); }
+.story-art.bust-art .bust::after { content: none; }
 .story-sprite { filter: drop-shadow(0 10px 12px #000c); margin-bottom: 26px; }
 .story-medal { display: grid; place-items: center; width: 150px; height: 150px; margin-bottom: 60px; border-radius: 50%; font: 900 4.6rem var(--font-display); color: #fff6e0; background: radial-gradient(circle at 35% 30%, var(--el), #14202c 85%); border: 4px solid var(--gold); box-shadow: 0 0 0 2px #000, 0 0 26px #000a; text-shadow: var(--outline); }
 .story-box { position: absolute; z-index: 2; left: 12px; right: 12px; bottom: calc(18px + var(--safe-bottom)); min-height: 218px; display: flex; flex-direction: column; gap: 6px; padding: 16px 18px 12px; background: linear-gradient(#1a2430f5, #0d141cf8); border: 2px solid var(--gold); border-radius: 14px; box-shadow: 0 0 0 2px #000, 0 -8px 30px #0008; }
