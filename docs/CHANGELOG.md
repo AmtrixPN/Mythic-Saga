@@ -1,6 +1,6 @@
 # Changelog
 
-## 2026-12-22: new battle screen (Claude)
+## 2026-12-22: 0.5.0 new battle screen (Claude)
 - Team on the left and enemies on the right, in a staggered line from the back of the clearing to the front. Every unit has a health panel: teal for the team, crimson and mirrored for enemies. Tap an enemy or its panel to target it.
 - Every area's background starts close, slowly zooms out and fades into a sigil field with VS. Between waves the view pushes forward.
 - Skills light up the unit's panel with the move's name. Saga Bursts show the unit's face across the screen, then the whole screen becomes the battlefield for a full-screen pixel attack, one per element.
@@ -8,7 +8,8 @@
 - Units without attack strips now leap to their target.
 - New stand-in scenery for all 30 chapters; the first area is a lush forest with an orc camp.
 - Smoother: in the same 16-second fight at quarter CPU speed, frames over 50 ms went from 13 to 2 and drawing work dropped by about 90%.
-## 2026-12-22: enemy drops, unit storage and spoils of war (Claude)
+
+## 2026-12-22: 0.5.0 enemy drops, unit storage and spoils of war (Claude)
 - Beaten enemies can join as units: 25% chance per cleared quest, set in `data/recruits/recruits.json`. 52 enemies can join; bosses cannot.
 - Units screen is now a five-across portrait storage grid with filters, sorting, locking, disenchanting and levelling up by feeding (`#/feed/<uid>`).
 - New currency, soul orbs: from quests and disenchanting; evolves recruits and expands storage.
@@ -17,7 +18,7 @@
 - Play time measured again: still above 300 hours, no retuning needed.
 - Art requests AR-630 to AR-734 (batch 12): soul orb icon, enemy portraits, enemy splash art.
 
-## 2026-12-22: teal and gold menus (Claude)
+## 2026-12-22: 0.5.0 teal and gold menus (Claude)
 - New UI kit: teal centre, gold border, cut corners on every button, panel, dialog, tab and screen title (`src/ui/kit-art.ts`, `src/ui/components/kit.ts`, `src/styles/kit.css`). Drawn in code until the painted `ui.kit.*` set arrives. It replaces the P1 ornate buttons, panels and title ribbon; those files stay in the repo.
 - Unit screen: full splash art over the unit's element scene, name plate, and Stats, Skills and Gear tabs. Level up (tomes and soul stones) is a dialog. "View art" hides everything else.
 - Summon screen: limited-time strip, a before and after card, and one big Summon ×1 button that asks how many before it spends gems.
