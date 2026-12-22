@@ -38,8 +38,8 @@
 .home-face { position: absolute; left: 19px; top: 24px; width: 55px; height: 55px; border-radius: 50%; overflow: hidden; container-type: size; background: color-mix(in srgb, var(--el) 45%, #0c143a); }
 .home-face .bust-img { --z: 4.2; top: min(0px, calc(52cqh - var(--fy) * var(--z) * var(--ar) * 100cqw)); }
 .home-id { position: absolute; left: 84px; top: 27px; width: 126px; display: flex; flex-direction: column; gap: 3px; }
-.home-name { display: flex; align-items: baseline; gap: 6px; height: 17px; white-space: nowrap; color: #fff; text-shadow: var(--outline); }
-.home-name small { font: 700 0.86rem/1 var(--font-display); color: var(--ivory); } .home-name b { min-width: 0; overflow: hidden; text-overflow: ellipsis; font: 700 1.12rem/1.1 var(--font-display); }
+.home-name { display: flex; align-items: baseline; gap: 5px; height: 17px; white-space: nowrap; color: #fff; text-shadow: var(--outline); }
+.home-name small { font: 700 0.8rem/1 var(--font-display); color: var(--ivory); } .home-name b { min-width: 0; overflow: hidden; text-overflow: ellipsis; font: 700 1rem/1.1 var(--font-display); letter-spacing: -0.01em; }
 .home-bar { position: relative; display: flex; align-items: center; justify-content: space-between; height: 15px; padding: 0 6px 0 4px; overflow: hidden; border: 1px solid #d9a441; background: #03051a; color: #fff; text-shadow: 0 1px 1px #000, 0 0 2px #000; }
 .home-bar small, .home-bar b { position: relative; font: 900 0.66rem/1 var(--font-num, var(--font-body)); } .home-bar small { color: #ffe9a8; } .home-bar b { font-size: 0.74rem; }
 .hb-fill { position: absolute; inset: 0 auto 0 0; background: linear-gradient(#8df06a, #2ea53a 55%, #17702a); } .sta .hb-fill { background: linear-gradient(#ffc06a, #ee7a1c 55%, #ad4708); }
@@ -66,7 +66,7 @@
 .home-dock { display: grid; grid-template-columns: repeat(6, 1fr); gap: 3px; margin-top: 14px; }
 .home-tab { height: 70px; min-width: 0; padding: 7px 0 0; border: 0; background: var(--kit-home-dock) center / 100% 100% no-repeat; color: #fff; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 2px; touch-action: manipulation; }
 .home-tab.on { background-image: var(--kit-home-dock-on); cursor: default; }
-.home-tab span:last-child { font: 700 0.82rem/1.1 var(--font-display); letter-spacing: -0.01em; text-shadow: 0 1px 1px #05071a, 0 0 3px #05071a; }
+.home-tab span:last-child { font: 700 0.76rem/1.1 var(--font-display); letter-spacing: -0.01em; text-shadow: 0 1px 1px #05071a, 0 0 3px #05071a; }
 .dock-glyph, .home-tab .icon { width: 36px !important; height: 36px !important; } .dock-glyph svg { display: block; width: 100%; height: 100%; }
 .home-tile, .home-tab, .home-side-btn { transition: scale 140ms var(--ease-pop); } .home-tile:active, .home-tab:not(.on):active, .home-side-btn:active { scale: 0.95; }
 .home-tile:focus-visible, .home-tab:focus-visible, .home-side-btn:focus-visible, .home-hero:focus-visible { outline: 3px solid #fff; outline-offset: -3px; }
