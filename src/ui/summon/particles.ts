@@ -216,6 +216,7 @@ export class Particles {
     ctx.globalCompositeOperation = 'lighter';
     this.rings = this.rings.filter((r) => (r.age += dt) < r.life);
     for (const r of this.rings) {
+      if (r.age <= 0) continue; // a first frame can be timed before the ring began, and arc() throws on a negative radius
       const t = r.age / r.life, e = 1 - Math.pow(1 - t, 3);
       ctx.globalAlpha = 1 - t;
       ctx.strokeStyle = r.color; ctx.lineWidth = Math.max(0.5, r.width * (1 - t));
