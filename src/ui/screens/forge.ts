@@ -1,9 +1,8 @@
 import { game } from '../../core/game';
-import { backgroundEl } from '../../assets/sprite';
 import { GEAR_SLOTS } from '../../data/types';
 import { availableGear, canCraft, craft, equippedCount } from '../../systems/crafting';
 import { buildingLevel } from '../../systems/village';
-import { soulIcon, topBar } from '../components/common';
+import { soulIcon, topBar, menuScene } from '../components/common';
 import { ownedSouls, SMITH_GEAR_BONUS, SMITH_MAX_LEVEL, smithXpToNext, temperSouls } from '../../systems/soulstones';
 import { fmt } from '../dom';
 import { costRow, resourceStrip } from '../components/village';
@@ -57,7 +56,7 @@ export const forgeScreen: Screen = ({ navigate }) => {
   }
   render();
   const off = game.events.on('change', render);
-  const el = h('main.screen', null, backgroundEl('bg.forge'), bar.el, h('div.content', null, res.el, tabs, body));
+  const el = h('main.screen', null, menuScene('bg.forge_hall', 'bg.forge'), bar.el, h('div.content', null, res.el, tabs, body));
   return { el, dispose: () => { bar.dispose(); res.dispose(); off(); } };
 };
 

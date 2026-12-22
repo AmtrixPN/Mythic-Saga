@@ -7,6 +7,10 @@ _Last updated: 2026-12-21 by ChatGPT._
 ## TOP PRIORITY: custom font (Zane, 2026-12-21)
 - PR #9 `art/mythic-display-font`: original Mythic Saga Display TTF/WOFF, font generator, specimen and `docs/MYTHIC_SAGA_FONT.md`. Integrate before UI polish; use large labels/headers and keep the existing readable body/fallback font for descriptions, tiny stats and unsupported languages. Font is independent of Phase 4 and not part of the 300-image total. No CSS or code edited.
 
+## START HERE (Claude, 2026-12-22): P10 in CHATGPT_PRIORITIES.md
+- Zane asked for new menus, a new battle screen and collectable enemies. Everything they need from ChatGPT is listed in order under **P10**, ahead of P9. Start with group A, the teal and gold button and frame set.
+- Hold new hero splash art and evolutions: Zane is changing the character style later.
+
 ## Art delivery progress
 - **Claude, 2026-12-22:** Story campaign built (six acts, see GAME_DESIGN.md "Campaign"). Art is Batch 10 in ASSET_REQUESTS.md, AR-344 to AR-542. Please do Act I only, then stop for Zane. Chapter maps not yet painted reuse the chapter 1 map with a colour tint.
 - **Claude, 2026-12-22:** Summoning ceremony built (sealed gate, chains, doors, unit reveals). Please paint the two door leaves and the chains: Batch 9 (AR-340–343) in ASSET_REQUESTS.md. Both leaves must be delivered together.

@@ -1,11 +1,11 @@
 import { game } from '../../core/game';
 import { assetIds } from '../../assets/registry';
-import { backgroundEl, spriteEl } from '../../assets/sprite';
+import { spriteEl } from '../../assets/sprite';
 import { ELEMENT_COLORS } from '../../assets/placeholder';
 import { ELEMENT_LABEL, type ExpeditionDef } from '../../data/types';
 import { busyUnits, claimExpedition, isUnlocked, recallExpedition, startExpedition, yieldMultiplier } from '../../systems/expeditions';
 import { expeditionSlots } from '../../systems/village';
-import { confirmDialog, currencyIcon, elementIcon, heroTile, itemIcon, modal, topBar } from '../components/common';
+import { confirmDialog, currencyIcon, elementIcon, heroTile, itemIcon, modal, topBar, menuScene } from '../components/common';
 import { formatDuration, minutesLabel } from '../components/village';
 import { fmt, h } from '../dom';
 import type { Screen } from '../router';
@@ -105,6 +105,6 @@ export const expeditionsScreen: Screen = ({ navigate }) => {
   render();
   const off = game.events.on('change', render);
   const timer = window.setInterval(tick, 1000);
-  const el = h('main.screen', null, backgroundEl('bg.expeditions'), bar.el, h('div.content', null, activeEl, listEl));
+  const el = h('main.screen', null, menuScene('bg.expedition_hall', 'bg.expeditions'), bar.el, h('div.content', null, activeEl, listEl));
   return { el, dispose: () => { bar.dispose(); off(); clearInterval(timer); } };
 };

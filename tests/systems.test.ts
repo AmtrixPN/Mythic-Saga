@@ -3,7 +3,7 @@ import { db, hero } from './helpers';
 import { createRng } from '../src/core/rng';
 import { addStarter, newPlayer, STARTER_IDS } from '../src/systems/player';
 import { addXp, canEvolve, evolve, heroStats, useTomes } from '../src/systems/progression';
-import { rollBanner, summon } from '../src/systems/gacha';
+import { activeBanner, rollBanner, summon, type SummonResult } from '../src/systems/gacha';
 import { deserialize, loadPlayer, serialize, type SaveStore } from '../src/core/save';
 import { grantStageRewards, isStageUnlocked } from '../src/systems/rewards';
 
@@ -53,6 +53,20 @@ describe('progression', () => {
 
 describe('summoning', () => {
   const banner = db.banner('banner_verdant_grimoire');
+
+  it('rotates the limited-time feature on schedule and keeps the guarantee count', () => {
+    const start = Date.parse(banner.rotation!.start), week = banner.rotation!.days * 86_400_000, n = banner.rotation!.features.length;
+    const first = activeBanner(banner, start);
+    expect(first.banner.featured).toEqual([banner.rotation!.features[0].hero]);
+    expect(first.endsAt).toBe(start + week);
+    expect(activeBanner(banner, start + week - 1).banner.name).toBe(first.banner.name);
+    expect(activeBanner(banner, start + week).banner.featured).toEqual([banner.rotation!.features[1].hero]);
+    expect(activeBanner(banner, start + week * n).banner.featured).toEqual(first.banner.featured);
+    expect(activeBanner(banner, start - 1).banner.featured).toEqual([banner.rotation!.features[n - 1].hero]);
+    const p = newPlayer(); p.currencies.gems = 1000; p.summon.pity[banner.id] = banner.pity - 1;
+    const r = summon(db, p, banner.id, 1, createRng(3), start + week) as SummonResult[];
+    expect(r[0]).toMatchObject({ heroId: banner.rotation!.features[1].hero, featured: true, pityTriggered: true });
+  });
 
   it('roughly matches the published tier rates', () => {
     const rng = createRng(42);

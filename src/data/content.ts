@@ -149,7 +149,8 @@ export class ContentDB {
       s.rewards.firstClear.items.forEach((d) => item(s.id, d.itemId));
     }
     for (const b of this.banners.values()) {
-      [...b.pool, ...b.featured].forEach((id) => { if (!this.heroes.has(id)) errors.push(`${b.id}: unknown hero ${id}`); });
+      [...b.pool, ...b.featured, ...(b.rotation?.features.map((f) => f.hero) ?? [])].forEach((id) => { if (!this.heroes.has(id)) errors.push(`${b.id}: unknown hero ${id}`); });
+      if (b.rotation && !(b.rotation.features.length && b.rotation.days > 0 && Date.parse(b.rotation.start))) errors.push(`${b.id}: bad rotation`);
     }
     for (const g of this.equipment.values()) {
       if (!GEAR_SLOTS.includes(g.slot)) errors.push(`${g.id}: bad slot ${g.slot}`);

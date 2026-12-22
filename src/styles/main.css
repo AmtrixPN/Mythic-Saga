@@ -1050,7 +1050,7 @@ html.font-numbers .level-xp, html.font-numbers .camp-cost { font-family: var(--f
 .skin-m-header .hub-v2 .currency > .icon, .skin-m-header .hub-v2 .currency > .sprite, .skin-m-header .hub-v2 .currency > svg { left: -3px; width: 22px !important; height: 22px !important; }
 .skin-m-header .hub-v2 .currency.energy { grid-template-columns: auto 1fr auto; }
 .skin-m-header .hub-v2 .energy-meter { left: 22px; right: 4px; bottom: 0; height: 2px; }
-.skin-m-header .hub-v2 .settings-btn { position: absolute; right: -16.5%; top: 50%; transform: translateY(-50%); }
+.skin-m-header .hub-v2 .settings-btn { position: absolute; right: -16.5%; top: calc(50% - 14px); }
 /* Team frame, Quest frame, dock buttons: painted pieces at full size (their ratios match the boxes). */
 .skin-m-team .hub-v2 .team-frame { border: 0; border-image: none; background: var(--skin-m-team) center / 100% 100% no-repeat; padding: 5.5% 5% 5%; }
 .skin-m-quest .hub-v2 .mode-frame { border: 0; border-image: none; background: var(--skin-m-quest) center / 100% 100% no-repeat; padding: 3.2% 6%; }

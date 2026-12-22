@@ -1,9 +1,59 @@
 # ChatGPT work order
 
+## P10 · Do this now: new menus, battle and drops (Zane, 2026-12-22)
+
+**This comes before P9 and everything below it.** Zane sent screenshots of a look he likes and the game is being rebuilt to it: teal buttons with gold borders, painted backdrops that slowly zoom out, big splash art, and a battle screen with your team on one side and enemies on the other. Work from group A down. Deliver each group on an `art/*` branch and tell Zane, so he can see it before you start the next.
+
+Sizes, file paths and full descriptions are in [ASSET_REGISTRY.json](ASSET_REGISTRY.json) under each id. Groups A and B are summarised in [ASSET_REQUESTS.md](ASSET_REQUESTS.md), Batch 11.
+
+**Rules for all of it**
+- Original work. Do not copy another game's frames, logos or characters.
+- One gold, one teal, one light direction (top left) and one rim thickness on every frame, so all screens look like one game.
+- No text in any picture. The game writes all words.
+- Backdrops: keep important detail 10 to 12% away from the edges, because the game zooms them.
+- The look of the characters is about to change (one shared face shape, no mouths). **Do not start new hero splash art or evolutions yet.** Zane will brief that separately.
+
+### A · Buttons and frames (do these together, they are one set)
+| Asset ids | Size | Where it shows |
+| --- | --- | --- |
+| `ui.kit.button`, `ui.kit.button_primary`, `ui.kit.button_danger`, `ui.kit.button_quiet`, `ui.kit.button_disabled` | 480×128, 40 px insets | every button: teal, bright teal, crimson, dark, greyed out |
+| `ui.kit.cta`, `ui.kit.cta_disabled` | 900×288 | the one big Summon button |
+| `ui.kit.panel` | 288×288, 60 px insets | every panel and dialog |
+| `ui.kit.title`, `ui.kit.strip`, `ui.kit.plate` | 600×176, 560×120, 720×132 | screen names, list titles, unit name with element socket |
+| `ui.kit.tab`, `ui.kit.tab_on` | 360×96, 36 px insets | Stats, Skills and Gear tabs |
+| `ui.kit.diamond` | 192×192 | Back, View art, Details |
+| `icon.element.fire`, `.water`, `.earth`, `.thunder`, `.light`, `.dark` | 128×128 | element of every unit; now HD, not pixel |
+| `icon.currency.gems`, `icon.currency.gold`, `icon.currency.orbs` | 128×128 | gems, gold and the new soul orbs, one matching set |
+
+### B · Screen backdrops
+| Asset ids | Size | Where it shows |
+| --- | --- | --- |
+| `bg.summon_hall` | 1080×1920 | Summon screen: arches, steps, soul crystals |
+| `bg.units` | 1080×1920 | Units and Team |
+| `bg.forge_hall`, `bg.expedition_hall` | 1080×1920 | Forge, Expeditions |
+
+### C · Battle
+Battle backgrounds are now **painted and portrait**, not 640×360 pixel art. The fighters on top stay pixel art.
+| Asset ids | Size | Where it shows |
+| --- | --- | --- |
+| `bg.battle.forest` and `bg.battle.c1` first, then `bg.battle.c2` to `bg.battle.c5` | 1080×1440 | behind the battle. Forest: a lush green clearing with a bit of an orc campsite behind the trees (tents, a small fire, banners). Scenery in the top 28%, open calm ground below it for five units a side, plain ground in the bottom 30% where the game fades to dark |
+| `ui.battle.sigil_field` | 1080×1200, transparent | large arcane circle in muted silver-gold lines behind the health panels, with an empty diamond in the middle where the game writes VS |
+| `ui.battle.panel_team`, `ui.battle.panel_enemy` | 534×198, hollow centre | health panel frames, mirrored: teal for the team, deep crimson for enemies, same gold as group A |
+
+### D · Enemies you can now collect
+Beaten enemies can join the player, so each needs a face for the storage grid and battle panels.
+| Asset ids | Size | Where it shows |
+| --- | --- | --- |
+| `enemy.<id>.portrait` for `orc_grunt`, `orc_spearhand`, `moss_slime`, `ember_imp`, `storm_wisp` first, then the other normal enemies of Act I | 256×256, transparent, facing left, HD | storage grid, battle panels, victory screen |
+| then `enemy.<id>.portrait` for the normal enemies of Acts II to VI | 256×256 | same. Stop for Zane after Act I |
+| later: `enemy.<id>.splash` | 1024×1536, transparent | unit detail screen |
+
+After P10, go on with P9. Its battle backgrounds follow the new size and style in group C.
+
 ## P0 · Typography (Zane's new top priority)
 **Custom Mythic Saga Display font delivered in independent [PR #9](https://github.com/AmtrixPN/Mythic-Saga/pull/9).** Claude: integrate first; use for major headers, buttons and names; retain readable body/fallback typography. Font files, original source and specimen are included in that PR. Verify on Android and desktop. No art registry count assigned to font.
 
-## Do these first. Skip characters for now.
+## Earlier work order (after P10)
 
 Zane's direction (2026-12-21): the menus, intro, missions and overall look come first. Character art is low priority until P8 (one exception: HD splash for the six starter units, needed by loading screens in P5).
 Full rules: [ART_ANIMATION_SPEC.md](ART_ANIMATION_SPEC.md). Read section 0 (hard rules) before starting. Request details: batch 6 (AR-203 to AR-271) in [ASSET_REGISTRY.json](ASSET_REGISTRY.json).
@@ -101,7 +151,7 @@ gold frame. The game already uses this layout with the shared panel frame, so ea
 | Pilot: `hero.brann.t1.move`, `.skill`, `.burst`, `.hurt`, `.ko`, `.victory`, `.revive` (pixel) | 96×96 frames | battlefield animation set, to prove the plan in ANIMATION_CONFIG.json |
 | then splash, portraits and sprites for the other units, tier by tier | per ART_DIRECTION.md | everywhere |
 
-### P9 · Battlefield (do this next)
+### P9 · Battlefield (after P10)
 The heroes, effects and cut-ins are finished art, but enemies and battle backgrounds are still blocky placeholders. All ids, sizes and descriptions are already in ASSET_REGISTRY.json.
 | Asset ids | Where it shows |
 | --- | --- |

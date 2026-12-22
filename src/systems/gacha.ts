@@ -13,6 +13,19 @@ export interface SummonResult {
   pityTriggered: boolean;
 }
 
+/**
+ * The banner as it stands at `now`: on a rotating banner, this period's featured hero and name, and when
+ * the feature ends. The banner id does not change, so progress towards the guarantee carries over.
+ */
+export function activeBanner(banner: BannerDef, now: number): { banner: BannerDef; endsAt: number | null } {
+  const r = banner.rotation;
+  if (!r) return { banner, endsAt: null };
+  const start = Date.parse(r.start), span = r.days * 86_400_000;
+  const turn = Math.floor((now - start) / span);
+  const f = r.features[((turn % r.features.length) + r.features.length) % r.features.length];
+  return { banner: { ...banner, name: f.name, featured: [f.hero] }, endsAt: start + (turn + 1) * span };
+}
+
 /** Materials granted when a duplicate hero is summoned. */
 export function duplicateMaterials(element: Element, tier: number): ItemStack[] {
   const out: ItemStack[] = [{ itemId: `sigil_${element}`, qty: tier * 3 }];
@@ -36,10 +49,11 @@ export function rollBanner(banner: BannerDef, rng: Rng, pityCount: number): { he
 
 export type SummonError = 'not_enough_gems' | 'unknown_banner';
 
-/** Spends gems and performs `count` summons, applying the results to the player. */
-export function summon(db: ContentDB, player: PlayerState, bannerId: string, count: 1 | 10, rng: Rng): SummonResult[] | SummonError {
-  const banner = db.banners.get(bannerId);
-  if (!banner) return 'unknown_banner';
+/** Spends gems and performs `count` summons, applying the results to the player. `now` picks the limited-time feature. */
+export function summon(db: ContentDB, player: PlayerState, bannerId: string, count: 1 | 10, rng: Rng, now?: number): SummonResult[] | SummonError {
+  const def = db.banners.get(bannerId);
+  if (!def) return 'unknown_banner';
+  const banner = now === undefined ? def : activeBanner(def, now).banner;
   const cost = count === 1 ? banner.costSingle : banner.costMulti;
   if (player.currencies.gems < cost) return 'not_enough_gems';
   player.currencies.gems -= cost;

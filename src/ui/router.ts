@@ -4,7 +4,7 @@
  */
 import { motionOff } from './motion';
 
-export interface ScreenContext { params: string[]; navigate: (path: string) => void }
+export interface ScreenContext { params: string[]; navigate: (path: string) => void; has: (screen: string) => boolean }
 export type Screen = (ctx: ScreenContext) => { el: HTMLElement; dispose?: () => void };
 
 export class Router {
@@ -35,7 +35,7 @@ export class Router {
     if (!screen) { this.navigate(this.fallback); return; }
     this.current?.dispose?.();
     this.clearLeaving();
-    const { el, dispose } = screen({ params: params.map(decodeURIComponent), navigate: this.navigate });
+    const { el, dispose } = screen({ params: params.map(decodeURIComponent), navigate: this.navigate, has: (n) => this.screens.has(n) });
     const old = [...this.root.children] as HTMLElement[];
     this.root.replaceChildren(el);
     if (!motionOff()) {
