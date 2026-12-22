@@ -183,8 +183,11 @@ export function initToasts() {
 /**
  * Zoomed bust of a unit's splash art, centred on the face (the registry entry's `focus`).
  * Fills its parent. Falls back to the pixel portrait when the splash is not delivered.
+ *
+ * Cards show a sixth of the painting's width, so they load a strip around the face instead of decoding
+ * the whole painting. Pass `wide` where the CSS zoom (--z) is under 3.2, because the strip would run out.
  */
-export function heroBustEl(heroId: string, tier: number): HTMLElement {
+export function heroBustEl(heroId: string, tier: number, wide = false): HTMLElement {
   const id = bestTierAsset(assetIds.heroSplash, heroId, tier);
   const url = assets.url(id);
   const wrap = h('div.bust');
@@ -195,9 +198,17 @@ export function heroBustEl(heroId: string, tier: number): HTMLElement {
   wrap.style.setProperty('--fx', String(f.x / 100));
   wrap.style.setProperty('--fy', String(f.y / 100));
   wrap.style.setProperty('--ar', String(e.height / e.width));
-  const img = h('img.bust-img', { src: url, alt: '', draggable: false });
+  const strip = wide ? null : assets.bust(id);
+  const img = h('img', { src: strip?.url ?? url, alt: '', draggable: false, decoding: 'async' });
   img.onerror = () => { assets.markBroken(id); fallback(); };
-  wrap.append(img);
+  if (strip) {
+    // The box keeps the size of the full painting, so the CSS that places it is the same either way.
+    img.style.cssText = `position:absolute;top:0;height:100%;max-width:none;left:${strip.x * 100}%;width:${strip.w * 100}%`;
+    wrap.append(h('div.bust-img', { style: { aspectRatio: `${e.width} / ${e.height}` } }, img));
+  } else {
+    img.className = 'bust-img';
+    wrap.append(img);
+  }
   return wrap;
 }
 

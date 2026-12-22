@@ -43,8 +43,8 @@ export const storyScreen: Screen = ({ navigate, params }) => {
 
   function speakerArt(id: string): HTMLElement | null {
     if (id === 'narrator') return null;
-    if (game.db.heroes.has(id)) return heroBustEl(id, game.player.heroes.find((x) => x.heroId === id)?.tier ?? 1);
-    if (id === 'amtrix') return heroBustEl(id, 1);
+    if (game.db.heroes.has(id)) return heroBustEl(id, game.player.heroes.find((x) => x.heroId === id)?.tier ?? 1, true);
+    if (id === 'amtrix') return heroBustEl(id, 1, true);
     if (assets.url(`story.${id}`)) return spriteEl(`story.${id}`, { kind: 'icon', label: '', color: '#fff' }, { height: 420, className: 'story-bust' });
     if (game.db.enemies.has(id)) return spriteEl(assetIds.enemyIdle(id), { kind: 'enemy', enemyId: id }, { height: game.db.enemy(id).boss ? 260 : 170, className: 'story-sprite' });
     return h('div.story-medal', { style: { '--el': CAST[id]?.color ?? '#c9a54a' } as unknown as CSSStyleDeclaration }, (CAST[id]?.name ?? id).replace('Elder ', '')[0]);

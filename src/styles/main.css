@@ -588,7 +588,7 @@ h2 { font-size: 1.35rem; font-weight: 900; } h3 { font-weight: 900; }
 .menu-scene .banner.b2 { animation-delay: -1.8s; }
 @keyframes sway { from { transform: skewX(-3deg); } to { transform: skewX(3deg); } }
 .menu-scene.painted .screen-bg { filter: none; image-rendering: auto; }
-.scene-glow { position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 55%, #58e0c822, transparent 60%); animation: portal 4s ease-in-out infinite alternate; }
+.scene-glow { position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 55%, #58e0c822, transparent 60%); } /* still: pulsing a full-screen layer redrew the whole menu every frame */
 
 .hub-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; padding: calc(8px + var(--safe-top)) 8px 0; max-width: none; grid-template-columns: none; }
 .level-panel { display: flex; align-items: center; gap: 8px; padding: 6px 12px 6px 6px; border-radius: 12px; background: linear-gradient(#14263acc, #0b1420e6); border: 2px solid var(--gold); box-shadow: 0 4px 10px #0009, inset 0 1px 0 #ffffff1f; min-width: 0; }
@@ -814,7 +814,7 @@ h2 { font-size: 1.35rem; font-weight: 900; } h3 { font-weight: 900; }
 .skin-m-top .hub-top .settings-btn { flex: none; width: 30px; height: 30px; min-height: 30px; font-size: 0.95rem; }
 .skin-m-top .hub-top { position: relative; }
 /* Unit cards: the painted frame sits over the bust; the name goes on its teal plate. */
-.skin-m-card .team-card { border: 0; border-radius: 0; background: radial-gradient(120% 70% at 50% 30%, color-mix(in srgb, var(--el) 45%, #0b1420), #07101a 80%); box-shadow: none; overflow: visible; filter: drop-shadow(0 6px 10px #000c); }
+.skin-m-card .team-card { border: 0; border-radius: 0; background: radial-gradient(120% 70% at 50% 30%, color-mix(in srgb, var(--el) 45%, #0b1420), #07101a 80%); box-shadow: 0 6px 10px #000c; overflow: visible; } /* not a drop-shadow filter: that was re-blurred every frame */
 .skin-m-card .team-card .bust { inset: 3% 3% 2% 3%; }
 .skin-m-card .team-card::after { content: ''; position: absolute; inset: 0; z-index: 1; pointer-events: none; background: var(--skin-m-card) center / 100% 100% no-repeat; }
 .skin-m-card .team-card .card-name { bottom: 1.6%; height: 7.2%; display: grid; place-items: center; font-size: 0.74rem; }

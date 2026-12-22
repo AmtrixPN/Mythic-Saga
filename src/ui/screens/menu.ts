@@ -137,7 +137,6 @@ export const menuScreen: Screen = ({ navigate }) => {
       const d = Math.min(1, Math.abs(k - pos));
       c.style.transform = `scale(${1 - 0.16 * d})`;
       c.style.opacity = String(1 - 0.5 * d);
-      c.style.filter = d > 0.01 ? `saturate(${1 - 0.4 * d}) brightness(${1 - 0.2 * d})` : '';
     });
   };
   const setActive = (i: number) => {

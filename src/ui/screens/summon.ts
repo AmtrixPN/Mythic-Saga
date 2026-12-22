@@ -53,7 +53,7 @@ export const summonScreen: Screen = ({ navigate }) => {
     const evolved = best !== assetIds.heroSplash(def.id, 1) && !!assets.url(best);
     strip.setAttribute('style', `--el: ${ELEMENT_COLORS[def.element]}`);
     strip.replaceChildren(
-      h('div.sm-strip-art', null, heroBustEl(def.id, 1)),
+      h('div.sm-strip-art', null, heroBustEl(def.id, 1, true)),
       h('div.sm-strip-text', null, h('b', null, endsAt ? 'Limited-time summon' : 'Featured summon'), h('h2', null, banner.name), h('span.sm-time')));
     card.replaceChildren(h('div.sm-card-in', { class: evolved ? 'evolved' : 'single', style: el },
       h('div.sm-bg'), h('div.sm-slash'),
