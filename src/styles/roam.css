@@ -1,0 +1,65 @@
+/* Open world (screens/roam.ts). The world is one canvas; these are the few controls on top of it. Everything that
+   changes while walking moves by transform or opacity only. */
+.roam-screen { height: var(--stage-h); padding: 0; overflow: hidden; background: #0c1a0c; user-select: none; -webkit-user-select: none; }
+.roam-field { position: absolute; inset: 0; touch-action: none; }
+.roam-canvas { display: block; width: 100%; height: 100%; }
+/* A soft dark rim keeps the controls readable. Drawn once, never animated. */
+.roam-field::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(#04120c8c, transparent 13%, transparent 74%, #04120ca8), radial-gradient(120% 80% at 50% 45%, transparent 62%, #04120c70); }
+
+.roam-stick { position: absolute; left: 146px; bottom: 28px; width: 128px; height: 128px; border-radius: 50%; pointer-events: none; opacity: 0.66; will-change: transform; background: radial-gradient(circle, #0b3a40b8 0 56%, #06222ad9 57% 88%, transparent 89%) center / 100% 100% no-repeat; box-shadow: inset 0 0 0 3px var(--gold), inset 0 0 0 5px #1c1204, inset 0 0 0 6px #f3d98a66; }
+.roam-stick.on { opacity: 0.95; }
+.roam-stick.art { background-color: transparent; box-shadow: none; }
+.roam-knob { position: absolute; left: 35px; top: 35px; width: 58px; height: 58px; border-radius: 50%; will-change: transform; background: radial-gradient(circle at 38% 30%, #9ff5e6, #2aa79c 38%, #0b5a5e 78%); box-shadow: 0 0 0 3px var(--gold), 0 0 0 4px #1c1204, 0 4px 8px #0009; }
+
+.roam-special { position: absolute; padding: 0; border: 0; border-radius: 50%; background: #06222a; cursor: pointer; touch-action: none; box-shadow: 0 0 0 2px #1c1204, 0 4px 8px #0009; }
+.roam-special::before { content: ''; position: absolute; inset: -7px; border-radius: 50%; opacity: 0; background: radial-gradient(circle, transparent 60%, #7ffcf0 64%, #7ffcf000 74%); }
+.roam-special.ready::before { opacity: 1; animation: roam-ready 900ms ease-in-out infinite alternate; }
+.roam-special:active { scale: 0.93; }
+.roam-special:focus-visible { outline: 3px solid #fff; outline-offset: 4px; }
+.rs-face { position: absolute; inset: 6px; border-radius: 50%; overflow: hidden; background: color-mix(in srgb, var(--el) 55%, #0b2a34); }
+.rs-face .bt-face { width: 100%; height: 100%; opacity: 0.6; transition: opacity 160ms; }
+.roam-special.ready .rs-face .bt-face { opacity: 1; }
+.roam-special svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.roam-special svg circle { fill: none; stroke-width: 7; } .rs-back { stroke: #7a6430; } .rs-fill { stroke: #4fe8dc; stroke-linecap: butt; }
+.roam-special.ready .rs-fill { stroke: #ffe58a; }
+.rs-hp { position: absolute; left: 8%; right: 8%; bottom: -9px; height: 7px; padding: 1px; background: #0c0a10; border: 1px solid var(--gold); border-radius: 4px; overflow: hidden; }
+.rs-hp i { display: block; height: 100%; border-radius: 2px; background: linear-gradient(#8af08a, #2f9a48); transform-origin: left; }
+.roam-special.hurt .rs-hp i { background: linear-gradient(#ff9a7a, #c8302a); }
+.roam-special.down .rs-face { filter: grayscale(1) brightness(0.45); }
+.rs-down { position: absolute; inset: 0; display: grid; place-items: center; color: #fff; font: 900 1.5rem/1 var(--font-num, var(--font-body)); text-shadow: var(--outline); pointer-events: none; }
+@keyframes roam-ready { from { opacity: 0.45; } to { opacity: 1; } }
+
+.roam-top { position: absolute; left: 10px; top: calc(10px + var(--safe-top)); display: flex; gap: 8px; align-items: center; pointer-events: none; }
+.roam-top button { pointer-events: auto; }
+.roam-goal { display: flex; gap: 14px; align-items: center; height: 34px; padding: 0 14px; color: var(--ivory); background: #04161cd9; border: 1px solid var(--gold); border-radius: 4px; font: 700 1.05rem/1 var(--font-display); text-shadow: var(--royal-shadow); }
+.roam-goal span { display: inline-flex; align-items: center; gap: 5px; } .roam-goal b { font: 900 0.98rem/1 var(--font-num, var(--font-body)); color: #fff; }
+.roam-toggles { position: absolute; left: 10px; top: calc(56px + var(--safe-top)); display: grid; gap: 7px; }
+.roam-toggle { display: flex; justify-content: space-between; align-items: center; gap: 10px; width: 146px; height: 36px; padding: 0 11px; white-space: nowrap; color: var(--ivory); background: linear-gradient(#0b2a34e6, #071d26e6); border: 1px solid #c9a54a99; border-radius: 4px; font: 700 0.96rem/1 var(--font-display); text-shadow: var(--royal-shadow); cursor: pointer; touch-action: manipulation; }
+.roam-toggle b { color: #9fb8b8; font: 900 0.82rem/1 var(--font-body); }
+.roam-toggle[aria-pressed="true"] { background: linear-gradient(#1b8f88, #0d6266); border-color: var(--gold-hi); } .roam-toggle[aria-pressed="true"] b { color: #fff; }
+.roam-toggle::after { content: ''; position: absolute; }
+
+.roam-map { position: absolute; right: 10px; top: calc(10px + var(--safe-top)); width: 88px; height: 142px; padding: 0; overflow: hidden; background: #071410; border: 2px solid var(--gold); border-radius: 5px; box-shadow: 0 0 0 1px #1c1204, 0 4px 10px #0009; opacity: 0.94; cursor: pointer; z-index: 2; }
+.roam-map-canvas { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; }
+.roam-map.big { width: 316px; height: 520px; right: 52px; top: 84px; opacity: 1; z-index: 5; } .roam-map.big .roam-map-canvas { object-fit: contain; }
+
+.roam-boss { position: absolute; left: 60px; right: 60px; top: calc(166px + var(--safe-top)); text-align: center; pointer-events: none; }
+.roam-boss b { display: block; margin-bottom: 4px; color: var(--ivory); font: 700 1.25rem/1 var(--font-display); text-shadow: var(--outline); }
+.roam-boss span { display: block; height: 14px; padding: 2px; background: #12080a; border: 2px solid var(--gold); border-radius: 4px; }
+.roam-boss i { display: block; height: 100%; background: linear-gradient(#ff8a5a, #b0201c); transform-origin: left; transition: transform 180ms linear; }
+
+.roam-feed { position: absolute; right: 10px; top: calc(162px + var(--safe-top)); display: grid; gap: 4px; justify-items: end; pointer-events: none; }
+.roam-boss:not([hidden]) ~ .roam-feed { top: calc(216px + var(--safe-top)); }
+.roam-line { display: flex; align-items: center; gap: 6px; padding: 3px 9px; color: #fff; background: #04161cd0; border-radius: 4px; font: 800 0.86rem/1.2 var(--font-body); animation: roam-line 200ms var(--ease-out); transition: opacity 350ms; } .roam-line.out { opacity: 0; }
+@keyframes roam-line { from { opacity: 0; transform: translateX(24px); } }
+
+.roam-banner { position: absolute; left: 0; right: 0; top: calc(284px + var(--safe-top)); padding: 10px 24px 12px; display: grid; gap: 4px; justify-items: center; text-align: center; opacity: 0; pointer-events: none; transition: opacity 260ms; background: linear-gradient(90deg, transparent, #04161cd9 24% 76%, transparent); }
+.roam-banner.show { opacity: 1; }
+.roam-banner b { color: var(--ivory); font: 700 1.7rem/1.05 var(--font-display); text-shadow: var(--outline); } .roam-banner span { color: #d8efe8; font: 800 0.95rem/1.2 var(--font-body); text-shadow: var(--outline); }
+.roam-overlay { position: absolute; inset: 0; pointer-events: none; overflow: hidden; z-index: 6; }
+
+.roam-loading { position: absolute; inset: 0; z-index: 8; display: grid; align-content: center; justify-items: center; gap: 12px; padding: 0 40px; text-align: center; background: radial-gradient(circle at 50% 42%, #14443c, #06181a 70%); transition: opacity 360ms; } .roam-loading.out { opacity: 0; pointer-events: none; }
+.roam-loading h2 { margin: 0; font-size: 1.9rem; } .roam-loading p { margin: 0; color: #cfe5de; font-weight: 700; }
+.roam-load-sigil { position: static; width: 150px; height: 150px; color: var(--gold); }
+.roam-load-bar { width: 230px; height: 12px; padding: 2px; background: #03141a; border: 2px solid var(--gold); border-radius: 4px; } .roam-load-bar i { display: block; height: 100%; background: linear-gradient(#7ffcf0, #1b8f88); transform: scaleX(0); transform-origin: left; }
+@media (prefers-reduced-motion: reduce) { .roam-special.ready::before { animation: none; } }

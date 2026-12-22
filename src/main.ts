@@ -9,6 +9,7 @@ import './styles/summon.css';
 import './styles/kit.css';
 import './styles/battle.css';
 import './styles/storage.css';
+import './styles/roam.css';
 import { initStage } from './ui/stage';
 import { game } from './core/game';
 import { Router } from './ui/router';
@@ -26,6 +27,7 @@ import { starterScreen } from './ui/screens/starter';
 import { introScreen } from './ui/screens/intro';
 import { storyScreen } from './ui/screens/story';
 import { worldScreen } from './ui/screens/world';
+import { roamScreen } from './ui/screens/roam';
 import { villageScreen } from './ui/screens/village';
 import { expeditionsScreen } from './ui/screens/expeditions';
 import { forgeScreen } from './ui/screens/forge';
@@ -56,6 +58,7 @@ const router = new Router(root, 'title')
   .register('world', worldScreen)
   .register('story', storyScreen)
   .register('battle', battleScreen)
+  .register('roam', roamScreen)
   .register('village', villageScreen)
   .register('expeditions', expeditionsScreen)
   .register('forge', forgeScreen);

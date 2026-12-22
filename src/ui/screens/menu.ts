@@ -16,11 +16,12 @@ import { TEAM_SIZE, type OwnedHero } from '../../systems/player';
 import { fmt, h } from '../dom';
 import type { Screen } from '../router';
 
-interface Mode { key: string; label: string; sub: string; route?: string; color: string }
+interface Mode { key: string; label: string; sub: string; route?: string; color: string; art?: string }
 
 /** Swipeable game modes in the centre of the hub. Modes without a route show as "coming soon". */
 const MODES: Mode[] = [
   { key: 'quest', label: 'Quest', sub: 'Follow the story', route: 'campaign', color: '#c96a2a' },
+  { key: 'explore', label: 'Explore', sub: 'Roam the Whispering Wilds', route: 'roam', color: '#3a7a3a', art: 'bg.battle.forest' },
   { key: 'expeditions', label: 'Expeditions', sub: 'Send units out to gather resources', route: 'expeditions', color: '#2f9a6a' },
   { key: 'world_map', label: 'World Map', sub: 'Six acts, thirty chapters', route: 'world', color: '#3b8fd9' },
   { key: 'dungeons', label: 'Dungeons', sub: 'Farm evolution materials', color: '#6b5bbf' },
@@ -45,7 +46,7 @@ function navIcon(key: string, label: string, color: string, height: number) {
 /** A mode banner: ChatGPT's `ui.mode.<key>` art when delivered, otherwise a gradient with the mode's icon. */
 function modeArt(m: Mode): HTMLElement {
   // The pill-shaped banner (batch 5) wins; the older square banner is the fallback.
-  const url = assets.url(`ui.modepill.${m.key}`) ?? assets.url(`ui.mode.${m.key}`);
+  const url = assets.url(`ui.modepill.${m.key}`) ?? assets.url(`ui.mode.${m.key}`) ?? (m.art ? assets.url(m.art) : null);
   const art = h('div.mode-art', { style: { '--mode': m.color } as unknown as CSSStyleDeclaration });
   if (url) art.style.backgroundImage = `url(${url})`;
   else art.append(h('div.mode-rune'), navIcon(m.key, m.label, m.color, 88));
