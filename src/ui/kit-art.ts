@@ -79,10 +79,26 @@ function compact(w: number, h: number, shape: (i: number) => string): string {
 const compactBack = compact(240, 96, (i) => `M${i} 48L${32 + i / 2} ${i}H${224 - i / 2}L${240 - i} ${16 + i / 2}V${80 - i / 2}L${224 - i / 2} ${96 - i}H${32 + i / 2}Z`);
 const compactRound = compact(144, 144, (i) => `M${i} 72A${72 - i} ${72 - i} 0 1 1 ${144 - i} 72A${72 - i} ${72 - i} 0 1 1 ${i} 72Z`);
 
+/** Home screen frames (navy and gold, ChatGPT's Home design). `on` is the lit tab of the bottom bar. */
+const NAVY: Fill = ['#18255c', '#0c143a', '#070b22'];
+const LIT: Fill = ['#58b8ff', '#1f5fd8', '#0c2a86'];
+function homeTile(): string {
+  const w = 384, h = 232;
+  return svg(w, h, GOLD + fill(NAVY),
+    `<path d="${cut(w, h, 3, 50)}" fill="#05071a"/><path d="${cut(w, h, 7, 49)}" fill="url(#g)"/><path d="${cut(w, h, 17, 45)}" fill="#05071a"/><path d="${cut(w, h, 21, 44)}" fill="url(#f)"/><path d="${cut(w, h, 27, 41)}" fill="none" stroke="#6f9cff" stroke-opacity=".45" stroke-width="3"/>`
+    + `<path d="M172 226L192 212L212 226L192 231Z" fill="url(#g)"/>`);
+}
+function homeDock(on: boolean): string {
+  const w = 192, h = 204;
+  return svg(w, h, GOLD + fill(on ? LIT : NAVY),
+    `<path d="${cut(w, h, 3, 30)}" fill="#05071a"/><path d="${cut(w, h, 7, 28)}" fill="${on ? '#bfe6ff' : 'url(#g)'}"/><path d="${cut(w, h, on ? 15 : 13, 26)}" fill="#05071a"/><path d="${cut(w, h, 17, 25)}" fill="url(#f)"/><path d="${cut(w, h, 23, 22)}" fill="none" stroke="#9fc4ff" stroke-opacity="${on ? '.8' : '.3'}" stroke-width="3"/>`);
+}
+
 export const KIT: Record<string, string> = {
   button: button(TEAL), button_primary: button(BRIGHT), button_danger: button(CRIMSON), button_quiet: button(DEEP), button_disabled: button(SLATE, true),
   panel: panel(DEEP), tab: tab(DEEP, false), tab_on: tab(BRIGHT, true), diamond: diamond(TEAL), cta: cta(BRIGHT), cta_disabled: cta(SLATE), title: title(TEAL), plate: plate(DEEP), strip: strip(DEEP),
   compact_back: compactBack, compact_square: compact(144, 144, (i) => cut(144, 144, i, 18)), compact_round: compactRound,
+  home_tile: homeTile(), home_dock: homeDock(false), home_dock_on: homeDock(true),
 };
 
 export function applyKit() {

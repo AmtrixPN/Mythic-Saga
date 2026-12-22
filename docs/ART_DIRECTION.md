@@ -2,6 +2,9 @@
 
 Owner: ChatGPT. Approver: Zane. This document is a starting point from Claude's technical side; ChatGPT should expand the style sections.
 
+## Updated portrait UI and character direction (Zane, 2026-12-22)
+See [Home and combat mockups](MOBILE_UI_VISUAL_DIRECTION.md). Use crisp deep navy and gold, bright blue crystal accents and rich saturated elemental colour, not a faded teal wash. Mouthless anime faces, individualized eyes, hair, clothing, weapon silhouettes and poses; hard cel shadows, clear dark outlines, bright highlights. Keep HD art and pixel combat sprites consistent with the same character. T1 should leave room to grow through T8. Three principal Home actions and compact persistent navigation; separate scene art, UI frames, real text and hit targets and preserve aspect ratios on portrait devices. The two concept PNGs are not production textures.
+
 ## Overall style
 - Detailed fantasy **pixel art** for everything shown in combat and menus (sprites, portraits, icons, backgrounds, effects).
 - **High-detail illustrations** for splash art (hero detail, summon reveals, evolution screens).
