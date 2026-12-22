@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-22: Royal label shadow (ChatGPT)
+- Added typography refinement guidance and before/after preview: 1px dark shadow to make short royal labels pop while retaining the serif detail. No game CSS changed; implementation by Claude.
+
 ## 2026-12-22: Royal enamel refinement (ChatGPT)
 - Refined 14 unapproved P10A button/frame PNGs with subtle original crystal textures, layered gold scrollwork and quiet label areas. Existing nine icons unchanged. Added three optional compact frames (AR-735–737): Back 240×96, square and round 144×144. All transparent, text-free. Added Cormorant Garamond Bold WOFF Latin subset and OFL notice for optional regal labels. Updated three previews. No code/data changes; Claude to integrate, verify and keep compact controls' touch targets generously sized.
 
