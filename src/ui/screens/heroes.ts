@@ -5,6 +5,7 @@ import type { OwnedHero } from '../../systems/player';
 import { busyUnits } from '../../systems/expeditions';
 import { atMaxLevel, disenchant, expandStorage, isRecruit, keepReason, orbsFor, recruitCount, storageUpgrade, type KeepReason } from '../../systems/recruits';
 import { confirmDialog, currencyIcon, heroTile, topBar } from '../components/common';
+import { stripTitle } from '../components/kit';
 import { sortedUnits, unitCell, unitFilters, view } from '../components/units';
 import { fmt, h } from '../dom';
 import type { Screen } from '../router';
@@ -109,7 +110,7 @@ export const heroesScreen: Screen = ({ navigate }) => {
 
   const el = h('main.screen.storage-screen', null, backgroundEl('bg.hub'), bar.el,
     h('div.content', null,
-      h('div.storage-head', null, h('h2', null, 'Unit storage'), h('button.btn.btn-small', { onclick: openBag }, 'Items')),
+      h('div.storage-head', null, stripTitle('Unit storage'), h('button.btn.btn-small', { onclick: openBag }, 'Items')),
       filters, grid, codexTitle, codex),
     foot);
   return { el, dispose: bar.dispose };

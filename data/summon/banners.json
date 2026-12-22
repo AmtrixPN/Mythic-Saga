@@ -2,7 +2,7 @@
   {
     "id": "banner_verdant_grimoire",
     "name": "The Verdant Grimoire",
-    "description": "Featured: Aurelle, Keeper of the Verdant Grimoire. Higher chance to summon Aurelle. A featured hero is guaranteed at tier 3 within 30 summons.",
+    "description": "Higher chance to summon the featured unit, and a guaranteed copy at tier 3 within 30 summons.",
     "costSingle": 50,
     "costMulti": 450,
     "multiCount": 10,
@@ -24,6 +24,36 @@
       "cassian",
       "nyx"
     ],
-    "background": "bg.summon_altar"
+    "background": "bg.summon_altar",
+    "rotation": {
+      "start": "2026-12-21T00:00:00Z",
+      "days": 7,
+      "features": [
+        {
+          "hero": "aurelle",
+          "name": "The Verdant Grimoire"
+        },
+        {
+          "hero": "brann",
+          "name": "Oath of Embers"
+        },
+        {
+          "hero": "nerissa",
+          "name": "Song of the Deep"
+        },
+        {
+          "hero": "talon",
+          "name": "Storm on the String"
+        },
+        {
+          "hero": "cassian",
+          "name": "Shield of Dawn"
+        },
+        {
+          "hero": "nyx",
+          "name": "Nightfall Pact"
+        }
+      ]
+    }
   }
 ]

@@ -1,23 +1,24 @@
 import { game } from '../../core/game';
 import { assetIds } from '../../assets/registry';
-import { backgroundEl, spriteEl } from '../../assets/sprite';
+import { spriteEl } from '../../assets/sprite';
 import { ELEMENT_COLORS } from '../../assets/placeholder';
 import { ELEMENT_LABEL, STAT_KEYS, type HeroTierDef } from '../../data/types';
-import type { OwnedHero } from '../../systems/player';
-import { canEvolve, evolve, heroStats, maxTier, useTomes, xpToNext } from '../../systems/progression';
+import { TEAM_SIZE, type OwnedHero } from '../../systems/player';
+import { canEvolve, evolve, heroStats, useTomes, xpToNext } from '../../systems/progression';
 import { infuseRoom, infuseSoul, ownedSouls, soulXpFor } from '../../systems/soulstones';
-import { elementIcon, heroBustEl, heroSplashEl, itemIcon, itemStack, modal, soulIcon, statBar, tierStars, topBar } from '../components/common';
+import { STAT_LABEL, elementScene, heroBustEl, heroSplashEl, itemIcon, itemStack, modal, soulIcon, statBar, statIcon, tierStars, topBar } from '../components/common';
+import { diamondButton, namePlate, tabRow, valueCell } from '../components/kit';
 import { fmt, h, sleep } from '../dom';
 import type { Screen } from '../router';
 import { gearSlots } from '../components/gear';
-
-const STAT_LABEL = { hp: 'HP', atk: 'ATK', def: 'DEF', rec: 'REC' } as const;
+import { stageEl } from '../stage';
+import { gearBonus } from '../../systems/crafting';
 
 function splash(heroId: string, tier: number, height: number, exact = false) {
   return heroSplashEl(heroId, tier, height, exact);
 }
 
-function abilityList(tier: HeroTierDef, heroId: string) {
+export function abilityList(tier: HeroTierDef, heroId: string) {
   const rows: [string, string | null][] = [
     ['Attack', tier.abilities.attack], ['Skill', tier.abilities.skill], ['Ultimate', tier.abilities.ultimate], ['Leader', tier.abilities.leader],
     ...tier.abilities.passives.map((p) => ['Passive', p] as [string, string]),
@@ -36,61 +37,107 @@ function abilityList(tier: HeroTierDef, heroId: string) {
     }));
 }
 
-function header(o: OwnedHero) {
-  const def = game.db.hero(o.heroId);
-  const t = game.db.heroTier(o.heroId, o.tier);
-  return h('section.hero-header.panel', { style: { '--el': ELEMENT_COLORS[def.element] } as unknown as CSSStyleDeclaration },
-    h('div.splash-wrap', null, splash(o.heroId, o.tier, 300)),
-    h('div.hero-info', null,
-      h('div.name-row', null, elementIcon(def.element, 22), h('h2', null, def.name)),
-      h('p.epithet', null, def.epithet),
-      h('p.tier-name', null, `Tier ${o.tier}: ${t.name}`),
-      tierStars(o.tier, def.tiers.length),
-      h('p.class', null, `${ELEMENT_LABEL[def.element]} · ${def.heroClass}`),
-    ));
-}
+type UnitTab = 'stats' | 'skills' | 'gear';
 
-export const heroScreen: Screen = ({ navigate, params }) => {
+/**
+ * Unit detail: splash art over a painted element scene, the name plate, then a framed sheet with
+ * Stats, Skills and Gear tabs. The page itself never scrolls; long tabs scroll inside the frame.
+ */
+export const heroScreen: Screen = ({ navigate, params, has }) => {
   const o = game.hero(params[0]);
-  const bar = topBar('Unit', () => navigate('heroes'));
-  if (!o) { navigate('heroes'); return { el: h('main.screen'), dispose: bar.dispose }; }
+  if (!o) { navigate('heroes'); return { el: h('main.screen') }; }
   const def = game.db.hero(o.heroId);
-  const body = h('div.content');
+  const maxTier = def.tiers.length;
+  let tab: UnitTab = 'stats';
+  const art = h('div.unit-art');
+  const sheet = h('section.unit-sheet.panel', { role: 'tabpanel' });
+
+  function stats(): HTMLElement[] {
+    const t = game.db.heroTier(o!.heroId, o!.tier);
+    const s = heroStats(game.db, o!, game.player.progress.smithing?.level ?? 1);
+    const atMax = o!.level >= t.maxLevel;
+    const need = xpToNext(o!.level, o!.tier);
+    const enhanced = Object.values(o!.infused ?? {}).reduce((a, v) => a + (v ?? 0), 0);
+    const inTeam = game.player.team.includes(o!.uid);
+    const ready = canEvolve(game.db, game.player, o!).ok;
+    return [
+      h('div.us-head', null,
+        h('div.us-thumb', null, heroBustEl(o!.heroId, o!.tier)),
+        h('div.us-level', null, tierStars(o!.tier, maxTier),
+          h('div.us-lv', null, h('b', null, `Level ${o!.level}`), h('span', null, atMax ? 'Max level' : `${fmt(o!.xp)} / ${fmt(need)} XP`)),
+          statBar(atMax ? 1 : o!.xp, atMax ? 1 : need, 'xp'))),
+      h('div.us-grid', null,
+        valueCell('Element', ELEMENT_LABEL[def.element]), valueCell('Type', def.heroClass),
+        valueCell('Enhanced', enhanced ? `+${fmt(enhanced)}` : 'Not yet'), valueCell('Evolution', o!.tier >= maxTier ? 'Final' : `${o!.tier} of ${maxTier}`),
+        ...STAT_KEYS.map((k) => valueCell(STAT_LABEL[k], fmt(s[k]), statIcon(k, 20), 'num'))),
+      h('div.us-actions', null,
+        h('button.btn', { class: atMax ? '' : 'primary', onclick: () => openLevelUp(o!, render, has('feed') ? () => navigate(`feed/${o!.uid}`) : undefined) }, 'Level up'),
+        h('button.btn', { class: ready ? 'primary' : '', onclick: () => navigate(`evolve/${o!.uid}`) }, 'Evolve'),
+        h('button.btn', { onclick: () => {
+          if (!inTeam && game.player.team.length < TEAM_SIZE) game.update((p) => { p.team.push(o!.uid); });
+          navigate('team');
+        } }, inTeam || game.player.team.length >= TEAM_SIZE ? 'Edit team' : 'Add to team')),
+    ];
+  }
+
+  function gear(): HTMLElement[] {
+    const b = gearBonus(game.db, o!, game.player.progress.smithing?.level ?? 1);
+    const total = STAT_KEYS.filter((k) => b[k]).map((k) => `+${fmt(b[k])} ${STAT_LABEL[k]}`).join(', ');
+    return [gearSlots(o!, render), h('p.small', null, total ? `Gear bonus: ${total}` : 'Tap a slot to equip gear from the Forge.')];
+  }
 
   function render() {
     const t = game.db.heroTier(o!.heroId, o!.tier);
-    const stats = heroStats(game.db, o!, game.player.progress.smithing?.level ?? 1);
-    const atMax = o!.level >= t.maxLevel;
-    const need = xpToNext(o!.level, o!.tier);
-    const tomes = (['tome_minor', 'tome_greater', 'tome_grand', 'tome_mythic'] as const).map((id) => {
-      const have = game.player.inventory[id] ?? 0;
-      return h('button.btn.tome', { disabled: have === 0 || atMax, onclick: () => { game.update((p) => useTomes(game.db, p, o!, id, 1)); render(); } },
-        itemIcon(id, 24), h('span', null, `${game.db.item(id).name} (${have})`));
-    });
-    body.replaceChildren(
-      header(o!),
-      h('section.panel', null,
-        h('h3', null, `Level ${o!.level} / ${t.maxLevel}`),
-        atMax ? h('p.small.good', null, o!.tier < maxTier(game.db, o!.heroId) ? 'Max level reached. Ready to evolve!' : 'Max level at the final tier.') : h('div', null, statBar(o!.xp, need, 'xp'), h('p.small', null, `${fmt(o!.xp)} / ${fmt(need)} XP`)),
-        h('div.stats', null, ...STAT_KEYS.map((k) => h('div.stat', null, h('span', null, STAT_LABEL[k]), h('b', null, fmt(stats[k]))))),
-        h('div.row', null, ...tomes),
-        h('div.row', null,
-          h('button.btn.primary', { onclick: () => navigate(`evolve/${o!.uid}`) }, o!.tier < maxTier(game.db, o!.heroId) ? 'Evolution' : 'Evolution path'),
-          h('button.btn', { disabled: atMax, onclick: () => navigate(`feed/${o!.uid}`) }, 'Feed units'),
-          h('button.btn', { onclick: () => { game.update((p) => { if (!p.team.includes(o!.uid) && p.team.length < 5) p.team.push(o!.uid); }); navigate('team'); } }, 'Team'))),
-      soulPanel(o!, render),
-      h('section.panel', null, h('h3', null, 'Equipment'), gearSlots(o!, render)),
-      h('section.panel', null, h('h3', null, 'Abilities'), abilityList(t, o!.heroId)),
-      h('section.panel', null, h('h3', null, 'Lore'), h('p', null, def.lore)),
-    );
+    const H = stageEl().clientHeight || 760;
+    art.replaceChildren(splash(o!.heroId, o!.tier, Math.round(Math.min(600, H - 350))));
+    sheet.className = `unit-sheet panel tab-${tab}`;
+    sheet.replaceChildren(...(tab === 'stats' ? stats() : tab === 'gear' ? gear()
+      : [h('p.us-tier', null, t.name), abilityList(t, o!.heroId), h('p.us-lore', null, def.lore)]));
+    sheet.scrollTop = 0;
   }
   render();
-  const el = h('main.screen', null, backgroundEl('bg.hub'), bar.el, body);
-  return { el, dispose: bar.dispose };
+
+  const el = h('main.screen.unit-screen', { style: { '--el': ELEMENT_COLORS[def.element] } as unknown as CSSStyleDeclaration },
+    elementScene(def.element), art,
+    h('button.unit-restore', { onclick: () => el.classList.remove('art-only'), 'aria-label': 'Show details' }),
+    diamondButton('‹', 'Back', () => navigate('heroes'), 'Back'),
+    diamondButton('⌕', 'View art', () => el.classList.add('art-only'), 'View art'),
+    h('div.unit-bottom', null,
+      namePlate(def.name, def.element),
+      h('p.unit-epithet', null, def.epithet),
+      tabRow<UnitTab>([['stats', 'Stats'], ['skills', 'Skills'], ['gear', 'Gear']], tab, (k) => { tab = k; render(); }),
+      sheet));
+  return { el };
 };
 
+/** Level up dialog: tomes and soul stones, plus feeding other units when that screen exists. */
+export function openLevelUp(o: OwnedHero, onChange: () => void, feed?: () => void) {
+  const body = h('div.levelup');
+  const m = modal(body, { className: 'levelup-modal' });
+  const render = () => {
+    const max = game.db.heroTier(o.heroId, o.tier).maxLevel;
+    const atMax = o.level >= max;
+    const need = xpToNext(o.level, o.tier);
+    const tomes = (['tome_minor', 'tome_greater', 'tome_grand', 'tome_mythic'] as const).map((id) => {
+      const have = game.player.inventory[id] ?? 0;
+      return h('button.soul-row', { disabled: have === 0 || atMax, onclick: () => { game.update((p) => useTomes(game.db, p, o, id, 1)); refresh(); } },
+        itemIcon(id, 28), h('span', null, h('div.sr-name', null, game.db.item(id).name), h('div.sr-sub', null, `+${fmt(game.db.item(id).xp ?? 0)} XP`)), h('b.sr-qty', null, `×${have}`));
+    });
+    body.replaceChildren(...[
+      h('h2', null, `${game.db.hero(o.heroId).name}, level ${o.level}`),
+      statBar(atMax ? 1 : o.xp, atMax ? 1 : need, 'xp'),
+      h('p.small', { class: atMax ? 'good' : '' }, atMax ? (o.tier < game.db.hero(o.heroId).tiers.length ? 'Max level reached. Evolve to go further.' : 'Max level at the final evolution.') : `${fmt(o.xp)} / ${fmt(need)} XP, max level ${max}`),
+      h('h3', null, 'Tomes'), h('div.soul-list', null, ...tomes),
+      ...soulSection(o, refresh),
+      h('div.us-actions', null, h('button.btn.btn-ghost', { onclick: () => m.close() }, 'Close'), feed ? h('button.btn.primary', { onclick: () => { m.close(); feed(); } }, 'Feed units') : null),
+    ].filter((n): n is HTMLElement => !!n));
+  };
+  const refresh = () => { render(); onChange(); };
+  render();
+}
+
 /** Soul infusion: feed dropped soul stones to the unit. Its own element gives double XP. */
-function soulPanel(o: OwnedHero, render: () => void): HTMLElement {
+function soulSection(o: OwnedHero, render: () => void): (HTMLElement | null)[] {
   const def = game.db.hero(o.heroId);
   const souls = ownedSouls(game.db, game.player);
   const atMax = o.level >= game.db.heroTier(o.heroId, o.tier).maxLevel;
@@ -104,10 +151,10 @@ function soulPanel(o: OwnedHero, render: () => void): HTMLElement {
   };
   const matching = souls.filter((x) => game.db.item(x.itemId).soul!.element === def.element && !game.db.item(x.itemId).soul!.trait);
   const infused = Object.entries(o.infused ?? {}).filter(([, v]) => v);
-  return h('section.panel.soul-panel', null,
-    h('h3', null, 'Soul infusion'),
-    h('p.small', null, `Feed soul stones to ${def.name}. ${ELEMENT_LABEL[def.element]} stones give double XP. Radiant stones also add a stat for good, up to a limit that grows with each evolution.`),
-    infused.length ? h('p.small.good', null, `Infused bonus: ${infused.map(([k, v]) => `+${v} ${k.toUpperCase()}`).join(' · ')}`) : null,
+  return [
+    h('h3', null, 'Soul stones'),
+    h('p.small', null, `${ELEMENT_LABEL[def.element]} stones give ${def.name} double XP. Radiant stones also add a stat for good, up to a limit that grows with each evolution.`),
+    infused.length ? h('p.small.good', null, `Infused bonus: ${infused.map(([k, v]) => `+${v} ${k.toUpperCase()}`).join(', ')}`) : null,
     souls.length ? h('div.soul-list', null, ...souls.map(({ itemId, qty }) => {
       const it = game.db.item(itemId);
       const sx = it.soul!;
@@ -120,20 +167,20 @@ function soulPanel(o: OwnedHero, render: () => void): HTMLElement {
         h('span', null, h('div.sr-name', null, it.name), h('div.sr-sub', null, sub)),
         h('b.sr-qty', null, `×${qty}`));
     })) : h('p.small', null, 'No soul stones yet. Monsters drop them when you clear quests.'),
-    matching.length && !atMax ? h('div.soul-actions', null, h('button.btn.primary', { onclick: () => { for (const m of matching) infuse(m.itemId, m.qty); } }, `Infuse all ${ELEMENT_LABEL[def.element]} stones`)) : null);
+    matching.length && !atMax ? h('div.soul-actions', null, h('button.btn.primary', { onclick: () => { for (const m of matching) infuse(m.itemId, m.qty); } }, `Infuse all ${ELEMENT_LABEL[def.element]} stones`)) : null];
 }
 
-/** Evolution screen: the 8-tier path, a preview of any tier, requirements and the evolve sequence. */
+/** Evolution screen: the tier path, a preview of any tier, requirements and the evolve sequence. */
 export const evolveScreen: Screen = ({ navigate, params }) => {
   const o = game.hero(params[0]);
   const bar = topBar('Evolution', () => navigate(o ? `hero/${o.uid}` : 'heroes'));
   if (!o) { navigate('heroes'); return { el: h('main.screen'), dispose: bar.dispose }; }
   const def = game.db.hero(o.heroId);
-  let preview = Math.min(maxTier(game.db, o!.heroId), o.tier + 1);
+  let preview = Math.min(def.tiers.length, o.tier + 1);
   const body = h('div.content');
 
   function render() {
-    const track = h('div.tier-track', null, ...def.tiers.map((t) => h('button.tier-node', {
+    const track = h('div.tier-track', { style: { gridTemplateColumns: `repeat(${def.tiers.length}, minmax(0, 1fr))` } }, ...def.tiers.map((t) => h('button.tier-node', {
       class: [t.tier <= o!.tier ? 'unlocked' : 'locked', t.tier === o!.tier ? 'current' : '', t.tier === preview ? 'previewing' : ''].join(' '),
       onclick: () => { preview = t.tier; render(); }, 'aria-label': `Preview tier ${t.tier}`,
     }, h('div.node-bust', null, heroBustEl(o!.heroId, t.tier)), h('span.node-stars', null, `${t.tier}★`))));
@@ -160,7 +207,7 @@ export const evolveScreen: Screen = ({ navigate, params }) => {
         h('div', null,
           h('h3', null, `Tier ${preview}: ${pt.name}`), tierStars(preview, def.tiers.length),
           h('p.small', null, preview > o!.tier ? 'Not yet unlocked' : preview === o!.tier ? 'Current form' : 'Past form'),
-          h('p.small', null, `Max level ${pt.maxLevel} · HP ${fmt(pt.maxStats.hp)} · ATK ${fmt(pt.maxStats.atk)} at max`),
+          h('p.small', null, `Max level ${pt.maxLevel}, with ${fmt(pt.maxStats.hp)} HP and ${fmt(pt.maxStats.atk)} ATK`),
           abilityList(pt, o!.heroId))),
       req);
   }
@@ -181,10 +228,10 @@ export const evolveScreen: Screen = ({ navigate, params }) => {
     const t = game.db.heroTier(o!.heroId, o!.tier);
     stage.after(h('div.evo-text', null, h('h2', null, 'Evolution!'), h('p', null, `${def.name} became ${t.name}`), tierStars(o!.tier, def.tiers.length),
       t.companions.length ? h('p.good', null, `Companion${t.companions.length > 1 ? 's' : ''}: ${t.companions.map((c) => def.companions.find((x) => x.id === c)!.name).join(' and ')}`) : null,
-      h('button.btn.primary', { onclick: () => { m.close(); preview = Math.min(maxTier(game.db, o!.heroId), o!.tier + 1); render(); } }, 'Continue')));
+      h('button.btn.primary', { onclick: () => { m.close(); preview = Math.min(def.tiers.length, o!.tier + 1); render(); } }, 'Continue')));
   }
 
   render();
-  const el = h('main.screen', null, backgroundEl('bg.summon_altar'), bar.el, body);
+  const el = h('main.screen.evolve-screen', null, elementScene(def.element), bar.el, body);
   return { el, dispose: bar.dispose };
 };

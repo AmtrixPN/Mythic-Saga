@@ -2727,6 +2727,540 @@ Summary: 84 assets. P0: 25, P1: 55, P2: 4.
 - **Status:** requested
 - **Description:** A wide cone of embers and ash rolling from right to left across the hero line. Horizontal sprite sheet, 8 frames of 256x128, transparent, additive-looking glow. Played centred on the target(s).
 
+## Batch 12: enemies that join the player (Zane, 2026-12-22)
+
+Enemies the player beats can join as units and sit in the unit storage grid. Each needs one square portrait. Act I (P1) first, then the rest.
+
+#### AR-630 · Soul orb (currency)
+
+- **Asset ID:** `icon.currency.orbs`
+- **Path:** `public/assets/icons/currency_orbs.png`
+- **Size:** 32x32 px
+- **Format:** PNG, transparent background, pixel art (hard edges, no anti-aliasing blur)
+- **Priority:** P1
+- **Status:** requested
+- **Description:** A round violet spirit orb with a soft white swirl inside and a thin gold ring. A currency, so it must not look like a faceted soul stone. 32x32 pixel-art icon in the same style as the gem and gold icons, transparent background, 1px dark outline so it reads on any panel.
+
+#### AR-631 · Moss Slime: portrait
+
+- **Asset ID:** `enemy.moss_slime.portrait`
+- **Path:** `public/assets/enemies/moss_slime/portrait.png`
+- **Size:** 256x256 px
+- **Format:** PNG, transparent background, smooth painted art
+- **Priority:** P1
+- **Status:** requested
+- **Description:** A wobbling green slime covered in moss and tiny mushrooms. Earth element. Head-and-shoulders portrait for a square unit tile and the battle panels, FACING LEFT, the head filling about two thirds of the frame, clean smooth painted art (not pixel art), transparent background. Main colours #5f9d3c, #2f5a24, accent #d9e66b.
+
+#### AR-632 · Ember Imp: portrait
+
+- **Asset ID:** `enemy.ember_imp.portrait`
+- **Path:** `public/assets/enemies/ember_imp/portrait.png`
+- **Size:** 256x256 px
+- **Format:** PNG, transparent background, smooth painted art
+- **Priority:** P1
+- **Status:** requested
+- **Description:** A small horned imp with a burning tail and a mischievous grin. Fire element. Head-and-shoulders portrait for a square unit tile and the battle panels, FACING LEFT, the head filling about two thirds of the frame, clean smooth painted art (not pixel art), transparent background. Main colours #c0442a, #5a1d14, accent #ffb347.
+
+#### AR-633 · Brook Crab: portrait
+
+- **Asset ID:** `enemy.brook_crab.portrait`
+- **Path:** `public/assets/enemies/brook_crab/portrait.png`
+- **Size:** 256x256 px
+- **Format:** PNG, transparent background, smooth painted art
+- **Priority:** P1
+- **Status:** requested
+- **Description:** A river crab with a mossy blue shell and oversized claws. Water element. Head-and-shoulders portrait for a square unit tile and the battle panels, FACING LEFT, the head filling about two thirds of the frame, clean smooth painted art (not pixel art), transparent background. Main colours #3d7fb6, #1f3e63, accent #a5e4ff.
+
+#### AR-634 · Storm Wisp: portrait
+
+- **Asset ID:** `enemy.storm_wisp.portrait`
+- **Path:** `public/assets/enemies/storm_wisp/portrait.png`
+- **Size:** 256x256 px
+- **Format:** PNG, transparent background, smooth painted art
+- **Priority:** P1
+- **Status:** requested
+- **Description:** A crackling yellow orb of living lightning with a tiny face. Lightning element. Head-and-shoulders portrait for a square unit tile and the battle panels, FACING LEFT, the head filling about two thirds of the frame, clean smooth painted art (not pixel art), transparent background. Main colours #e8d24a, #6b5bbf, accent #ffffff.
+
+#### AR-635 · Grave Thrall: portrait
+
+- **Asset ID:** `enemy.grave_thrall.portrait`
+- **Path:** `public/assets/enemies/grave_thrall/portrait.png`
+- **Size:** 256x256 px
+- **Format:** PNG, transparent background, smooth painted art
+- **Priority:** P1
+- **Status:** requested
+- **Description:** A hunched skeletal servant wrapped in tattered violet cloth. Dark element. Head-and-shoulders portrait for a square unit tile and the battle panels, FACING LEFT, the head filling about two thirds of the frame, clean smooth painted art (not pixel art), transparent background. Main colours #4a3a5e, #1e1828, accent #b07cff.
+
+#### AR-636 · Orc Grunt: portrait
+
+- **Asset ID:** `enemy.orc_grunt.portrait`
+- **Path:** `public/assets/enemies/orc_grunt/portrait.png`
+- **Size:** 256x256 px
+- **Format:** PNG, transparent background, smooth painted art
+- **Priority:** P1
+- **Status:** requested
+- **Description:** A green orc warrior with pale, empty eyes, patched leather armour and a chipped axe. Earth element. Head-and-shoulders portrait for a square unit tile and the battle panels, FACING LEFT, the head filling about two thirds of the frame, clean smooth painted art (not pixel art), transparent background. Main colours #6f8f4a, #4a3524, accent #d9d0a0.
+
+#### AR-637 · Orc Spearhand: portrait
+
+- **Asset ID:** `enemy.orc_spearhand.portrait`
+- **Path:** `public/assets/enemies/orc_spearhand/portrait.png`
+- **Size:** 256x256 px
+- **Format:** PNG, transparent background, smooth painted art
+- **Priority:** P1
+- **Status:** requested
+- **Description:** A lean orc in a boar-hide hood carrying a bundle of throwing spears. Earth element. Head-and-shoulders portrait for a square unit tile and the battle panels, FACING LEFT, the head filling about two thirds of the frame, clean smooth painted art (not pixel art), transparent background. Main colours #7f9a55, #5a4630, accent #c9d3dc.
+
+#### AR-638 · Bog Lurker: portrait
+
+- **Asset ID:** `enemy.bog_lurker.portrait`
+- **Path:** `public/assets/enemies/bog_lurker/portrait.png`
+- **Size:** 256x256 px
+- **Format:** PNG, transparent background, smooth painted art
+- **Priority:** P1
+- **Status:** requested
+- **Description:** A wide, toad-like swamp beast with reeds growing from its back. Water element. Head-and-shoulders portrait for a square unit tile and the battle panels, FACING LEFT, the head filling about two thirds of the frame, clean smooth painted art (not pixel art), transparent background. Main colours #46603a, #26351f, accent #b7d36a.
+
+#### AR-639 · Mire Witch: portrait
+
+- **Asset ID:** `enemy.mire_witch.portrait`
+- **Path:** `public/assets/enemies/mire_witch/portrait.png`
+- **Size:** 256x256 px
+- **Format:** PNG, transparent background, smooth painted art
+- **Priority:** P1
+- **Status:** requested
+- **Description:** A stooped witch in a cloak of moss and crow feathers, holding a lantern of green light. Dark element. Head-and-shoulders portrait for a square unit tile and the battle panels, FACING LEFT, the head filling about two thirds of the frame, clean smooth painted art (not pixel art), transparent background. Main colours #4f4a66, #2a2438, accent #9fe07a.
+
+#### AR-640 · Orc Brute: portrait
+
+- **Asset ID:** `enemy.orc_brute.portrait`
+- **Path:** `public/assets/enemies/orc_brute/portrait.png`
+- **Size:** 256x256 px
+- **Format:** PNG, transparent background, smooth painted art
+- **Priority:** P1
+- **Status:** requested
+- **Description:** A massive orc with one iron arm guard and a tree-trunk club. Earth element. Head-and-shoulders portrait for a square unit tile and the battle panels, FACING LEFT, the head filling about two thirds of the frame, clean smooth painted art (not pixel art), transparent background. Main colours #5f7f3f, #3a2a1c, accent #c96a2a.
+
+#### AR-641 · Dire Boar: portrait
+
+- **Asset ID:** `enemy.dire_boar.portrait`
+- **Path:** `public/assets/enemies/dire_boar/portrait.png`
+- **Size:** 256x256 px
+- **Format:** PNG, transparent background, smooth painted art
+- **Priority:** P1
+- **Status:** requested
+- **Description:** A war boar with broken tusks, a spiked harness and a scarred snout. Earth element. Head-and-shoulders portrait for a square unit tile and the battle panels, FACING LEFT, the head filling about two thirds of the frame, clean smooth painted art (not pixel art), transparent background. Main colours #6a4a34, #3a261a, accent #efe2c0.
+
+#### AR-642 · War Drummer: portrait
+
+- **Asset ID:** `enemy.war_drummer.portrait`
+- **Path:** `public/assets/enemies/war_drummer/portrait.png`
+- **Size:** 256x256 px
+- **Format:** PNG, transparent background, smooth painted art
+- **Priority:** P1
+- **Status:** requested
+- **Description:** An orc with a great hide drum strapped to the chest and two bone beaters. Lightning element. Head-and-shoulders portrait for a square unit tile and the battle panels, FACING LEFT, the head filling about two thirds of the frame, clean smooth painted art (not pixel art), transparent background. Main colours #7a8a4a, #5a2f22, accent #e8c24a.
+
+#### AR-643 · Cinder Hound: portrait
+
+- **Asset ID:** `enemy.cinder_hound.portrait`
+- **Path:** `public/assets/enemies/cinder_hound/portrait.png`
+- **Size:** 256x256 px
+- **Format:** PNG, transparent background, smooth painted art
+- **Priority:** P1
+- **Status:** requested
+- **Description:** A lean black hound with glowing cracks in its hide and smoke at its jaws. Fire element. Head-and-shoulders portrait for a square unit tile and the battle panels, FACING LEFT, the head filling about two thirds of the frame, clean smooth painted art (not pixel art), transparent background. Main colours #4a2a22, #1f1412, accent #ff8a3a.
+
+#### AR-644 · Orc Shaman: portrait
+
+- **Asset ID:** `enemy.orc_shaman.portrait`
+- **Path:** `public/assets/enemies/orc_shaman/portrait.png`
+- **Size:** 256x256 px
+- **Format:** PNG, transparent background, smooth painted art
+- **Priority:** P1
+- **Status:** requested
+- **Description:** An orc elder with ash markings, a skull staff and a handful of living fire. Fire element. Head-and-shoulders portrait for a square unit tile and the battle panels, FACING LEFT, the head filling about two thirds of the frame, clean smooth painted art (not pixel art), transparent background. Main colours #6f8a50, #7a2f1f, accent #ffb347.
+
+#### AR-645 · Ironhide Troll: portrait
+
+- **Asset ID:** `enemy.ironhide_troll.portrait`
+- **Path:** `public/assets/enemies/ironhide_troll/portrait.png`
+- **Size:** 256x256 px
+- **Format:** PNG, transparent background, smooth painted art
+- **Priority:** P1
+- **Status:** requested
+- **Description:** A hulking troll with skin like rusted iron plates and tiny, puzzled eyes. Earth element. Head-and-shoulders portrait for a square unit tile and the battle panels, FACING LEFT, the head filling about two thirds of the frame, clean smooth painted art (not pixel art), transparent background. Main colours #6d7568, #3c423a, accent #a8b0a0.
+
+#### AR-646 · Orc Warguard: portrait
+
+- **Asset ID:** `enemy.orc_warguard.portrait`
+- **Path:** `public/assets/enemies/orc_warguard/portrait.png`
+- **Size:** 256x256 px
+- **Format:** PNG, transparent background, smooth painted art
+- **Priority:** P1
+- **Status:** requested
+- **Description:** One of the warlord's own guard: black plate, red sash and a two-handed cleaver. Earth element. Head-and-shoulders portrait for a square unit tile and the battle panels, FACING LEFT, the head filling about two thirds of the frame, clean smooth painted art (not pixel art), transparent background. Main colours #587a3e, #5b1f1f, accent #d8b04a.
+
+#### AR-647 · Drowned Sailor: portrait
+
+- **Asset ID:** `enemy.drowned_sailor.portrait`
+- **Path:** `public/assets/enemies/drowned_sailor/portrait.png`
+- **Size:** 256x256 px
+- **Format:** PNG, transparent background, smooth painted art
+- **Priority:** P2
+- **Status:** requested
+- **Description:** A barnacled sailor with seaweed hair, a rusted cutlass and lantern-pale eyes. Water element. Head-and-shoulders portrait for a square unit tile and the battle panels, FACING LEFT, the head filling about two thirds of the frame, clean smooth painted art (not pixel art), transparent background. Main colours #6fa3a0, #24404a, accent #d9e6c0.
+
+#### AR-648 · Reef Crawler: portrait
+
+- **Asset ID:** `enemy.reef_crawler.portrait`
+- **Path:** `public/assets/enemies/reef_crawler/portrait.png`
+- **Size:** 256x256 px
+- **Format:** PNG, transparent background, smooth painted art
+- **Priority:** P2
+- **Status:** requested
+- **Description:** A crab the size of a cart with living coral on its shell. Water element. Head-and-shoulders portrait for a square unit tile and the battle panels, FACING LEFT, the head filling about two thirds of the frame, clean smooth painted art (not pixel art), transparent background. Main colours #c06a5a, #5a2a34, accent #ffd0a0.
+
+#### AR-649 · Gull Harpy: portrait
+
+- **Asset ID:** `enemy.gull_harpy.portrait`
+- **Path:** `public/assets/enemies/gull_harpy/portrait.png`
+- **Size:** 256x256 px
+- **Format:** PNG, transparent background, smooth painted art
+- **Priority:** P2
+- **Status:** requested
+- **Description:** A harpy with ragged gull wings, a hooked beak and a necklace of stolen buttons. Lightning element. Head-and-shoulders portrait for a square unit tile and the battle panels, FACING LEFT, the head filling about two thirds of the frame, clean smooth painted art (not pixel art), transparent background. Main colours #e4e6ea, #6a7684, accent #f0b040.
+
+#### AR-650 · Tide Wisp: portrait
+
+- **Asset ID:** `enemy.tide_wisp.portrait`
+- **Path:** `public/assets/enemies/tide_wisp/portrait.png`
+- **Size:** 256x256 px
+- **Format:** PNG, transparent background, smooth painted art
+- **Priority:** P2
+- **Status:** requested
+- **Description:** A floating curl of seawater with two bright bubbles for eyes. Water element. Head-and-shoulders portrait for a square unit tile and the battle panels, FACING LEFT, the head filling about two thirds of the frame, clean smooth painted art (not pixel art), transparent background. Main colours #5fc0e0, #1f5a80, accent #e0ffff.
+
+#### AR-651 · Coral Golem: portrait
+
+- **Asset ID:** `enemy.coral_golem.portrait`
+- **Path:** `public/assets/enemies/coral_golem/portrait.png`
+- **Size:** 256x256 px
+- **Format:** PNG, transparent background, smooth painted art
+- **Priority:** P2
+- **Status:** requested
+- **Description:** A golem of stacked pink coral with a glowing pearl in its chest. Water element. Head-and-shoulders portrait for a square unit tile and the battle panels, FACING LEFT, the head filling about two thirds of the frame, clean smooth painted art (not pixel art), transparent background. Main colours #d0788a, #4a3a5a, accent #8ff0e0.
+
+#### AR-652 · Pearl Acolyte: portrait
+
+- **Asset ID:** `enemy.pearl_acolyte.portrait`
+- **Path:** `public/assets/enemies/pearl_acolyte/portrait.png`
+- **Size:** 256x256 px
+- **Format:** PNG, transparent background, smooth painted art
+- **Priority:** P2
+- **Status:** requested
+- **Description:** A veiled underwater novice in white robes who swings a pearl censer. Light element. Head-and-shoulders portrait for a square unit tile and the battle panels, FACING LEFT, the head filling about two thirds of the frame, clean smooth painted art (not pixel art), transparent background. Main colours #e8e4f0, #6a8ab0, accent #fff0c0.
+
+#### AR-653 · Lost Siren: portrait
+
+- **Asset ID:** `enemy.siren.portrait`
+- **Path:** `public/assets/enemies/siren/portrait.png`
+- **Size:** 256x256 px
+- **Format:** PNG, transparent background, smooth painted art
+- **Priority:** P2
+- **Status:** requested
+- **Description:** A siren with torn fins and a broken harp, singing the same few notes. Water element. Head-and-shoulders portrait for a square unit tile and the battle panels, FACING LEFT, the head filling about two thirds of the frame, clean smooth painted art (not pixel art), transparent background. Main colours #4a9ab0, #2a3a6a, accent #f0a0c0.
+
+#### AR-654 · Abyss Eel: portrait
+
+- **Asset ID:** `enemy.abyss_eel.portrait`
+- **Path:** `public/assets/enemies/abyss_eel/portrait.png`
+- **Size:** 256x256 px
+- **Format:** PNG, transparent background, smooth painted art
+- **Priority:** P2
+- **Status:** requested
+- **Description:** A long black eel with bars of blue lightning running down its body. Lightning element. Head-and-shoulders portrait for a square unit tile and the battle panels, FACING LEFT, the head filling about two thirds of the frame, clean smooth painted art (not pixel art), transparent background. Main colours #2a3a7a, #141a3a, accent #8fe8ff.
+
+#### AR-655 · Trench Knight: portrait
+
+- **Asset ID:** `enemy.trench_knight.portrait`
+- **Path:** `public/assets/enemies/trench_knight/portrait.png`
+- **Size:** 256x256 px
+- **Format:** PNG, transparent background, smooth painted art
+- **Priority:** P2
+- **Status:** requested
+- **Description:** A knight in corroded deep-sea plate with a teal glow behind the visor. Dark element. Head-and-shoulders portrait for a square unit tile and the battle panels, FACING LEFT, the head filling about two thirds of the frame, clean smooth painted art (not pixel art), transparent background. Main colours #4a5a6a, #1c242e, accent #58e0c8.
+
+#### AR-656 · Sky Raider: portrait
+
+- **Asset ID:** `enemy.sky_raider.portrait`
+- **Path:** `public/assets/enemies/sky_raider/portrait.png`
+- **Size:** 256x256 px
+- **Format:** PNG, transparent background, smooth painted art
+- **Priority:** P2
+- **Status:** requested
+- **Description:** A goggled pirate of the air with a hooked blade and a patched glider. Lightning element. Head-and-shoulders portrait for a square unit tile and the battle panels, FACING LEFT, the head filling about two thirds of the frame, clean smooth painted art (not pixel art), transparent background. Main colours #8a6a4a, #2f4a7a, accent #f0c040.
+
+#### AR-657 · Cloud Ram: portrait
+
+- **Asset ID:** `enemy.cloud_ram.portrait`
+- **Path:** `public/assets/enemies/cloud_ram/portrait.png`
+- **Size:** 256x256 px
+- **Format:** PNG, transparent background, smooth painted art
+- **Priority:** P2
+- **Status:** requested
+- **Description:** A stout ram whose fleece is a small thundercloud. Light element. Head-and-shoulders portrait for a square unit tile and the battle panels, FACING LEFT, the head filling about two thirds of the frame, clean smooth painted art (not pixel art), transparent background. Main colours #eef0f8, #8a90b0, accent #f0d060.
+
+#### AR-658 · Rune Sentinel: portrait
+
+- **Asset ID:** `enemy.rune_sentinel.portrait`
+- **Path:** `public/assets/enemies/rune_sentinel/portrait.png`
+- **Size:** 256x256 px
+- **Format:** PNG, transparent background, smooth painted art
+- **Priority:** P2
+- **Status:** requested
+- **Description:** A square stone guardian with floating fists and blue counting runes. Earth element. Head-and-shoulders portrait for a square unit tile and the battle panels, FACING LEFT, the head filling about two thirds of the frame, clean smooth painted art (not pixel art), transparent background. Main colours #8a8a90, #4a4a58, accent #7fd0ff.
+
+#### AR-659 · Wind Dancer: portrait
+
+- **Asset ID:** `enemy.wind_dancer.portrait`
+- **Path:** `public/assets/enemies/wind_dancer/portrait.png`
+- **Size:** 256x256 px
+- **Format:** PNG, transparent background, smooth painted art
+- **Priority:** P2
+- **Status:** requested
+- **Description:** A ribbon of wind in the rough shape of a dancer. Lightning element. Head-and-shoulders portrait for a square unit tile and the battle panels, FACING LEFT, the head filling about two thirds of the frame, clean smooth painted art (not pixel art), transparent background. Main colours #b0e0d0, #4a8a90, accent #ffffff.
+
+#### AR-660 · Stormwarden: portrait
+
+- **Asset ID:** `enemy.stormwarden.portrait`
+- **Path:** `public/assets/enemies/stormwarden/portrait.png`
+- **Size:** 256x256 px
+- **Format:** PNG, transparent background, smooth painted art
+- **Priority:** P2
+- **Status:** requested
+- **Description:** A soldier in blue and brass armour with a lightning-rod halberd. Lightning element. Head-and-shoulders portrait for a square unit tile and the battle panels, FACING LEFT, the head filling about two thirds of the frame, clean smooth painted art (not pixel art), transparent background. Main colours #3f5a9a, #1f2a4a, accent #f0d850.
+
+#### AR-661 · Thunder Drake: portrait
+
+- **Asset ID:** `enemy.thunder_drake.portrait`
+- **Path:** `public/assets/enemies/thunder_drake/portrait.png`
+- **Size:** 256x256 px
+- **Format:** PNG, transparent background, smooth painted art
+- **Priority:** P2
+- **Status:** requested
+- **Description:** A young two-winged drake with a broken collar and sparks along its horns. Lightning element. Head-and-shoulders portrait for a square unit tile and the battle panels, FACING LEFT, the head filling about two thirds of the frame, clean smooth painted art (not pixel art), transparent background. Main colours #5a6ab8, #2a2a58, accent #ffe060.
+
+#### AR-662 · Echo Shade: portrait
+
+- **Asset ID:** `enemy.echo_shade.portrait`
+- **Path:** `public/assets/enemies/echo_shade/portrait.png`
+- **Size:** 256x256 px
+- **Format:** PNG, transparent background, smooth painted art
+- **Priority:** P2
+- **Status:** requested
+- **Description:** A pale outline of a person, mouth open, always one word behind. Dark element. Head-and-shoulders portrait for a square unit tile and the battle panels, FACING LEFT, the head filling about two thirds of the frame, clean smooth painted art (not pixel art), transparent background. Main colours #8a86a8, #3a3850, accent #e0e0ff.
+
+#### AR-663 · Dune Stalker: portrait
+
+- **Asset ID:** `enemy.dune_stalker.portrait`
+- **Path:** `public/assets/enemies/dune_stalker/portrait.png`
+- **Size:** 256x256 px
+- **Format:** PNG, transparent background, smooth painted art
+- **Priority:** P2
+- **Status:** requested
+- **Description:** A sand-coloured hunting lizard with long legs and a frilled neck. Earth element. Head-and-shoulders portrait for a square unit tile and the battle panels, FACING LEFT, the head filling about two thirds of the frame, clean smooth painted art (not pixel art), transparent background. Main colours #d0a860, #7a5a30, accent #40e0a0.
+
+#### AR-664 · Sand Shaper: portrait
+
+- **Asset ID:** `enemy.sand_shaper.portrait`
+- **Path:** `public/assets/enemies/sand_shaper/portrait.png`
+- **Size:** 256x256 px
+- **Format:** PNG, transparent background, smooth painted art
+- **Priority:** P2
+- **Status:** requested
+- **Description:** A veiled desert mage with sand spiralling around both hands. Earth element. Head-and-shoulders portrait for a square unit tile and the battle panels, FACING LEFT, the head filling about two thirds of the frame, clean smooth painted art (not pixel art), transparent background. Main colours #c89a50, #6a3a2a, accent #ffe8a0.
+
+#### AR-665 · Furnace Thrall: portrait
+
+- **Asset ID:** `enemy.furnace_thrall.portrait`
+- **Path:** `public/assets/enemies/furnace_thrall/portrait.png`
+- **Size:** 256x256 px
+- **Format:** PNG, transparent background, smooth painted art
+- **Priority:** P2
+- **Status:** requested
+- **Description:** A soot-black worker with a small furnace door set into the chest. Fire element. Head-and-shoulders portrait for a square unit tile and the battle panels, FACING LEFT, the head filling about two thirds of the frame, clean smooth painted art (not pixel art), transparent background. Main colours #8a4a3a, #3a1f1a, accent #ffa040.
+
+#### AR-666 · Brass Legionary: portrait
+
+- **Asset ID:** `enemy.brass_legionary.portrait`
+- **Path:** `public/assets/enemies/brass_legionary/portrait.png`
+- **Size:** 256x256 px
+- **Format:** PNG, transparent background, smooth painted art
+- **Priority:** P2
+- **Status:** requested
+- **Description:** A legion soldier in brass scale with a tower shield and a blank faceplate. Fire element. Head-and-shoulders portrait for a square unit tile and the battle panels, FACING LEFT, the head filling about two thirds of the frame, clean smooth painted art (not pixel art), transparent background. Main colours #c8963a, #6a2a1f, accent #fff0b0.
+
+#### AR-667 · Magma Brute: portrait
+
+- **Asset ID:** `enemy.magma_brute.portrait`
+- **Path:** `public/assets/enemies/magma_brute/portrait.png`
+- **Size:** 256x256 px
+- **Format:** PNG, transparent background, smooth painted art
+- **Priority:** P2
+- **Status:** requested
+- **Description:** A walking heap of black rock with lava in its joints. Fire element. Head-and-shoulders portrait for a square unit tile and the battle panels, FACING LEFT, the head filling about two thirds of the frame, clean smooth painted art (not pixel art), transparent background. Main colours #4a2f2a, #231512, accent #ff6a1f.
+
+#### AR-668 · Ash Revenant: portrait
+
+- **Asset ID:** `enemy.ash_revenant.portrait`
+- **Path:** `public/assets/enemies/ash_revenant/portrait.png`
+- **Size:** 256x256 px
+- **Format:** PNG, transparent background, smooth painted art
+- **Priority:** P2
+- **Status:** requested
+- **Description:** A drifting figure of grey ash around one stubborn ember. Dark element. Head-and-shoulders portrait for a square unit tile and the battle panels, FACING LEFT, the head filling about two thirds of the frame, clean smooth painted art (not pixel art), transparent background. Main colours #8a8480, #3a3634, accent #ff9a60.
+
+#### AR-669 · Flame Oracle: portrait
+
+- **Asset ID:** `enemy.flame_oracle.portrait`
+- **Path:** `public/assets/enemies/flame_oracle/portrait.png`
+- **Size:** 256x256 px
+- **Format:** PNG, transparent background, smooth painted art
+- **Priority:** P2
+- **Status:** requested
+- **Description:** A blindfolded oracle in orange silk with three candles for a crown. Fire element. Head-and-shoulders portrait for a square unit tile and the battle panels, FACING LEFT, the head filling about two thirds of the frame, clean smooth painted art (not pixel art), transparent background. Main colours #d06a3a, #5a1f3a, accent #ffe080.
+
+#### AR-670 · Gilded Zealot: portrait
+
+- **Asset ID:** `enemy.gilded_zealot.portrait`
+- **Path:** `public/assets/enemies/gilded_zealot/portrait.png`
+- **Size:** 256x256 px
+- **Format:** PNG, transparent background, smooth painted art
+- **Priority:** P2
+- **Status:** requested
+- **Description:** A smiling pilgrim in white and gold who carries a sun-headed mace. Light element. Head-and-shoulders portrait for a square unit tile and the battle panels, FACING LEFT, the head filling about two thirds of the frame, clean smooth painted art (not pixel art), transparent background. Main colours #f0e0b0, #a07a2a, accent #ffffff.
+
+#### AR-671 · Lantern Monk: portrait
+
+- **Asset ID:** `enemy.lantern_monk.portrait`
+- **Path:** `public/assets/enemies/lantern_monk/portrait.png`
+- **Size:** 256x256 px
+- **Format:** PNG, transparent background, smooth painted art
+- **Priority:** P2
+- **Status:** requested
+- **Description:** A shaven monk with a pole strung with dozens of small lamps. Light element. Head-and-shoulders portrait for a square unit tile and the battle panels, FACING LEFT, the head filling about two thirds of the frame, clean smooth painted art (not pixel art), transparent background. Main colours #d8b878, #6a4a2a, accent #fff4a0.
+
+#### AR-672 · Censer Bearer: portrait
+
+- **Asset ID:** `enemy.censer_bearer.portrait`
+- **Path:** `public/assets/enemies/censer_bearer/portrait.png`
+- **Size:** 256x256 px
+- **Format:** PNG, transparent background, smooth painted art
+- **Priority:** P2
+- **Status:** requested
+- **Description:** A hooded bearer who swings a golden censer of sweet, heavy smoke. Light element. Head-and-shoulders portrait for a square unit tile and the battle panels, FACING LEFT, the head filling about two thirds of the frame, clean smooth painted art (not pixel art), transparent background. Main colours #e8e0d0, #8a6a4a, accent #f0c0ff.
+
+#### AR-673 · Seraph Guard: portrait
+
+- **Asset ID:** `enemy.seraph_guard.portrait`
+- **Path:** `public/assets/enemies/seraph_guard/portrait.png`
+- **Size:** 256x256 px
+- **Format:** PNG, transparent background, smooth painted art
+- **Priority:** P2
+- **Status:** requested
+- **Description:** A winged guardian in gold plate, with a painted-on smile. Light element. Head-and-shoulders portrait for a square unit tile and the battle panels, FACING LEFT, the head filling about two thirds of the frame, clean smooth painted art (not pixel art), transparent background. Main colours #fff0c8, #c0963a, accent #8fe0ff.
+
+#### AR-674 · Mirror Saint: portrait
+
+- **Asset ID:** `enemy.mirror_saint.portrait`
+- **Path:** `public/assets/enemies/mirror_saint/portrait.png`
+- **Size:** 256x256 px
+- **Format:** PNG, transparent background, smooth painted art
+- **Priority:** P2
+- **Status:** requested
+- **Description:** A robed statue with a polished mirror in place of its face. Light element. Head-and-shoulders portrait for a square unit tile and the battle panels, FACING LEFT, the head filling about two thirds of the frame, clean smooth painted art (not pixel art), transparent background. Main colours #cfe0ea, #7a8a9a, accent #ffffff.
+
+#### AR-675 · Grief Wraith: portrait
+
+- **Asset ID:** `enemy.grief_wraith.portrait`
+- **Path:** `public/assets/enemies/grief_wraith/portrait.png`
+- **Size:** 256x256 px
+- **Format:** PNG, transparent background, smooth painted art
+- **Priority:** P2
+- **Status:** requested
+- **Description:** A tall, dripping figure wrapped in thousands of ribbons. Water element. Head-and-shoulders portrait for a square unit tile and the battle panels, FACING LEFT, the head filling about two thirds of the frame, clean smooth painted art (not pixel art), transparent background. Main colours #5a7a9a, #2a344a, accent #c0e0ff.
+
+#### AR-676 · Sun Lion: portrait
+
+- **Asset ID:** `enemy.sun_lion.portrait`
+- **Path:** `public/assets/enemies/sun_lion/portrait.png`
+- **Size:** 256x256 px
+- **Format:** PNG, transparent background, smooth painted art
+- **Priority:** P2
+- **Status:** requested
+- **Description:** A golden lion whose mane is made of slow, bright flame. Fire element. Head-and-shoulders portrait for a square unit tile and the battle panels, FACING LEFT, the head filling about two thirds of the frame, clean smooth painted art (not pixel art), transparent background. Main colours #f0b850, #a0601f, accent #fff6c0.
+
+#### AR-677 · Ink Hound: portrait
+
+- **Asset ID:** `enemy.ink_hound.portrait`
+- **Path:** `public/assets/enemies/ink_hound/portrait.png`
+- **Size:** 256x256 px
+- **Format:** PNG, transparent background, smooth painted art
+- **Priority:** P2
+- **Status:** requested
+- **Description:** A hound made of dripping ink that leaves smudged footprints. Dark element. Head-and-shoulders portrait for a square unit tile and the battle panels, FACING LEFT, the head filling about two thirds of the frame, clean smooth painted art (not pixel art), transparent background. Main colours #22222e, #0c0c14, accent #b8a0ff.
+
+#### AR-678 · Hollow Soldier: portrait
+
+- **Asset ID:** `enemy.hollow_soldier.portrait`
+- **Path:** `public/assets/enemies/hollow_soldier/portrait.png`
+- **Size:** 256x256 px
+- **Format:** PNG, transparent background, smooth painted art
+- **Priority:** P2
+- **Status:** requested
+- **Description:** An empty suit of mismatched armour with grey light where a face should be. Dark element. Head-and-shoulders portrait for a square unit tile and the battle panels, FACING LEFT, the head filling about two thirds of the frame, clean smooth painted art (not pixel art), transparent background. Main colours #7a7a88, #34343f, accent #e0e0f0.
+
+#### AR-679 · Nightmare Stag: portrait
+
+- **Asset ID:** `enemy.nightmare_stag.portrait`
+- **Path:** `public/assets/enemies/nightmare_stag/portrait.png`
+- **Size:** 256x256 px
+- **Format:** PNG, transparent background, smooth painted art
+- **Priority:** P2
+- **Status:** requested
+- **Description:** A huge, thin stag with too many antlers and stars in its hide. Dark element. Head-and-shoulders portrait for a square unit tile and the battle panels, FACING LEFT, the head filling about two thirds of the frame, clean smooth painted art (not pixel art), transparent background. Main colours #3a2f58, #181428, accent #ff70c0.
+
+#### AR-680 · Moon-Eater: portrait
+
+- **Asset ID:** `enemy.moon_eater.portrait`
+- **Path:** `public/assets/enemies/moon_eater/portrait.png`
+- **Size:** 256x256 px
+- **Format:** PNG, transparent background, smooth painted art
+- **Priority:** P2
+- **Status:** requested
+- **Description:** A round, wide-mouthed night beast with a crescent glow in its belly. Water element. Head-and-shoulders portrait for a square unit tile and the battle panels, FACING LEFT, the head filling about two thirds of the frame, clean smooth painted art (not pixel art), transparent background. Main colours #4a5a80, #1c2238, accent #f4f0d0.
+
+#### AR-681 · Quill Wraith: portrait
+
+- **Asset ID:** `enemy.quill_wraith.portrait`
+- **Path:** `public/assets/enemies/quill_wraith/portrait.png`
+- **Size:** 256x256 px
+- **Format:** PNG, transparent background, smooth painted art
+- **Priority:** P2
+- **Status:** requested
+- **Description:** A floating scribe's robe with a ring of red-tipped quills instead of a head. Dark element. Head-and-shoulders portrait for a square unit tile and the battle panels, FACING LEFT, the head filling about two thirds of the frame, clean smooth painted art (not pixel art), transparent background. Main colours #d8d0c0, #2a2030, accent #c02a3a.
+
+#### AR-682 · Void Colossus: portrait
+
+- **Asset ID:** `enemy.void_colossus.portrait`
+- **Path:** `public/assets/enemies/void_colossus/portrait.png`
+- **Size:** 256x256 px
+- **Format:** PNG, transparent background, smooth painted art
+- **Priority:** P2
+- **Status:** requested
+- **Description:** A tower-tall giant cut out of the world, with torn paper at its edges. Dark element. Head-and-shoulders portrait for a square unit tile and the battle panels, FACING LEFT, the head filling about two thirds of the frame, clean smooth painted art (not pixel art), transparent background. Main colours #1a1428, #08060e, accent #8a52c9.
+
 ## Upcoming batches (not requested yet)
 
 - Starter units tiers 2-3, Amtrix tiers 2-8 and his two spectral shadow wolves, separate missile/sigil/impact VFX sheets.

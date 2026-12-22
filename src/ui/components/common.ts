@@ -6,7 +6,7 @@ import { backgroundEl, spriteEl } from '../../assets/sprite';
 import { ELEMENT_COLORS } from '../../assets/placeholder';
 import { soulConfig } from '../../data/content';
 import { isRecruitId } from '../../data/recruits';
-import type { Element, ItemStack } from '../../data/types';
+import type { Element, ItemStack, StatKey } from '../../data/types';
 import type { OwnedHero } from '../../systems/player';
 import { fmt, h } from '../dom';
 import { motionOff } from '../motion';
@@ -39,6 +39,23 @@ export function itemStack(stack: ItemStack, have?: number): HTMLElement {
   return h('div.item-stack', { title: item?.name ?? stack.itemId, class: short ? 'short' : '' },
     itemIcon(stack.itemId),
     h('span.qty', null, have !== undefined ? `${fmt(have)}/${fmt(stack.qty)}` : `×${fmt(stack.qty)}`));
+}
+
+/** Crisp vector stat glyphs until ChatGPT's HD `icon.stat.*` set lands. */
+const STAT_GLYPH: Record<StatKey, string> = {
+  hp: '<path d="M12 21s-7.5-4.6-9.3-9.4C1.4 8 3.6 4.5 7.1 4.5c2 0 3.6 1.1 4.9 2.9 1.3-1.8 2.9-2.9 4.9-2.9 3.5 0 5.7 3.5 4.4 7.1C19.5 16.4 12 21 12 21z"/>',
+  atk: '<path d="M19.5 3l1.5 1.5-9.8 9.8 1.6 1.6-1.4 1.4-1.6-1.6L6 19.5l-1.5-1.5 3.8-3.8-1.6-1.6 1.4-1.4 1.6 1.6L19.5 3z"/><path d="M4 17l3 3-2 1-2-2z"/>',
+  def: '<path d="M12 2l8 3v6c0 5-3.4 9.2-8 11-4.6-1.8-8-6-8-11V5l8-3z"/>',
+  rec: '<path d="M10 3h4v7h7v4h-7v7h-4v-7H3v-4h7z"/>',
+};
+export const STAT_LABEL: Record<StatKey, string> = { hp: 'HP', atk: 'ATK', def: 'DEF', rec: 'REC' };
+
+export function statIcon(stat: StatKey, size = 22): HTMLElement {
+  const id = `icon.stat.${stat}`;
+  if (assets.url(id)) return spriteEl(id, { kind: 'icon', label: STAT_LABEL[stat], color: '#f3d98a' }, { height: size, className: 'icon', alt: '' });
+  const s = h('span.stat-glyph', { class: stat, 'aria-hidden': 'true' });
+  s.innerHTML = `<svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill="currentColor">${STAT_GLYPH[stat]}</svg>`;
+  return s;
 }
 
 export function tierStars(tier: number, max = 8): HTMLElement {
@@ -109,8 +126,8 @@ export function energyChip(): { el: HTMLElement; dispose: () => void } {
 export function topBar(title: string, back?: () => void): { el: HTMLElement; dispose: () => void } {
   const cur = currencyBar();
   const el = h('header.topbar', null,
-    back ? h('button.btn.btn-icon.back', { onclick: back, 'aria-label': 'Back' }, '‹') : h('span.spacer'),
-    h('h1.title', null, title),
+    back ? h('button.kit-diamond.back', { onclick: back, 'aria-label': 'Back' }, h('span.kd-glyph', null, '‹')) : h('span.spacer'),
+    h('h1.title', { class: title.length > 9 ? 'long' : '' }, title),
     cur.el);
   return { el, dispose: cur.dispose };
 }
@@ -211,21 +228,12 @@ export function sigilEl(className = ''): HTMLElement {
 }
 
 /**
- * Ornate call-to-action button: gold bevel, sword-hilt caps and a sigil gem, with a light sweep.
- * Uses ChatGPT's `ui.button.ornate_<variant>` art as a 9-slice frame once delivered; until then the
- * frame is drawn in CSS/SVG so it stays crisp at any scale (no pixel art on menu screens).
+ * Wide call-to-action button (title START, starter choice, summon results) in the teal and gold kit,
+ * with a light sweep. Crimson is the danger variant.
  */
 export function ornateButton(label: string, onclick: (e: Event) => void, variant: 'gold' | 'teal' | 'crimson' = 'gold', className = ''): HTMLButtonElement {
-  const hilt = (side: 'l' | 'r') => {
-    const s = h('span.ob-hilt', { class: side, 'aria-hidden': 'true' });
-    s.innerHTML = `<svg viewBox="0 0 40 60" xmlns="http://www.w3.org/2000/svg"><path d="M34 30 L14 30" stroke="#fff6d6" stroke-width="3" stroke-linecap="round"/><path d="M14 10 Q8 30 14 50" fill="none" stroke="#f3d98a" stroke-width="4" stroke-linecap="round"/><path d="M14 22 L4 30 L14 38 Z" fill="#7a5a1c" stroke="#f3d98a" stroke-width="2"/><circle cx="14" cy="30" r="4.5" fill="currentColor" stroke="#fff6d6" stroke-width="1.5"/></svg>`;
-    return s;
-  };
-  const art = assets.url(`ui.button.ornate_${variant}`);
-  const btn = h('button.ornate-btn', { class: `${variant} ${className} ${art ? 'art' : ''}`, onclick, type: 'button' },
-    hilt('l'), h('span.ob-label', null, label), hilt('r'), h('span.ob-sheen', { 'aria-hidden': 'true' })) as HTMLButtonElement;
-  if (art) btn.style.setProperty('--ob-art', `url("${art}")`);
-  return btn;
+  return h('button.ornate-btn', { class: `${variant} ${className}`, onclick, type: 'button' },
+    h('span.ob-label', null, label), h('span.ob-sheen', { 'aria-hidden': 'true' })) as HTMLButtonElement;
 }
 
 /**
@@ -250,4 +258,10 @@ export function soulIcon(itemId: string, size = 28): HTMLElement {
   if (s.quality === 'cracked') wrap.append(h('span.soul-crack', { 'aria-hidden': 'true' }));
   if (s.trait) wrap.append(h('span.soul-trait', null, s.trait === 'hp' ? 'HP' : s.trait === 'atk' ? 'AT' : s.trait === 'def' ? 'DF' : 'RC'));
   return wrap;
+}
+
+/** Painted scene in the unit's element (`bg.starter.<element>`) that settles from a slight zoom. */
+export function elementScene(el: Element): HTMLElement {
+  const url = assets.url(`bg.starter.${el}`);
+  return h('div.el-scene', { style: { '--el': ELEMENT_COLORS[el], ...(url ? { backgroundImage: `url("${url}")` } : {}) } as unknown as CSSStyleDeclaration });
 }
