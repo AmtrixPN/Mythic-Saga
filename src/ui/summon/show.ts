@@ -90,11 +90,11 @@ export function playSummon(results: SummonResult[], topTier: number): SummonShow
     const last = omens[omens.length - 1];
     const glows = omens.map((o) => gate.glow(OMEN_COLOR[o]));
     world.prepend(gate.el);
-    const pulse = gate.chains.animate([{ opacity: 1 }, { opacity: 0.82 }, { opacity: 1 }], { duration: 1600, iterations: Infinity });
+    const pulse = glows[0].map((g) => g.animate([{ opacity: 0 }, { opacity: 0.45 }, { opacity: 0 }], { duration: 1800, iterations: Infinity }));
     hint.textContent = 'Tap to open the gate';
     hint.classList.add('on');
     await wait(3500, true);
-    pulse.cancel();
+    pulse.forEach((p) => p.cancel());
     hint.classList.remove('on');
     if (skipped || closed) return;
 
@@ -127,7 +127,7 @@ export function playSummon(results: SummonResult[], topTier: number): SummonShow
     anim(gate.seam, [{ opacity: 1 }, { opacity: 0 }], 260);
     anim(gate.left, [{ transform: 'rotateY(0deg)' }, { transform: 'rotateY(82deg)' }], 1100, swing);
     anim(gate.right, [{ transform: 'rotateY(0deg)' }, { transform: 'rotateY(-82deg)' }], 1100, swing);
-    anim(gate.spill, [{ opacity: 0 }, { opacity: 1 }], 900, 'ease-in');
+    for (const n of [gate.spill, gate.mist]) anim(n, [{ opacity: 0 }, { opacity: 1 }], 900, 'ease-in');
     await wait(480);
     if (skipped || closed) return;
     if (results.length > 1) fx.souls(sx, sy + 40, results.map((r) => OMEN_COLOR[omenFor(r.tier, topTier)]));
@@ -154,7 +154,7 @@ export function playSummon(results: SummonResult[], topTier: number): SummonShow
     const silhouette = h('div.ss-silhouette');
     art.append(silhouette);
     const stars = Array.from({ length: r.tier }, () => h('span.ss-star', { class: starArt ? 'art' : '' }, starArt ? '' : '★'));
-    const plate = h('div.ss-plate', { class: banner ? 'art' : '' }, h('div.ss-name', null, def.name), h('div.ss-title', null, def.epithet));
+    const plate = h('div.ss-plate', { class: banner ? 'art' : '' }, h('div.ss-name', null, def.name), h('div.ss-title', null, def.epithet), h('div.ss-el', null, elementIcon(def.element, 26)));
     const tag = TAG[r.outcome] ? h('div.ss-tag', { class: r.outcome }, TAG[r.outcome]) : null;
     const extra = r.outcome === 'duplicate' ? h('div.ss-dupe', null, h('span', null, 'Duplicate'), ...r.converted.map((c) => itemStack(c))) : null;
     const rays = h('div.ss-rays');
@@ -163,28 +163,38 @@ export function playSummon(results: SummonResult[], topTier: number): SummonShow
       style: { '--el': color, '--omen': OMEN_COLOR[omen], ...(bg ? { '--bg': `url("${bg}")` } : {}), ...(banner ? { '--banner': `url("${banner}")` } : {}), ...(starArt ? { '--star': `url("${starArt}")` } : {}) } as unknown as CSSStyleDeclaration,
     },
       h('div.ss-backdrop'), rays, sigilEl('ss-sigil'), art,
-      h('div.ss-info', null, h('div.ss-stars', { 'aria-label': `Tier ${r.tier}` }, ...stars), plate, h('div.ss-el', null, elementIcon(def.element, 26)), extra),
+      h('div.ss-info', null, h('div.ss-stars', { 'aria-label': `Tier ${r.tier}` }, ...stars), plate, extra),
       tag, results.length > 1 ? h('div.ss-count', null, `${index + 1} / ${results.length}`) : null);
     return { node, art, silhouette, stars, plate, tag, extra, rays, color, omen, def };
   }
 
-  /** White cut-out of the splash. Drawn once, then only its opacity changes. */
-  async function drawSilhouette(r: SummonResult, into: HTMLElement) {
-    const img = await loadImage(splashUrl(r));
-    if (!img) return;
-    const c = document.createElement('canvas');
-    c.width = 384; c.height = Math.round((384 * img.naturalHeight) / img.naturalWidth);
-    const g = c.getContext('2d')!;
-    g.drawImage(img, 0, 0, c.width, c.height);
-    g.globalCompositeOperation = 'source-in'; g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height);
-    into.append(c);
+  /** White cut-out of a splash, drawn once per unit art while the gate charges; only its opacity changes later. */
+  const cutouts = new Map<string, Promise<HTMLCanvasElement | null>>();
+  function cutout(r: SummonResult): Promise<HTMLCanvasElement | null> {
+    const url = splashUrl(r);
+    if (!url) return Promise.resolve(null);
+    let made = cutouts.get(url);
+    if (!made) {
+      made = loadImage(url).then((img) => {
+        if (!img) return null;
+        const c = document.createElement('canvas');
+        c.width = 384; c.height = Math.round((384 * img.naturalHeight) / img.naturalWidth);
+        const g = c.getContext('2d')!;
+        g.drawImage(img, 0, 0, c.width, c.height);
+        g.globalCompositeOperation = 'source-in'; g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height);
+        return c;
+      });
+      cutouts.set(url, made);
+    }
+    return made;
   }
 
   async function reveal(r: SummonResult, index: number) {
     const style = revealStyle(r, results.length, topTier);
     const full = style === 'full';
     const u = unitScene(r, index);
-    await drawSilhouette(r, u.silhouette);
+    const white = still ? null : await cutout(r);
+    if (white) u.silhouette.append(white);
     if (closed || (skipped && results.length > 1)) return;
     fx.clear();
     const before = [...unitLayer.children];
@@ -251,15 +261,19 @@ export function playSummon(results: SummonResult[], topTier: number): SummonShow
     unitLayer.append(board);
     live.textContent = text;
     if (!still) cards.forEach((c, i) => c.animate([{ opacity: 0, transform: 'translateY(18px)' }, { opacity: 1, transform: 'none' }], { duration: 260, delay: i * 45, easing: EASE, fill: 'backwards' }));
-    ok.focus({ preventScroll: true });
+    el.focus({ preventScroll: true }); // Enter continues
     await forTap();
   }
 
   async function run() {
     if (!still) {
       // Decode the art while the gate charges, so no reveal waits for it.
-      const warm = [...new Set(results.flatMap((r) => [splashUrl(r), assets.url(`bg.starter.${game.db.hero(r.heroId).element}`)]))];
-      void Promise.all(warm.map((u) => loadImage(u)));
+      void (async () => {
+        for (const r of results) {
+          if (closed || skipped) return;
+          await Promise.all([cutout(r), loadImage(assets.url(`bg.starter.${game.db.hero(r.heroId).element}`))]);
+        }
+      })();
       const gate = await buildGate();
       if (closed) return;
       if (!skipped) await gateAct(gate);

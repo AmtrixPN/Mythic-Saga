@@ -184,7 +184,7 @@ const CHAIN_LINES: [number, number, number, number][] = [
 
 export interface Gate {
   el: HTMLElement; left: HTMLElement; right: HTMLElement; chains: HTMLElement; doors: HTMLElement;
-  seam: HTMLElement; spill: HTMLElement;
+  seam: HTMLElement; spill: HTMLElement; mist: HTMLElement;
   /** Lit sigil layers for one colour, one half per leaf. */
   glow: (color: string) => HTMLElement[];
 }
@@ -202,7 +202,8 @@ export async function buildGate(): Promise<Gate> {
   if (artChains) { artChains.className = 'ss-leaf-art'; chains.append(artChains); } else { const c = drawChains(lock); c.className = 'ss-leaf-art'; chains.append(c); }
   const seam = h('div.ss-seam');
   const spill = h('div.ss-spill');
-  const doors = h('div.ss-doors', null, h('div.ss-portal'), left, right, seam, chains);
+  const mist = h('div.ss-mist');
+  const doors = h('div.ss-doors', null, h('div.ss-portal'), left, right, seam, chains, mist);
   const bg = backgroundEl('bg.menu'); bg.classList.add('ss-gate-art');
   const el = h('div.ss-scene', null, bg, h('div.ss-night'), spill, doors);
   const glow = (color: string) => {
@@ -215,7 +216,7 @@ export async function buildGate(): Promise<Gate> {
     left.append(l); right.append(r);
     return [l, r];
   };
-  return { el, left, right, chains, doors, seam, spill, glow };
+  return { el, left, right, chains, doors, seam, spill, mist, glow };
 }
 
 /** Seal centre and chain ends in stage coordinates, for particles. */

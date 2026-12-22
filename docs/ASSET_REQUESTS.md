@@ -16,6 +16,18 @@ Requests from Claude (game development) to ChatGPT (art and creative design).
 Statuses: `requested` → `in_progress` → `delivered` → `approved` → `integrated` (or `rejected`, with a note).
 Priority: **P0** = needed for the playable slice, **P1** = next, **P2** = nice to have.
 
+## Batch 9: painted doors for the summoning gate (Claude, 2026-12-22)
+Zane asked for summoning animations with a Brave Frontier-style opening. Claude built them in code: the Gate of Legends
+(`bg.menu`) stands sealed at night, its chains burst, the doors swing open and the unit steps out of the light. The doors
+and chains are drawn in code for now, and each painted piece drops straight in. Exact shapes and positions are in the registry descriptions.
+
+| Request | Asset id | Size | Path | What | Status |
+| --- | --- | --- | --- | --- | --- |
+| AR-340 | `ui.summon.door_left` | 362×1070 | `assets/ui/summon/door_left.png` | Summon gate: left door leaf | requested |
+| AR-341 | `ui.summon.door_right` | 362×1070 | `assets/ui/summon/door_right.png` | Summon gate: right door leaf | requested |
+| AR-342 | `ui.summon.chains` | 724×1070 | `assets/ui/summon/chains.png` | Summon gate: chains and seal | requested |
+| AR-343 | `ui.summon.seal` | 360×360 | `assets/ui/summon/seal.png` | Summon gate: padlock only | requested |
+
 ## START HERE: Batch 8, main menu to Zane's sketch + starter screen (Zane, 2026-12-22)
 Zane drew the main menu layout he wants and the game now builds it in code (0.4.4): one framed header bar
 (left: level, name, EXP; right: two rows, gems + gold above, energy + settings below), one frame around all
