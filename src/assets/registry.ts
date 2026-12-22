@@ -26,6 +26,8 @@ export interface AssetEntry {
   slice?: number;
   /** Splash art: where the face is, in percent of width and height, for zoomed bust crops. */
   focus?: { x: number; y: number };
+  /** Added by the build (tools/art): a strip around the face; x and w are shares of the full width. */
+  bust?: { path: string; x: number; w: number };
   priority: string;
   batch?: number;
   status: AssetStatus;
@@ -62,13 +64,24 @@ export class AssetRegistry {
  * and silently dropped every skin in the built game (APK and web copy) while dev looked fine.
  */
   url(id: string): string | null {
+    const e = this.usable(id);
+    return e && absolute(`${this.baseUrl}${e.path}`);
+  }
+
+  /** The narrow face strip of a splash, for cards that zoom in on it. */
+  bust(id: string): { url: string; x: number; w: number } | null {
+    const b = this.usable(id)?.bust;
+    return b ? { url: absolute(`${this.baseUrl}${b.path}`), x: b.x, w: b.w } : null;
+  }
+
+  private usable(id: string): AssetEntry | null {
     const e = this.entries.get(id);
     if (!e) {
       if (!this.warned.has(id)) { this.warned.add(id); console.debug(`[assets] "${id}" is not in the registry, using placeholder`); }
       return null;
     }
     if (!USABLE.includes(e.status) || this.broken.has(id)) return null;
-    return absolute(`${this.baseUrl}${e.path}`);
+    return e;
   }
 
   markBroken(id: string) {

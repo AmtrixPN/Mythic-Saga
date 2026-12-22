@@ -3,8 +3,8 @@ import { recruitConfig } from '../../data/content';
 import type { OwnedHero } from '../../systems/player';
 import { busyUnits } from '../../systems/expeditions';
 import { atMaxLevel, disenchant, expandStorage, isRecruit, keepReason, orbsFor, recruitCount, storageUpgrade, type KeepReason } from '../../systems/recruits';
-import { confirmDialog, currencyIcon, heroTile, menuScene, topBar } from '../components/common';
-import { stripTitle } from '../components/kit';
+import { confirmDialog, currencyIcon, menuScene, topBar } from '../components/common';
+import { compactButton } from '../components/kit';
 import { sortedUnits, unitCell, unitFilters, view } from '../components/units';
 import { fmt, h } from '../dom';
 import type { Screen } from '../router';
@@ -20,7 +20,7 @@ export const heroesScreen: Screen = ({ navigate }) => {
   let mode: Mode = 'open';
   let picked: string[] = [];
   const grid = h('div.unit-grid');
-  const codex = h('div.hero-grid');
+  const codex = h('div.unit-grid.codex');
   const codexTitle = h('h2.section-title', null, 'Not yet summoned');
   const foot = h('div.storage-foot.panel');
   const filters = unitFilters(() => render());
@@ -71,13 +71,14 @@ export const heroesScreen: Screen = ({ navigate }) => {
     const count = h('div.storage-count', null,
       h('span', null, currencyIcon('orbs', 20), h('b', null, fmt(p.currencies.orbs))),
       h('span', null, 'Recruits ', h('b', { class: recruitCount(p) >= p.storage.capacity ? 'full' : '' }, `${recruitCount(p)}/${p.storage.capacity}`)),
-      p.storage.capacity < recruitConfig.storage.max ? h('button.btn.btn-small', { onclick: askExpand, 'aria-label': 'Expand storage' }, '+') : null);
+      p.storage.capacity < recruitConfig.storage.max ? compactButton('square', '+', 'Expand storage', askExpand) : null);
     if (mode === 'open') {
       foot.replaceChildren(count, h('div.storage-actions', null,
         h('button.btn', { onclick: () => navigate('team') }, 'Team'),
         h('button.btn', { onclick: () => setMode('feed') }, 'Level up'),
         h('button.btn', { onclick: () => setMode('disenchant') }, 'Disenchant'),
         h('button.btn', { onclick: () => setMode('lock') }, 'Lock')));
+      count.prepend(h('button.btn.btn-small', { onclick: openBag }, 'Items'));
       return;
     }
     const cancel = h('button.btn', { onclick: () => setMode('open') }, mode === 'lock' ? 'Done' : 'Cancel');
@@ -101,7 +102,7 @@ export const heroesScreen: Screen = ({ navigate }) => {
     if (!shown.length) grid.replaceChildren(h('p.grid-empty', null, view.kind === 'recruits' && !recruitCount(game.player) ? 'No recruits yet. Enemies you beat in quests sometimes join you.' : 'No units match these filters.'));
     const owned = new Set(game.player.heroes.map((o) => o.heroId));
     const missing = mode !== 'open' || view.kind === 'recruits' ? [] : [...game.db.heroes.values()].filter((d) => !owned.has(d.id) && (view.element === 'all' || d.element === view.element));
-    codex.replaceChildren(...missing.map((d) => heroTile({ heroId: d.id, tier: 1 }, { dim: true, badge: '?' })));
+    codex.replaceChildren(...missing.map((d) => unitCell({ heroId: d.id, tier: 1, level: 1 }, { blocked: 'Unknown', note: d.name })));
     codexTitle.hidden = missing.length === 0;
     renderFoot(shown, busy);
   }
@@ -109,7 +110,6 @@ export const heroesScreen: Screen = ({ navigate }) => {
 
   const el = h('main.screen.storage-screen', null, menuScene('bg.units', 'bg.hub'), bar.el,
     h('div.content', null,
-      h('div.storage-head', null, stripTitle('Unit storage'), h('button.btn.btn-small', { onclick: openBag }, 'Items')),
       filters, grid, codexTitle, codex),
     foot);
   return { el, dispose: bar.dispose };

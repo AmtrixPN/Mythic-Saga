@@ -1,7 +1,6 @@
 import { backButton } from '../components/kit';
 import { game } from '../../core/game';
 import { backgroundEl, spriteEl } from '../../assets/sprite';
-import { ELEMENT_COLORS } from '../../assets/placeholder';
 import { actCleared, chapterProgress, chapterUnlocked, currentStage, settlementEra } from '../../systems/story';
 import { h } from '../dom';
 import { elementIcon, energyChip } from '../components/common';
@@ -30,7 +29,7 @@ export const worldScreen: Screen = ({ navigate, params }) => {
       onclick: () => (open ? navigate(`campaign/ch/${c.id}/${here.chapter === c.id ? here.area ?? 1 : 1}`) : game.toast(`Finish the chapter before ${c.name} first`)),
       'aria-label': open ? `${c.name}, ${cleared} of ${total} cleared` : `${c.name}, locked`,
     },
-      here.chapter === c.id && !done ? h('span.camp-status', null, 'NOW') : null,
+      here.chapter === c.id && !done ? h('span.camp-status', null, 'Now') : null,
       spriteEl(icon, { kind: 'building', color: open ? '#7a5a32' : '#555', level: finale ? 5 : 2 }, { height: finale ? 76 : 60, className: 'camp-marker', alt: '' }),
       h('span.camp-plate', null, h('b.camp-name', null, c.name), h('span.camp-cost', null, open ? `Chapter ${c.id} · ${cleared}/${total}` : 'Locked')));
   });
@@ -50,7 +49,7 @@ export const worldScreen: Screen = ({ navigate, params }) => {
       energy.el),
     h('section.map-field.world-field', null, ...nodes, kingdom),
     h('footer.map-foot.with-areas', null,
-      h('span.map-region', { style: { color: ELEMENT_COLORS[act.element] } }, elementIcon(act.element, 22), ` Act ${ROMAN[act.id]} · ${act.name}`),
+      h('span.map-region', null, elementIcon(act.element, 22), ` Act ${ROMAN[act.id]} · ${act.name}`),
       h('b.map-chapter', null, act.id <= now ? act.summary : `Defeat the boss of Act ${ROMAN[act.id - 1]} to travel here.`),
       tabs));
   return { el, dispose: energy.dispose };

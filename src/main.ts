@@ -10,6 +10,7 @@ import './styles/kit.css';
 import './styles/battle.css';
 import './styles/storage.css';
 import './styles/roam.css';
+import './styles/royal.css';
 import { initStage } from './ui/stage';
 import { game } from './core/game';
 import { Router } from './ui/router';
@@ -31,7 +32,8 @@ import { roamScreen } from './ui/screens/roam';
 import { villageScreen } from './ui/screens/village';
 import { expeditionsScreen } from './ui/screens/expeditions';
 import { forgeScreen } from './ui/screens/forge';
-import { applySkin, loadDisplayFont, initNativeShell, initTapEffects, showLoadingScreen } from './ui/boot';
+import { applyKit } from './ui/kit-art';
+import { loadDisplayFont, initNativeShell, initTapEffects, showLoadingScreen } from './ui/boot';
 
 const problems = game.db.validate();
 if (problems.length) console.error('[content] data problems:\n' + problems.join('\n'));
@@ -39,7 +41,7 @@ if (problems.length) console.error('[content] data problems:\n' + problems.join(
 initStage();
 const root = document.getElementById('app')!;
 initToasts();
-applySkin();
+applyKit();
 loadDisplayFont();
 initTapEffects();
 const loading = showLoadingScreen();

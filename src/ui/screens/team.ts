@@ -1,30 +1,31 @@
 import { game } from '../../core/game';
 import { TEAM_SIZE } from '../../systems/player';
 import { isRecruit } from '../../systems/recruits';
-import { heroTile, topBar, menuScene } from '../components/common';
+import { emptyPillar, menuScene, topBar, unitPillar } from '../components/common';
+import { unitCell } from '../components/units';
 import { h } from '../dom';
 import type { Screen } from '../router';
 
 export const teamScreen: Screen = ({ navigate, params }) => {
   const returnTo = params[0] === 'prep' && params[1] ? `campaign/${params[1]}` : params[0] ? 'campaign' : 'menu';
   const bar = topBar('Team', () => navigate(returnTo));
-  const slots = h('div.team-slots');
-  const roster = h('div.hero-grid');
+  const slots = h('div.home-team.team-edit');
+  const roster = h('div.unit-grid');
   const leaderInfo = h('p.leader-info');
 
   function render() {
     const team = game.teamHeroes();
     slots.replaceChildren(...Array.from({ length: TEAM_SIZE }, (_, i) => {
       const o = team[i];
-      if (!o) return h('div.team-slot.empty', null, i === 0 ? 'Leader' : `Slot ${i + 1}`);
-      return h('div.team-slot', null, heroTile(o, { badge: i === 0 ? 'Leader' : undefined, onClick: () => toggle(o.uid) }),
-        i > 0 ? h('button.btn.btn-small', { onclick: () => makeLeader(o.uid) }, 'Make leader') : null);
+      if (!o) return emptyPillar();
+      const name = game.db.hero(o.heroId).name;
+      return unitPillar(o, { leader: i === 0, tag: i === 0 ? 'Leader' : undefined, label: i === 0 ? `${name}, leader` : `Make ${name} the leader`, onClick: () => makeLeader(o.uid) });
     }));
     const inTeam = new Set(game.player.team);
-    roster.replaceChildren(...[...game.player.heroes].sort((a, b) => Number(isRecruit(a)) - Number(isRecruit(b)) || b.tier - a.tier || b.level - a.level).map((o) => heroTile(o, { selected: inTeam.has(o.uid), onClick: () => toggle(o.uid) })));
+    roster.replaceChildren(...[...game.player.heroes].sort((a, b) => Number(isRecruit(a)) - Number(isRecruit(b)) || b.tier - a.tier || b.level - a.level).map((o) => unitCell(o, { tag: inTeam.has(o.uid) ? 'Team' : undefined, onClick: () => toggle(o.uid) })));
     const leader = team[0];
     const ls = leader && game.db.heroTier(leader.heroId, leader.tier).abilities.leader;
-    leaderInfo.replaceChildren(ls ? `Leader skill: ${game.db.ability(ls).name}. ${game.db.ability(ls).description}` : leader && isRecruit(leader) ? 'Recruits have no leader skill. Put a hero first to use one.' : 'Your leader has no leader skill yet (unlocks at tier 3).');
+    leaderInfo.replaceChildren(...(ls ? [h('b', null, game.db.ability(ls).name), h('span', null, game.db.ability(ls).description)] : [h('span', null, leader && isRecruit(leader) ? 'Recruits have no leader skill. Put a hero first to use one.' : 'Your leader has no leader skill yet (unlocks at tier 3).')]));
   }
 
   function toggle(uid: string) {
@@ -47,8 +48,8 @@ export const teamScreen: Screen = ({ navigate, params }) => {
   render();
   const el = h('main.screen', null, menuScene('bg.units', 'bg.hub'), bar.el,
     h('div.content', null,
-      h('h2.section-title', null, 'Your team'), slots, leaderInfo,
-      h('h2.section-title', null, 'Tap a unit to add or remove'), roster,
+      slots, leaderInfo, h('p.small.center', null, 'Tap someone above to make them the leader.'),
+      h('h2.section-title', null, 'Your units'), h('p.small.center', null, 'Tap a unit to add or remove it.'), roster,
       h('div.row.center', null, h('button.btn.primary', { onclick: () => navigate(returnTo) }, 'Done'))));
   return { el, dispose: bar.dispose };
 };

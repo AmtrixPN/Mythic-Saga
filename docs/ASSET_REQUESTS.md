@@ -3858,6 +3858,30 @@ Enemies the player beats can join as units and sit in the unit storage grid. Eac
 - **Status:** requested
 - **Description:** A tower-tall giant cut out of the world, with torn paper at its edges. Dark element. Full-body splash for the unit detail screen, FACING LEFT, feet inside the frame, matching its portrait, clean smooth painted art (not pixel art), transparent background. Main colours #1a1428, #08060e, accent #8a52c9.
 
+## Batch 12: one gothic look on every screen (Zane, 2026-12-22)
+
+Zane wants every screen gothic, clean and rich, with no cartoonish backgrounds. These two still break that look.
+
+#### AR-738 · Main menu hall
+
+- **Asset ID:** `bg.menu_hall`
+- **Path:** `public/assets/backgrounds/menu_hall.png`
+- **Size:** 1080x1920 px
+- **Format:** PNG, opaque
+- **Priority:** P1
+- **Status:** requested
+- **Description:** The main menu backdrop in the same royal kingdom as bg.summon_hall and bg.units: a gothic castle balcony or throne hall at blue dusk, tall pointed arches, teal banners with antique-gold trim, a far view of a dark kingdom with a few lit windows. Calm and dark overall. The top 15% sits under the player header, the middle 50% behind five tall team cards, the bottom 30% behind the Quest banner and dock, so put the detail in the arches at the sides and top. Smooth HD painting, opaque, no characters, no text, no bright sunset, no cartoon outlines.
+
+#### AR-739 · Village ground at dusk
+
+- **Asset ID:** `bg.village_dusk`
+- **Path:** `public/assets/backgrounds/village_dusk.png`
+- **Size:** 1080x1920 px
+- **Format:** PNG, opaque
+- **Priority:** P1
+- **Status:** requested
+- **Description:** Portrait village ground behind the seven village buildings, at blue dusk: dark moss and trodden earth paths with lanterns, a stream at one edge, pine trees and a low stone wall around the border. Crisp original pixel art on a 270x480 working grid enlarged 4x nearest-neighbour, matching the building sprites. Leave flat, quiet clearings at 18%, 50% and 82% across, and 27%, 51% and 76% down, because buildings stand there. Muted deep greens and teals, no bright lime grass. Opaque, no buildings, no characters, no text.
+
 ## Upcoming batches (not requested yet)
 
 - Starter units tiers 2-3, Amtrix tiers 2-8 and his two spectral shadow wolves, separate missile/sigil/impact VFX sheets.

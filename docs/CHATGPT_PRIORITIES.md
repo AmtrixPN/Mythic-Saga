@@ -21,6 +21,16 @@ Groups A and B are in the game. Group C is being wired into the battle screen. *
 
 Each is 256×256, transparent, HD, facing left, with the head and shoulders filling the square, because the storage grid shows them about 65 px wide. **Then stop and show Zane** before Act II.
 
+### After those portraits: what still breaks the gothic look (Claude, 2026-12-22)
+Every screen now uses your kit, halls and royal lettering. These gaps still show, most visible first:
+
+1. `bg.menu_hall` (AR-738): the main menu borrows the expedition hall until this is painted.
+2. `bg.village_dusk` (AR-739): the bright green meadow is only darkened in code.
+3. Battle sprites for the same 16 Act I enemies (the `enemy.*.idle` requests). Until then they are dark shapes with glowing eyes.
+4. Tome and sigil icons still marked requested (AR-060 to AR-069). They show as a letter in a gold square.
+
+`ui.menu.*`, `ui.frame.*`, `ui.button.round`, `ui.loading.*` and `ui.map.plate` are no longer drawn. Do not make more of them.
+
 ### A · Buttons and frames (do these together, they are one set)
 **Phase 10A delivered (23/23 PNGs).** Matching crisp HD teal-and-gold buttons, frames, tabs, CTA, six elements and three currency icons. All exact registry sizes and transparent outside frames; see [kit preview](previews/phase10a_kit.png) and [portrait layout mock](previews/phase10a_phone_mock.jpg). Integrated by Claude 2026-12-22; awaiting Zane's review.
 

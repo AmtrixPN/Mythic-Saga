@@ -1,4 +1,4 @@
-import { backButton } from '../components/kit';
+import { backButton, compactButton } from '../components/kit';
 import { game } from '../../core/game';
 import { spriteEl } from '../../assets/sprite';
 import { assetIds } from '../../assets/registry';
@@ -94,11 +94,11 @@ export const campaignScreen: Screen = ({ navigate, params }) => {
       onclick: () => openPrep(s),
       'aria-label': `${s.name}, energy cost ${s.energyCost}${done ? ', cleared' : ''}`,
     },
-      h('span.camp-status', null, done ? 'CLEAR' : boss ? 'BOSS' : 'NEW'),
+      h('span.camp-status', null, done ? 'Clear' : boss ? 'Boss' : 'New'),
       spriteEl(boss ? 'icon.map.camp_boss' : done ? 'icon.map.camp_cleared' : 'icon.map.camp', { kind: 'building', color: boss ? '#8a2a1a' : '#7a5a32', level: boss ? 5 : 2 }, { height: boss ? 88 : 68, className: 'camp-marker', alt: '' }),
       h('span.camp-plate', null,
         h('b.camp-name', null, boss ? s.name.split(',')[0] : s.name),
-        h('span.camp-cost', null, 'Energy ', energyIcon(14), ` ${s.energyCost}`)));
+        h('span.camp-cost', null, energyIcon(16), String(s.energyCost))));
   });
 
   const el = h('main.screen.map-screen', null,
@@ -140,7 +140,9 @@ export const campaignScreen: Screen = ({ navigate, params }) => {
     if (ar < 1) { ch--; ar = AREAS_PER_CHAPTER; } else if (ar > AREAS_PER_CHAPTER) { ch++; ar = 1; }
     const exists = game.db.chapters.has(ch);
     const open = exists && areaUnlocked(game.db, game.player, ch, ar);
-    return h('button.area-arrow', { class: open ? '' : 'off', disabled: !exists, onclick: () => goTo(ch, ar), 'aria-label': dir < 0 ? 'Previous area' : 'Next area' }, dir < 0 ? '‹' : '›');
+    const b = compactButton('square', dir < 0 ? '‹' : '›', dir < 0 ? 'Previous area' : 'Next area', () => goTo(ch, ar));
+    b.classList.add('area-arrow'); b.classList.toggle('off', !open); b.disabled = !exists;
+    return b;
   }
 
   /** Every scene of this chapter the player has reached, to watch again. */
@@ -150,8 +152,7 @@ export const campaignScreen: Screen = ({ navigate, params }) => {
       h('h2', null, chapter.name),
       h('p.small', null, game.db.act(chapter.act ?? 1).summary),
       list.length ? h('div.story-list', null, ...list.map((s) => h('button.btn', { onclick: () => { m.close(); navigate(`story/${s.id}/${encodeURIComponent(`campaign/ch/${chapter.id}/${area}`)}`); } }, s.title)))
-        : h('p.small', null, 'No scenes here yet. The story moves on as you clear camps.'),
-      h('button.btn.btn-ghost', { onclick: () => m.close() }, 'Close')), { closeX: true });
+        : h('p.small', null, 'No scenes here yet. The story moves on as you clear camps.')), { closeX: true });
   }
 
   function openPrep(s: StageDef) {
@@ -186,12 +187,12 @@ export const campaignScreen: Screen = ({ navigate, params }) => {
     const boosterRow = h('div.booster-row');
     let chosen = readBoosters().filter((id) => (game.player.inventory[id] ?? 0) > 0);
     const renderBoosters = () => {
-      const owned = [...game.db.items.values()].filter((it) => it.kind === 'booster');
-      boosterRow.replaceChildren(...owned.map((it) => {
+      const owned = [...game.db.items.values()].filter((it) => it.kind === 'booster' && (game.player.inventory[it.id] ?? 0) > 0);
+      boosterRow.replaceChildren(...(owned.length ? [] : [h('p.small', null, 'None yet. Quests and expeditions sometimes bring them back.')]), ...owned.map((it) => {
         const have = game.player.inventory[it.id] ?? 0;
         const on = chosen.includes(it.id);
         return h('button.booster', {
-          class: on ? 'on' : '', disabled: !have, title: it.description, 'aria-pressed': String(on),
+          class: on ? 'on' : '', title: it.description, 'aria-pressed': String(on),
           onclick: () => {
             chosen = on ? chosen.filter((x) => x !== it.id) : [...chosen, it.id].slice(-BOOSTER_SLOTS);
             writeBoosters(chosen); renderBoosters();
@@ -204,18 +205,17 @@ export const campaignScreen: Screen = ({ navigate, params }) => {
 
     const m = modal(h('div.prep', null,
       h('div.prep-head', null,
-        h('span.prep-status', { class: done ? 'clear' : 'new' }, done ? 'CLEAR' : isBoss(s) ? 'BOSS' : 'NEW'),
+        h('span.prep-status', { class: done ? 'clear' : 'new' }, done ? 'Cleared' : isBoss(s) ? 'Boss camp' : 'New camp'),
         h('h2', null, s.name),
         h('p.small', null, s.description)),
       h('div.prep-block', null,
-        h('h3', null, 'Enemies'),
-        h('div.prep-enemies', null, ...enemyIds.map((id) => spriteEl(assetIds.enemyIdle(id), { kind: 'enemy', enemyId: id }, { height: game.db.enemy(id).boss ? 64 : 48, alt: game.db.enemy(id).name }))),
-        h('span.small', null, `${s.waves.length} waves`)),
+        h('div.row.spread', null, h('h3', null, 'Enemies'), h('span.small', null, `${s.waves.length} waves`)),
+        h('div.prep-enemies', null, ...enemyIds.map((id) => spriteEl(assetIds.enemyIdle(id), { kind: 'enemy', enemyId: id }, { height: game.db.enemy(id).boss ? 64 : 48, alt: game.db.enemy(id).name })))),
       h('div.prep-block', null,
         h('h3', null, 'Rewards'),
         h('div.rewards', null,
           h('span.reward', null, currencyIcon('gold', 18), ` ${s.rewards.gold}`),
-          h('span.reward', null, `XP ${s.rewards.heroXp}`),
+          h('span.reward', null, h('small', null, 'XP'), ` ${s.rewards.heroXp}`),
           ...s.rewards.drops.slice(0, 3).map((d) => itemStack(d)),
           !done ? h('span.reward.first', null, 'First clear ', currencyIcon('gems', 16), ` ${s.rewards.firstClear.gems}`) : null)),
       h('div.prep-block', null,
@@ -233,9 +233,7 @@ export const campaignScreen: Screen = ({ navigate, params }) => {
         h('div.prep-items', null, ...[...game.db.items.values()].filter((it) => it.kind === 'battle').map((it) =>
           h('div.prep-item', { title: it.description }, itemIcon(it.id, 30), h('b', null, `×${Math.min(ITEM_CARRY_MAX, game.player.inventory[it.id] ?? 0)}`))))),
       h('div.prep-block', null, h('h3', null, 'Auto-repeat'), repeatRow),
-      startBtn,
-      energyNote,
-      h('button.btn.btn-ghost.prep-close', { onclick: () => m.close() }, 'Close')), { art: 'bg.prep', className: 'prep-backdrop' });
+      h('div.prep-go', null, startBtn, energyNote)), { art: 'bg.prep', className: 'prep-backdrop', closeX: true });
   }
 
   // Returning from the team screen reopens the prep sheet for that stage.
