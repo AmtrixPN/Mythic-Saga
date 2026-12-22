@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-22: gentler first chapter (Claude)
+- Chapter 1 enemies start at 75% of their earlier strength and reach full strength at the chapter boss, so a new team no longer gets stuck at The Open Gate.
+- Play time measured again with twelve simulated players instead of three (see GAME_DESIGN.md "Play time").
+
 ## 2026-12-22: 0.4.8 story campaign, six acts (Claude)
 - 750 quests in 30 chapters and 150 areas, with 47 new normal enemies, 24 chapter bosses and 6 act bosses that change tactics as they weaken.
 - 122 story scenes before and after key battles, with a Story button on the map to watch them again. The settlement grows from Hamlet to Empire with each act.

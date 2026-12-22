@@ -73,6 +73,8 @@ it('tunes the campaign', () => {
     });
     evenOut(smooth).forEach((v, k) => { out[at[k]] = (Math.exp(v) / strength(at[k])) * EASE[kind]; });
   }
+  // New players have few units and little luck behind them: chapter 1 starts at 75% and reaches full strength at its end.
+  for (let i = 0; i < 25; i++) out[i] *= 0.75 + 0.25 * (i / 24);
   writeFileSync('data/campaign/balance.json', JSON.stringify({ power: out.map((v) => Number(v.toPrecision(3))), xp: balance.xp, gold: balance.gold }) + '\n');
   expect(out.every((v) => v > 0)).toBe(true);
 }, 3_600_000);
