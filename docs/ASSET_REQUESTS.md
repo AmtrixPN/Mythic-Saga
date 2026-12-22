@@ -1201,11 +1201,11 @@ Work through this batch first, in this order:
 
 - **Asset ID:** `hero.brann.t1.idle`
 - **Path:** `public/assets/heroes/brann/sprites/t1_idle.png`
-- **Size:** 384x96 px
+- **Size:** 576x96 px
 - **Format:** PNG, transparent background, pixel art (hard edges, no anti-aliasing blur)
-- **Animation:** 4 frames of 96x96, 6 fps, looping
+- **Animation:** 6 frames of 96x96, 8 fps, looping
 - **Priority:** P0
-- **Status:** integrated (awaiting Zane approval)
+- **Status:** delivered (revised waiting idle; awaiting integration and Zane approval)
 - **Description:** Brann the Ashforged. Male warrior of the Fire element. Hair: short spiky auburn hair. Outfit: crimson tabard over dark iron plate. Weapon: flaming greatsword. Colours: crimson, ember orange and gold. Effects: flames, embers and heat shimmer. Tier 1 look: Rookie warrior: plain, slightly worn version of the outfit (crimson tabard over dark iron plate); simple flaming greatsword; no aura. Starter unit shown on the new-player starter choice screen. Full-body combat sprite FACING RIGHT, idle loop.
 
 #### AR-104 · Nerissa T1: combat idle
