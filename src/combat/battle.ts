@@ -20,7 +20,7 @@ const CRIT_CHANCE = 0.1;
 const CRIT_MULT = 1.5;
 const COMPANION_POWER_PER_HIT = 0.12;
 const RANDOM_HIT_BONUS = 1.5;
-const ENEMY_SCALE_PER_LEVEL = 0.15;
+export const ENEMY_SCALE_PER_LEVEL = 0.15;
 
 export type Side = 'hero' | 'enemy';
 export type ActionKind = 'attack' | 'skill' | 'ultimate';
@@ -50,6 +50,8 @@ export interface Unit {
   damageBoost: number;
   companionHits: number;
   patternIndex: number;
+  /** Boss phases entered so far. */
+  phase: number;
 }
 
 export type BattleEvent =
@@ -246,7 +248,7 @@ export class Battle {
       id: `hero_${index}`, side: 'hero', defId: def.id, name: def.name, element: def.element, tier: h.tier, level: h.level, boss: false,
       stats, maxHp: stats.hp, hp: stats.hp, buffs: [], gauge: 0, cooldown: 0, acted: false,
       abilities: { attack: tier.abilities.attack, skill: tier.abilities.skill, ultimate: tier.abilities.ultimate, pool: [] },
-      gaugePerTurn, damageBoost: 0, companionHits, patternIndex: 0,
+      gaugePerTurn, damageBoost: 0, companionHits, patternIndex: 0, phase: 0,
     };
   }
 
@@ -269,12 +271,12 @@ export class Battle {
       const def = this.db.enemy(e.enemyId);
       const scale = 1 + ENEMY_SCALE_PER_LEVEL * (e.level - 1);
       const stats = {} as Stats;
-      for (const k of STAT_KEYS) stats[k] = Math.round(def.stats[k] * scale);
+      for (const k of STAT_KEYS) stats[k] = Math.round(def.stats[k] * scale * (k === 'def' ? 1 : k === 'atk' ? e.might ?? e.power ?? 1 : e.power ?? 1));
       return {
         id: `enemy_${index}_${i}`, side: 'enemy' as const, defId: def.id, name: def.name, element: def.element, level: e.level, boss: def.boss,
         stats, maxHp: stats.hp, hp: stats.hp, buffs: [], gauge: 0, cooldown: 0, acted: false,
         abilities: { attack: def.abilities[0], skill: null, ultimate: null, pool: def.abilities },
-        gaugePerTurn: 0, damageBoost: 0, companionHits: 0, patternIndex: 0,
+        gaugePerTurn: 0, damageBoost: 0, companionHits: 0, patternIndex: 0, phase: 0,
       };
     });
     this.emit({ type: 'wave_start', wave: index + 1, totalWaves: this.totalWaves, enemies: this.enemies.map((e) => ({ ...e })) });
@@ -291,9 +293,20 @@ export class Battle {
   }
 
   private enemyAct(enemy: Unit) {
+    const def = this.db.enemy(enemy.defId);
+    // A boss that dropped below its next threshold spends this turn on the phase move. One phase per turn,
+    // so a huge hit never skips one.
+    const next = def.phases?.[enemy.phase];
+    if (next && enemy.hp < enemy.maxHp * next.below) {
+      enemy.phase++;
+      enemy.patternIndex = 0;
+      enemy.abilities.pool = next.abilities;
+      this.useAbility(enemy, this.db.ability(next.ability), 'enemy');
+      return;
+    }
     const pool = enemy.abilities.pool;
     let abilityId: string;
-    if (this.db.enemy(enemy.defId).pattern === 'cycle') {
+    if (def.pattern === 'cycle') {
       abilityId = pool[enemy.patternIndex % pool.length];
       enemy.patternIndex++;
     } else {
@@ -404,7 +417,9 @@ export class Battle {
   }
 
   private addBuff(u: Unit, stat: StatKey, amount: number, turns: number) {
-    // Same stat and direction refreshes rather than stacks.
+    // Same stat and direction refreshes rather than stacks, but never cuts a stronger, longer one short.
+    const same = u.buffs.find((b) => b.stat === stat && Math.sign(b.amount) === Math.sign(amount));
+    if (same && Math.abs(same.amount) >= Math.abs(amount) && same.turns > turns) return;
     u.buffs = u.buffs.filter((b) => !(b.stat === stat && Math.sign(b.amount) === Math.sign(amount)));
     u.buffs.push({ stat, amount, turns });
     this.emit({ type: 'buff', target: u.id, stat, amount, turns });

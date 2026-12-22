@@ -1,0 +1,364 @@
+{
+  "id": 6,
+  "name": "The Unwritten Dark",
+  "element": "dark",
+  "era": {
+    "from": "High Kingdom",
+    "to": "Empire"
+  },
+  "page": "The Last Page",
+  "summary": "Where the world has been erased, the Unwriter waits with the last page and a very good argument.",
+  "chapters": [
+    {
+      "id": 26,
+      "name": "The Blank Marches",
+      "region": "Unwritten Dark",
+      "color": "#5a5a70",
+      "foes": [
+        "ink_hound",
+        "hollow_soldier",
+        "echo_shade",
+        "grave_thrall"
+      ],
+      "boss": "the_erased_king",
+      "areas": [
+        {
+          "name": "The Edge of the Page",
+          "text": "The grass goes grey, then white, then stops.",
+          "stages": [
+            "Grey Grass",
+            "White Grass",
+            "No Grass",
+            "The Dotted Line",
+            "Margin"
+          ]
+        },
+        {
+          "name": "Village of Outlines",
+          "text": "Only the shapes of houses, drawn in thin black line.",
+          "stages": [
+            "Sketched Door",
+            "The Outline Dog",
+            "Unfinished People",
+            "Colour, Please",
+            "The Half-Drawn Inn"
+          ]
+        },
+        {
+          "name": "Hollow Company",
+          "text": "Soldiers from every army you have fought, all emptied.",
+          "stages": [
+            "Familiar Armour",
+            "Orc, Sailor, Warden",
+            "They Do Not Bleed",
+            "Roll Call",
+            "The Hollow Captain"
+          ]
+        },
+        {
+          "name": "The Inkfall",
+          "text": "It is raining, and the rain is ink.",
+          "stages": [
+            "First Drops",
+            "Blotted",
+            "Kennels of Ink",
+            "Hound Pack",
+            "The Overflowing Well"
+          ]
+        },
+        {
+          "name": "The Kingdom That Was Not",
+          "text": "A whole realm so thoroughly forgotten that you walked past it twice.",
+          "stages": [
+            "Turn Around",
+            "The Missing Road",
+            "Throne Room, Probably",
+            "Who Reigned Here?",
+            "The Erased King"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 27,
+      "name": "The Moonless Wood",
+      "region": "Unwritten Dark",
+      "color": "#3a3a5a",
+      "foes": [
+        "nightmare_stag",
+        "ink_hound",
+        "moon_eater",
+        "mire_witch"
+      ],
+      "boss": "the_huntress_unnamed",
+      "areas": [
+        {
+          "name": "Under No Moon",
+          "text": "Nyx knows these woods. They used to know her.",
+          "stages": [
+            "The Dark Between Trees",
+            "No Owl",
+            "Hunter's Mark",
+            "Cold Camp",
+            "The Old Snare"
+          ]
+        },
+        {
+          "name": "The Moon-Eaters",
+          "text": "They ate it in slices, to make it last.",
+          "stages": [
+            "Crescent",
+            "Half",
+            "Gibbous",
+            "Full Belly",
+            "The Fattest One"
+          ]
+        },
+        {
+          "name": "Antlered Dreams",
+          "text": "If you see the stag, you are asleep. Wake up.",
+          "stages": [
+            "Drowsy",
+            "Hooves on Leaves",
+            "The Same Clearing",
+            "Wake Up",
+            "Wake UP"
+          ]
+        },
+        {
+          "name": "The Order of the Knife",
+          "text": "Nyx's own order, still following its last instruction.",
+          "stages": [
+            "Password",
+            "The Empty Table",
+            "A Knife for Nyx",
+            "Old Lessons",
+            "The Quartermaster of Knives"
+          ]
+        },
+        {
+          "name": "The Huntress's Glade",
+          "text": "She taught Nyx everything, and then someone unwrote her name.",
+          "stages": [
+            "Footprints Ahead",
+            "Footprints Behind",
+            "The Trap You Taught Me",
+            "Moonless",
+            "The Huntress Unnamed"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 28,
+      "name": "The Scriptorium",
+      "region": "Unwritten Dark",
+      "color": "#4a3a4a",
+      "foes": [
+        "quill_wraith",
+        "hollow_soldier",
+        "rune_sentinel",
+        "echo_shade"
+      ],
+      "boss": "the_grand_errata",
+      "areas": [
+        {
+          "name": "The Outer Stacks",
+          "text": "Shelves as tall as weather.",
+          "stages": [
+            "Card Catalogue",
+            "Overdue",
+            "The Rolling Ladder",
+            "Dust Storm",
+            "The Stacks Below"
+          ]
+        },
+        {
+          "name": "The Copyists' Hall",
+          "text": "A thousand quills moving, and no hands.",
+          "stages": [
+            "Scratching",
+            "Copy of a Copy",
+            "Spilled Ink",
+            "The Error",
+            "Master Copyist"
+          ]
+        },
+        {
+          "name": "The Binding Room",
+          "text": "Where the Saga was sewn together. The needles are still sharp.",
+          "stages": [
+            "Thread",
+            "Spine",
+            "Glue Pots",
+            "The Press",
+            "The Binder"
+          ]
+        },
+        {
+          "name": "The Hall of Six Lecterns",
+          "text": "One for each page. One of them is wet with ink.",
+          "stages": [
+            "Lectern of Roots",
+            "Lectern of Tides",
+            "Lectern of Storms",
+            "Lectern of Embers",
+            "Lectern of Dawn"
+          ]
+        },
+        {
+          "name": "The Correction Desk",
+          "text": "Here Morvane decided what the world could do without.",
+          "stages": [
+            "Red Ink",
+            "Struck Through",
+            "See Me",
+            "Final Draft",
+            "The Grand Errata"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 29,
+      "name": "The Hollow Host",
+      "region": "Unwritten Dark",
+      "color": "#3a2a4a",
+      "foes": [
+        "hollow_soldier",
+        "quill_wraith",
+        "nightmare_stag",
+        "void_colossus"
+      ],
+      "boss": "amtrix_shadow",
+      "areas": [
+        {
+          "name": "The Last Muster",
+          "text": "Your whole kingdom, on one hill, facing nothing.",
+          "stages": [
+            "Orc Drums",
+            "Sailors' Knots",
+            "Wings Overhead",
+            "The Forge Wagons",
+            "The Lantern Line"
+          ]
+        },
+        {
+          "name": "The Field of Nothing",
+          "text": "The host has no front, no flank and no end.",
+          "stages": [
+            "First Wave",
+            "Second Wave",
+            "Hold",
+            "Hold!",
+            "The Standard"
+          ]
+        },
+        {
+          "name": "The Walking Voids",
+          "text": "Holes in the world, tall as towers.",
+          "stages": [
+            "Ground Tremor",
+            "Pull",
+            "Ropes and Hooks",
+            "One Down",
+            "The Tallest One"
+          ]
+        },
+        {
+          "name": "The Chain Roads",
+          "text": "Great chains run into the dark. All of them are pulling on one man.",
+          "stages": [
+            "Link by Link",
+            "The Wolves Lead",
+            "Rattle",
+            "The Shackle Yard",
+            "The Anchor"
+          ]
+        },
+        {
+          "name": "The Unchained",
+          "text": "He held the last page shut for a hundred years. Now it is reading him.",
+          "stages": [
+            "Two Shadows Howling",
+            "His Handwriting",
+            "Warm Boots",
+            "The Open Book",
+            "The Shadow of Amtrix"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 30,
+      "name": "The Last Page",
+      "region": "Unwritten Dark",
+      "color": "#241a34",
+      "foes": [
+        "void_colossus",
+        "quill_wraith",
+        "moon_eater",
+        "ink_hound",
+        "hollow_soldier"
+      ],
+      "boss": "morvane",
+      "areas": [
+        {
+          "name": "The White Stair",
+          "text": "Each step disappears once you have stood on it.",
+          "stages": [
+            "No Way Back",
+            "The Vanishing Step",
+            "Handrail of Names",
+            "Do Not Look Down",
+            "Landing"
+          ]
+        },
+        {
+          "name": "The Gallery of Almosts",
+          "text": "All the endings he tried first.",
+          "stages": [
+            "The Ending with Fire",
+            "The Ending with Flood",
+            "The Quiet Ending",
+            "The Kind Ending",
+            "Curator of Endings"
+          ]
+        },
+        {
+          "name": "The Empty Throne",
+          "text": "Every villain needs one. He never sat in it.",
+          "stages": [
+            "Dust",
+            "The Unread Letters",
+            "A Teacher's Chalk",
+            "Small Boots by the Door",
+            "The Doorkeeper"
+          ]
+        },
+        {
+          "name": "The Margin of the World",
+          "text": "There is only a little world left, and you are standing on it.",
+          "stages": [
+            "One Hill",
+            "One Tree",
+            "One Lamp",
+            "Everyone You Know",
+            "Hold the Line"
+          ]
+        },
+        {
+          "name": "The Last Page",
+          "text": "There is room for one more sentence.",
+          "stages": [
+            "Ink",
+            "Hand",
+            "Pen",
+            "Breath",
+            "Morvane, the Unwriter"
+          ]
+        }
+      ]
+    }
+  ]
+}

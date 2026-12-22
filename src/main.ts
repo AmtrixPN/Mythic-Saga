@@ -19,6 +19,7 @@ import { battleScreen } from './ui/screens/battle';
 import { titleScreen } from './ui/screens/title';
 import { starterScreen } from './ui/screens/starter';
 import { introScreen } from './ui/screens/intro';
+import { storyScreen } from './ui/screens/story';
 import { worldScreen } from './ui/screens/world';
 import { villageScreen } from './ui/screens/village';
 import { expeditionsScreen } from './ui/screens/expeditions';
@@ -47,6 +48,7 @@ const router = new Router(root, 'title')
   .register('summon', summonScreen)
   .register('campaign', campaignScreen)
   .register('world', worldScreen)
+  .register('story', storyScreen)
   .register('battle', battleScreen)
   .register('village', villageScreen)
   .register('expeditions', expeditionsScreen)

@@ -1,0 +1,364 @@
+{
+  "id": 2,
+  "name": "The Drowned Coast",
+  "element": "water",
+  "era": {
+    "from": "Village",
+    "to": "Town"
+  },
+  "page": "The Page of Tides",
+  "summary": "The sea has begun to give back everything it ever took. Follow the second page beneath the waves.",
+  "chapters": [
+    {
+      "id": 6,
+      "name": "Saltwind Shore",
+      "region": "Drowned Coast",
+      "color": "#2f7a8a",
+      "foes": [
+        "drowned_sailor",
+        "reef_crawler",
+        "gull_harpy",
+        "brook_crab"
+      ],
+      "boss": "captain_brackjaw",
+      "areas": [
+        {
+          "name": "The Last Dune",
+          "text": "The orc road ends in sand and gulls.",
+          "stages": [
+            "Down to the Water",
+            "Wreckers' Lights",
+            "Sand and Splinters",
+            "The Beached Whale",
+            "Dune Watch"
+          ]
+        },
+        {
+          "name": "Gullcry Cliffs",
+          "text": "Harpies wheel above the only safe path.",
+          "stages": [
+            "Cliff Stair",
+            "Nesting Ledges",
+            "Feather Storm",
+            "The Rope Bridge",
+            "Harpy Roost"
+          ]
+        },
+        {
+          "name": "Port Merrow",
+          "text": "A trading town with its shutters nailed closed.",
+          "stages": [
+            "The Harbour Gate",
+            "Fishmarket",
+            "The Nailed Doors",
+            "Customs House",
+            "Merrow Pier"
+          ]
+        },
+        {
+          "name": "Wreckers' Cove",
+          "text": "A graveyard of ships, some of them recent.",
+          "stages": [
+            "The Broken Mast",
+            "Hull Town",
+            "Copper and Rope",
+            "Smugglers' Stair",
+            "The Hidden Anchorage"
+          ]
+        },
+        {
+          "name": "The Black Gull",
+          "text": "Captain Brackjaw drowned nine years ago. He is still collecting debts.",
+          "stages": [
+            "Boarding Planks",
+            "Gun Deck",
+            "The Rum Hold",
+            "Mutiny",
+            "The Captain's Cabin"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "name": "The Sunken Causeway",
+      "region": "Drowned Coast",
+      "color": "#256a78",
+      "foes": [
+        "drowned_sailor",
+        "tide_wisp",
+        "coral_golem",
+        "reef_crawler"
+      ],
+      "boss": "the_twin_wardens",
+      "areas": [
+        {
+          "name": "Low Tide",
+          "text": "Twice a day the sea opens a road. It does not stay open.",
+          "stages": [
+            "The First Marker",
+            "Running the Ebb",
+            "Pools of Eyes",
+            "Barnacle Arch",
+            "The Second Marker"
+          ]
+        },
+        {
+          "name": "Drowned Milestones",
+          "text": "Every stone counts the distance to a city that is no longer there.",
+          "stages": [
+            "Mile Nine",
+            "Mile Seven",
+            "Mile Four",
+            "The Wrong Mile",
+            "Mile One"
+          ]
+        },
+        {
+          "name": "Kelpwood",
+          "text": "A forest that sways without any wind.",
+          "stages": [
+            "Green Shade",
+            "The Hanging Nets",
+            "Something Large",
+            "Kelp Lanterns",
+            "The Clearing Below"
+          ]
+        },
+        {
+          "name": "Saint's Breakwater",
+          "text": "Pilgrims built it to calm the sea. The sea took it as a challenge.",
+          "stages": [
+            "Prayer Stones",
+            "The Offering Bowl",
+            "Storm Bell",
+            "The Drowned Choir",
+            "Breakwater Shrine"
+          ]
+        },
+        {
+          "name": "The Warden Gates",
+          "text": "Two coral giants, one gate and a riddle nobody remembers.",
+          "stages": [
+            "The Long Shadow",
+            "Left Hand",
+            "Right Hand",
+            "The Forgotten Riddle",
+            "The Twin Wardens"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "name": "Pearl Sanctum",
+      "region": "Drowned Coast",
+      "color": "#4a8ab8",
+      "foes": [
+        "pearl_acolyte",
+        "tide_wisp",
+        "siren",
+        "coral_golem"
+      ],
+      "boss": "abbess_ondine",
+      "areas": [
+        {
+          "name": "Bubble Stair",
+          "text": "Air clings to the old steps like silver.",
+          "stages": [
+            "First Breath",
+            "Silver Steps",
+            "The Held Note",
+            "Pressure",
+            "The Airlock Shrine"
+          ]
+        },
+        {
+          "name": "Halls of Hymn",
+          "text": "The songs here are beautiful, and slightly wrong.",
+          "stages": [
+            "The Entrance Hymn",
+            "Echo Gallery",
+            "Missing Verse",
+            "The Off-Key Choir",
+            "Hall of Hymn"
+          ]
+        },
+        {
+          "name": "The Oyster Vaults",
+          "text": "Each pearl holds a memory. Somebody has been cracking them.",
+          "stages": [
+            "Vault of First Loves",
+            "Vault of Lullabies",
+            "The Cracked Pearls",
+            "Vault of Regrets",
+            "The Vault Keeper"
+          ]
+        },
+        {
+          "name": "Coral Gardens",
+          "text": "Nerissa planted half of these. They do not know her.",
+          "stages": [
+            "The Red Garden",
+            "Anemone Maze",
+            "The Gardener's Hut",
+            "Bleached Beds",
+            "Nerissa's Tree"
+          ]
+        },
+        {
+          "name": "The Abbess's Choir",
+          "text": "Ondine sings to keep the sanctum from forgetting. She forgot to stop.",
+          "stages": [
+            "Novices' Row",
+            "The High Choir",
+            "A Single Voice",
+            "The Conductor",
+            "Abbess Ondine"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "name": "The Thunder Trench",
+      "region": "Drowned Coast",
+      "color": "#2a4a7a",
+      "foes": [
+        "abyss_eel",
+        "siren",
+        "storm_wisp",
+        "trench_knight"
+      ],
+      "boss": "kelvarax_the_deep_coil",
+      "areas": [
+        {
+          "name": "The Drop",
+          "text": "The seabed ends. Below it there is lightning.",
+          "stages": [
+            "The Edge",
+            "Falling Slowly",
+            "The Rope of Lamps",
+            "Blue Dark",
+            "First Flash"
+          ]
+        },
+        {
+          "name": "Eel Galleries",
+          "text": "Living current runs through the walls.",
+          "stages": [
+            "Humming Walls",
+            "The Copper Bones",
+            "Static Tide",
+            "The Nest",
+            "Gallery Nine"
+          ]
+        },
+        {
+          "name": "The Glass Forest",
+          "text": "Lightning struck the sand and left trees.",
+          "stages": [
+            "Glass Saplings",
+            "The Singing Branch",
+            "Mirror Fish",
+            "Shatter Path",
+            "The Oldest Tree"
+          ]
+        },
+        {
+          "name": "Knights of the Trench",
+          "text": "An order sworn to guard something. They no longer know what.",
+          "stages": [
+            "The Rusted Pennant",
+            "Drill Yard",
+            "Oath Without Words",
+            "The Empty Grail",
+            "The Knight-Commander"
+          ]
+        },
+        {
+          "name": "The Deep Coil",
+          "text": "What looked like the wall of the trench has just breathed in.",
+          "stages": [
+            "Scales like Shields",
+            "The Heartbeat",
+            "The Slow Turn",
+            "An Open Eye",
+            "Kelvarax"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "name": "Maravel, the Drowned City",
+      "region": "Drowned Coast",
+      "color": "#1f4a6a",
+      "foes": [
+        "trench_knight",
+        "pearl_acolyte",
+        "abyss_eel",
+        "drowned_sailor",
+        "siren"
+      ],
+      "boss": "queen_maravel",
+      "areas": [
+        {
+          "name": "The Outer Spires",
+          "text": "Rooftops first, then streets, then crowds.",
+          "stages": [
+            "Weathervanes",
+            "Rooftop Road",
+            "Belfry",
+            "The Market Below",
+            "Spire Gate"
+          ]
+        },
+        {
+          "name": "Street of Masks",
+          "text": "The drowned hold carnival every night. It is always the same night.",
+          "stages": [
+            "Confetti Current",
+            "The Silent Band",
+            "Masks and Hooks",
+            "The Dancing Bear",
+            "The Last Waltz"
+          ]
+        },
+        {
+          "name": "The Tidal Courts",
+          "text": "Judgement is passed on anyone who can still breathe.",
+          "stages": [
+            "The Queue",
+            "The Witness Box",
+            "Guilty",
+            "The Appeal",
+            "The Tidal Judge"
+          ]
+        },
+        {
+          "name": "The Royal Mile",
+          "text": "An honour guard ten thousand strong, and all of them asleep.",
+          "stages": [
+            "Sleeping Ranks",
+            "Do Not Wake Them",
+            "They Are Awake",
+            "The Coral Carriage",
+            "Palace Doors"
+          ]
+        },
+        {
+          "name": "The Throne Below",
+          "text": "A queen who loved her city too much to let it end.",
+          "stages": [
+            "The Antechamber",
+            "Handmaidens",
+            "The Rising Flood",
+            "The Queen's Mirror",
+            "Queen Maravel, the Tide That Remembers"
+          ]
+        }
+      ]
+    }
+  ]
+}

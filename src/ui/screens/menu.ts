@@ -6,6 +6,8 @@ import { backgroundEl, spriteEl } from '../../assets/sprite';
 import { serialize, deserialize } from '../../core/save';
 import { TIER_COUNT } from '../../data/types';
 import { confirmDialog, currencyBar, elementIcon, energyChip, heroBustEl, itemIcon, modal, soulIcon } from '../components/common';
+import { currentStage } from '../../systems/story';
+import { ROMAN } from './world';
 import { ownedSouls, sellSouls } from '../../systems/soulstones';
 import { xpToNext } from '../../systems/account';
 import { ELEMENT_COLORS } from '../../assets/placeholder';
@@ -17,9 +19,9 @@ interface Mode { key: string; label: string; sub: string; route?: string; color:
 
 /** Swipeable game modes in the centre of the hub. Modes without a route show as "coming soon". */
 const MODES: Mode[] = [
-  { key: 'quest', label: 'Quest', sub: 'Story campaign through the Orc Frontier', route: 'campaign', color: '#c96a2a' },
+  { key: 'quest', label: 'Quest', sub: 'Follow the story', route: 'campaign', color: '#c96a2a' },
   { key: 'expeditions', label: 'Expeditions', sub: 'Send units out to gather resources', route: 'expeditions', color: '#2f9a6a' },
-  { key: 'world_map', label: 'World Map', sub: 'Roam the regions and hunt for loot', route: 'world', color: '#3b8fd9' },
+  { key: 'world_map', label: 'World Map', sub: 'Six acts, thirty chapters', route: 'world', color: '#3b8fd9' },
   { key: 'dungeons', label: 'Dungeons', sub: 'Farm evolution materials', color: '#6b5bbf' },
   { key: 'raids', label: 'Raids', sub: 'Massive bosses, huge rewards', color: '#c92a3a' },
 ];
@@ -115,6 +117,7 @@ export const menuScreen: Screen = ({ navigate }) => {
   const caption = h('p.mode-caption');
   let active = Math.min(MODES.length - 1, Math.max(0, Number(sessionStorage.getItem(CAROUSEL_KEY) ?? 0) || 0));
   let dragged = false;
+  const at = game.db.chapter(currentStage(game.db, game.player).chapter);
   const cards = MODES.map((m, i) => h('button.mode-card', {
     class: m.route ? '' : 'soon',
     onclick: () => {
@@ -122,7 +125,7 @@ export const menuScreen: Screen = ({ navigate }) => {
       if (i !== active) { goTo(i); return; }
       if (m.route) navigate(m.route); else game.toast(`${m.label} is coming soon`);
     },
-  }, modeArt(m), h('span.mode-title', null, m.label), h('span.mode-sub', null, m.sub), m.route ? null : h('span.mode-soon', null, 'Coming soon')));
+  }, modeArt(m), h('span.mode-title', null, m.label), h('span.mode-sub', null, m.key === 'quest' ? `Act ${ROMAN[at.act ?? 1]} · ${at.name}` : m.sub), m.route ? null : h('span.mode-soon', null, 'Coming soon')));
   const rail = h('div.mode-rail', null, ...cards);
   const track = h('div.mode-track', null, rail);
   const CARD_W = 300, GAP = 14, STEP = CARD_W + GAP;

@@ -1,0 +1,363 @@
+{
+  "id": 3,
+  "name": "The Shattered Sky",
+  "element": "thunder",
+  "era": {
+    "from": "Town",
+    "to": "City"
+  },
+  "page": "The Page of Storms",
+  "summary": "Above the clouds the old sky kingdoms are falling out of the air, one island at a time.",
+  "chapters": [
+    {
+      "id": 11,
+      "name": "Galehome Rise",
+      "region": "Shattered Sky",
+      "color": "#6a8ac8",
+      "foes": [
+        "sky_raider",
+        "cloud_ram",
+        "gull_harpy",
+        "storm_wisp"
+      ],
+      "boss": "old_ironfeather",
+      "areas": [
+        {
+          "name": "The Thousand Steps",
+          "text": "A stair up the last mountain, and then past it.",
+          "stages": [
+            "Step One",
+            "The Tea House",
+            "Thin Air",
+            "Prayer Flags",
+            "Step One Thousand"
+          ]
+        },
+        {
+          "name": "Cloudherd Pastures",
+          "text": "Rams graze on weather here.",
+          "stages": [
+            "Soft Ground",
+            "The Lost Flock",
+            "Thunderhooves",
+            "The Shepherd's Hut",
+            "Ram Rut"
+          ]
+        },
+        {
+          "name": "Kite Harbour",
+          "text": "Skyships ride at anchor over nothing at all.",
+          "stages": [
+            "Mooring Ropes",
+            "Raiders on the Wind",
+            "The Burning Sail",
+            "Cargo Overboard",
+            "Harbourmaster"
+          ]
+        },
+        {
+          "name": "Windmill Isles",
+          "text": "The mills have stopped, and the isles are sinking.",
+          "stages": [
+            "The Still Blades",
+            "Gearhouse",
+            "The Tilting Field",
+            "Holding On",
+            "The Great Mill"
+          ]
+        },
+        {
+          "name": "Ironfeather's Eyrie",
+          "text": "The oldest thunderbird alive no longer lets anybody land.",
+          "stages": [
+            "Shed Feathers",
+            "The Broken Perch",
+            "Storm Nest",
+            "The Last Rider",
+            "Old Ironfeather"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 12,
+      "name": "The Broken Isles",
+      "region": "Shattered Sky",
+      "color": "#7a6ab0",
+      "foes": [
+        "sky_raider",
+        "rune_sentinel",
+        "storm_wisp",
+        "wind_dancer"
+      ],
+      "boss": "the_lodestone_king",
+      "areas": [
+        {
+          "name": "Falling Gardens",
+          "text": "The orchards are dropping fruit into the sea a mile below.",
+          "stages": [
+            "Windfall",
+            "The Leaning Tree",
+            "Roots in Air",
+            "Petal Storm",
+            "The Garden Gate"
+          ]
+        },
+        {
+          "name": "The Chain Bridges",
+          "text": "Great links hold the isles together. Many have snapped.",
+          "stages": [
+            "First Link",
+            "Swaying",
+            "The Missing Link",
+            "Rust and Rope",
+            "The Anchor Isle"
+          ]
+        },
+        {
+          "name": "Sentinel Row",
+          "text": "Stone guardians count everyone who passes and like none of them.",
+          "stages": [
+            "One",
+            "Two",
+            "Three",
+            "Miscounted",
+            "The Sentinel Prime"
+          ]
+        },
+        {
+          "name": "Raiders' Rest",
+          "text": "A tavern bolted to the underside of an island.",
+          "stages": [
+            "Upside Down",
+            "Bar Tab",
+            "The Card Game",
+            "Trapdoor",
+            "The Raider Queen"
+          ]
+        },
+        {
+          "name": "The Lodestone Court",
+          "text": "A king who will not let anything else fall.",
+          "stages": [
+            "Heavy Air",
+            "Iron Courtiers",
+            "The Pull",
+            "Everything He Kept",
+            "The Lodestone King"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 13,
+      "name": "Stormwarden Citadel",
+      "region": "Shattered Sky",
+      "color": "#4a5aa0",
+      "foes": [
+        "stormwarden",
+        "rune_sentinel",
+        "wind_dancer",
+        "thunder_drake"
+      ],
+      "boss": "marshal_coriande",
+      "areas": [
+        {
+          "name": "The Lightning Fields",
+          "text": "Copper poles as far as the eye can see.",
+          "stages": [
+            "Tall Copper",
+            "Do Not Run",
+            "Conductor",
+            "The Black Glass Road",
+            "Field Marshal's Post"
+          ]
+        },
+        {
+          "name": "Warden Barracks",
+          "text": "The Stormwardens protect the sky from everyone, including its people.",
+          "stages": [
+            "Reveille",
+            "The Mess Hall",
+            "Sparring Ring",
+            "Contraband",
+            "Night Watch"
+          ]
+        },
+        {
+          "name": "The Weather Engine",
+          "text": "A machine that decides who gets rain.",
+          "stages": [
+            "Pressure Valves",
+            "The Rain Ledger",
+            "Drought Lever",
+            "The Engineers",
+            "Engine Core"
+          ]
+        },
+        {
+          "name": "Drake Stables",
+          "text": "The wardens' drakes are chained, and furious about it.",
+          "stages": [
+            "Feeding Time",
+            "The Runt",
+            "Broken Collars",
+            "Sky Chase",
+            "The Stablemaster"
+          ]
+        },
+        {
+          "name": "The High Bastion",
+          "text": "Marshal Coriande has never lost a siege. Then again, she has only ever had this one.",
+          "stages": [
+            "Outer Bastion",
+            "Arrow Storm",
+            "Banner of Lightning",
+            "The War Table",
+            "Marshal Coriande"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 14,
+      "name": "The Hushed Eye",
+      "region": "Shattered Sky",
+      "color": "#8a8ab8",
+      "foes": [
+        "echo_shade",
+        "wind_dancer",
+        "cloud_ram",
+        "thunder_drake"
+      ],
+      "boss": "the_unspoken",
+      "areas": [
+        {
+          "name": "The Quiet Wall",
+          "text": "Inside the great storm there is no sound at all.",
+          "stages": [
+            "Last Thunder",
+            "Muffled",
+            "The Silent Bell",
+            "Footsteps?",
+            "Wall of Quiet"
+          ]
+        },
+        {
+          "name": "The Floating Archive",
+          "text": "Sky scholars wrote on clouds. The clouds are blank.",
+          "stages": [
+            "Reading Room",
+            "Empty Shelves",
+            "The Index",
+            "A Librarian's Note",
+            "The Restricted Cloud"
+          ]
+        },
+        {
+          "name": "Echo Hollows",
+          "text": "Words spoken here a century ago are only now arriving.",
+          "stages": [
+            "Hello?",
+            "Hello.",
+            "Old Arguments",
+            "A Love Letter",
+            "The Loudest Echo"
+          ]
+        },
+        {
+          "name": "The Unfinished Bridge",
+          "text": "It was built halfway across the sky and then forgotten.",
+          "stages": [
+            "Blueprint Wind",
+            "Bricklayers' Ghosts",
+            "Halfway",
+            "The Leap",
+            "The Other Side"
+          ]
+        },
+        {
+          "name": "The Eye",
+          "text": "Something sits at the centre of the storm and listens.",
+          "stages": [
+            "Outer Iris",
+            "Inner Iris",
+            "Pupil",
+            "The Listener",
+            "The Unspoken"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 15,
+      "name": "Throne of Thunder",
+      "region": "Shattered Sky",
+      "color": "#3a3a88",
+      "foes": [
+        "stormwarden",
+        "thunder_drake",
+        "echo_shade",
+        "rune_sentinel"
+      ],
+      "boss": "vaelkor",
+      "areas": [
+        {
+          "name": "The Rising Stair",
+          "text": "Each step is an island that fell upwards.",
+          "stages": [
+            "The Wrong Way Up",
+            "Lightning Rail",
+            "The Turning Step",
+            "Dizzy",
+            "Stairhead"
+          ]
+        },
+        {
+          "name": "Hall of Conquered Winds",
+          "text": "North, South, East and West, each in its own cage.",
+          "stages": [
+            "North in Chains",
+            "South in Chains",
+            "East in Chains",
+            "West in Chains",
+            "The Fifth Cage"
+          ]
+        },
+        {
+          "name": "The Dragon's Host",
+          "text": "Every drake in the sky answers one voice.",
+          "stages": [
+            "Wings Like Sails",
+            "The Vanguard",
+            "Formation",
+            "Brood Guard",
+            "The Host Leader"
+          ]
+        },
+        {
+          "name": "The Tempest Gate",
+          "text": "The gate is open. That is the worst part.",
+          "stages": [
+            "Rain Like Nails",
+            "Struck Twice",
+            "The Drowned Lamp",
+            "No Shelter",
+            "Tempest Gate"
+          ]
+        },
+        {
+          "name": "The Throne",
+          "text": "A dragon who swallowed the storm so that it could not end.",
+          "stages": [
+            "Old Bones",
+            "Crown of Clouds",
+            "The First Thunder",
+            "The Heart of the Storm",
+            "Vaelkor, the Stormbound Tyrant"
+          ]
+        }
+      ]
+    }
+  ]
+}

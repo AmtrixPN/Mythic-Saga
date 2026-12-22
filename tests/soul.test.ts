@@ -67,7 +67,7 @@ describe('soul stones', () => {
   });
 
   it('migrates v4 saves', () => {
-    expect(SAVE_VERSION).toBe(5);
+    expect(SAVE_VERSION).toBeGreaterThanOrEqual(5);
     const p = deserialize(JSON.stringify({ version: 4, player: { heroes: [], inventory: {}, progress: { clearedStages: [], summonerLevel: 1, summonerXp: 0 } } }));
     expect(p.progress.smithing).toEqual({ level: 1, xp: 0 });
   });

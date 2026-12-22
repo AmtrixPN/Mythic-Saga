@@ -10,6 +10,8 @@
     "preview": "vite preview",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
+    "balance:tune": "vitest run --config tools/balance/vitest.config.ts --disableConsoleIntercept --silent=false tune",
+    "balance:playtime": "vitest run --config tools/balance/vitest.config.ts --disableConsoleIntercept --silent=false playtime",
     "validate:data": "vitest run tests/data.test.ts",
     "android:sync": "npm run build && python3 scripts/android-icons.py && npx cap sync android",
     "android:apk": "npm run android:sync && cd android && ./gradlew assembleRelease"

@@ -1,0 +1,363 @@
+{
+  "id": 4,
+  "name": "The Ember Throne",
+  "element": "fire",
+  "era": {
+    "from": "City",
+    "to": "Kingdom"
+  },
+  "page": "The Page of Embers",
+  "summary": "South across the burning sands, an empire feeds its own past to the furnace to keep its fires lit.",
+  "chapters": [
+    {
+      "id": 16,
+      "name": "The Glass Desert",
+      "region": "Ember Throne",
+      "color": "#c08a3a",
+      "foes": [
+        "dune_stalker",
+        "sand_shaper",
+        "ember_imp",
+        "cinder_hound"
+      ],
+      "boss": "the_mirage_vizier",
+      "areas": [
+        {
+          "name": "Caravan's End",
+          "text": "The last well before the sands, and the last honest price.",
+          "stages": [
+            "The Last Well",
+            "Camel Trouble",
+            "Bandit Noon",
+            "Tracks in Circles",
+            "Caravanserai"
+          ]
+        },
+        {
+          "name": "The Singing Dunes",
+          "text": "The dunes hum at sunset. Tonight they hum your name.",
+          "stages": [
+            "Low Hum",
+            "Slip Face",
+            "Buried Drum",
+            "The Stalker's Hour",
+            "Crest of the Great Dune"
+          ]
+        },
+        {
+          "name": "Glass Flats",
+          "text": "A battlefield where the sand melted and never forgot.",
+          "stages": [
+            "Sharp Horizon",
+            "Reflections",
+            "The Glass Soldiers",
+            "Noon Without Shade",
+            "Shard Field"
+          ]
+        },
+        {
+          "name": "Oasis of Mirrors",
+          "text": "Two oases, side by side. Only one is wet.",
+          "stages": [
+            "Palm Shade",
+            "The Other Palm Shade",
+            "Thirst",
+            "Drinking Light",
+            "The True Pool"
+          ]
+        },
+        {
+          "name": "The Vizier's Pavilion",
+          "text": "Silk, dates and a man who has been wrong only once.",
+          "stages": [
+            "Silk Road",
+            "A Game of Shells",
+            "The Third Curtain",
+            "The Honest Mirror",
+            "The Mirage Vizier"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 17,
+      "name": "Kharzun, City of Kilns",
+      "region": "Ember Throne",
+      "color": "#a85a2a",
+      "foes": [
+        "furnace_thrall",
+        "brass_legionary",
+        "sand_shaper",
+        "ember_imp"
+      ],
+      "boss": "forgemistress_ozma",
+      "areas": [
+        {
+          "name": "The Brick Gate",
+          "text": "A city built out of its own chimneys.",
+          "stages": [
+            "Smoke Line",
+            "The Toll of Coal",
+            "Gate Shift",
+            "Soot Alley",
+            "Brick Gate"
+          ]
+        },
+        {
+          "name": "Kiln Row",
+          "text": "Everything is fired here: pots, bricks and people.",
+          "stages": [
+            "Hot Pavement",
+            "Potters' Strike",
+            "The Cracked Urn",
+            "Kiln Nine",
+            "The Kiln Boss"
+          ]
+        },
+        {
+          "name": "The Bronze Bazaar",
+          "text": "You can buy anything, so long as you sell a memory for it.",
+          "stages": [
+            "Haggle",
+            "The Memory Stall",
+            "Pickpocket",
+            "Counterfeit Past",
+            "The Broker"
+          ]
+        },
+        {
+          "name": "Undercity Flues",
+          "text": "The poor live in the chimneys, between fires.",
+          "stages": [
+            "Up the Flue",
+            "Soot Children",
+            "The Warm Wall",
+            "Backdraft",
+            "Flue King's Den"
+          ]
+        },
+        {
+          "name": "The Imperial Forge",
+          "text": "Brann's father was apprenticed here. His name has been filed off the wall.",
+          "stages": [
+            "Apprentice Hall",
+            "Quenching Pools",
+            "The Filed-Off Names",
+            "The Master Anvil",
+            "Forgemistress Ozma"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 18,
+      "name": "The Obsidian March",
+      "region": "Ember Throne",
+      "color": "#5a3a3a",
+      "foes": [
+        "brass_legionary",
+        "magma_brute",
+        "dune_stalker",
+        "cinder_hound"
+      ],
+      "boss": "general_tarrask",
+      "areas": [
+        {
+          "name": "The Legion Road",
+          "text": "Ten thousand boots, and one song.",
+          "stages": [
+            "Marching Song",
+            "The Baggage Train",
+            "Deserters",
+            "Forced March",
+            "Milefort One"
+          ]
+        },
+        {
+          "name": "Blackglass Ridge",
+          "text": "Obsidian cliffs, sharp enough to cut sound.",
+          "stages": [
+            "Edge",
+            "Knife Path",
+            "The Scouts Who Saw",
+            "Glass Rain",
+            "Ridge Fort"
+          ]
+        },
+        {
+          "name": "The Lava Fords",
+          "text": "Cross quickly, on the dark stones only.",
+          "stages": [
+            "Dark Stones",
+            "Slow River",
+            "The Ferryman",
+            "Red Tide",
+            "The Far Bank"
+          ]
+        },
+        {
+          "name": "Fort Cinder",
+          "text": "A fort that has burned down eleven times and been promoted for it.",
+          "stages": [
+            "Outer Cinder",
+            "The Armoury",
+            "Twelfth Fire",
+            "The Brig",
+            "Commandant's Keep"
+          ]
+        },
+        {
+          "name": "Tarrask's Line",
+          "text": "The general has drawn a line in the sand, then melted it.",
+          "stages": [
+            "The Forward Trench",
+            "Shield Wall",
+            "The Molten Line",
+            "Single Combat",
+            "General Tarrask"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 19,
+      "name": "The Phoenix Graves",
+      "region": "Ember Throne",
+      "color": "#b04a2a",
+      "foes": [
+        "ash_revenant",
+        "furnace_thrall",
+        "magma_brute",
+        "flame_oracle"
+      ],
+      "boss": "the_last_phoenix",
+      "areas": [
+        {
+          "name": "Valley of Nests",
+          "text": "Phoenixes came here to die, and then to change their minds.",
+          "stages": [
+            "Warm Eggshell",
+            "Feather Fall",
+            "Old Nests",
+            "The Cold Nest",
+            "Nest Warden"
+          ]
+        },
+        {
+          "name": "The Ash Orchards",
+          "text": "Trees that fruit only after a fire.",
+          "stages": [
+            "Grey Blossom",
+            "Ash on the Tongue",
+            "The Orchard Keeper",
+            "Second Harvest",
+            "Burnt Grove"
+          ]
+        },
+        {
+          "name": "Tomb of the First Fire",
+          "text": "The empire has broken in and taken the coals.",
+          "stages": [
+            "The Broken Seal",
+            "Stolen Coals",
+            "The Painted Fire",
+            "The Oracle's Door",
+            "Chamber of Coals"
+          ]
+        },
+        {
+          "name": "The Weeping Vents",
+          "text": "The mountain cries steam, and the oracles translate.",
+          "stages": [
+            "First Vent",
+            "Sulphur Psalm",
+            "Bad Omens",
+            "Worse Omens",
+            "The Chief Oracle"
+          ]
+        },
+        {
+          "name": "The Final Nest",
+          "text": "One bird left, and it is afraid to burn.",
+          "stages": [
+            "The Climb",
+            "Unlit",
+            "Embers in the Dark",
+            "The Watcher on the Nest",
+            "The Last Phoenix"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 20,
+      "name": "The Ember Throne",
+      "region": "Ember Throne",
+      "color": "#8a2a1a",
+      "foes": [
+        "brass_legionary",
+        "flame_oracle",
+        "magma_brute",
+        "ash_revenant"
+      ],
+      "boss": "ashkaroth",
+      "areas": [
+        {
+          "name": "The Processional",
+          "text": "A golden road, swept clean of every footprint.",
+          "stages": [
+            "Golden Road",
+            "The Sweepers",
+            "Petitioners",
+            "Red Carpet",
+            "The Lion Gate"
+          ]
+        },
+        {
+          "name": "The Furnace Libraries",
+          "text": "They burned the archives first. History burns hot.",
+          "stages": [
+            "Fuel",
+            "Banned Books",
+            "The Last Reader",
+            "Page by Page",
+            "The Stoker General"
+          ]
+        },
+        {
+          "name": "The Hall of Ancestors",
+          "text": "Statues without faces and plaques without names.",
+          "stages": [
+            "Emperor Nobody",
+            "The Chiselled Row",
+            "Whose Hands?",
+            "The Weeping Statue",
+            "The Ancestor Guard"
+          ]
+        },
+        {
+          "name": "The Inner Fire",
+          "text": "The heart of the empire is a hole with a fire in it.",
+          "stages": [
+            "Heat Haze",
+            "The Oracle Choir",
+            "Rings of Flame",
+            "The Bridge of Chains",
+            "Keeper of the Fire"
+          ]
+        },
+        {
+          "name": "The Throne of Embers",
+          "text": "An emperor who has burned everything but himself.",
+          "stages": [
+            "The Empty Court",
+            "Ember Guard",
+            "Nothing Left to Burn",
+            "The Emperor's Matches",
+            "Ashkaroth, the Emperor Who Burns"
+          ]
+        }
+      ]
+    }
+  ]
+}

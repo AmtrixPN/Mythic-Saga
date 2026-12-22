@@ -25,7 +25,7 @@ export interface PlayerState {
   /** Up to 5 hero uids. The first is the leader. */
   team: string[];
   inventory: Record<string, number>;
-  progress: { clearedStages: string[]; summonerLevel: number; summonerXp: number; /** Forge mastery from soul stones. */ smithing: { level: number; xp: number } };
+  progress: { clearedStages: string[]; /** Story scenes already watched. */ seenScenes: string[]; summonerLevel: number; summonerXp: number; /** Forge mastery from soul stones. */ smithing: { level: number; xp: number } };
   summon: { pity: Record<string, number>; totalPulls: number };
   settings: { battleSpeed: 1 | 2; autoBattle: boolean; effects: boolean };
   village: { buildings: Record<string, BuildingState> };
@@ -72,7 +72,7 @@ export function newPlayer(name = 'Summoner', starterId?: string): PlayerState {
     heroes: starter ? [starter] : [],
     team: starter ? [starter.uid] : [],
     inventory: { tome_minor: 5, ...STARTER_SUPPLIES },
-    progress: { clearedStages: [], summonerLevel: 1, summonerXp: 0, smithing: { level: 1, xp: 0 } },
+    progress: { clearedStages: [], seenScenes: [], summonerLevel: 1, summonerXp: 0, smithing: { level: 1, xp: 0 } },
     summon: { pity: {}, totalPulls: 0 },
     settings: { battleSpeed: 1, autoBattle: false, effects: true },
     village: newVillage(),

@@ -1,5 +1,7 @@
-import type { SoulStoneConfig, StatKey, AbilityDef, BannerDef, BuildingDef, EnemyDef, EquipmentDef, ExpeditionDef, HeroDef, ItemDef, StageDef, ChapterDef } from './types';
+import type { ActDef, SceneDef, SoulStoneConfig, StatKey, AbilityDef, BannerDef, BuildingDef, EnemyDef, EquipmentDef, ExpeditionDef, HeroDef, ItemDef, StageDef, ChapterDef } from './types';
 import { ELEMENTS, GEAR_SLOTS, HERO_CLASSES, STAT_KEYS, TIER_COUNT } from './types';
+import { buildChapters, buildStages, type CampaignBalance } from './campaign';
+import balanceJson from '../../data/campaign/balance.json';
 import soulJson from '../../data/soul/soul_stones.json';
 
 /**
@@ -16,8 +18,12 @@ const flatten = <T>(mods: Record<string, unknown>): T[] =>
 const heroes = flatten<HeroDef>(import.meta.glob('/data/heroes/*.json', { eager: true }));
 const abilities = flatten<AbilityDef>(import.meta.glob('/data/abilities/*.json', { eager: true }));
 const enemies = flatten<EnemyDef>(import.meta.glob('/data/enemies/*.json', { eager: true }));
-const stages = flatten<StageDef>(import.meta.glob('/data/stages/*.json', { eager: true }));
-const chapters = flatten<ChapterDef>(import.meta.glob('/data/world/chapters*.json', { eager: true }));
+const acts = flatten<ActDef>(import.meta.glob('/data/campaign/act_*.json', { eager: true })).sort((a, b) => a.id - b.id);
+const scenes = flatten<SceneDef>(import.meta.glob('/data/story/*.json', { eager: true }));
+/** Stages written by hand win over generated ones (chapter 1 opens with four of them). */
+const handmade = flatten<StageDef>(import.meta.glob('/data/stages/*.json', { eager: true }));
+const stages = buildStages(acts, handmade, enemies, balanceJson as CampaignBalance);
+const chapters: ChapterDef[] = buildChapters(acts);
 const items = flatten<ItemDef>(import.meta.glob('/data/items/*.json', { eager: true }));
 const equipment = flatten<EquipmentDef>(import.meta.glob('/data/equipment/*.json', { eager: true }));
 const buildings = flatten<BuildingDef>(import.meta.glob('/data/village/buildings*.json', { eager: true }));
@@ -67,6 +73,8 @@ export class ContentDB {
   readonly heroes = byId(heroes);
   readonly abilities = byId(abilities);
   readonly enemies = byId(enemies);
+  readonly acts = new Map(acts.map((a) => [a.id, a] as const));
+  readonly scenes = byId(scenes);
   readonly chapters = new Map(chapters.map((c) => [c.id, c] as const));
   readonly stages = byId(stages.sort((a, b) => a.chapter - b.chapter || a.order - b.order));
   readonly items = byId([...items, ...soulItems(soulConfig)]);
@@ -79,6 +87,7 @@ export class ContentDB {
   ability(id: string) { return required(this.abilities, 'ability', id); }
   enemy(id: string) { return required(this.enemies, 'enemy', id); }
   chapter(id: number) { const c = this.chapters.get(id); if (!c) throw new Error(`Unknown chapter ${id}`); return c; }
+  act(id: number) { const a = this.acts.get(id); if (!a) throw new Error(`Unknown act ${id}`); return a; }
   stage(id: string) { return required(this.stages, 'stage', id); }
   item(id: string) { return required(this.items, 'item', id); }
   banner(id: string) { return required(this.banners, 'banner', id); }
@@ -114,7 +123,18 @@ export class ContentDB {
         t.evolution?.materials.forEach((m) => item(o, m.itemId));
       });
     }
-    for (const e of this.enemies.values()) e.abilities.forEach((a) => abil(e.id, a));
+    for (const e of this.enemies.values()) {
+      e.abilities.forEach((a) => abil(e.id, a));
+      e.phases?.forEach((p, i) => {
+        abil(e.id, p.ability); p.abilities.forEach((a) => abil(e.id, a));
+        if (p.below <= 0 || p.below >= 1 || (i && p.below >= e.phases![i - 1].below)) errors.push(`${e.id}: phases must go down from below 1`);
+      });
+    }
+    const speakers = new Set(['narrator', 'maelis', 'amtrix', ...this.heroes.keys(), ...this.enemies.keys()]);
+    for (const s of this.scenes.values()) {
+      if (!this.stages.has(s.stage)) errors.push(`scene ${s.id}: unknown stage ${s.stage}`);
+      s.lines.forEach((l) => { if (!speakers.has(l.who)) errors.push(`scene ${s.id}: unknown speaker ${l.who}`); });
+    }
     for (const it of this.items.values()) {
       if (it.kind === 'battle' && !it.battle) errors.push(`${it.id}: battle item needs a battle effect`);
       if (it.kind === 'soul' && !it.soul) errors.push(`${it.id}: soul stone needs soul info`);

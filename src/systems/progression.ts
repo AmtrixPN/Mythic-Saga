@@ -4,9 +4,15 @@ import { STAT_KEYS, TIER_COUNT } from '../data/types';
 import type { OwnedHero, PlayerState } from './player';
 import { gearBonus } from './crafting';
 
+/**
+ * XP cost of each tier. Tiers 1-3 are quick; from tier 4 on, one tier is about one act of the campaign,
+ * matched to the bigger soul stones and quest XP found there (see tools/balance).
+ */
+const TIER_XP = [1, 1.3, 3, 8, 20, 50, 80, 300];
+
 /** XP needed to go from `level` to `level + 1` in a given tier. */
 export function xpToNext(level: number, tier: number): number {
-  return Math.round(30 * Math.pow(level, 1.35) * (1 + 0.2 * (tier - 1)));
+  return Math.round(30 * Math.pow(level, 1.35) * (TIER_XP[tier - 1] ?? 1));
 }
 
 /**

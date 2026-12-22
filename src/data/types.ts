@@ -120,11 +120,30 @@ export interface EnemyDef {
   abilities: string[];
   /** Boss pattern: cycle abilities in order instead of picking randomly. */
   pattern?: 'cycle' | 'random';
+  /** Boss stages of the fight, highest HP share first. Entering one uses `ability`, then swaps the attack pattern. */
+  phases?: BossPhase[];
+  /** 'act' bosses close an act and guard a page of the Saga; 'chapter' bosses close a chapter. */
+  rank?: 'chapter' | 'act';
+  /** Silhouette of the placeholder sprite until the real one is delivered. */
+  shape?: EnemyShape;
   palette: { primary: string; secondary: string; accent: string };
 }
 
+export type EnemyShape = 'humanoid' | 'beast' | 'flyer' | 'spirit' | 'construct' | 'serpent';
+
+export interface BossPhase {
+  /** Starts when the boss drops below this share of its HP (0-1). */
+  below: number;
+  ability: string;
+  abilities: string[];
+}
+
 export interface StageWave {
-  enemies: { enemyId: string; level: number }[];
+  /**
+   * Campaign difficulty curve: `power` multiplies the enemy's level-scaled HP and REC, `might` its ATK.
+   * `might` falls back to `power`, and `power` to 1.
+   */
+  enemies: { enemyId: string; level: number; power?: number; might?: number }[];
 }
 
 /** A chapter of the quest map: a painted map with one camp per stage. */
@@ -135,6 +154,42 @@ export interface ChapterDef {
   /** Asset id of the map illustration. */
   map: string;
   color: string;
+  /** Campaign chapters: the act they belong to and their five areas, each with its own page of the map. */
+  act?: number;
+  areas?: { name: string; text: string }[];
+}
+
+/** One act of the campaign as written in data/campaign/act_N.json. src/data/campaign.ts expands it into stages. */
+export interface ActDef {
+  id: number;
+  name: string;
+  element: Element;
+  /** What the settlement is called before and after the act. */
+  era: { from: string; to: string };
+  /** The page of the Mythic Saga its boss guards. */
+  page: string;
+  summary: string;
+  chapters: ActChapterDef[];
+}
+
+export interface ActChapterDef {
+  id: number;
+  name: string;
+  region: string;
+  color: string;
+  foes: string[];
+  boss: string;
+  areas: { name: string; text: string; stages: string[] }[];
+}
+
+/** A story scene (data/story/act_N.json), shown before a stage's first run or after its first clear. */
+export interface SceneDef {
+  id: string;
+  stage: string;
+  when: 'before' | 'after';
+  title: string;
+  /** `who` is a hero id, an enemy id, 'maelis', 'amtrix' or 'narrator'. {name} is the player's name. */
+  lines: { who: string; text: string }[];
 }
 
 export interface StageDef {
@@ -145,6 +200,8 @@ export interface StageDef {
   description: string;
   background: string;
   energyCost: number;
+  /** Campaign area (1-5) inside the chapter. */
+  area?: number;
   /** Stage that must be cleared first, or null. */
   requires: string | null;
   /** Camp position on the chapter map, in percent of the map's width and height. */

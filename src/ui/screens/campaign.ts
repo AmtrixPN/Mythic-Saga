@@ -1,10 +1,14 @@
 import { game } from '../../core/game';
-import { backgroundEl, spriteEl } from '../../assets/sprite';
+import { spriteEl } from '../../assets/sprite';
 import { assetIds } from '../../assets/registry';
 import { currentEnergy, nextEnergyIn } from '../../systems/energy';
 import type { StageDef } from '../../data/types';
 import { currencyIcon, energyChip, energyIcon, heroPortrait, itemIcon, itemStack, modal } from '../components/common';
 import { BOOSTER_SLOTS, ITEM_CARRY_MAX, isStageUnlocked } from '../../systems/rewards';
+import { AREAS_PER_CHAPTER } from '../../data/campaign';
+import { areaUnlocked, chapterStages, currentStage, pendingScene, sceneBefore, unlockedScenes } from '../../systems/story';
+import { mapBackdrop } from '../components/map';
+import { ROMAN } from './world';
 import { h } from '../dom';
 import type { Screen } from '../router';
 
@@ -21,6 +25,27 @@ const REPEAT_OPTIONS: { runs: number; label: string }[] = [
   { runs: 0, label: 'Off' }, { runs: 3, label: '×3' }, { runs: 5, label: '×5' }, { runs: -1, label: '∞' },
 ];
 
+const PAGE_KEY = 'mythic-saga.quest-page';
+
+/** The area page last looked at; the story's current stage when there is none or the story moved on. */
+function readPage(): [number, number] {
+  const now = currentStage(game.db, game.player);
+  try {
+    const v = JSON.parse(sessionStorage.getItem(PAGE_KEY) ?? 'null') as { chapter: number; area: number; at: string } | null;
+    if (v && v.at === now.id) return [v.chapter, v.area];
+  } catch { /* ignore */ }
+  return [now.chapter, now.area ?? 1];
+}
+function writePage(chapter: number, area: number) {
+  try { sessionStorage.setItem(PAGE_KEY, JSON.stringify({ chapter, area, at: currentStage(game.db, game.player).id })); } catch { /* ignore */ }
+}
+/** A valid, unlocked page, or the current one. */
+function pageFrom(chapter: number, area = 1) {
+  const ok = game.db.chapters.has(chapter) && area >= 1 && area <= AREAS_PER_CHAPTER && areaUnlocked(game.db, game.player, chapter, area);
+  const now = currentStage(game.db, game.player);
+  return ok ? { chapter: game.db.chapter(chapter), area } : { chapter: game.db.chapter(now.chapter), area: now.area ?? 1 };
+}
+
 const isBoss = (s: StageDef) => s.waves.some((w) => w.enemies.some((e) => game.db.enemy(e.enemyId).boss));
 
 /**
@@ -30,14 +55,22 @@ const isBoss = (s: StageDef) => s.waves.some((w) => w.enemies.some((e) => game.d
  * name plates use ui.map.plate once delivered.
  */
 export const campaignScreen: Screen = ({ navigate, params }) => {
-  const stages = [...game.db.stages.values()];
-  const chapterId = stages[0]?.chapter ?? 1;
-  const chapter = game.db.chapter(chapterId);
-  const inChapter = stages.filter((s) => s.chapter === chapterId);
+  // A scene earned by the last clear plays before the map shows, then comes back here.
+  const due = pendingScene(game.db, game.player);
+  if (due) { queueMicrotask(() => navigate(`story/${due.id}/${encodeURIComponent(['campaign', ...params].join('/'))}`)); return { el: h('main.screen.map-screen') }; }
+
+  // campaign, campaign/<stage> (opens its prep sheet) or campaign/ch/<chapter>/<area>.
+  const wanted = params[0] ? game.db.stages.get(params[0]) : undefined;
+  const reopen = wanted && isStageUnlocked(game.player, wanted) ? wanted : undefined;
+  const page = params[0] === 'ch' ? pageFrom(Number(params[1]), Number(params[2])) : reopen ? pageFrom(reopen.chapter, reopen.area) : pageFrom(...readPage());
+  const { chapter, area } = page;
+  writePage(chapter.id, area);
+  const inChapter = chapterStages(game.db, chapter.id, area);
   const cleared = new Set(game.player.progress.clearedStages);
   const visible = inChapter.filter((s) => isStageUnlocked(game.player, s));
   // The next camp still to unlock shows as a locked, fogged marker so the player sees where the trail leads.
   const nextLocked = inChapter.find((s) => !isStageUnlocked(game.player, s));
+  const areaDef = chapter.areas?.[area - 1] ?? { name: chapter.region, text: '' };
   const energy = energyChip();
 
   // Dotted trail between the camps that are open, drawn in map percent space.
@@ -63,22 +96,62 @@ export const campaignScreen: Screen = ({ navigate, params }) => {
       h('span.camp-status', null, done ? 'CLEAR' : boss ? 'BOSS' : 'NEW'),
       spriteEl(boss ? 'icon.map.camp_boss' : done ? 'icon.map.camp_cleared' : 'icon.map.camp', { kind: 'building', color: boss ? '#8a2a1a' : '#7a5a32', level: boss ? 5 : 2 }, { height: boss ? 88 : 68, className: 'camp-marker', alt: '' }),
       h('span.camp-plate', null,
-        h('b.camp-name', null, s.name),
+        h('b.camp-name', null, boss ? s.name.split(',')[0] : s.name),
         h('span.camp-cost', null, 'Energy ', energyIcon(14), ` ${s.energyCost}`)));
   });
 
   const el = h('main.screen.map-screen', null,
-    backgroundEl(chapter.map),
+    mapBackdrop(chapter),
     h('header.map-top', null,
       h('button.btn.map-back', { onclick: () => navigate('menu'), 'aria-label': 'Back' }, '‹ Back'),
+      h('div.map-links', null,
+        h('button.btn.btn-small', { onclick: () => navigate(`world/${chapter.act ?? 1}`) }, 'World'),
+        h('button.btn.btn-small', { onclick: () => openStoryLog() }, 'Story')),
       energy.el),
     h('section.map-field', null, trail, ...camps,
       nextLocked ? h('div.camp.locked', { style: { left: `${nextLocked.map.x}%`, top: `${nextLocked.map.y}%` }, 'aria-label': 'Locked camp' },
         spriteEl('icon.map.camp_locked', { kind: 'building', color: '#555', level: 1 }, { height: 60, className: 'camp-marker', alt: '' }),
         h('span.camp-plate', null, h('b.camp-name', null, 'Locked'), h('span.camp-cost', null, 'Clear the last camp'))) : null),
-    h('footer.map-foot', null,
-      h('span.map-region', null, chapter.region),
-      h('b.map-chapter', null, `Chapter ${chapter.id} · ${chapter.name}`)));
+    h('footer.map-foot.with-areas', null,
+      h('div.area-row', null,
+        areaArrow(-1),
+        h('div.area-title', null,
+          h('span.map-region', null, areaDef.name),
+          h('b.map-chapter', null, `Act ${ROMAN[chapter.act ?? 1]} · Chapter ${chapter.id} · ${chapter.name}`)),
+        areaArrow(1)),
+      h('div.area-dots', { role: 'tablist', 'aria-label': 'Areas' }, ...(chapter.areas ?? []).map((a, i) => {
+        const open = areaUnlocked(game.db, game.player, chapter.id, i + 1);
+        const done = chapterStages(game.db, chapter.id, i + 1).every((x) => cleared.has(x.id));
+        return h('button.area-dot', {
+          class: [i + 1 === area ? 'on' : '', done ? 'done' : '', open ? '' : 'locked'].join(' '), role: 'tab', 'aria-selected': String(i + 1 === area),
+          'aria-label': open ? a.name : `Area ${i + 1}, locked`, onclick: () => goTo(chapter.id, i + 1),
+        }, done ? '★' : String(i + 1));
+      }))));
+
+  function goTo(ch: number, ar: number) {
+    if (areaUnlocked(game.db, game.player, ch, ar)) navigate(`campaign/ch/${ch}/${ar}`);
+    else game.toast('Clear the boss camp here first');
+  }
+
+  /** Previous or next area, rolling over into the neighbouring chapter. */
+  function areaArrow(dir: -1 | 1): HTMLElement {
+    let ch = chapter.id, ar = area + dir;
+    if (ar < 1) { ch--; ar = AREAS_PER_CHAPTER; } else if (ar > AREAS_PER_CHAPTER) { ch++; ar = 1; }
+    const exists = game.db.chapters.has(ch);
+    const open = exists && areaUnlocked(game.db, game.player, ch, ar);
+    return h('button.area-arrow', { class: open ? '' : 'off', disabled: !exists, onclick: () => goTo(ch, ar), 'aria-label': dir < 0 ? 'Previous area' : 'Next area' }, dir < 0 ? '‹' : '›');
+  }
+
+  /** Every scene of this chapter the player has reached, to watch again. */
+  function openStoryLog() {
+    const list = unlockedScenes(game.db, game.player, chapter.id);
+    const m = modal(h('div.story-log', null,
+      h('h2', null, chapter.name),
+      h('p.small', null, game.db.act(chapter.act ?? 1).summary),
+      list.length ? h('div.story-list', null, ...list.map((s) => h('button.btn', { onclick: () => { m.close(); navigate(`story/${s.id}/${encodeURIComponent(`campaign/ch/${chapter.id}/${area}`)}`); } }, s.title)))
+        : h('p.small', null, 'No scenes here yet. The story moves on as you clear camps.'),
+      h('button.btn.btn-ghost', { onclick: () => m.close() }, 'Close')));
+  }
 
   function openPrep(s: StageDef) {
     const done = cleared.has(s.id);
@@ -103,7 +176,12 @@ export const campaignScreen: Screen = ({ navigate, params }) => {
         : repeat ? `Auto battle runs ${repeat > 0 ? `${repeat} times` : 'until your energy runs out'}. Stops on defeat.`
         : `You have ${have} energy.`;
     };
-    startBtn.onclick = () => { m.close(); navigate(repeat ? `battle/${s.id}/${repeat > 0 ? repeat : 'inf'}` : `battle/${s.id}`); };
+    startBtn.onclick = () => {
+      m.close();
+      const battle = repeat ? `battle/${s.id}/${repeat > 0 ? repeat : 'inf'}` : `battle/${s.id}`;
+      const scene = sceneBefore(game.db, game.player, s.id);
+      navigate(scene ? `story/${scene.id}/${encodeURIComponent(battle)}` : battle);
+    };
     const boosterRow = h('div.booster-row');
     let chosen = readBoosters().filter((id) => (game.player.inventory[id] ?? 0) > 0);
     const renderBoosters = () => {
@@ -160,8 +238,7 @@ export const campaignScreen: Screen = ({ navigate, params }) => {
   }
 
   // Returning from the team screen reopens the prep sheet for that stage.
-  const reopen = params[0] ? game.db.stages.get(params[0]) : undefined;
-  if (reopen && isStageUnlocked(game.player, reopen)) requestAnimationFrame(() => openPrep(reopen));
+  if (reopen) requestAnimationFrame(() => openPrep(reopen));
 
   return { el, dispose: energy.dispose };
 };

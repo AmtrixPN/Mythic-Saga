@@ -46,11 +46,17 @@ export function soulXpFor(db: ContentDB, hero: Pick<OwnedHero, 'heroId'>, itemId
   return s.element === db.hero(hero.heroId).element ? s.xp * soulConfig.elementMatchXp : s.xp;
 }
 
+/** Trait bonuses a unit can hold: this share of its tier's max stats. Evolving makes room for more. */
+export const INFUSE_CAP = 1.5;
+export function infuseRoom(db: ContentDB, hero: OwnedHero, stat: StatKey): number {
+  return Math.max(0, Math.round(db.heroTier(hero.heroId, hero.tier).maxStats[stat] * INFUSE_CAP) - (hero.infused?.[stat] ?? 0));
+}
+
 export interface InfuseResult { used: number; xp: number; levelsGained: number; traits: Partial<Record<StatKey, number>> }
 
 /**
  * Infuses up to `count` stones into a unit. Stops at the tier's max level, except that radiant
- * stones can still be infused for their trait.
+ * stones can still be infused for their trait, up to INFUSE_CAP.
  */
 export function infuseSoul(db: ContentDB, player: PlayerState, hero: OwnedHero, itemId: string, count = 1): InfuseResult {
   const s = db.item(itemId).soul;
@@ -59,7 +65,8 @@ export function infuseSoul(db: ContentDB, player: PlayerState, hero: OwnedHero, 
   const max = db.heroTier(hero.heroId, hero.tier).maxLevel;
   while (out.used < count && (player.inventory[itemId] ?? 0) > 0) {
     const atMax = hero.level >= max;
-    if (atMax && !s.trait) break;
+    const room = s.trait ? infuseRoom(db, hero, s.trait) : 0;
+    if (atMax && !room) break;
     player.inventory[itemId]--;
     out.used++;
     if (!atMax) {
@@ -67,9 +74,10 @@ export function infuseSoul(db: ContentDB, player: PlayerState, hero: OwnedHero, 
       out.xp += xp;
       out.levelsGained += addXp(db, hero, xp).levelsGained;
     }
-    if (s.trait) {
-      hero.infused = { ...hero.infused, [s.trait]: (hero.infused?.[s.trait] ?? 0) + s.traitAmount };
-      out.traits[s.trait] = (out.traits[s.trait] ?? 0) + s.traitAmount;
+    if (s.trait && room) {
+      const amount = Math.min(room, s.traitAmount);
+      hero.infused = { ...hero.infused, [s.trait]: (hero.infused?.[s.trait] ?? 0) + amount };
+      out.traits[s.trait] = (out.traits[s.trait] ?? 0) + amount;
     }
   }
   return out;

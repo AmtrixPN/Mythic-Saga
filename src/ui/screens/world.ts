@@ -1,43 +1,56 @@
 import { game } from '../../core/game';
 import { backgroundEl, spriteEl } from '../../assets/sprite';
+import { ELEMENT_COLORS } from '../../assets/placeholder';
+import { actCleared, chapterProgress, chapterUnlocked, currentStage, settlementEra } from '../../systems/story';
 import { h } from '../dom';
-import { energyChip } from '../components/common';
+import { elementIcon, energyChip } from '../components/common';
 import type { Screen } from '../router';
 
-/** A place on the world map. `route` opens it; places without one are still fogged ("coming soon"). */
-interface WorldNode { key: string; name: string; sub: string; x: number; y: number; route?: string; icon: string }
+export const ROMAN = ['', 'I', 'II', 'III', 'IV', 'V', 'VI'];
 
-/**
- * World map nodes, in percent of the painted map (map.world): the kingdom sits at the bottom,
- * the orc frontier and the warlord's fortress at the top. Chapter 1 opens the quest map.
- */
-const NODES: WorldNode[] = [
-  { key: 'kingdom', name: 'Your Kingdom', sub: 'Village', x: 50, y: 78, route: 'village', icon: 'icon.map.camp_cleared' },
-  { key: 'c1', name: 'The Whispering Wilds', sub: 'Chapter 1', x: 30, y: 52, route: 'campaign', icon: 'icon.map.camp' },
-  { key: 'c2', name: 'The Duskmire', sub: 'Chapter 2', x: 66, y: 34, icon: 'icon.map.camp_locked' },
-  { key: 'c3', name: "Warlord's Crown", sub: 'Chapter 3', x: 72, y: 12, icon: 'icon.map.camp_locked' },
-];
+/** Where an act's five chapters sit on the painted world map, in percent. The kingdom is at the bottom. */
+const SPOTS = [{ x: 28, y: 67 }, { x: 71, y: 55 }, { x: 29, y: 42 }, { x: 70, y: 29 }, { x: 43, y: 13 }];
 
-/** World map: the bigger world the kingdom grows into. Pick a region to play. */
-export const worldScreen: Screen = ({ navigate }) => {
+/** World map: one page per act with its five chapters, and the growing kingdom below. */
+export const worldScreen: Screen = ({ navigate, params }) => {
+  const here = currentStage(game.db, game.player);
+  const now = game.db.chapter(here.chapter).act ?? 1;
+  const act = game.db.acts.get(Number(params[0])) ?? game.db.act(now);
   const energy = energyChip();
-  const nodes = NODES.map((n) => {
-    const open = !!n.route;
+  const nodes = act.chapters.map((c, i) => {
+    const open = chapterUnlocked(game.db, game.player, c.id);
+    const { cleared, total } = chapterProgress(game.db, game.player, c.id);
+    const done = cleared === total;
+    const finale = i === act.chapters.length - 1;
+    const icon = !open ? 'icon.map.camp_locked' : done ? 'icon.map.camp_cleared' : finale ? 'icon.map.camp_boss' : 'icon.map.camp';
     return h('button.camp.world-node', {
-      class: open ? (n.key === 'kingdom' ? 'clear' : 'new') : 'locked',
-      style: { left: `${n.x}%`, top: `${n.y}%` },
-      onclick: () => (n.route ? navigate(n.route) : game.toast(`${n.name} is coming soon`)),
-      'aria-label': open ? n.name : `${n.name}, coming soon`,
+      class: open ? (done ? 'clear' : 'new') : 'locked',
+      style: { left: `${SPOTS[i].x}%`, top: `${SPOTS[i].y}%` },
+      onclick: () => (open ? navigate(`campaign/ch/${c.id}/${here.chapter === c.id ? here.area ?? 1 : 1}`) : game.toast(`Finish the chapter before ${c.name} first`)),
+      'aria-label': open ? `${c.name}, ${cleared} of ${total} cleared` : `${c.name}, locked`,
     },
-      n.key === 'kingdom' ? null : spriteEl(n.icon, { kind: 'building', color: open ? '#7a5a32' : '#555', level: 2 }, { height: 64, className: 'camp-marker', alt: '' }),
-      h('span.camp-plate', null, h('b.camp-name', null, n.name), h('span.camp-cost', null, open ? n.sub : 'Coming soon')));
+      here.chapter === c.id && !done ? h('span.camp-status', null, 'NOW') : null,
+      spriteEl(icon, { kind: 'building', color: open ? '#7a5a32' : '#555', level: finale ? 5 : 2 }, { height: finale ? 76 : 60, className: 'camp-marker', alt: '' }),
+      h('span.camp-plate', null, h('b.camp-name', null, c.name), h('span.camp-cost', null, open ? `Chapter ${c.id} · ${cleared}/${total}` : 'Locked')));
   });
-  const el = h('main.screen.map-screen.world-screen', null,
-    backgroundEl('map.world'),
+  const kingdom = h('button.camp.world-node.clear', { style: { left: '50%', top: '88%' }, onclick: () => navigate('village'), 'aria-label': 'Your kingdom' },
+    h('span.camp-plate', null, h('b.camp-name', null, `Your ${settlementEra(game.db, game.player)}`), h('span.camp-cost', null, 'Village')));
+  const tabs = h('div.act-tabs', { role: 'tablist', 'aria-label': 'Acts' }, ...[...game.db.acts.values()].map((a) => {
+    const open = a.id <= now;
+    return h('button.act-tab', {
+      class: [a.id === act.id ? 'on' : '', open ? '' : 'locked'].join(' '), role: 'tab', 'aria-selected': String(a.id === act.id), 'aria-label': `Act ${a.id}: ${a.name}`,
+      onclick: () => navigate(`world/${a.id}`),
+    }, actCleared(game.db, game.player, a) ? h('span.act-star', null, '★') : null, ROMAN[a.id]);
+  }));
+  const el = h('main.screen.map-screen.world-screen', { style: { '--tint': act.chapters[4].color } as unknown as CSSStyleDeclaration },
+    act.id === 1 ? backgroundEl('map.world') : h('div.map-tinted', null, backgroundEl('map.world'), h('div.map-tint')),
     h('header.map-top', null,
       h('button.btn.map-back', { onclick: () => navigate('menu'), 'aria-label': 'Back' }, '‹ Back'),
       energy.el),
-    h('section.map-field', null, ...nodes),
-    h('footer.map-foot', null, h('span.map-region', null, 'The Known World'), h('b.map-chapter', null, 'World Map')));
+    h('section.map-field.world-field', null, ...nodes, kingdom),
+    h('footer.map-foot.with-areas', null,
+      h('span.map-region', { style: { color: ELEMENT_COLORS[act.element] } }, elementIcon(act.element, 22), ` Act ${ROMAN[act.id]} · ${act.name}`),
+      h('b.map-chapter', null, act.id <= now ? act.summary : `Defeat the boss of Act ${ROMAN[act.id - 1]} to travel here.`),
+      tabs));
   return { el, dispose: energy.dispose };
 };

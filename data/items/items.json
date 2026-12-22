@@ -76,5 +76,21 @@
     "rarity": 3,
     "xp": 900,
     "description": "Grants 900 XP to a hero."
+  },
+  {
+    "id": "tome_grand",
+    "name": "Grand Tome of Insight",
+    "kind": "consumable",
+    "rarity": 4,
+    "xp": 8000,
+    "description": "Grants 8,000 XP to a hero."
+  },
+  {
+    "id": "tome_mythic",
+    "name": "Mythic Tome of Insight",
+    "kind": "consumable",
+    "rarity": 5,
+    "xp": 60000,
+    "description": "Grants 60,000 XP to a hero."
   }
 ]

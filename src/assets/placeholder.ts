@@ -1,5 +1,5 @@
 import { content } from '../data/content';
-import type { Element } from '../data/types';
+import type { Element, EnemyShape } from '../data/types';
 
 /**
  * Procedural pixel-art placeholders, drawn on tiny canvases and scaled up with nearest-neighbour.
@@ -88,19 +88,62 @@ function drawCompanion(ctx: CanvasRenderingContext2D, companionId: string) {
   }
 }
 
+type Px = (x: number, y: number, w: number, h: number, col: string) => void;
+
+/** Blocky silhouettes, so a harpy, a golem and an orc read differently before their sprites arrive. They face left. */
+function drawShape(px: Px, shape: EnemyShape, p: { primary: string; secondary: string; accent: string }) {
+  const { primary: a, secondary: b, accent: c } = p;
+  const lo = shade(a, -0.25);
+  switch (shape) {
+    case 'humanoid':
+      px(11, 4, 9, 8, a); px(11, 4, 9, 2, b); px(12, 8, 2, 2, c); px(16, 8, 2, 2, c);
+      px(9, 12, 14, 11, b); px(9, 12, 14, 2, c); px(7, 13, 3, 9, a); px(22, 13, 3, 9, lo);
+      px(10, 23, 4, 8, lo); px(18, 23, 4, 8, lo); px(4, 5, 2, 22, '#7a5a3a'); px(2, 4, 5, 6, c);
+      break;
+    case 'beast':
+      px(8, 14, 20, 10, a); px(8, 21, 20, 3, lo); px(2, 10, 10, 9, a); px(3, 7, 3, 4, b); px(9, 7, 3, 4, b);
+      px(4, 13, 2, 2, c); px(1, 16, 5, 2, b); px(9, 24, 4, 7, b); px(22, 24, 4, 7, b); px(27, 11, 3, 6, b); px(14, 14, 10, 2, c);
+      break;
+    case 'flyer':
+      px(12, 11, 9, 12, a); px(10, 6, 8, 7, a); px(6, 9, 5, 2, c); px(12, 8, 2, 2, c);
+      px(0, 5, 10, 4, b); px(2, 9, 9, 4, b); px(21, 5, 11, 4, b); px(20, 9, 9, 4, b); px(1, 4, 8, 1, c); px(22, 4, 9, 1, c);
+      px(13, 23, 2, 5, c); px(18, 23, 2, 5, c); px(20, 20, 8, 3, lo);
+      break;
+    case 'spirit':
+      px(10, 5, 12, 11, a); px(8, 9, 16, 11, a); px(10, 20, 11, 4, lo); px(13, 24, 8, 3, lo); px(17, 27, 5, 3, b);
+      px(12, 10, 3, 3, c); px(18, 10, 3, 3, c); px(5, 13, 3, 6, b); px(24, 13, 3, 6, b); px(9, 5, 14, 1, c);
+      break;
+    case 'construct':
+      px(7, 8, 18, 14, a); px(7, 8, 18, 3, lo); px(11, 2, 10, 7, a); px(12, 5, 8, 2, c); px(1, 11, 6, 10, b); px(25, 11, 6, 10, b);
+      px(8, 22, 6, 9, b); px(18, 22, 6, 9, b); px(13, 13, 6, 6, c); px(15, 15, 2, 2, '#fff');
+      break;
+    case 'serpent':
+      px(3, 5, 10, 8, a); px(4, 7, 2, 2, c); px(1, 10, 6, 2, b); px(10, 10, 6, 12, a); px(12, 18, 16, 6, a);
+      px(23, 10, 6, 12, a); px(20, 7, 8, 5, a); px(6, 25, 22, 5, lo); px(12, 20, 14, 1, c); px(11, 11, 1, 9, c); px(6, 3, 5, 2, b);
+      break;
+  }
+}
+
 function drawEnemy(ctx: CanvasRenderingContext2D, enemyId: string) {
   const e = content.enemies.get(enemyId);
   const p = e?.palette ?? { primary: '#777', secondary: '#333', accent: '#f00' };
   const px = (x: number, y: number, w: number, h: number, col: string) => { ctx.fillStyle = col; ctx.fillRect(x, y, w, h); };
-  if (e?.boss) {
+  if (e?.boss && !e.shape) {
     px(4, 12, 24, 14, p.primary); px(2, 8, 12, 10, p.primary); px(3, 6, 3, 3, p.secondary); px(10, 5, 3, 4, p.secondary);
     px(4, 11, 2, 2, p.accent); px(1, 15, 6, 2, p.accent); px(8, 16, 18, 1, p.accent); px(10, 20, 14, 1, p.accent);
     px(6, 26, 4, 5, p.secondary); px(20, 26, 4, 5, p.secondary); px(26, 14, 5, 3, p.primary); px(29, 11, 3, 4, p.accent);
     return;
   }
+  if (e?.shape) { drawShape(px, e.shape, p); return; }
   px(8, 12, 16, 16, p.primary); px(6, 18, 20, 10, p.primary); px(8, 26, 16, 3, p.secondary);
   px(11, 16, 3, 3, '#fff'); px(18, 16, 3, 3, '#fff'); px(11, 17, 2, 2, '#111'); px(18, 17, 2, 2, '#111');
   px(13, 22, 6, 1, p.secondary); px(10, 10, 4, 3, p.accent); px(19, 9, 3, 3, p.accent);
+}
+
+/** Battle backdrop colours for a campaign chapter (bg.battle.c12), mixed from its map colour. */
+function chapterTheme(id: string): [string, string, string, string] | undefined {
+  const c = content.chapters.get(Number(/^bg\.battle\.c(\d+)$/.exec(id)?.[1]))?.color;
+  return c ? [shade(c, -0.7), shade(c, -0.15), shade(c, -0.55), shade(c, 0.6)] : undefined;
 }
 
 function drawBackground(ctx: CanvasRenderingContext2D, id: string, w: number, h: number) {
@@ -117,7 +160,7 @@ function drawBackground(ctx: CanvasRenderingContext2D, id: string, w: number, h:
     'bg.battle.ruins': ['#1b2f45', '#3d6688', '#4b5a4f', '#8fd3ff'],
     'bg.battle.boss': ['#1a0f0f', '#4a1e14', '#2a1a16', '#ff6a1f'],
   };
-  const [sky, mid, ground, accent] = themes[id] ?? themes['bg.battle.forest'];
+  const [sky, mid, ground, accent] = themes[id] ?? chapterTheme(id) ?? themes['bg.battle.forest'];
   const g = ctx.createLinearGradient(0, 0, 0, h);
   g.addColorStop(0, sky); g.addColorStop(0.6, mid); g.addColorStop(1, ground);
   ctx.fillStyle = g; ctx.fillRect(0, 0, w, h);
