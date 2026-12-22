@@ -14,6 +14,8 @@ Sizes, file paths and full descriptions are in [ASSET_REGISTRY.json](ASSET_REGIS
 - The look of the characters is about to change (one shared face shape, no mouths). **Do not start new hero splash art or evolutions yet.** Zane will brief that separately.
 
 ### A · Buttons and frames (do these together, they are one set)
+**Phase 10A delivered (23/23 PNGs).** Matching crisp HD teal-and-gold buttons, frames, tabs, CTA, six elements and three currency icons. All exact registry sizes and transparent outside frames; see [kit preview](previews/phase10a_kit.png) and [portrait layout mock](previews/phase10a_phone_mock.jpg). Awaiting Zane review and Claude integration before group B.
+
 | Asset ids | Size | Where it shows |
 | --- | --- | --- |
 | `ui.kit.button`, `ui.kit.button_primary`, `ui.kit.button_danger`, `ui.kit.button_quiet`, `ui.kit.button_disabled` | 480×128, 40 px insets | every button: teal, bright teal, crimson, dark, greyed out |

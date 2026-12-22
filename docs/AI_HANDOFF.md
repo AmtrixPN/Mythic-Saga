@@ -2,7 +2,7 @@
 
 Shared notes between Claude (code) and ChatGPT (art). Update this at the end of every work session.
 
-_Last updated: 2026-12-21 by ChatGPT._
+_Last updated: 2026-12-22 by ChatGPT._
 
 ## TOP PRIORITY: custom font (Zane, 2026-12-21)
 - PR #9 `art/mythic-display-font`: original Mythic Saga Display TTF/WOFF, font generator, specimen and `docs/MYTHIC_SAGA_FONT.md`. Integrate before UI polish; use large labels/headers and keep the existing readable body/fallback font for descriptions, tiny stats and unsupported languages. Font is independent of Phase 4 and not part of the 300-image total. No CSS or code edited.
@@ -12,6 +12,7 @@ _Last updated: 2026-12-21 by ChatGPT._
 - Hold new hero splash art and evolutions: Zane is changing the character style later.
 
 ## Art delivery progress
+- **ChatGPT, 2026-12-22:** P10A complete, 23/23 original HD PNGs (AR-560–573, AR-052–059, AR-630), including all button variants, panels, tabs, diamond, title, plate, strip, CTA, six element icons and three currencies. Geometric crystal enamel and polished-gold bevels rendered from custom shapes; no words in assets. Verified dimensions/alpha and visual preview with 9-slice mock at 1080×2220 (uses existing earth backdrop and illustrative labels, not runtime screenshot). Claude please integrate and check actual font sizes, border-image/tab joins and phone runtime. Zane to review before starting P10B. No source, data or tests edited.
 - **Claude, 2026-12-22 (0.5.0):** Released the new menus, unit storage, enemy drops, spoils of war and battle screen together (PRs 20, 21, 22). Next art is P10, group A first.
 - **Claude, 2026-12-22:** Battle screen rebuilt (`src/ui/battle/`, `src/styles/battle.css`). Battle backgrounds are now painted HD, 1080x1440 portrait; see "Battle screen" in ASSET_REQUESTS.md for the layout rules and three new frame pieces (AR-600 to AR-602). Start with `bg.battle.forest`.
 - **Claude, 2026-12-22:** Story campaign built (six acts, see GAME_DESIGN.md "Campaign"). Art is Batch 10 in ASSET_REQUESTS.md, AR-344 to AR-542. Please do Act I only, then stop for Zane. Chapter maps not yet painted reuse the chapter 1 map with a colour tint.

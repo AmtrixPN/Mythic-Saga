@@ -17,26 +17,27 @@ Statuses: `requested` → `in_progress` → `delivered` → `approved` → `inte
 Priority: **P0** = needed for the playable slice, **P1** = next, **P2** = nice to have.
 
 ## START HERE: Batch 11, teal and gold menus (Zane, 2026-12-22)
+**Phase 10A delivered (23/23 PNGs).** Matching crisp HD teal-and-gold buttons, frames, tabs, CTA, six elements and three currency icons. All exact registry sizes and transparent outside frames; see [kit preview](previews/phase10a_kit.png) and [portrait layout mock](previews/phase10a_phone_mock.jpg). Awaiting Zane review and Claude integration before group B.
 Zane wants every button teal in the middle with a gold border, clean cut corners, and a painted backdrop behind each screen.
 The game already draws all of these shapes in code, so each file drops straight in: open the game to see the exact shape and size.
 Order, and the battle and unit art that belongs with it: [CHATGPT_PRIORITIES.md](CHATGPT_PRIORITIES.md) P10. Full descriptions are in ASSET_REGISTRY.json.
 
 | Request | Asset id | Size | Path | What | Status |
 | --- | --- | --- | --- | --- | --- |
-| AR-560 | `ui.kit.button` | 480×128 | `assets/ui/kit/button.png` | Kit button: teal (normal) | requested |
-| AR-561 | `ui.kit.button_primary` | 480×128 | `assets/ui/kit/button_primary.png` | Kit button: bright teal (main action) | requested |
-| AR-562 | `ui.kit.button_danger` | 480×128 | `assets/ui/kit/button_danger.png` | Kit button: crimson (danger) | requested |
-| AR-563 | `ui.kit.button_quiet` | 480×128 | `assets/ui/kit/button_quiet.png` | Kit button: dark (cancel, close) | requested |
-| AR-564 | `ui.kit.button_disabled` | 480×128 | `assets/ui/kit/button_disabled.png` | Kit button: disabled | requested |
-| AR-565 | `ui.kit.panel` | 288×288 | `assets/ui/kit/panel.png` | Kit panel and dialog frame | requested |
-| AR-566 | `ui.kit.tab` | 360×96 | `assets/ui/kit/tab.png` | Kit tab: not selected | requested |
-| AR-567 | `ui.kit.tab_on` | 360×96 | `assets/ui/kit/tab_on.png` | Kit tab: selected | requested |
-| AR-568 | `ui.kit.diamond` | 192×192 | `assets/ui/kit/diamond.png` | Kit diamond button | requested |
-| AR-569 | `ui.kit.cta` | 900×288 | `assets/ui/kit/cta.png` | Kit big Summon button | requested |
-| AR-570 | `ui.kit.cta_disabled` | 900×288 | `assets/ui/kit/cta_disabled.png` | Kit big Summon button: disabled | requested |
-| AR-571 | `ui.kit.title` | 600×176 | `assets/ui/kit/title.png` | Kit screen title plate | requested |
-| AR-572 | `ui.kit.plate` | 720×132 | `assets/ui/kit/plate.png` | Kit unit name plate | requested |
-| AR-573 | `ui.kit.strip` | 560×120 | `assets/ui/kit/strip.png` | Kit section title strip | requested |
+| AR-560 | `ui.kit.button` | 480×128 | `assets/ui/kit/button.png` | Kit button: teal (normal) | delivered |
+| AR-561 | `ui.kit.button_primary` | 480×128 | `assets/ui/kit/button_primary.png` | Kit button: bright teal (main action) | delivered |
+| AR-562 | `ui.kit.button_danger` | 480×128 | `assets/ui/kit/button_danger.png` | Kit button: crimson (danger) | delivered |
+| AR-563 | `ui.kit.button_quiet` | 480×128 | `assets/ui/kit/button_quiet.png` | Kit button: dark (cancel, close) | delivered |
+| AR-564 | `ui.kit.button_disabled` | 480×128 | `assets/ui/kit/button_disabled.png` | Kit button: disabled | delivered |
+| AR-565 | `ui.kit.panel` | 288×288 | `assets/ui/kit/panel.png` | Kit panel and dialog frame | delivered |
+| AR-566 | `ui.kit.tab` | 360×96 | `assets/ui/kit/tab.png` | Kit tab: not selected | delivered |
+| AR-567 | `ui.kit.tab_on` | 360×96 | `assets/ui/kit/tab_on.png` | Kit tab: selected | delivered |
+| AR-568 | `ui.kit.diamond` | 192×192 | `assets/ui/kit/diamond.png` | Kit diamond button | delivered |
+| AR-569 | `ui.kit.cta` | 900×288 | `assets/ui/kit/cta.png` | Kit big Summon button | delivered |
+| AR-570 | `ui.kit.cta_disabled` | 900×288 | `assets/ui/kit/cta_disabled.png` | Kit big Summon button: disabled | delivered |
+| AR-571 | `ui.kit.title` | 600×176 | `assets/ui/kit/title.png` | Kit screen title plate | delivered |
+| AR-572 | `ui.kit.plate` | 720×132 | `assets/ui/kit/plate.png` | Kit unit name plate | delivered |
+| AR-573 | `ui.kit.strip` | 560×120 | `assets/ui/kit/strip.png` | Kit section title strip | delivered |
 | AR-574 | `bg.summon_hall` | 1080×1920 | `assets/backgrounds/summon_hall.png` | Summon hall backdrop | requested |
 | AR-575 | `bg.units` | 1080×1920 | `assets/backgrounds/units.png` | Units hall backdrop | requested |
 | AR-576 | `bg.forge_hall` | 1080×1920 | `assets/backgrounds/forge_hall.png` | Forge backdrop | requested |
@@ -2432,8 +2433,8 @@ Summary: 84 assets. P0: 25, P1: 55, P2: 4.
 - **Format:** PNG, transparent background, HD painted (see Batch 11)
 - **Animation:** Static image
 - **Priority:** P0
-- **Status:** requested
-- **Description:** A faceted emerald-teal gem with a gold rune inside and a small sparkle. 32x32 pixel-art icon, transparent background, 1px dark outline so it reads on any panel.
+- **Status:** delivered
+- **Description:** A faceted teal gem with a gold setting. HD painted, transparent, one matching set, readable at 16 px. No letters. Replaces the earlier 32x32 pixel request.
 
 #### AR-053 · Gold coin
 
@@ -2443,8 +2444,8 @@ Summary: 84 assets. P0: 25, P1: 55, P2: 4.
 - **Format:** PNG, transparent background, HD painted (see Batch 11)
 - **Animation:** Static image
 - **Priority:** P0
-- **Status:** requested
-- **Description:** A stack of two gold coins stamped with an open book. 32x32 pixel-art icon, transparent background, 1px dark outline so it reads on any panel.
+- **Status:** delivered
+- **Description:** A thick gold coin stamped with an open book. HD painted, transparent, one matching set, readable at 16 px. No letters. Replaces the earlier 32x32 pixel request.
 
 #### AR-054 · Element icon: fire
 
@@ -2454,8 +2455,8 @@ Summary: 84 assets. P0: 25, P1: 55, P2: 4.
 - **Format:** PNG, transparent background, HD painted (see Batch 11)
 - **Animation:** Static image
 - **Priority:** P0
-- **Status:** requested
-- **Description:** Element badge: a red-orange flame inside a small round gem setting. 32x32 pixel-art icon, transparent background, 1px dark outline so it reads on any panel.
+- **Status:** delivered
+- **Description:** Round glass orb with a thin gold rim and a bold emblem: a flame, red-orange. HD painted, transparent, one matching set, readable at 16 px. No letters. Replaces the earlier 32x32 pixel request.
 
 #### AR-055 · Element icon: water
 
@@ -2465,8 +2466,8 @@ Summary: 84 assets. P0: 25, P1: 55, P2: 4.
 - **Format:** PNG, transparent background, HD painted (see Batch 11)
 - **Animation:** Static image
 - **Priority:** P0
-- **Status:** requested
-- **Description:** Element badge: a blue water droplet with a wave curl inside a small round gem setting. 32x32 pixel-art icon, transparent background, 1px dark outline so it reads on any panel.
+- **Status:** delivered
+- **Description:** Round glass orb with a thin gold rim and a bold emblem: a drop with a wave, blue. HD painted, transparent, one matching set, readable at 16 px. No letters. Replaces the earlier 32x32 pixel request.
 
 #### AR-056 · Element icon: earth
 
@@ -2476,8 +2477,8 @@ Summary: 84 assets. P0: 25, P1: 55, P2: 4.
 - **Format:** PNG, transparent background, HD painted (see Batch 11)
 - **Animation:** Static image
 - **Priority:** P0
-- **Status:** requested
-- **Description:** Element badge: a green leaf over a brown stone inside a small round gem setting. 32x32 pixel-art icon, transparent background, 1px dark outline so it reads on any panel.
+- **Status:** delivered
+- **Description:** Round glass orb with a thin gold rim and a bold emblem: a leaf over stone, green. HD painted, transparent, one matching set, readable at 16 px. No letters. Replaces the earlier 32x32 pixel request.
 
 #### AR-057 · Element icon: thunder
 
@@ -2487,8 +2488,8 @@ Summary: 84 assets. P0: 25, P1: 55, P2: 4.
 - **Format:** PNG, transparent background, HD painted (see Batch 11)
 - **Animation:** Static image
 - **Priority:** P0
-- **Status:** requested
-- **Description:** Element badge: a yellow lightning bolt inside a small round gem setting. 32x32 pixel-art icon, transparent background, 1px dark outline so it reads on any panel.
+- **Status:** delivered
+- **Description:** Round glass orb with a thin gold rim and a bold emblem: a lightning bolt, yellow. HD painted, transparent, one matching set, readable at 16 px. No letters. Replaces the earlier 32x32 pixel request.
 
 #### AR-058 · Element icon: light
 
@@ -2498,8 +2499,8 @@ Summary: 84 assets. P0: 25, P1: 55, P2: 4.
 - **Format:** PNG, transparent background, HD painted (see Batch 11)
 - **Animation:** Static image
 - **Priority:** P0
-- **Status:** requested
-- **Description:** Element badge: a white-gold radiant sun inside a small round gem setting. 32x32 pixel-art icon, transparent background, 1px dark outline so it reads on any panel.
+- **Status:** delivered
+- **Description:** Round glass orb with a thin gold rim and a bold emblem: a sun star, white-gold. HD painted, transparent, one matching set, readable at 16 px. No letters. Replaces the earlier 32x32 pixel request.
 
 #### AR-059 · Element icon: dark
 
@@ -2509,8 +2510,8 @@ Summary: 84 assets. P0: 25, P1: 55, P2: 4.
 - **Format:** PNG, transparent background, HD painted (see Batch 11)
 - **Animation:** Static image
 - **Priority:** P0
-- **Status:** requested
-- **Description:** Element badge: a violet crescent moon with a shadow wisp inside a small round gem setting. 32x32 pixel-art icon, transparent background, 1px dark outline so it reads on any panel.
+- **Status:** delivered
+- **Description:** Round glass orb with a thin gold rim and a bold emblem: a crescent moon, purple. HD painted, transparent, one matching set, readable at 16 px. No letters. Replaces the earlier 32x32 pixel request.
 
 #### AR-060 · Item icon: Ember Sigil
 
@@ -2800,7 +2801,7 @@ Enemies the player beats can join as units and sit in the unit storage grid. Eac
 - **Size:** 128x128 px
 - **Format:** PNG, transparent background, smooth painted art
 - **Priority:** P1
-- **Status:** requested
+- **Status:** delivered
 - **Description:** A round violet spirit orb with a soft white swirl inside and a thin gold ring. A currency, so it must not look like a faceted soul stone. Crisp HD painted icon matching the gem and gold icons, transparent background, readable at 20 px.
 
 #### AR-631 · Moss Slime: portrait

@@ -1154,7 +1154,7 @@
       "pixelArt": false,
       "priority": "P0",
       "batch": 11,
-      "status": "requested",
+      "status": "delivered",
       "approved": false,
       "notes": "Re-specified as HD on 2026-12-22 (Batch 11): menus are HD only."
     },
@@ -1172,7 +1172,7 @@
       "pixelArt": false,
       "priority": "P0",
       "batch": 11,
-      "status": "requested",
+      "status": "delivered",
       "approved": false,
       "notes": "Re-specified as HD on 2026-12-22 (Batch 11): menus are HD only."
     },
@@ -1190,7 +1190,7 @@
       "pixelArt": false,
       "priority": "P0",
       "batch": 11,
-      "status": "requested",
+      "status": "delivered",
       "approved": false,
       "notes": "Re-specified as HD on 2026-12-22 (Batch 11): menus are HD only."
     },
@@ -1208,7 +1208,7 @@
       "pixelArt": false,
       "priority": "P0",
       "batch": 11,
-      "status": "requested",
+      "status": "delivered",
       "approved": false,
       "notes": "Re-specified as HD on 2026-12-22 (Batch 11): menus are HD only."
     },
@@ -1226,7 +1226,7 @@
       "pixelArt": false,
       "priority": "P0",
       "batch": 11,
-      "status": "requested",
+      "status": "delivered",
       "approved": false,
       "notes": "Re-specified as HD on 2026-12-22 (Batch 11): menus are HD only."
     },
@@ -1244,7 +1244,7 @@
       "pixelArt": false,
       "priority": "P0",
       "batch": 11,
-      "status": "requested",
+      "status": "delivered",
       "approved": false,
       "notes": "Re-specified as HD on 2026-12-22 (Batch 11): menus are HD only."
     },
@@ -1262,7 +1262,7 @@
       "pixelArt": false,
       "priority": "P0",
       "batch": 11,
-      "status": "requested",
+      "status": "delivered",
       "approved": false,
       "notes": "Re-specified as HD on 2026-12-22 (Batch 11): menus are HD only."
     },
@@ -1280,7 +1280,7 @@
       "pixelArt": false,
       "priority": "P0",
       "batch": 11,
-      "status": "requested",
+      "status": "delivered",
       "approved": false,
       "notes": "Re-specified as HD on 2026-12-22 (Batch 11): menus are HD only."
     },
@@ -10708,7 +10708,7 @@
       "slice": 40,
       "priority": "P0",
       "batch": 11,
-      "status": "requested",
+      "status": "delivered",
       "approved": false,
       "notes": "Batch 11. The game draws a vector stand-in with the same canvas and insets (src/ui/kit-art.ts) and swaps this file in once delivered."
     },
@@ -10727,7 +10727,7 @@
       "slice": 40,
       "priority": "P0",
       "batch": 11,
-      "status": "requested",
+      "status": "delivered",
       "approved": false,
       "notes": "Batch 11. The game draws a vector stand-in with the same canvas and insets (src/ui/kit-art.ts) and swaps this file in once delivered."
     },
@@ -10746,7 +10746,7 @@
       "slice": 40,
       "priority": "P0",
       "batch": 11,
-      "status": "requested",
+      "status": "delivered",
       "approved": false,
       "notes": "Batch 11. The game draws a vector stand-in with the same canvas and insets (src/ui/kit-art.ts) and swaps this file in once delivered."
     },
@@ -10765,7 +10765,7 @@
       "slice": 40,
       "priority": "P0",
       "batch": 11,
-      "status": "requested",
+      "status": "delivered",
       "approved": false,
       "notes": "Batch 11. The game draws a vector stand-in with the same canvas and insets (src/ui/kit-art.ts) and swaps this file in once delivered."
     },
@@ -10784,7 +10784,7 @@
       "slice": 40,
       "priority": "P0",
       "batch": 11,
-      "status": "requested",
+      "status": "delivered",
       "approved": false,
       "notes": "Batch 11. The game draws a vector stand-in with the same canvas and insets (src/ui/kit-art.ts) and swaps this file in once delivered."
     },
@@ -10803,7 +10803,7 @@
       "slice": 60,
       "priority": "P0",
       "batch": 11,
-      "status": "requested",
+      "status": "delivered",
       "approved": false,
       "notes": "Batch 11. The game draws a vector stand-in with the same canvas and insets (src/ui/kit-art.ts) and swaps this file in once delivered."
     },
@@ -10822,7 +10822,7 @@
       "slice": 36,
       "priority": "P0",
       "batch": 11,
-      "status": "requested",
+      "status": "delivered",
       "approved": false,
       "notes": "Batch 11. The game draws a vector stand-in with the same canvas and insets (src/ui/kit-art.ts) and swaps this file in once delivered."
     },
@@ -10841,7 +10841,7 @@
       "slice": 36,
       "priority": "P0",
       "batch": 11,
-      "status": "requested",
+      "status": "delivered",
       "approved": false,
       "notes": "Batch 11. The game draws a vector stand-in with the same canvas and insets (src/ui/kit-art.ts) and swaps this file in once delivered."
     },
@@ -10859,7 +10859,7 @@
       "pixelArt": false,
       "priority": "P0",
       "batch": 11,
-      "status": "requested",
+      "status": "delivered",
       "approved": false,
       "notes": "Batch 11. The game draws a vector stand-in with the same canvas and insets (src/ui/kit-art.ts) and swaps this file in once delivered."
     },
@@ -10877,7 +10877,7 @@
       "pixelArt": false,
       "priority": "P0",
       "batch": 11,
-      "status": "requested",
+      "status": "delivered",
       "approved": false,
       "notes": "Batch 11. The game draws a vector stand-in with the same canvas and insets (src/ui/kit-art.ts) and swaps this file in once delivered."
     },
@@ -10895,7 +10895,7 @@
       "pixelArt": false,
       "priority": "P0",
       "batch": 11,
-      "status": "requested",
+      "status": "delivered",
       "approved": false,
       "notes": "Batch 11. The game draws a vector stand-in with the same canvas and insets (src/ui/kit-art.ts) and swaps this file in once delivered."
     },
@@ -10913,7 +10913,7 @@
       "pixelArt": false,
       "priority": "P0",
       "batch": 11,
-      "status": "requested",
+      "status": "delivered",
       "approved": false,
       "notes": "Batch 11. The game draws a vector stand-in with the same canvas and insets (src/ui/kit-art.ts) and swaps this file in once delivered."
     },
@@ -10931,7 +10931,7 @@
       "pixelArt": false,
       "priority": "P0",
       "batch": 11,
-      "status": "requested",
+      "status": "delivered",
       "approved": false,
       "notes": "Batch 11. The game draws a vector stand-in with the same canvas and insets (src/ui/kit-art.ts) and swaps this file in once delivered."
     },
@@ -10949,7 +10949,7 @@
       "pixelArt": false,
       "priority": "P0",
       "batch": 11,
-      "status": "requested",
+      "status": "delivered",
       "approved": false,
       "notes": "Batch 11. The game draws a vector stand-in with the same canvas and insets (src/ui/kit-art.ts) and swaps this file in once delivered."
     },
@@ -11093,7 +11093,7 @@
       "pixelArt": false,
       "priority": "P1",
       "batch": 12,
-      "status": "requested",
+      "status": "delivered",
       "approved": false,
       "notes": ""
     },

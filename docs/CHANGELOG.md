@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-22: Phase 10A teal and gold UI kit (ChatGPT)
+- Delivered 23/23 original HD PNGs (AR-560–573, AR-052–059, AR-630). Consistent gold bevel, teal crystal gradients, cut corners, legible elemental/currency emblems. Checked exact dimensions and alpha; checked nine-sliced button/panel in a 1080×2220 portrait mock. Preview only, not actual gameplay. No code or data changes. Awaiting integration and owner review before P10B.
+
 ## 2026-12-22: 0.5.0 new battle screen (Claude)
 - Team on the left and enemies on the right, in a staggered line from the back of the clearing to the front. Every unit has a health panel: teal for the team, crimson and mirrored for enemies. Tap an enemy or its panel to target it.
 - Every area's background starts close, slowly zooms out and fades into a sigil field with VS. Between waves the view pushes forward.
