@@ -42,7 +42,7 @@ export function gearSlots(hero: OwnedHero, onChange: () => void): HTMLElement {
         : h('p.small', null, 'No spare gear for this slot. Craft some at the Blacksmith in your village.'),
       h('div.row.center', null,
         current ? h('button.btn', { onclick: () => { game.update(() => unequip(hero, s)); m.close(); onChange(); } }, 'Unequip') : null,
-        h('button.btn.btn-ghost', { onclick: () => m.close() }, 'Close'))));
+        h('button.btn.btn-ghost', { onclick: () => m.close() }, 'Close'))), { closeX: true });
   };
   return h('div.gear-slots', null, ...(['weapon', 'armor', 'accessory'] as const).map(slot));
 }

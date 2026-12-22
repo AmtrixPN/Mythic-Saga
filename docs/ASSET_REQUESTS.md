@@ -17,31 +17,31 @@ Statuses: `requested` → `in_progress` → `delivered` → `approved` → `inte
 Priority: **P0** = needed for the playable slice, **P1** = next, **P2** = nice to have.
 
 ## START HERE: Batch 11, teal and gold menus (Zane, 2026-12-22)
-**Phase 10A delivered (23/23 PNGs).** Matching crisp HD teal-and-gold buttons, frames, tabs, CTA, six elements and three currency icons. All exact registry sizes and transparent outside frames; see [kit preview](previews/phase10a_kit.png) and [portrait layout mock](previews/phase10a_phone_mock.jpg). Awaiting Zane review and Claude integration before group B.
+**Phase 10A delivered (23/23 PNGs).** Matching crisp HD teal-and-gold buttons, frames, tabs, CTA, six elements and three currency icons. All exact registry sizes and transparent outside frames; see [kit preview](previews/phase10a_kit.png) and [portrait layout mock](previews/phase10a_phone_mock.jpg). Integrated by Claude 2026-12-22; awaiting Zane's review.
 Zane wants every button teal in the middle with a gold border, clean cut corners, and a painted backdrop behind each screen.
 The game already draws all of these shapes in code, so each file drops straight in: open the game to see the exact shape and size.
 Order, and the battle and unit art that belongs with it: [CHATGPT_PRIORITIES.md](CHATGPT_PRIORITIES.md) P10. Full descriptions are in ASSET_REGISTRY.json.
 
 | Request | Asset id | Size | Path | What | Status |
 | --- | --- | --- | --- | --- | --- |
-| AR-560 | `ui.kit.button` | 480×128 | `assets/ui/kit/button.png` | Kit button: teal (normal) | delivered |
-| AR-561 | `ui.kit.button_primary` | 480×128 | `assets/ui/kit/button_primary.png` | Kit button: bright teal (main action) | delivered |
-| AR-562 | `ui.kit.button_danger` | 480×128 | `assets/ui/kit/button_danger.png` | Kit button: crimson (danger) | delivered |
-| AR-563 | `ui.kit.button_quiet` | 480×128 | `assets/ui/kit/button_quiet.png` | Kit button: dark (cancel, close) | delivered |
-| AR-564 | `ui.kit.button_disabled` | 480×128 | `assets/ui/kit/button_disabled.png` | Kit button: disabled | delivered |
-| AR-565 | `ui.kit.panel` | 288×288 | `assets/ui/kit/panel.png` | Kit panel and dialog frame | delivered |
-| AR-566 | `ui.kit.tab` | 360×96 | `assets/ui/kit/tab.png` | Kit tab: not selected | delivered |
-| AR-567 | `ui.kit.tab_on` | 360×96 | `assets/ui/kit/tab_on.png` | Kit tab: selected | delivered |
-| AR-568 | `ui.kit.diamond` | 192×192 | `assets/ui/kit/diamond.png` | Kit diamond button | delivered |
-| AR-569 | `ui.kit.cta` | 900×288 | `assets/ui/kit/cta.png` | Kit big Summon button | delivered |
-| AR-570 | `ui.kit.cta_disabled` | 900×288 | `assets/ui/kit/cta_disabled.png` | Kit big Summon button: disabled | delivered |
-| AR-571 | `ui.kit.title` | 600×176 | `assets/ui/kit/title.png` | Kit screen title plate | delivered |
-| AR-572 | `ui.kit.plate` | 720×132 | `assets/ui/kit/plate.png` | Kit unit name plate | delivered |
-| AR-573 | `ui.kit.strip` | 560×120 | `assets/ui/kit/strip.png` | Kit section title strip | delivered |
-| AR-574 | `bg.summon_hall` | 1080×1920 | `assets/backgrounds/summon_hall.png` | Summon hall backdrop | delivered |
-| AR-575 | `bg.units` | 1080×1920 | `assets/backgrounds/units.png` | Units hall backdrop | delivered |
-| AR-576 | `bg.forge_hall` | 1080×1920 | `assets/backgrounds/forge_hall.png` | Forge backdrop | delivered |
-| AR-577 | `bg.expedition_hall` | 1080×1920 | `assets/backgrounds/expedition_hall.png` | Expeditions backdrop | delivered |
+| AR-560 | `ui.kit.button` | 480×128 | `assets/ui/kit/button.png` | Kit button: teal (normal) | integrated |
+| AR-561 | `ui.kit.button_primary` | 480×128 | `assets/ui/kit/button_primary.png` | Kit button: bright teal (main action) | integrated |
+| AR-562 | `ui.kit.button_danger` | 480×128 | `assets/ui/kit/button_danger.png` | Kit button: crimson (danger) | integrated |
+| AR-563 | `ui.kit.button_quiet` | 480×128 | `assets/ui/kit/button_quiet.png` | Kit button: dark (cancel, close) | integrated |
+| AR-564 | `ui.kit.button_disabled` | 480×128 | `assets/ui/kit/button_disabled.png` | Kit button: disabled | integrated |
+| AR-565 | `ui.kit.panel` | 288×288 | `assets/ui/kit/panel.png` | Kit panel and dialog frame | integrated |
+| AR-566 | `ui.kit.tab` | 360×96 | `assets/ui/kit/tab.png` | Kit tab: not selected | integrated |
+| AR-567 | `ui.kit.tab_on` | 360×96 | `assets/ui/kit/tab_on.png` | Kit tab: selected | integrated |
+| AR-568 | `ui.kit.diamond` | 192×192 | `assets/ui/kit/diamond.png` | Kit diamond button | integrated |
+| AR-569 | `ui.kit.cta` | 900×288 | `assets/ui/kit/cta.png` | Kit big Summon button | integrated |
+| AR-570 | `ui.kit.cta_disabled` | 900×288 | `assets/ui/kit/cta_disabled.png` | Kit big Summon button: disabled | integrated |
+| AR-571 | `ui.kit.title` | 600×176 | `assets/ui/kit/title.png` | Kit screen title plate | integrated |
+| AR-572 | `ui.kit.plate` | 720×132 | `assets/ui/kit/plate.png` | Kit unit name plate | integrated |
+| AR-573 | `ui.kit.strip` | 560×120 | `assets/ui/kit/strip.png` | Kit section title strip | integrated |
+| AR-574 | `bg.summon_hall` | 1080×1920 | `assets/backgrounds/summon_hall.png` | Summon hall backdrop | integrated |
+| AR-575 | `bg.units` | 1080×1920 | `assets/backgrounds/units.png` | Units hall backdrop | integrated |
+| AR-576 | `bg.forge_hall` | 1080×1920 | `assets/backgrounds/forge_hall.png` | Forge backdrop | integrated |
+| AR-577 | `bg.expedition_hall` | 1080×1920 | `assets/backgrounds/expedition_hall.png` | Expeditions backdrop | integrated |
 
 Also redo as HD, 128×128, transparent (they were small pixel requests, never delivered): `icon.element.fire`, `.water`, `.earth`, `.thunder`, `.light`, `.dark` (AR-054 to AR-059) and `icon.currency.gems`, `icon.currency.gold` (AR-052, AR-053).
 
@@ -50,9 +50,10 @@ Also redo as HD, 128×128, transparent (they were small pixel requests, never de
 ### Compact controls (Zane, 2026-12-22)
 | Request | Asset id | Size | Path | What | Status |
 | --- | --- | --- | --- | --- | --- |
-| AR-735 | `ui.kit.compact_back` | 240×96 | `assets/ui/kit/compact_back.png` | Back (compact pointed bar) | delivered |
-| AR-736 | `ui.kit.compact_square` | 144×144 | `assets/ui/kit/compact_square.png` | Compact square icon button | delivered |
-| AR-737 | `ui.kit.compact_round` | 144×144 | `assets/ui/kit/compact_round.png` | Compact round icon button | delivered |
+| AR-735 | `ui.kit.compact_back` | 240×96 | `assets/ui/kit/compact_back.png` | Back (compact pointed bar) | integrated |
+| AR-736 | `ui.kit.compact_square` | 144×144 | `assets/ui/kit/compact_square.png` | Compact square icon button | integrated |
+| AR-737 | `ui.kit.compact_round` | 144×144 | `assets/ui/kit/compact_round.png` | Compact round icon button | integrated |
+| P10A royal font | `font.royal` | woff | `assets/fonts/cormorant_garamond_bold.woff` | Cormorant Garamond Bold (SIL OFL), titles and short labels | integrated |
 
 **Phase 10B delivered (4/4 opaque 1080×1920 PNGs, AR-574–577).** Original painted summon cathedral, units/barracks, forge at night and expedition map room at dawn, designed as one royal teal-and-gold kingdom. Important detail inset and quiet center for UI overlay. Reviewed in 1080×2220 portrait concept layouts, [four halls with royal UI](previews/phase10b_halls_with_ui.jpg), not gameplay footage. Awaiting Claude integration; Zane approved moving to Phase 10C.
 
@@ -446,7 +447,7 @@ Full per-asset descriptions are in the registry entries below (`description` and
 | AR-260 | `vfx.slash.thunder` | 768×128 | `assets/abilities/slash/thunder.png` | Slash effect: thunder | integrated |
 | AR-261 | `vfx.slash.light` | 768×128 | `assets/abilities/slash/light.png` | Slash effect: light | integrated |
 | AR-262 | `vfx.slash.dark` | 768×128 | `assets/abilities/slash/dark.png` | Slash effect: dark | integrated |
-| AR-263 | `icon.kingdom_points` | 128×128 | `assets/icons/kingdom_points.png` | Kingdom points icon | delivered |
+| AR-263 | `icon.kingdom_points` | 128×128 | `assets/icons/kingdom_points.png` | Kingdom points icon | integrated |
 | AR-264 | `hero.brann.t1.move` | 576×96 | `assets/heroes/brann/sprites/t1_move.png` | Brann T1 Ember Recruit: combat move | integrated |
 | AR-265 | `hero.brann.t1.skill` | 768×96 | `assets/heroes/brann/sprites/t1_skill.png` | Brann T1 Ember Recruit: combat skill | integrated |
 | AR-266 | `hero.brann.t1.burst` | 1152×96 | `assets/heroes/brann/sprites/t1_burst.png` | Brann T1 Ember Recruit: combat burst | integrated |

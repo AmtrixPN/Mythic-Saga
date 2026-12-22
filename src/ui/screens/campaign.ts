@@ -1,3 +1,4 @@
+import { backButton } from '../components/kit';
 import { game } from '../../core/game';
 import { spriteEl } from '../../assets/sprite';
 import { assetIds } from '../../assets/registry';
@@ -103,7 +104,7 @@ export const campaignScreen: Screen = ({ navigate, params }) => {
   const el = h('main.screen.map-screen', null,
     mapBackdrop(chapter),
     h('header.map-top', null,
-      h('button.btn.map-back', { onclick: () => navigate('menu'), 'aria-label': 'Back' }, '‹ Back'),
+      backButton(() => navigate('menu')),
       h('div.map-links', null,
         h('button.btn.btn-small', { onclick: () => navigate(`world/${chapter.act ?? 1}`) }, 'World'),
         h('button.btn.btn-small', { onclick: () => openStoryLog() }, 'Story')),
@@ -150,7 +151,7 @@ export const campaignScreen: Screen = ({ navigate, params }) => {
       h('p.small', null, game.db.act(chapter.act ?? 1).summary),
       list.length ? h('div.story-list', null, ...list.map((s) => h('button.btn', { onclick: () => { m.close(); navigate(`story/${s.id}/${encodeURIComponent(`campaign/ch/${chapter.id}/${area}`)}`); } }, s.title)))
         : h('p.small', null, 'No scenes here yet. The story moves on as you clear camps.'),
-      h('button.btn.btn-ghost', { onclick: () => m.close() }, 'Close')));
+      h('button.btn.btn-ghost', { onclick: () => m.close() }, 'Close')), { closeX: true });
   }
 
   function openPrep(s: StageDef) {

@@ -17,9 +17,19 @@ export function ctaButton(label: string, sub: (Node | string)[], onclick: () => 
   return h('button.kit-cta', { type: 'button', onclick, disabled }, h('span.cta-label', null, label), sub.length ? h('span.cta-sub', null, ...sub) : null);
 }
 
-/** Diamond button for back and corner actions. `caption` sits under the glyph. */
+/** Diamond button for corner actions (view art, details). `caption` sits under the glyph. */
 export function diamondButton(glyph: string, label: string, onclick: () => void, caption = ''): HTMLButtonElement {
   return h('button.kit-diamond', { type: 'button', onclick, 'aria-label': label }, h('span.kd-glyph', { 'aria-hidden': 'true' }, glyph), caption ? h('span.kd-caption', null, caption) : null);
+}
+
+/** Compact control: `square` for dialog close, `round` for settings. 40 px to look at, 44 px or more to touch. */
+export function compactButton(shape: 'square' | 'round', glyph: string, label: string, onclick: () => void): HTMLButtonElement {
+  return h('button.kit-compact', { type: 'button', class: shape, onclick, 'aria-label': label }, h('span', { 'aria-hidden': 'true' }, glyph));
+}
+
+/** The pointed Back bar in the top left corner of every screen. */
+export function backButton(onclick: () => void): HTMLButtonElement {
+  return h('button.kit-back.back', { type: 'button', onclick, 'aria-label': 'Back' }, h('span', { 'aria-hidden': 'true' }, '‹ Back'));
 }
 
 /** Name plate with the element in its socket. */

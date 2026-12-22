@@ -1,3 +1,4 @@
+import { backButton } from '../components/kit';
 import { game } from '../../core/game';
 import { backgroundEl, spriteEl } from '../../assets/sprite';
 import { ELEMENT_COLORS } from '../../assets/placeholder';
@@ -45,7 +46,7 @@ export const worldScreen: Screen = ({ navigate, params }) => {
   const el = h('main.screen.map-screen.world-screen', { style: { '--tint': act.chapters[4].color } as unknown as CSSStyleDeclaration },
     act.id === 1 ? backgroundEl('map.world') : h('div.map-tinted', null, backgroundEl('map.world'), h('div.map-tint')),
     h('header.map-top', null,
-      h('button.btn.map-back', { onclick: () => navigate('menu'), 'aria-label': 'Back' }, '‹ Back'),
+      backButton(() => navigate('menu')),
       energy.el),
     h('section.map-field.world-field', null, ...nodes, kingdom),
     h('footer.map-foot.with-areas', null,

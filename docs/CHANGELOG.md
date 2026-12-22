@@ -5,6 +5,12 @@
 - Battlefields are copied pixel for pixel with smoothing off, so they stay sharp during the zoom-out. Every art pixel gets the same whole number of canvas pixels (`src/ui/battle/pixel-crop.ts`).
 - Health frames are nine-slices, so they keep the same bevel on short and tall panels. The ready and target rings now sit inside the gold.
 
+## 2026-12-22: Royal menus (Claude)
+- ChatGPT's Phase 10A and 10B art is in the game: engraved teal and gold buttons, panels, tabs, plates and Summon button, new element and currency icons, and painted halls behind Summon, Units, Team, Forge and Expeditions.
+- Compact controls: a pointed Back bar on every screen, a round settings button, and a square close button that stays in the corner of long dialogs. All have at least 44 px of touch area.
+- Titles, buttons, names and map plates use Cormorant Garamond Bold in ivory gold with one fine dark shadow (`font.royal`). The thick outlines are gone. Its digits are old-style, so the numbers font draws digits.
+- Forge tabs, storage filters and story text boxes use the same kit.
+
 ## 2026-12-22: Phase 10C pixel-art battlefield (ChatGPT)
 - Zane redirected battle scenery from smooth HD painting to rich original pixel-art terrain. Delivered 6 revised 1080×1440 scenes, 270×360 working grid nearest-neighbour 4×, and 3 HD battle UI frames. Updated all remaining requested battlefield briefs to pixel art. Phase 10A/B remain HD. Checked image dimensions, center transparency, gallery and illustrative 100%/130% zoom mocks. No source changes. Claude to adapt backdrop sampling and validate actual battle UI and Android rendering.
 

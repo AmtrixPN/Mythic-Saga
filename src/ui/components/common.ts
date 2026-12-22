@@ -1,3 +1,4 @@
+import { backButton, compactButton } from './kit';
 import { stageEl } from '../stage';
 import { currentEnergy, maxEnergy, nextEnergyIn } from '../../systems/energy';
 import { game } from '../../core/game';
@@ -126,7 +127,7 @@ export function energyChip(): { el: HTMLElement; dispose: () => void } {
 export function topBar(title: string, back?: () => void): { el: HTMLElement; dispose: () => void } {
   const cur = currencyBar();
   const el = h('header.topbar', null,
-    back ? h('button.kit-diamond.back', { onclick: back, 'aria-label': 'Back' }, h('span.kd-glyph', null, '‹')) : h('span.spacer'),
+    back ? backButton(back) : h('span.spacer'),
     h('h1.title', { class: title.length > 9 ? 'long' : '' }, title),
     cur.el);
   return { el, dispose: cur.dispose };
@@ -138,7 +139,7 @@ export function statBar(value: number, max: number, cls: string): HTMLElement {
   return h('div.bar', { class: cls }, fill);
 }
 
-export function modal(content: HTMLElement, opts: { onClose?: () => void; dismissable?: boolean; art?: string; className?: string } = {}): { close: () => void } {
+export function modal(content: HTMLElement, opts: { onClose?: () => void; dismissable?: boolean; art?: string; className?: string; closeX?: boolean } = {}): { close: () => void } {
   const backdrop = h('div.modal-backdrop', { class: opts.className ?? '' });
   // Optional full-screen painted scene behind the dialog (e.g. bg.prep for mission prep).
   if (opts.art && assets.url(opts.art)) { const bg = backgroundEl(opts.art); bg.classList.add('modal-art'); backdrop.append(bg); }
@@ -153,7 +154,8 @@ export function modal(content: HTMLElement, opts: { onClose?: () => void; dismis
     setTimeout(() => backdrop.remove(), 260); // safety net
   };
   if (opts.dismissable !== false) backdrop.addEventListener('click', (e) => { if (e.target === backdrop) close(); });
-  backdrop.append(h('div.modal.panel', null, content));
+  // closeX: a close control that stays in the corner of long, scrolling dialogs.
+  backdrop.append(h('div.modal.panel', { class: opts.closeX ? 'has-x' : '' }, opts.closeX ? h('div.modal-x', null, compactButton('square', '✕', 'Close', close)) : null, content));
   stageEl().append(backdrop);
   return { close };
 }

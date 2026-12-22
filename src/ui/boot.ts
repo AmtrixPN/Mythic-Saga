@@ -168,11 +168,15 @@ export const SKIN_SLOTS = {
  */
 export function loadDisplayFont() {
   if (typeof FontFace === 'undefined') return;
-  // font.display: titles, buttons, names. font.numbers (Batch 8): currencies, stats, HP, timers.
-  for (const [id, family, cls] of [['font.display', 'Mythic Saga Display', 'font-mythic'], ['font.numbers', 'Mythic Saga Numbers', 'font-numbers']] as const) {
+  // font.royal: titles, short labels, names (docs/ROYAL_UI_TYPOGRAPHY.md). font.display: its fallback.
+  // font.numbers (Batch 8): currencies, stats, HP, timers.
+  // Cormorant's digits are old-style (a 1 reads as an I), so its range leaves 0-9 out and the numbers font
+  // draws them. It is also small on its em, so sizeAdjust brings it level with the other faces.
+  const royal = { weight: '100 900', sizeAdjust: '118%', unicodeRange: 'U+20-2F, U+3A-24F, U+2010-205E, U+20A0-20BF, U+2212' };
+  for (const [id, family, cls, extra] of [['font.royal', 'Cormorant Garamond', 'font-royal', royal], ['font.display', 'Mythic Saga Display', 'font-mythic', {}], ['font.numbers', 'Mythic Saga Numbers', 'font-numbers', {}]] as const) {
     const url = assets.url(id);
     if (!url) continue;
-    new FontFace(family, `url("${url}") format("woff")`, { display: 'swap' }).load()
+    new FontFace(family, `url("${url}") format("woff")`, { display: 'swap', ...extra } as FontFaceDescriptors).load()
       .then((f) => { document.fonts.add(f); document.documentElement.classList.add(cls); })
       .catch(() => assets.markBroken(id));
   }
