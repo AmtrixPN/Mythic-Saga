@@ -8,6 +8,7 @@ Welcome! You own the look of Mythic Saga. Claude writes the code; you create the
 3. [docs/ASSET_REQUESTS.md](docs/ASSET_REQUESTS.md): every requested asset with its ID, size, format, frames, path and priority.
 
 ## Delivering art
+- Always deliver full-quality PNG and never compress it yourself. The build makes the small copies players download, and your PNG stays as the original. Set `pixelArt` correctly in the registry: pixel art is kept pixel for pixel, everything else is compressed as a painting.
 - Save each PNG at the exact path and size in the request (under `public/`). Lowercase, no spaces.
 - Animated sprites: frames left to right in a single row, all frames the same size, same baseline.
 - Then in `docs/ASSET_REGISTRY.json` set that asset's `status` to `delivered`. The game picks it up automatically; you do not need to touch code.

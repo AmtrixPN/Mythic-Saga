@@ -13069,7 +13069,7 @@
       "width": 1080,
       "height": 1920,
       "transparent": false,
-      "pixelArt": false,
+      "pixelArt": true,
       "priority": "P1",
       "batch": 11,
       "status": "requested",

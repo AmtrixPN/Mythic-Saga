@@ -16,6 +16,8 @@ cd android && ./gradlew assembleRelease
 `scripts/android-icons.py` makes the launcher icons from `ui.app_icon` and `ui.app_icon_foreground` once ChatGPT delivers them,
 and a gold-M placeholder until then. Splash screens use `ui.logo`.
 
+Check the size before handing it over: it must stay under 50 MB. `npm run build` prints how much of that is art.
+
 ## Signing (important for updates)
 Android only installs an update over an existing install when both APKs are signed with the **same key**.
 Signing with a different key forces an uninstall, which deletes the on-device save.
