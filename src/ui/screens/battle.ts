@@ -3,10 +3,9 @@ import { assets, assetIds, bestTierAsset } from '../../assets/registry';
 import { spriteEl } from '../../assets/sprite';
 import { ELEMENT_COLORS } from '../../assets/placeholder';
 import { Battle, type ActionKind, type BattleEvent, type Unit } from '../../combat/battle';
-import { grantStageRewards, isStageUnlocked } from '../../systems/rewards';
-import { currentEnergy, spendEnergy } from '../../systems/energy';
-import { XP_PER_ENERGY, addSummonerXp } from '../../systems/account';
-import { confirmDialog, currencyIcon, itemIcon, itemStack, modal, sigilEl } from '../components/common';
+import { isStageUnlocked } from '../../systems/rewards';
+import { spendEnergy } from '../../systems/energy';
+import { confirmDialog, itemIcon, modal, sigilEl } from '../components/common';
 import { ITEM_CARRY_MAX } from '../../systems/rewards';
 import { UnitAnimator, dashOffset, preloadArt } from '../unit-anim';
 import { battleMotion, koLook } from '../../systems/animation';
@@ -15,10 +14,11 @@ import { Narrator } from '../../systems/narration';
 import { Backdrop } from '../battle/backdrop';
 import { buildCutIn, pixelAttack, playCutIn, releaseSplashes } from '../battle/burst';
 import { enemyPanel, teamPanel, type PanelView, type TeamPanel } from '../battle/panels';
-import { countUp, motionOff, shake, staggerIn } from '../motion';
+import { motionOff, shake } from '../motion';
 import { stageEl } from '../stage';
 import { soulConfig } from '../../data/content';
 import type { ItemDef } from '../../data/types';
+import { openSpoils } from '../spoils';
 import { readBoosters } from './campaign';
 import { fmt, h, sleep } from '../dom';
 import type { Screen } from '../router';
@@ -468,50 +468,7 @@ export const battleScreen: Screen = ({ navigate, params }) => {
   }
 
   function showVictory() {
-    const rewards = game.update((p) => grantStageRewards(game.db, p, stage!, teamUids, game.rng, { gold: boost.gold, xp: boost.xp }));
-    const summonerXp = stage!.energyCost * XP_PER_ENERGY;
-    const summonerUp = game.update((p) => addSummonerXp(p, summonerXp));
-    if (summonerUp) game.toast(`Summoner level ${game.player.progress.summonerLevel}! Energy refilled`, 'good');
-    const more = runsLeft - 1;
-    const canRepeat = repeating && more > 0 && currentEnergy(game.player) >= stage!.energyCost;
-    const repeatNote = h('p.repeat-note');
-    let timer = 0;
-    if (repeating) {
-      if (canRepeat) {
-        let n = 3;
-        const tick = () => {
-          if (disposed) { clearInterval(timer); return; }
-          repeatNote.textContent = `Next run in ${n}… ${more === Infinity ? '' : `(${more} left)`}`;
-          if (n-- <= 0) { clearInterval(timer); m.close(); navigate(`battle/${stage!.id}/${more === Infinity ? 'inf' : more}`); }
-        };
-        timer = window.setInterval(tick, 1000);
-        tick();
-      } else {
-        repeatNote.textContent = more > 0 ? 'Auto-repeat stopped: out of energy.' : 'Auto-repeat finished.';
-      }
-    }
-    const stopBtn = canRepeat ? h('button.btn.danger', { onclick: () => { clearInterval(timer); repeatNote.textContent = 'Auto-repeat stopped.'; stopBtn!.remove(); } }, 'Stop repeat') : null;
-    const lvl = rewards.levelUps.filter((l) => l.levelsGained > 0);
-    const next = [...game.db.stages.values()].find((s) => s.requires === stage!.id);
-    const goldNum = h('span.num', null, '0');
-    const m = modal(h('div.result.victory', null,
-      h('h2', null, 'Victory!'),
-      rewards.firstClear ? h('p.good', null, 'First clear bonus!') : null,
-      h('div.row.center', null,
-        h('span.reward', null, currencyIcon('gold', 18), ' +', goldNum),
-        rewards.gems ? h('span.reward', null, currencyIcon('gems', 18), ` +${rewards.gems}`) : null,
-        h('span.reward', null, `+${rewards.heroXp} XP each`),
-        h('span.reward', null, `+${summonerXp} Summoner XP`)),
-      h('div.row.center', null, ...rewards.items.map((i) => itemStack(i))),
-      lvl.length ? h('p.small', null, lvl.map((l) => { const o = game.hero(l.uid)!; return `${game.db.hero(o.heroId).name} reached Lv ${o.level}`; }).join(' · ')) : null,
-      repeatNote,
-      h('div.row.center', null,
-        stopBtn,
-        h('button.btn', { onclick: () => { clearInterval(timer); m.close(); navigate(`battle/${stage!.id}`); } }, 'Fight again'),
-        next ? h('button.btn', { onclick: () => { clearInterval(timer); m.close(); navigate(`campaign/${next.id}`); } }, 'Next stage') : null,
-        h('button.btn.primary', { onclick: () => { clearInterval(timer); m.close(); navigate('campaign'); } }, 'Continue'))), { dismissable: false });
-    countUp(goldNum, 0, rewards.gold, 800);
-    staggerIn([...document.querySelectorAll<HTMLElement>('.result.victory .reward, .result.victory .item-stack')], 80);
+    openSpoils({ stage: stage!, teamUids, boost, runsLeft, navigate, isDisposed: () => disposed });
   }
 
   function showDefeat() {

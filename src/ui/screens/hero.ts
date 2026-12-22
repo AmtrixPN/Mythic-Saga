@@ -193,10 +193,11 @@ export const evolveScreen: Screen = ({ navigate, params }) => {
       h('h3', null, `Evolve to tier ${o!.tier + 1}: ${game.db.heroTier(o!.heroId, o!.tier + 1).name}`),
       h('ul.req-list', null,
         h('li', { class: o!.level >= cur.maxLevel ? 'ok' : 'missing' }, `Reach level ${cur.maxLevel} (now ${o!.level})`),
-        h('li', { class: game.player.currencies.gold >= cost.gold ? 'ok' : 'missing' }, `${fmt(cost.gold)} gold (have ${fmt(game.player.currencies.gold)})`)),
+        h('li', { class: game.player.currencies.gold >= cost.gold ? 'ok' : 'missing' }, `${fmt(cost.gold)} gold (have ${fmt(game.player.currencies.gold)})`),
+        cost.orbs ? h('li', { class: game.player.currencies.orbs >= cost.orbs ? 'ok' : 'missing' }, `${fmt(cost.orbs)} soul orbs (have ${fmt(game.player.currencies.orbs)})`) : null),
       h('div.row', null, ...cost.materials.map((m) => itemStack(m, game.player.inventory[m.itemId] ?? 0))),
       h('button.btn.primary.big', { disabled: !check.ok, onclick: doEvolve }, check.ok ? 'Evolve!' : 'Requirements not met'),
-      check.ok ? null : h('p.small', null, 'Earn materials and gold in the Campaign. Duplicate summons also give sigils and crystals.'),
+      check.ok ? null : h('p.small', null, cost.orbs ? 'Earn soul orbs from quests, or by disenchanting units you do not need.' : 'Earn materials and gold in the Campaign. Duplicate summons also give sigils and crystals.'),
     ) : h('section.panel', null, h('h3', null, 'Final form reached'), h('p', null, `${def.name} has reached the final tier.`));
 
     body.replaceChildren(

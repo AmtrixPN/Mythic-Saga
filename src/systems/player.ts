@@ -1,3 +1,4 @@
+import { recruitConfig } from '../data/content';
 import type { GearSlot, StatKey, TierNumber } from '../data/types';
 
 /** A hero the player owns. `uid` is unique per copy; `heroId` points at data/heroes. */
@@ -12,6 +13,8 @@ export interface OwnedHero {
   gear?: Partial<Record<GearSlot, string>>;
   /** Permanent stat bonuses from infused radiant soul stones. */
   infused?: Partial<Record<StatKey, number>>;
+  /** Protected from being fed or disenchanted. */
+  locked?: boolean;
 }
 
 export interface BuildingState { level: number; /** Producers: last time output was collected (ms). */ collectedAt: number }
@@ -20,7 +23,9 @@ export interface ActiveExpedition { id: string; expeditionId: string; unitUid: s
 
 export interface PlayerState {
   profile: { id: string; name: string; createdAt: number };
-  currencies: { gems: number; gold: number };
+  currencies: { gems: number; gold: number; /** Soul orbs: from quests and disenchanting; evolve recruits, expand storage. */ orbs: number };
+  /** How many recruited enemies fit in storage. Heroes do not take up room. */
+  storage: { capacity: number };
   heroes: OwnedHero[];
   /** Up to 5 hero uids. The first is the leader. */
   team: string[];
@@ -68,7 +73,8 @@ export function newPlayer(name = 'Summoner', starterId?: string): PlayerState {
   const starter: OwnedHero | null = starterId ? { uid: makeUid(), heroId: starterId, tier: 1, level: 1, xp: 0, obtainedAt: Date.now() } : null;
   return {
     profile: { id: makeUid('p'), name, createdAt: Date.now() },
-    currencies: { gems: 500, gold: 2000 },
+    currencies: { gems: 500, gold: 2000, orbs: 0 },
+    storage: { capacity: recruitConfig.storage.start },
     heroes: starter ? [starter] : [],
     team: starter ? [starter.uid] : [],
     inventory: { tome_minor: 5, ...STARTER_SUPPLIES },

@@ -8,6 +8,7 @@ import './styles/motion.css';
 import './styles/summon.css';
 import './styles/kit.css';
 import './styles/battle.css';
+import './styles/storage.css';
 import { initStage } from './ui/stage';
 import { game } from './core/game';
 import { Router } from './ui/router';
@@ -15,6 +16,7 @@ import { initToasts } from './ui/components/common';
 import { menuScreen } from './ui/screens/menu';
 import { heroesScreen } from './ui/screens/heroes';
 import { heroScreen, evolveScreen } from './ui/screens/hero';
+import { feedScreen } from './ui/screens/feed';
 import { teamScreen } from './ui/screens/team';
 import { summonScreen } from './ui/screens/summon';
 import { campaignScreen } from './ui/screens/campaign';
@@ -47,6 +49,7 @@ const router = new Router(root, 'title')
   .register('heroes', heroesScreen)
   .register('hero', heroScreen)
   .register('evolve', evolveScreen)
+  .register('feed', feedScreen)
   .register('team', teamScreen)
   .register('summon', summonScreen)
   .register('campaign', campaignScreen)

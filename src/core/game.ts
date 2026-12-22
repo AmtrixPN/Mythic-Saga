@@ -55,7 +55,7 @@ export class Game {
   /** Drops references to heroes that no longer exist and heroes whose data was removed. */
   private sanitize() {
     const p = this.player;
-    p.heroes = p.heroes.filter((h) => this.db.heroes.has(h.heroId));
+    p.heroes = p.heroes.filter((h) => this.db.hasUnit(h.heroId));
     p.team = [...new Set(p.team)].filter((u) => p.heroes.some((h) => h.uid === u)).slice(0, TEAM_SIZE);
     if (!p.team.length && p.heroes.length) p.team = [p.heroes[0].uid];
   }

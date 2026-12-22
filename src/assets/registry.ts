@@ -1,3 +1,4 @@
+import { recruitEnemyId } from '../data/recruits';
 import registryJson from '../../docs/ASSET_REGISTRY.json';
 
 /**
@@ -95,10 +96,11 @@ export const assets = new AssetRegistry(registryJson as RegistryFile, import.met
 
 /** Asset id conventions. Keep in sync with docs/ART_DIRECTION.md. */
 export const assetIds = {
-  heroIdle: (heroId: string, tier: number) => `hero.${heroId}.t${tier}.idle`,
-  heroAttack: (heroId: string, tier: number) => `hero.${heroId}.t${tier}.attack`,
-  heroPortrait: (heroId: string, tier: number) => `hero.${heroId}.t${tier}.portrait`,
-  heroSplash: (heroId: string, tier: number) => `hero.${heroId}.t${tier}.splash`,
+  // Recruits (foe_<enemyId>) reuse the enemy's art, one set for every tier.
+  heroIdle: (heroId: string, tier: number) => { const e = recruitEnemyId(heroId); return e ? `enemy.${e}.idle` : `hero.${heroId}.t${tier}.idle`; },
+  heroAttack: (heroId: string, tier: number) => { const e = recruitEnemyId(heroId); return e ? `enemy.${e}.attack` : `hero.${heroId}.t${tier}.attack`; },
+  heroPortrait: (heroId: string, tier: number) => { const e = recruitEnemyId(heroId); return e ? `enemy.${e}.portrait` : `hero.${heroId}.t${tier}.portrait`; },
+  heroSplash: (heroId: string, tier: number) => { const e = recruitEnemyId(heroId); return e ? `enemy.${e}.splash` : `hero.${heroId}.t${tier}.splash`; },
   companion: (heroId: string, companionId: string) => `hero.${heroId}.companion.${companionId}.idle`,
   enemyIdle: (enemyId: string) => `enemy.${enemyId}.idle`,
   enemyAttack: (enemyId: string) => `enemy.${enemyId}.attack`,
@@ -106,7 +108,7 @@ export const assetIds = {
   item: (itemId: string) => `icon.item.${itemId}`,
   /** One icon per soul stone element and size; quality (cracked/radiant) is drawn as an overlay. */
   soul: (element: string, tier: number) => `icon.soul.${element}.${tier}`,
-  currency: (c: 'gems' | 'gold') => `icon.currency.${c}`,
+  currency: (c: 'gems' | 'gold' | 'orbs') => `icon.currency.${c}`,
   hitVfx: (el: string) => `vfx.hit.${el}`,
   slashVfx: (el: string) => `vfx.slash.${el}`,
   /** Painted Saga Burst backdrop per element. */

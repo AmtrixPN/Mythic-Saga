@@ -1,4 +1,5 @@
 import { assets, type AssetEntry } from './registry';
+import { isRecruitId } from '../data/recruits';
 import { placeholderUrl, type PlaceholderSpec } from './placeholder';
 
 /**
@@ -24,6 +25,7 @@ export function spriteEl(assetId: string, fallback: PlaceholderSpec, opts: Sprit
 
   const showPlaceholder = () => {
     el.classList.add('placeholder');
+    el.style.scale = '';
     el.style.animation = 'none';
     el.style.backgroundImage = `url(${placeholderUrl(fallback)})`;
     el.style.backgroundSize = 'contain';
@@ -37,6 +39,8 @@ export function spriteEl(assetId: string, fallback: PlaceholderSpec, opts: Sprit
   if (!url || !entry) { showPlaceholder(); return el; }
 
   applyEntry(el, entry, url, opts.height);
+  // Enemy art faces left; on the player's side it has to face right. `scale` leaves transforms alone.
+  if (fallback.kind === 'hero' && isRecruitId(fallback.heroId)) el.style.scale = '-1 1';
   const probe = new Image();
   probe.onerror = () => { assets.markBroken(assetId); showPlaceholder(); };
   probe.src = url;

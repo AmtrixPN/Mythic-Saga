@@ -8,6 +8,14 @@
 - Units without attack strips now leap to their target.
 - New stand-in scenery for all 30 chapters; the first area is a lush forest with an orc camp.
 - Smoother: in the same 16-second fight at quarter CPU speed, frames over 50 ms went from 13 to 2 and drawing work dropped by about 90%.
+## 2026-12-22: enemy drops, unit storage and spoils of war (Claude)
+- Beaten enemies can join as units: 25% chance per cleared quest, set in `data/recruits/recruits.json`. 52 enemies can join; bosses cannot.
+- Units screen is now a five-across portrait storage grid with filters, sorting, locking, disenchanting and levelling up by feeding (`#/feed/<uid>`).
+- New currency, soul orbs: from quests and disenchanting; evolves recruits and expands storage.
+- Victory shows Spoils of war: XP, summoner XP, gold, soul orbs, gems, items and who joined (`src/ui/spoils.ts`).
+- Save version 7. Old saves are upgraded and keep everything.
+- Play time measured again: still above 300 hours, no retuning needed.
+- Art requests AR-630 to AR-734 (batch 12): soul orb icon, enemy portraits, enemy splash art.
 
 ## 2026-12-22: teal and gold menus (Claude)
 - New UI kit: teal centre, gold border, cut corners on every button, panel, dialog, tab and screen title (`src/ui/kit-art.ts`, `src/ui/components/kit.ts`, `src/styles/kit.css`). Drawn in code until the painted `ui.kit.*` set arrives. It replaces the P1 ornate buttons, panels and title ribbon; those files stay in the repo.

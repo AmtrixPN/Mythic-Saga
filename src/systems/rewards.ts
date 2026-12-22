@@ -3,6 +3,7 @@ import type { ItemStack, StageDef } from '../data/types';
 import type { Rng } from '../core/rng';
 import type { PlayerState } from './player';
 import { addXp } from './progression';
+import { grantRecruitDrops, questOrbs, type RecruitDrop } from './recruits';
 import { rollSoulDrops } from './soulstones';
 
 export interface StageRewards {
@@ -12,6 +13,10 @@ export interface StageRewards {
   items: ItemStack[];
   /** Soul stones dropped by the monsters (already in `items`). */
   souls: ItemStack[];
+  /** Soul orbs earned (already added). */
+  orbs: number;
+  /** Beaten enemies that joined the player. */
+  recruits: RecruitDrop[];
   firstClear: boolean;
   levelUps: { uid: string; levelsGained: number }[];
 }
@@ -31,6 +36,8 @@ export function grantStageRewards(db: ContentDB, player: PlayerState, stage: Sta
 
   player.currencies.gold += gold;
   player.currencies.gems += gems;
+  const orbs = questOrbs(db, stage);
+  player.currencies.orbs += orbs;
   for (const it of items) player.inventory[it.itemId] = (player.inventory[it.itemId] ?? 0) + it.qty;
   if (firstClear) player.progress.clearedStages.push(stage.id);
 
@@ -38,7 +45,8 @@ export function grantStageRewards(db: ContentDB, player: PlayerState, stage: Sta
     const hero = player.heroes.find((h) => h.uid === uid);
     return hero ? [{ uid, ...addXp(db, hero, heroXp) }] : [];
   });
-  return { gold, gems, heroXp, items, souls, firstClear, levelUps };
+  const recruits = grantRecruitDrops(db, player, stage, rng);
+  return { gold, gems, heroXp, items, souls, orbs, recruits, firstClear, levelUps };
 }
 
 export function isStageUnlocked(player: PlayerState, stage: StageDef): boolean {
