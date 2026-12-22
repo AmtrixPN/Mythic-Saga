@@ -173,3 +173,6 @@ html.font-numbers .kc-value.num { font-family: var(--font-num); }
 
 /* Story scenes speak from the same panel as everything else. */
 .story-box { padding: 0; background: none; border: 20px solid transparent; border-image: var(--kit-panel) 60 fill / 20px stretch; border-radius: 0; box-shadow: none; }
+
+/* Cormorant sits taller than the old face on the starter banner. */
+.sb-name { font-size: 1.2rem; line-height: 1; }
