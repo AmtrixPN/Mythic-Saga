@@ -1267,3 +1267,33 @@ html.font-numbers .level-xp, html.font-numbers .camp-cost { font-family: var(--f
 .skin-m-team .hub-v2 .team-frame { padding: 6% 6% 5.5%; }
 .starter-theme.art::after { background: linear-gradient(#05080ecc, transparent 14%, transparent 55%, #05080ecc 100%); }
 .skin-m-header .hub-v2 .currencies .currency { padding-right: 18px; font-size: 0.78rem; }
+
+/* ---- 0.4.6 battle art: action strips, effects, painted banner, stamp and cut-ins ---- */
+@keyframes sprite-clip { from { background-position: var(--clip-from) 0; } to { background-position: var(--clip-to) 0; } }
+.unit.dashing { z-index: 5; }
+/* A fallen unit with a KO strip stays on the field, grey and faded, instead of vanishing. */
+.unit.ko.ko-strip { opacity: 1; filter: none; }
+.unit.ko.ko-strip .unit-hp { visibility: hidden; }
+.unit.ko-strip .unit-body { transition: opacity 0.3s; }
+.unit.ko-done .unit-body { opacity: var(--ko-opacity, 0.45); filter: grayscale(1); }
+.fx .vfx.mirrored { transform: scaleX(-1); }
+.vfx-status { position: absolute; left: 42%; bottom: -4px; transform: translateX(-50%); z-index: 3; pointer-events: none; }
+.unit.enemy .vfx-status { left: 58%; }
+.vfx-status.vfx-debuff { bottom: auto; top: -12%; }
+.battle-start.art { height: 154px; }
+.battle-start.art::before { display: none; }
+.ko-stamp.art { padding: 0; border: 0; background: none; transform: translate(-50%, -50%); line-height: 0; }
+.hero-card.ko .ko-stamp.art { animation: stamp-art 0.25s ease-out; }
+@keyframes stamp-art { from { transform: translate(-50%, -50%) scale(2); opacity: 0; } }
+.cutin, .cutin-art, .cutin-flash { animation-duration: 1.4s; }
+.cutin-bg { position: absolute; inset: 0 -20px; background: center / cover no-repeat; animation: cutin-drift 1.4s linear both; }
+@keyframes cutin-drift { from { transform: translateX(16px); } to { transform: translateX(-16px); } }
+.cutin-art .sprite { aspect-ratio: 2 / 3; } /* width:auto on an empty box is 0, which hid the hero */
+.callout { z-index: 6; }
+/* Five units: three rows that overlap like a formation, so nobody is pushed off the field. */
+.side.heroes.full .unit:nth-child(n + 3) { margin-top: -16px; }
+/* Grey out a fallen unit's card but keep the crimson DOWN stamp in full colour. */
+.hero-card.ko { filter: none; }
+.hero-card.ko > :not(.ko-stamp) { filter: grayscale(1) brightness(0.35); }
+.cutin-art { height: 64%; }
+.cutin-name { top: 71%; }

@@ -89,7 +89,7 @@ export async function showLoadingScreen(): Promise<void> {
   // inside the Claude app) stutter while dozens of 1080x1920 images decoded at once.
   const FIRST = new Set(['bg.title_hd', 'bg.menu', 'ui.logo', 'ui.sigil']);
   const urls = [...new Set(assets.all()
-    .filter((a) => FIRST.has(a.id) || a.category === 'ui' || a.category === 'icon')
+    .filter((a) => FIRST.has(a.id) || (a.category === 'ui' && !a.id.startsWith('ui.cutin.')) || a.category === 'icon')
     .map((a) => assets.url(a.id)).filter((u): u is string => !!u))];
   let done = 0;
   let shown = 0;

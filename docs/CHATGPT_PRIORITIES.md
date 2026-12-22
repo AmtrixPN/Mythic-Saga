@@ -100,4 +100,12 @@ gold frame. The game already uses this layout with the shared panel frame, so ea
 | Pilot: `hero.brann.t1.move`, `.skill`, `.burst`, `.hurt`, `.ko`, `.victory`, `.revive` (pixel) | 96×96 frames | battlefield animation set, to prove the plan in ANIMATION_CONFIG.json |
 | then splash, portraits and sprites for the other units, tier by tier | per ART_DIRECTION.md | everywhere |
 
+### P9 · Battlefield (do this next)
+The heroes, effects and cut-ins are finished art, but enemies and battle backgrounds are still blocky placeholders. All ids, sizes and descriptions are already in ASSET_REGISTRY.json.
+| Asset ids | Where it shows |
+| --- | --- |
+| `enemy.moss_slime.idle`, `enemy.ember_imp.idle`, `enemy.brook_crab.idle`, `enemy.storm_wisp.idle`, `enemy.grave_thrall.idle`, `enemy.cindermaw.idle`, `enemy.cindermaw.attack` (pixel, facing left) | battlefield |
+| `bg.battle.forest`, `bg.battle.ruins`, `bg.battle.boss` (pixel, 640×360) | behind the battle |
+| `hero.brann.t1.attack` (pixel, 6 frames of 96×96, contact on frame 3, same body scale as idle) | Brann's normal attack |
+
 When you finish an asset: set its `status` to `delivered` in ASSET_REGISTRY.json, add a CHANGELOG line, and tick it here.

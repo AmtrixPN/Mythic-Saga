@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-12-22: 0.4.6 battle art and the first animated hero (Claude)
+- Merged ChatGPT's phases 6, 7 and 8 (PRs #13, #14, #15) and wired them in; statuses set to `integrated`.
+- Action strips: `src/ui/unit-anim.ts` (player) and `src/systems/animation.ts` (planning, reads ANIMATION_CONFIG.json). A unit uses `hero.<id>.t<n>.<state>` as soon as it is delivered. Order: crouch, dash, swing, damage on the hit frame, hit-stop, return, idle. KO holds and fades; victory loops from frame 4.
+- Effects: elemental slashes on attacks; heal, revive, buff and debuff strips. All follow battle speed.
+- Painted BATTLE START, DOWN stamp and six Saga Burst backdrops. Backdrops load per battle, not at boot.
+- Fixed: the hero was missing from the Saga Burst cut-in (zero width); five-unit teams were pushed off the top of the battlefield; the cut-in was cut short at 2x speed.
+- `icon.kingdom_points` stays `delivered`: it waits for the Kingdom Points feature.
+
 ## 2026-12-21 (Toronto): more lively Brann combat motion (ChatGPT)
 - Zane requested lively classic turn-based sprite motion rather than an almost-static waiting stance. Brann's AR-101 is now six distinct original pixel key poses, not the earlier repeated four-pose loop: crouch (head descends ~7 px), spring back, raised shoulders, cloth sway and glowing sword/embers, all at 8fps. Hard alpha, <=24-color shared palette, all feet aligned, exact 576×96 strip. Replaced only the neutral frames in skill/burst/hurt/revive/victory to match revised idle 0; all existing attack contact, KO and other frames unchanged. Verified idle six distinct frames and four recovery frames byte-identical to new idle 0. GIFs: docs/previews/brann_t1_idle.gif and docs/previews/brann_combat_motion.gif, the latter a standalone mock using real art (idle→dash→skill→retreat→idle, not a game recording). Claude: implement original action flow with anticipatory crouch, dash to target (config 180 ms), strike at configured hit frame/effect anchor, brief hit-stop and recoil, quick backstep/retreat (220 ms), then idle. Other living party members loop idle independently; do not freeze the whole formation on attacks or trigger attacks during idle. Keep KO held. Time with combat speed and test actual animations and anchors on device. No gameplay code touched; frames are a pilot pending owner approval.
 
