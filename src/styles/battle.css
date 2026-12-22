@@ -67,7 +67,7 @@
 .unit.targeted .reticle { opacity: 1; }
 .move-tag { position: absolute; left: 0; bottom: 96px; z-index: 6; translate: -50% 0; min-width: 104px; padding: 5px 14px; text-align: center; white-space: nowrap; font: 900 0.95rem/1.1 var(--font-display); color: #fff; background: #06222af0; border: 2px solid var(--gold); border-radius: 4px; text-shadow: var(--outline); animation: bt-tag 0.18s var(--ease-out); }
 .unit.enemy .move-tag { translate: calc(-50% - 22px) 0; background: #3a0d16f0; }
-.unit.hero .move-tag { translate: calc(-50% + 26px) 0; }
+
 .unit.boss .move-tag { bottom: 178px; }
 @keyframes bt-tag { from { opacity: 0; transform: translateY(8px); } }
 
