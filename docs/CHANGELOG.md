@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-22: ChatGPT's new home screen, in the game (Claude)
+- The main menu follows `docs/previews/mobile_home_revised.png`: a navy and gold header with portrait, EXP, stamina and full gold and gem counts; the team leader standing large in the scene; Summon, Quest and Shop tiles; and a Home, Units, Enhance, Evolve, Inventory, Menu bar. Everything is a real button with live values.
+- Enhance and Evolve open the unit storage with that job picked. Team, Village, Forge, Expeditions, World Map, Dungeons, Raids and Settings are under Menu. Village and Expeditions also sit at the right edge, with a badge only when something is ready to collect.
+- The shop does not exist yet, so its tile says "Coming soon". Inbox, Rewards, Notices, Events and the plus buttons are left out until those features exist.
+- Stand-ins from existing art fill the missing layers. 18 new requests: Batch 13 (AR-740 to AR-757). `bg.menu_hall` (AR-738) is no longer needed.
+- Only Home uses navy. The other screens stay teal until Zane has reviewed it.
+
 ## 2026-12-22: 0.5.2 one gothic look on every screen (Claude)
 - Every screen and dialog now uses three materials: ChatGPT's painted frames, dark sunken fields with a hairline gold edge, and a darkened painted hall (`src/styles/royal.css`). Names and labels use the royal lettering.
 - New main menu: level diamond, one ruled purse, five tall team cards, framed mode banners and one dark dock with a larger Summon.

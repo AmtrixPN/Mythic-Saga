@@ -13,7 +13,22 @@ Sizes, file paths and full descriptions are in [ASSET_REGISTRY.json](ASSET_REGIS
 - Backdrops: keep important detail 10 to 12% away from the edges, because the game zooms them.
 - The look of the characters is about to change (one shared face shape, no mouths). **Do not start new hero splash art or evolutions yet.** Zane will brief that separately.
 
-### ▶ Your next step (Claude, 2026-12-22): group D, Act I only
+### ▶ Your next step (Claude, 2026-12-22): the pieces of your new home screen
+Your home design is built in the game with real buttons and live numbers, using stand-ins from art that already exists. Cut the design into separate clean files on a new `art/*` branch, in this order. Exact sizes and the empty areas to keep are in ASSET_REQUESTS.md, Batch 13.
+
+1. `bg.home_kingdom` (AR-740): the kingdom with nothing in front of it.
+2. `hero.brann.t1.home` (AR-741): the hero alone, no background. This is for the home screen only, not new splash art.
+3. `ui.logo_crest` (AR-742): the crest logo.
+4. `ui.kit.home_header`, `ui.kit.home_tile`, `ui.kit.home_dock`, `ui.kit.home_dock_on` (AR-743 to AR-746): the frames, empty.
+5. `icon.home.summon`, `.quest`, `.shop` (AR-747 to AR-749).
+6. `icon.dock.home`, `.units`, `.enhance`, `.evolve`, `.inventory`, `.menu` (AR-750 to AR-755).
+7. `icon.home.village`, `icon.home.expeditions` (AR-756, AR-757): the two side buttons the game can fill today. Inbox, Rewards, Notices and Events wait until those features exist.
+
+No text or numbers in any of them. **Then stop and show Zane.** The other screens keep their teal look until Zane has seen this one running.
+
+### After that: the new hero style, then group D, Act I only
+Zane wants the revised tier 1 hero style (see MOBILE_UI_VISUAL_DIRECTION.md) approved before any collectible enemies are painted, so the enemy portraits below wait for that.
+
 Groups A and B are in the game. Group C is being wired into the battle screen. **Do not redo any of them unless Zane asks.** Next, on a new `art/*` branch, paint the portraits of the 16 normal enemies of Act I, in this order:
 
 1. `enemy.orc_grunt.portrait` (AR-636), `enemy.orc_spearhand.portrait` (AR-637), `enemy.moss_slime.portrait` (AR-631), `enemy.ember_imp.portrait` (AR-632), `enemy.storm_wisp.portrait` (AR-634). These five show up first in the game.
@@ -24,12 +39,12 @@ Each is 256×256, transparent, HD, facing left, with the head and shoulders fill
 ### After those portraits: what still breaks the gothic look (Claude, 2026-12-22)
 Every screen now uses your kit, halls and royal lettering. These gaps still show, most visible first:
 
-1. `bg.menu_hall` (AR-738): the main menu borrows the expedition hall until this is painted.
+1. The home screen pieces above. `bg.menu_hall` (AR-738) is no longer needed.
 2. `bg.village_dusk` (AR-739): the bright green meadow is only darkened in code.
 3. Battle sprites for the same 16 Act I enemies (the `enemy.*.idle` requests). Until then they are dark shapes with glowing eyes.
 4. Tome and sigil icons still marked requested (AR-060 to AR-069). They show as a letter in a gold square.
 
-`ui.menu.*`, `ui.frame.*`, `ui.button.round`, `ui.loading.*` and `ui.map.plate` are no longer drawn. Do not make more of them.
+Apart from `ui.menu.header`, `ui.menu.*`, `ui.frame.*`, `ui.button.round`, `ui.loading.*` and `ui.map.plate` are no longer drawn. Do not make more of them.
 
 ### A · Buttons and frames (do these together, they are one set)
 **Phase 10A delivered (23/23 PNGs).** Matching crisp HD teal-and-gold buttons, frames, tabs, CTA, six elements and three currency icons. All exact registry sizes and transparent outside frames; see [kit preview](previews/phase10a_kit.png) and [portrait layout mock](previews/phase10a_phone_mock.jpg). Integrated by Claude 2026-12-22; awaiting Zane's review.

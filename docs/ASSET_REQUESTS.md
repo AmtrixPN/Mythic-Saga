@@ -3869,7 +3869,7 @@ Zane wants every screen gothic, clean and rich, with no cartoonish backgrounds. 
 - **Size:** 1080x1920 px
 - **Format:** PNG, opaque
 - **Priority:** P1
-- **Status:** requested
+- **Status:** not needed, replaced by `bg.home_kingdom` (AR-740)
 - **Description:** The main menu backdrop in the same royal kingdom as bg.summon_hall and bg.units: a gothic castle balcony or throne hall at blue dusk, tall pointed arches, teal banners with antique-gold trim, a far view of a dark kingdom with a few lit windows. Calm and dark overall. The top 15% sits under the player header, the middle 50% behind five tall team cards, the bottom 30% behind the Quest banner and dock, so put the detail in the arches at the sides and top. Smooth HD painting, opaque, no characters, no text, no bright sunset, no cartoon outlines.
 
 #### AR-739 · Village ground at dusk
@@ -3881,6 +3881,190 @@ Zane wants every screen gothic, clean and rich, with no cartoonish backgrounds. 
 - **Priority:** P1
 - **Status:** requested
 - **Description:** Portrait village ground behind the seven village buildings, at blue dusk: dark moss and trodden earth paths with lanterns, a stream at one edge, pine trees and a low stone wall around the border. Crisp original pixel art on a 270x480 working grid enlarged 4x nearest-neighbour, matching the building sprites. Leave flat, quiet clearings at 18%, 50% and 82% across, and 27%, 51% and 76% down, because buildings stand there. Muted deep greens and teals, no bright lime grass. Opaque, no buildings, no characters, no text.
+
+## Batch 13: the new home screen (Zane, 2026-12-22)
+
+The layout is built from [mobile_home_revised.png](previews/mobile_home_revised.png). Each piece appears by itself once its file is delivered.
+
+#### AR-740 · Floating crystal kingdom
+
+- **Asset ID:** `bg.home_kingdom`
+- **Path:** `public/assets/backgrounds/home_kingdom.png`
+- **Size:** 1080x1920 px
+- **Format:** PNG, opaque
+- **Priority:** P0
+- **Status:** requested
+- **Description:** Cut from the design in docs/previews/mobile_home_revised.png. The scene alone: deep blue floating crystal kingdom, castles on islands, waterfalls, red banners at the top corners, blue crystals and stone steps at the bottom. No hero, flames, logo, buttons, icons or text. The hero stands in the middle, so keep the castles at the sides and above. The bottom 20% goes dark navy behind the buttons. Keep key detail 10% away from the edges.
+
+#### AR-741 · Home hero without a background
+
+- **Asset ID:** `hero.brann.t1.home`
+- **Path:** `public/assets/heroes/brann/home/t1.png`
+- **Size:** 1080x1620 px
+- **Format:** PNG, transparent
+- **Priority:** P0
+- **Status:** requested
+- **Description:** Cut from the design in docs/previews/mobile_home_revised.png. The red-haired hero alone with his cape, sword and flames, full body, feet at the bottom edge, about 4% clear at the top, fully transparent around him with no halo. The game uses it only on the home screen when Brann leads the team; it does not replace his approved splash art.
+
+#### AR-742 · Mythic Saga crest logo
+
+- **Asset ID:** `ui.logo_crest`
+- **Path:** `public/assets/ui/logo_crest.png`
+- **Size:** 1024x512 px
+- **Format:** PNG, transparent
+- **Priority:** P0
+- **Status:** requested
+- **Description:** Cut from the design in docs/previews/mobile_home_revised.png. The gold Mythic Saga logo on its dark blue crystal burst, centred, transparent around it.
+
+#### AR-743 · Home header
+
+- **Asset ID:** `ui.kit.home_header`
+- **Path:** `public/assets/ui/kit/home_header.png`
+- **Size:** 1080x260 px
+- **Format:** PNG, transparent
+- **Priority:** P0
+- **Status:** requested
+- **Description:** Cut from the design in docs/previews/mobile_home_revised.png. Navy and gold profile header, edge to edge. The game writes into fixed places, so keep them empty and exactly here: portrait circle centre x 119, y 132, radius 70; name and two bars in x 215 to 540, y 65 to 205; gold value slot x 555 to 975, y 75 to 130; gem value slot x 555 to 975, y 142 to 197. No text, numbers, coin or gem.
+
+#### AR-744 · Home action tile
+
+- **Asset ID:** `ui.kit.home_tile`
+- **Path:** `public/assets/ui/kit/home_tile.png`
+- **Size:** 384x232 px
+- **Format:** PNG, transparent
+- **Priority:** P0
+- **Status:** requested
+- **Description:** Cut from the design in docs/previews/mobile_home_revised.png. The empty navy octagon with the thick gold rim used for Summon, Quest and Shop. No icon, no text.
+
+#### AR-745 · Home tab
+
+- **Asset ID:** `ui.kit.home_dock`
+- **Path:** `public/assets/ui/kit/home_dock.png`
+- **Size:** 192x204 px
+- **Format:** PNG, transparent
+- **Priority:** P0
+- **Status:** requested
+- **Description:** Cut from the design in docs/previews/mobile_home_revised.png. The empty navy bottom tab with a thin gold rim. No icon, no text.
+
+#### AR-746 · Home tab, lit
+
+- **Asset ID:** `ui.kit.home_dock_on`
+- **Path:** `public/assets/ui/kit/home_dock_on.png`
+- **Size:** 192x204 px
+- **Format:** PNG, transparent
+- **Priority:** P0
+- **Status:** requested
+- **Description:** Cut from the design in docs/previews/mobile_home_revised.png. The same tab lit bright blue with a glowing rim, for the open screen. Keep the glow inside the canvas. No icon, no text.
+
+#### AR-747 · Summon tile icon
+
+- **Asset ID:** `icon.home.summon`
+- **Path:** `public/assets/icons/home_summon.png`
+- **Size:** 256x256 px
+- **Format:** PNG, transparent
+- **Priority:** P0
+- **Status:** requested
+- **Description:** Cut from the design in docs/previews/mobile_home_revised.png. The violet crystal cluster on a glowing gold ring, filling the square, sitting on the bottom edge. No text.
+
+#### AR-748 · Quest tile icon
+
+- **Asset ID:** `icon.home.quest`
+- **Path:** `public/assets/icons/home_quest.png`
+- **Size:** 256x256 px
+- **Format:** PNG, transparent
+- **Priority:** P0
+- **Status:** requested
+- **Description:** Cut from the design in docs/previews/mobile_home_revised.png. The unrolled parchment with a red emblem and wax seal, filling the square, sitting on the bottom edge. No text.
+
+#### AR-749 · Shop tile icon
+
+- **Asset ID:** `icon.home.shop`
+- **Path:** `public/assets/icons/home_shop.png`
+- **Size:** 256x256 px
+- **Format:** PNG, transparent
+- **Priority:** P0
+- **Status:** requested
+- **Description:** Cut from the design in docs/previews/mobile_home_revised.png. The open red and gold chest full of blue crystals, filling the square, sitting on the bottom edge. No text.
+
+#### AR-750 · Home tab icon
+
+- **Asset ID:** `icon.dock.home`
+- **Path:** `public/assets/icons/dock_home.png`
+- **Size:** 128x128 px
+- **Format:** PNG, transparent
+- **Priority:** P0
+- **Status:** requested
+- **Description:** Cut from the design in docs/previews/mobile_home_revised.png. The gold house, centred, readable at 36 px. No frame, no text.
+
+#### AR-751 · Units tab icon
+
+- **Asset ID:** `icon.dock.units`
+- **Path:** `public/assets/icons/dock_units.png`
+- **Size:** 128x128 px
+- **Format:** PNG, transparent
+- **Priority:** P0
+- **Status:** requested
+- **Description:** Cut from the design in docs/previews/mobile_home_revised.png. The gold knight helmet, centred, readable at 36 px. No frame, no text.
+
+#### AR-752 · Enhance tab icon
+
+- **Asset ID:** `icon.dock.enhance`
+- **Path:** `public/assets/icons/dock_enhance.png`
+- **Size:** 128x128 px
+- **Format:** PNG, transparent
+- **Priority:** P0
+- **Status:** requested
+- **Description:** Cut from the design in docs/previews/mobile_home_revised.png. The silver anvil with a hammer, centred, readable at 36 px. No frame, no text.
+
+#### AR-753 · Evolve tab icon
+
+- **Asset ID:** `icon.dock.evolve`
+- **Path:** `public/assets/icons/dock_evolve.png`
+- **Size:** 128x128 px
+- **Format:** PNG, transparent
+- **Priority:** P0
+- **Status:** requested
+- **Description:** Cut from the design in docs/previews/mobile_home_revised.png. The two violet arrows pointing up, centred, readable at 36 px. No frame, no text.
+
+#### AR-754 · Inventory tab icon
+
+- **Asset ID:** `icon.dock.inventory`
+- **Path:** `public/assets/icons/dock_inventory.png`
+- **Size:** 128x128 px
+- **Format:** PNG, transparent
+- **Priority:** P0
+- **Status:** requested
+- **Description:** Cut from the design in docs/previews/mobile_home_revised.png. The brown leather backpack, centred, readable at 36 px. No frame, no text.
+
+#### AR-755 · Menu tab icon
+
+- **Asset ID:** `icon.dock.menu`
+- **Path:** `public/assets/icons/dock_menu.png`
+- **Size:** 128x128 px
+- **Format:** PNG, transparent
+- **Priority:** P0
+- **Status:** requested
+- **Description:** Cut from the design in docs/previews/mobile_home_revised.png. The four silver squares, centred, readable at 36 px. No frame, no text.
+
+#### AR-756 · Village side icon
+
+- **Asset ID:** `icon.home.village`
+- **Path:** `public/assets/icons/home_village.png`
+- **Size:** 192x192 px
+- **Format:** PNG, transparent
+- **Priority:** P0
+- **Status:** requested
+- **Description:** A small castle keep in the same style as the Inbox and Rewards icons of docs/previews/mobile_home_revised.png. No diamond behind it (the game draws that), no circle, no text.
+
+#### AR-757 · Expeditions side icon
+
+- **Asset ID:** `icon.home.expeditions`
+- **Path:** `public/assets/icons/home_expeditions.png`
+- **Size:** 192x192 px
+- **Format:** PNG, transparent
+- **Priority:** P0
+- **Status:** requested
+- **Description:** A explorer backpack with a rolled map in the same style as the Inbox and Rewards icons of docs/previews/mobile_home_revised.png. No diamond behind it (the game draws that), no circle, no text.
 
 ## Upcoming batches (not requested yet)
 

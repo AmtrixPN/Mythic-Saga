@@ -93,11 +93,11 @@ export function emptyPillar(onClick?: () => void): HTMLElement {
   return h('button.team-pillar.empty', { onclick: onClick, disabled: !onClick, 'aria-label': 'Empty team place' }, h('span', null, '+'));
 }
 
-/** Live currency readout that updates on every game change. */
-export function currencyBar(): { el: HTMLElement; dispose: () => void } {
+/** Live currency readout that updates on every game change. `full` writes 2,547,830 instead of 2.5M. */
+export function currencyBar(full = false): { el: HTMLElement; dispose: () => void } {
   const gems = h('span.amount');
   const gold = h('span.amount');
-  const render = () => { gems.textContent = fmt(game.player.currencies.gems); gold.textContent = fmt(game.player.currencies.gold); };
+  const render = () => { const text = (n: number) => (full ? Math.floor(n).toLocaleString('en-US') : fmt(n)); gems.textContent = text(game.player.currencies.gems); gold.textContent = text(game.player.currencies.gold); };
   render();
   const off = game.events.on('change', render);
   return { el: h('div.currencies', null, h('div.currency', null, currencyIcon('gems'), gems), h('div.currency', null, currencyIcon('gold'), gold)), dispose: off };
