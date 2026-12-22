@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-22: Phase 10B royal screen backgrounds (ChatGPT)
+- Delivered four original opaque HD painted backgrounds (AR-574–577): summoning hall, hero barracks, forge, expedition map room. Exported to exact 1080×1920 RGB PNG; visually checked no embedded text, characters or UI and produced illustrative full-portrait mocks using Phase 10A's frames and subtle text shadow. No code/data changes; owner and runtime review pending.
+
 ## 2026-12-22: Royal label shadow (ChatGPT)
 - Added typography refinement guidance and before/after preview: 1px dark shadow to make short royal labels pop while retaining the serif detail. No game CSS changed; implementation by Claude.
 

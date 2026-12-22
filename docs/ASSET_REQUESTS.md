@@ -38,10 +38,10 @@ Order, and the battle and unit art that belongs with it: [CHATGPT_PRIORITIES.md]
 | AR-571 | `ui.kit.title` | 600×176 | `assets/ui/kit/title.png` | Kit screen title plate | delivered |
 | AR-572 | `ui.kit.plate` | 720×132 | `assets/ui/kit/plate.png` | Kit unit name plate | delivered |
 | AR-573 | `ui.kit.strip` | 560×120 | `assets/ui/kit/strip.png` | Kit section title strip | delivered |
-| AR-574 | `bg.summon_hall` | 1080×1920 | `assets/backgrounds/summon_hall.png` | Summon hall backdrop | requested |
-| AR-575 | `bg.units` | 1080×1920 | `assets/backgrounds/units.png` | Units hall backdrop | requested |
-| AR-576 | `bg.forge_hall` | 1080×1920 | `assets/backgrounds/forge_hall.png` | Forge backdrop | requested |
-| AR-577 | `bg.expedition_hall` | 1080×1920 | `assets/backgrounds/expedition_hall.png` | Expeditions backdrop | requested |
+| AR-574 | `bg.summon_hall` | 1080×1920 | `assets/backgrounds/summon_hall.png` | Summon hall backdrop | delivered |
+| AR-575 | `bg.units` | 1080×1920 | `assets/backgrounds/units.png` | Units hall backdrop | delivered |
+| AR-576 | `bg.forge_hall` | 1080×1920 | `assets/backgrounds/forge_hall.png` | Forge backdrop | delivered |
+| AR-577 | `bg.expedition_hall` | 1080×1920 | `assets/backgrounds/expedition_hall.png` | Expeditions backdrop | delivered |
 
 Also redo as HD, 128×128, transparent (they were small pixel requests, never delivered): `icon.element.fire`, `.water`, `.earth`, `.thunder`, `.light`, `.dark` (AR-054 to AR-059) and `icon.currency.gems`, `icon.currency.gold` (AR-052, AR-053).
 
@@ -53,6 +53,8 @@ Also redo as HD, 128×128, transparent (they were small pixel requests, never de
 | AR-735 | `ui.kit.compact_back` | 240×96 | `assets/ui/kit/compact_back.png` | Back (compact pointed bar) | delivered |
 | AR-736 | `ui.kit.compact_square` | 144×144 | `assets/ui/kit/compact_square.png` | Compact square icon button | delivered |
 | AR-737 | `ui.kit.compact_round` | 144×144 | `assets/ui/kit/compact_round.png` | Compact round icon button | delivered |
+
+**Phase 10B delivered (4/4 opaque 1080×1920 PNGs, AR-574–577).** Original painted summon cathedral, units/barracks, forge at night and expedition map room at dawn, designed as one royal teal-and-gold kingdom. Important detail inset and quiet center for UI overlay. Reviewed in 1080×2220 portrait concept layouts, [four halls with royal UI](previews/phase10b_halls_with_ui.jpg), not gameplay footage. Awaiting Claude integration and Zane review before Phase 10C.
 
 ## Battle screen (Zane, 2026-12-22)
 

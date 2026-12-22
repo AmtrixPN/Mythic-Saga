@@ -32,6 +32,8 @@ Sizes, file paths and full descriptions are in [ASSET_REGISTRY.json](ASSET_REGIS
 Compact controls: `ui.kit.compact_back`, `ui.kit.compact_square`, `ui.kit.compact_round` are delivered. Render glyphs/text dynamically. Use visually compact frames, with generous invisible touch targets.
 
 ### B · Screen backdrops
+**Phase 10B delivered (4/4 opaque 1080×1920 PNGs, AR-574–577).** Original painted summon cathedral, units/barracks, forge at night and expedition map room at dawn, designed as one royal teal-and-gold kingdom. Important detail inset and quiet center for UI overlay. Reviewed in 1080×2220 portrait concept layouts, [four halls with royal UI](previews/phase10b_halls_with_ui.jpg), not gameplay footage. Awaiting Claude integration and Zane review before Phase 10C.
+
 | Asset ids | Size | Where it shows |
 | --- | --- | --- |
 | `bg.summon_hall` | 1080×1920 | Summon screen: arches, steps, soul crystals |
