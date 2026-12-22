@@ -1,0 +1,57 @@
+/* Teal and gold kit (Zane, 2026-12-22): teal centre, gold border, cut corners. Loaded last.
+   Every --kit-* image is set by ui/kit-art.ts: a vector until ChatGPT's ui.kit.* art is delivered. */
+
+/* ---- Buttons: 480x128 art, 40 px slices ---- */
+.btn:not(.btn-icon) { border: 14px solid transparent; border-image: var(--kit-button) 40 fill / 14px stretch; border-radius: 0; background: none; box-shadow: none; padding: 0 4px; min-height: 48px;
+  color: #fff; font-weight: 900; letter-spacing: 0.01em; line-height: 1.1; text-shadow: var(--outline); }
+.btn.primary { border-image-source: var(--kit-button-primary); }
+.btn.danger { border-image-source: var(--kit-button-danger); }
+.btn.btn-ghost { border-image-source: var(--kit-button-quiet); }
+.btn:not(.btn-icon):disabled { border-image-source: var(--kit-button-disabled); opacity: 1; filter: none; color: #aeb9bd; }
+.btn:active:not(:disabled) { transform: translateY(2px); box-shadow: none; }
+.btn.btn-small:not(.btn-icon), .card-actions .btn:not(.btn-icon) { border-width: 11px; border-image-width: 11px; min-height: 38px; padding: 0 2px; font-size: 0.82rem; }
+.btn.big { min-height: 58px; font-size: 1.15rem; }
+
+/* Title START and other wide buttons. */
+.ornate-btn { background: none; box-shadow: none; clip-path: none; border: 20px solid transparent; border-image: var(--kit-button-primary) 40 fill / 20px stretch; border-radius: 0; padding: 0 12px; height: 72px; min-width: 250px; color: #fff; text-shadow: var(--outline); filter: drop-shadow(0 6px 10px #000b); }
+.ornate-btn.crimson { border-image-source: var(--kit-button-danger); }
+.ornate-btn::before { display: none; }
+.ornate-btn .ob-sheen { top: 6px; bottom: 6px; opacity: 0.4; }
+
+/* The one big call to action: 900x288 art, not sliced. */
+.kit-cta { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; width: 316px; height: 101px; padding: 4px 44px 6px; border: 0; background: var(--kit-cta) center / 100% 100% no-repeat; color: #fff; font-family: var(--font-display); font-weight: 900; text-shadow: var(--outline); cursor: pointer; touch-action: manipulation; transition: scale 140ms var(--ease-pop); }
+.kit-cta:active:not(:disabled) { scale: 0.96; }
+.kit-cta:disabled { background-image: var(--kit-cta-disabled); color: #c2cbce; cursor: default; }
+.cta-label { font-size: 1.75rem; line-height: 1; letter-spacing: 0.02em; }
+.cta-sub { display: inline-flex; align-items: center; gap: 6px; font: 900 1.05rem var(--font-body); }
+
+/* Diamond: 192x192 art. */
+.kit-diamond { position: relative; flex: none; width: 56px; height: 56px; padding: 0; border: 0; background: var(--kit-diamond) center / 100% 100% no-repeat; color: #fff; cursor: pointer; display: grid; place-items: center; text-shadow: var(--outline); touch-action: manipulation; transition: scale 140ms var(--ease-pop); }
+.kit-diamond:active { scale: 0.92; }
+.kd-glyph { font: 900 1.5rem/1 var(--font-body); translate: 0 -1px; }
+.kd-caption { position: absolute; left: 50%; bottom: -7px; translate: -50% 0; white-space: nowrap; font: 900 0.78rem/1 var(--font-body); }
+.kit-cta:focus-visible, .kit-diamond:focus-visible, .kit-tab:focus-visible, .btn:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+
+/* ---- Panels: 288x288 art, 60 px slices ---- */
+.panel { border: 20px solid transparent; border-image: var(--kit-panel) 60 fill / 20px stretch; background: none; border-radius: 0; box-shadow: none; padding: 0; }
+.modal.panel { border-width: 24px; border-image-width: 24px; }
+
+/* ---- Screen header ---- */
+.topbar { grid-template-columns: 56px 1fr 92px; gap: 4px; height: calc(70px + var(--safe-top)); padding: var(--safe-top) 8px 0; background: linear-gradient(#04161cf2, #06222ae0 70%, #06222a00); border: 0; }
+.topbar .title { align-self: start; justify-self: center; width: 100%; max-width: 220px; height: 65px; min-height: 0; margin: 0; padding: 0 28px 16px; display: grid; place-items: center; background: var(--kit-title) center / 100% 100% no-repeat; font-size: 1.18rem; line-height: 1; white-space: nowrap; overflow: visible; }
+.topbar .title.long { font-size: 0.98rem; }
+.topbar .currencies { flex-direction: column; gap: 3px; align-items: stretch; }
+.topbar .currency { justify-content: space-between; font-size: 0.86rem; padding: 1px 8px 1px 4px; background: #04161ce6; border: 1px solid var(--gold); border-radius: 4px; }
+
+/* ---- Name plate, strip, tabs, value cells ---- */
+.kit-plate { position: relative; width: 330px; height: 60px; margin: 0 auto; padding: 0 34px 0 62px; display: grid; place-items: center; background: var(--kit-plate) center / 100% 100% no-repeat; }
+.kit-plate h2 { margin: 0; color: #fff; font-size: 1.45rem; line-height: 1; white-space: nowrap; }
+.kp-el { position: absolute; left: 17px; top: 50%; translate: 0 -50%; display: grid; place-items: center; }
+.kit-strip { width: 264px; height: 56px; margin: 0; padding: 0 56px 0 16px; display: flex; align-items: center; background: var(--kit-strip) left center / 100% 100% no-repeat; color: #fff; font-size: 1.15rem; white-space: nowrap; }
+.kit-tabs { display: flex; justify-content: center; gap: 4px; }
+.kit-tab { flex: 1; max-width: 132px; height: 42px; padding: 0; border: 14px solid transparent; border-bottom: 0; border-image: var(--kit-tab) 36 36 0 36 fill / 14px 14px 0 14px stretch; background: none; color: #b9d3d4; font: 900 1.05rem/1 var(--font-display); text-shadow: var(--outline); cursor: pointer; }
+.kit-tab[aria-selected="true"] { border-image-source: var(--kit-tab-on); color: #fff; }
+.kit-cell { display: flex; align-items: center; gap: 6px; min-width: 0; min-height: 32px; padding: 2px 10px 2px 6px; background: #03141acc; border: 1px solid #c9a54a66; border-radius: 3px; box-shadow: inset 0 2px 4px #0008; }
+.kc-label { color: #8fd8cc; font-weight: 800; font-size: 0.82rem; white-space: nowrap; }
+.kc-value { margin-left: auto; font-size: 1.02rem; font-variant-numeric: tabular-nums; text-align: right; }
+html.font-numbers .kc-value.num { font-family: var(--font-num); }
