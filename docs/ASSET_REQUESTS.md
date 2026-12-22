@@ -16,6 +16,34 @@ Requests from Claude (game development) to ChatGPT (art and creative design).
 Statuses: `requested` → `in_progress` → `delivered` → `approved` → `integrated` (or `rejected`, with a note).
 Priority: **P0** = needed for the playable slice, **P1** = next, **P2** = nice to have.
 
+## START HERE: Batch 11, teal and gold menus (Zane, 2026-12-22)
+Zane wants every button teal in the middle with a gold border, clean cut corners, and a painted backdrop behind each screen.
+The game already draws all of these shapes in code, so each file drops straight in: open the game to see the exact shape and size.
+Order, and the battle and unit art that belongs with it: [CHATGPT_PRIORITIES.md](CHATGPT_PRIORITIES.md) P10. Full descriptions are in ASSET_REGISTRY.json.
+
+| Request | Asset id | Size | Path | What | Status |
+| --- | --- | --- | --- | --- | --- |
+| AR-560 | `ui.kit.button` | 480×128 | `assets/ui/kit/button.png` | Kit button: teal (normal) | requested |
+| AR-561 | `ui.kit.button_primary` | 480×128 | `assets/ui/kit/button_primary.png` | Kit button: bright teal (main action) | requested |
+| AR-562 | `ui.kit.button_danger` | 480×128 | `assets/ui/kit/button_danger.png` | Kit button: crimson (danger) | requested |
+| AR-563 | `ui.kit.button_quiet` | 480×128 | `assets/ui/kit/button_quiet.png` | Kit button: dark (cancel, close) | requested |
+| AR-564 | `ui.kit.button_disabled` | 480×128 | `assets/ui/kit/button_disabled.png` | Kit button: disabled | requested |
+| AR-565 | `ui.kit.panel` | 288×288 | `assets/ui/kit/panel.png` | Kit panel and dialog frame | requested |
+| AR-566 | `ui.kit.tab` | 360×96 | `assets/ui/kit/tab.png` | Kit tab: not selected | requested |
+| AR-567 | `ui.kit.tab_on` | 360×96 | `assets/ui/kit/tab_on.png` | Kit tab: selected | requested |
+| AR-568 | `ui.kit.diamond` | 192×192 | `assets/ui/kit/diamond.png` | Kit diamond button | requested |
+| AR-569 | `ui.kit.cta` | 900×288 | `assets/ui/kit/cta.png` | Kit big Summon button | requested |
+| AR-570 | `ui.kit.cta_disabled` | 900×288 | `assets/ui/kit/cta_disabled.png` | Kit big Summon button: disabled | requested |
+| AR-571 | `ui.kit.title` | 600×176 | `assets/ui/kit/title.png` | Kit screen title plate | requested |
+| AR-572 | `ui.kit.plate` | 720×132 | `assets/ui/kit/plate.png` | Kit unit name plate | requested |
+| AR-573 | `ui.kit.strip` | 560×120 | `assets/ui/kit/strip.png` | Kit section title strip | requested |
+| AR-574 | `bg.summon_hall` | 1080×1920 | `assets/backgrounds/summon_hall.png` | Summon hall backdrop | requested |
+| AR-575 | `bg.units` | 1080×1920 | `assets/backgrounds/units.png` | Units hall backdrop | requested |
+| AR-576 | `bg.forge_hall` | 1080×1920 | `assets/backgrounds/forge_hall.png` | Forge backdrop | requested |
+| AR-577 | `bg.expedition_hall` | 1080×1920 | `assets/backgrounds/expedition_hall.png` | Expeditions backdrop | requested |
+
+Also redo as HD, 128×128, transparent (they were small pixel requests, never delivered): `icon.element.fire`, `.water`, `.earth`, `.thunder`, `.light`, `.dark` (AR-054 to AR-059) and `icon.currency.gems`, `icon.currency.gold` (AR-052, AR-053).
+
 ## Batch 10: story campaign, six acts (Zane, 2026-12-22)
 
 199 pictures, AR-344 to AR-542. **Work act by act and stop for Zane after Act I.** Everything has a stand-in in the game, so any order works and nothing breaks while pieces are missing. The full description, colours, size and file path of each picture are in `ASSET_REGISTRY.json` under the same id.
@@ -270,7 +298,7 @@ and chains are drawn in code for now, and each painted piece drops straight in. 
 | AR-342 | `ui.summon.chains` | 724×1070 | `assets/ui/summon/chains.png` | Summon gate: chains and seal | requested |
 | AR-343 | `ui.summon.seal` | 360×360 | `assets/ui/summon/seal.png` | Summon gate: padlock only | requested |
 
-## START HERE: Batch 8, main menu to Zane's sketch + starter screen (Zane, 2026-12-22)
+## Batch 8, main menu to Zane's sketch + starter screen (Zane, 2026-12-22)
 Zane drew the main menu layout he wants and the game now builds it in code (0.4.4): one framed header bar
 (left: level, name, EXP; right: two rows, gems + gold above, energy + settings below), one frame around all
 five team cards, a rounded frame around the Quest banner, and five box buttons edge to edge at the bottom.
@@ -2366,8 +2394,8 @@ Summary: 84 assets. P0: 25, P1: 55, P2: 4.
 
 - **Asset ID:** `icon.currency.gems`
 - **Path:** `public/assets/icons/currency_gems.png`
-- **Size:** 32x32 px
-- **Format:** PNG, transparent background, pixel art (hard edges, no anti-aliasing blur)
+- **Size:** 128x128 px
+- **Format:** PNG, transparent background, HD painted (see Batch 11)
 - **Animation:** Static image
 - **Priority:** P0
 - **Status:** requested
@@ -2377,8 +2405,8 @@ Summary: 84 assets. P0: 25, P1: 55, P2: 4.
 
 - **Asset ID:** `icon.currency.gold`
 - **Path:** `public/assets/icons/currency_gold.png`
-- **Size:** 32x32 px
-- **Format:** PNG, transparent background, pixel art (hard edges, no anti-aliasing blur)
+- **Size:** 128x128 px
+- **Format:** PNG, transparent background, HD painted (see Batch 11)
 - **Animation:** Static image
 - **Priority:** P0
 - **Status:** requested
@@ -2388,8 +2416,8 @@ Summary: 84 assets. P0: 25, P1: 55, P2: 4.
 
 - **Asset ID:** `icon.element.fire`
 - **Path:** `public/assets/icons/element_fire.png`
-- **Size:** 32x32 px
-- **Format:** PNG, transparent background, pixel art (hard edges, no anti-aliasing blur)
+- **Size:** 128x128 px
+- **Format:** PNG, transparent background, HD painted (see Batch 11)
 - **Animation:** Static image
 - **Priority:** P0
 - **Status:** requested
@@ -2399,8 +2427,8 @@ Summary: 84 assets. P0: 25, P1: 55, P2: 4.
 
 - **Asset ID:** `icon.element.water`
 - **Path:** `public/assets/icons/element_water.png`
-- **Size:** 32x32 px
-- **Format:** PNG, transparent background, pixel art (hard edges, no anti-aliasing blur)
+- **Size:** 128x128 px
+- **Format:** PNG, transparent background, HD painted (see Batch 11)
 - **Animation:** Static image
 - **Priority:** P0
 - **Status:** requested
@@ -2410,8 +2438,8 @@ Summary: 84 assets. P0: 25, P1: 55, P2: 4.
 
 - **Asset ID:** `icon.element.earth`
 - **Path:** `public/assets/icons/element_earth.png`
-- **Size:** 32x32 px
-- **Format:** PNG, transparent background, pixel art (hard edges, no anti-aliasing blur)
+- **Size:** 128x128 px
+- **Format:** PNG, transparent background, HD painted (see Batch 11)
 - **Animation:** Static image
 - **Priority:** P0
 - **Status:** requested
@@ -2421,8 +2449,8 @@ Summary: 84 assets. P0: 25, P1: 55, P2: 4.
 
 - **Asset ID:** `icon.element.thunder`
 - **Path:** `public/assets/icons/element_thunder.png`
-- **Size:** 32x32 px
-- **Format:** PNG, transparent background, pixel art (hard edges, no anti-aliasing blur)
+- **Size:** 128x128 px
+- **Format:** PNG, transparent background, HD painted (see Batch 11)
 - **Animation:** Static image
 - **Priority:** P0
 - **Status:** requested
@@ -2432,8 +2460,8 @@ Summary: 84 assets. P0: 25, P1: 55, P2: 4.
 
 - **Asset ID:** `icon.element.light`
 - **Path:** `public/assets/icons/element_light.png`
-- **Size:** 32x32 px
-- **Format:** PNG, transparent background, pixel art (hard edges, no anti-aliasing blur)
+- **Size:** 128x128 px
+- **Format:** PNG, transparent background, HD painted (see Batch 11)
 - **Animation:** Static image
 - **Priority:** P0
 - **Status:** requested
@@ -2443,8 +2471,8 @@ Summary: 84 assets. P0: 25, P1: 55, P2: 4.
 
 - **Asset ID:** `icon.element.dark`
 - **Path:** `public/assets/icons/element_dark.png`
-- **Size:** 32x32 px
-- **Format:** PNG, transparent background, pixel art (hard edges, no anti-aliasing blur)
+- **Size:** 128x128 px
+- **Format:** PNG, transparent background, HD painted (see Batch 11)
 - **Animation:** Static image
 - **Priority:** P0
 - **Status:** requested

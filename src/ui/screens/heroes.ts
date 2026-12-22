@@ -1,10 +1,9 @@
 import { game } from '../../core/game';
 import { recruitConfig } from '../../data/content';
-import { backgroundEl } from '../../assets/sprite';
 import type { OwnedHero } from '../../systems/player';
 import { busyUnits } from '../../systems/expeditions';
 import { atMaxLevel, disenchant, expandStorage, isRecruit, keepReason, orbsFor, recruitCount, storageUpgrade, type KeepReason } from '../../systems/recruits';
-import { confirmDialog, currencyIcon, heroTile, topBar } from '../components/common';
+import { confirmDialog, currencyIcon, heroTile, menuScene, topBar } from '../components/common';
 import { stripTitle } from '../components/kit';
 import { sortedUnits, unitCell, unitFilters, view } from '../components/units';
 import { fmt, h } from '../dom';
@@ -108,7 +107,7 @@ export const heroesScreen: Screen = ({ navigate }) => {
   }
   render();
 
-  const el = h('main.screen.storage-screen', null, backgroundEl('bg.hub'), bar.el,
+  const el = h('main.screen.storage-screen', null, menuScene('bg.units', 'bg.hub'), bar.el,
     h('div.content', null,
       h('div.storage-head', null, stripTitle('Unit storage'), h('button.btn.btn-small', { onclick: openBag }, 'Items')),
       filters, grid, codexTitle, codex),

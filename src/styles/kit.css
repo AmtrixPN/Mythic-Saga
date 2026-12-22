@@ -126,3 +126,8 @@ html.font-numbers .kc-value.num { font-family: var(--font-num); }
 
 /* Locked evolutions: a dim preview instead of a black box. */
 .tier-node.locked .node-bust img, .tier-node.locked .node-bust .sprite { filter: grayscale(0.7) brightness(0.35); }
+
+/* HD menu backdrops settle from a slight zoom. transform only, on their own layer. */
+.screen-bg.hd-scene, .summon-screen .screen-bg { filter: none; image-rendering: auto; transform-origin: 50% 40%; will-change: transform; animation: scene-settle 7s cubic-bezier(.2,.7,.3,1) both; }
+.screen-bg.hd-scene::before { content: ''; position: absolute; inset: 0; background: linear-gradient(#04141a80, #04141a40 30%, #04141aa0); }
+.summon-screen .screen-bg.hd-scene::before { background: linear-gradient(#04141a80, transparent 25%); }

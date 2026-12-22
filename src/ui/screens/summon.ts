@@ -1,10 +1,9 @@
 import { game } from '../../core/game';
 import { ELEMENT_COLORS } from '../../assets/placeholder';
 import { assetIds, assets, bestTierAsset } from '../../assets/registry';
-import { backgroundEl } from '../../assets/sprite';
 import type { TierNumber } from '../../data/types';
 import { activeBanner, summon } from '../../systems/gacha';
-import { currencyIcon, elementIcon, heroBustEl, heroSplashEl, modal, tierStars, topBar } from '../components/common';
+import { currencyIcon, elementIcon, heroBustEl, heroSplashEl, menuScene, modal, tierStars, topBar } from '../components/common';
 import { ctaButton, diamondButton } from '../components/kit';
 import { h } from '../dom';
 import { playSummon, type SummonShow } from '../summon/show';
@@ -121,7 +120,7 @@ export const summonScreen: Screen = ({ navigate }) => {
   const tick = setInterval(render, 30_000);
   // Until bg.summon_hall is painted, the Gate of Legends at night: the same gate the ceremony opens.
   const hall = assets.url('bg.summon_hall');
-  const el = h('main.screen.summon-screen', { class: hall ? '' : 'night' }, backgroundEl(hall ? 'bg.summon_hall' : 'bg.menu'), bar.el,
+  const el = h('main.screen.summon-screen', { class: hall ? '' : 'night' }, menuScene('bg.summon_hall', 'bg.menu'), bar.el,
     h('div.sm-body', null, strip, card, pity, cta, h('button.btn.btn-small.btn-ghost.sm-rates', { onclick: showRates }, 'Rates')));
   return { el, dispose: () => { clearInterval(tick); show?.dispose(); off(); bar.dispose(); } };
 };

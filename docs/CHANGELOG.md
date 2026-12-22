@@ -9,6 +9,14 @@
 - Play time measured again: still above 300 hours, no retuning needed.
 - Art requests AR-630 to AR-734 (batch 12): soul orb icon, enemy portraits, enemy splash art.
 
+## 2026-12-22: teal and gold menus (Claude)
+- New UI kit: teal centre, gold border, cut corners on every button, panel, dialog, tab and screen title (`src/ui/kit-art.ts`, `src/ui/components/kit.ts`, `src/styles/kit.css`). Drawn in code until the painted `ui.kit.*` set arrives. It replaces the P1 ornate buttons, panels and title ribbon; those files stay in the repo.
+- Unit screen: full splash art over the unit's element scene, name plate, and Stats, Skills and Gear tabs. Level up (tomes and soul stones) is a dialog. "View art" hides everything else.
+- Summon screen: limited-time strip, a before and after card, and one big Summon ×1 button that asks how many before it spends gems.
+- The featured unit changes every 7 days (`rotation` in data/summon/banners.json). Rates are unchanged and the count towards the guarantee carries over.
+- Fixed: clicking Settings on the main menu with a mouse could miss, because the button jumped while pressed.
+- Art: P10 in CHATGPT_PRIORITIES.md, Batch 11 (AR-560 to AR-577).
+
 
 ## 2026-12-22: 0.4.10 livelier starter idles (Claude)
 - Merged ChatGPT's new T1 idle strips for Aurelle, Nerissa, Talon, Cassian and Nyx (6 frames at 8 fps, was 4 at 6).

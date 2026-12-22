@@ -69,6 +69,10 @@ Legend: [x] done · [~] partial / placeholder · [ ] not started
 - [x] Soul stones: element drops, infusion, guild selling, forge mastery (0.3.7)
 - [ ] Status effects (poison, stun), crit and accuracy stats
 
+## Menus
+- [x] Teal and gold UI kit, unit screen (Stats, Skills, Gear), summon screen, weekly featured unit
+- [~] Painted kit and backdrops (Batch 11, drawn stand-ins until then)
+
 ## Content
 - [x] Chapter 1: 4 stages including a boss (Cindermaw)
 - [x] Story campaign: 6 acts, 30 chapters, 150 areas, 750 quests, 24 chapter bosses, 6 act bosses with phases, 122 story scenes

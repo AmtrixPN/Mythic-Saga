@@ -1,10 +1,9 @@
 import { game } from '../../core/game';
-import { backgroundEl } from '../../assets/sprite';
 import { recruitConfig } from '../../data/content';
 import { atMaxLevel, feed, feedXp, keepReason, previewFeed } from '../../systems/recruits';
 import { busyUnits } from '../../systems/expeditions';
 import { xpToNext } from '../../systems/progression';
-import { confirmDialog, statBar, tierStars, topBar } from '../components/common';
+import { confirmDialog, statBar, tierStars, menuScene, topBar } from '../components/common';
 import { sortedUnits, unitCell, unitFilters, view } from '../components/units';
 import { fmt, h } from '../dom';
 import type { Screen } from '../router';
@@ -80,7 +79,7 @@ export const feedScreen: Screen = ({ navigate, params }) => {
   }
   render();
 
-  const el = h('main.screen.storage-screen', null, backgroundEl('bg.hub'), bar.el,
+  const el = h('main.screen.storage-screen', null, menuScene('bg.units', 'bg.hub'), bar.el,
     h('div.content', null, head, h('p.feed-tip', null, `Recruits of the same element give ${Math.round((recruitConfig.feedElementMatch - 1) * 100)}% more XP.`), filters, grid), foot);
   return { el, dispose: bar.dispose };
 };

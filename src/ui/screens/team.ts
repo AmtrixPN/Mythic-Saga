@@ -1,8 +1,7 @@
 import { game } from '../../core/game';
 import { TEAM_SIZE } from '../../systems/player';
-import { backgroundEl } from '../../assets/sprite';
 import { isRecruit } from '../../systems/recruits';
-import { heroTile, topBar } from '../components/common';
+import { heroTile, topBar, menuScene } from '../components/common';
 import { h } from '../dom';
 import type { Screen } from '../router';
 
@@ -46,7 +45,7 @@ export const teamScreen: Screen = ({ navigate, params }) => {
   }
 
   render();
-  const el = h('main.screen', null, backgroundEl('bg.hub'), bar.el,
+  const el = h('main.screen', null, menuScene('bg.units', 'bg.hub'), bar.el,
     h('div.content', null,
       h('h2.section-title', null, 'Your team'), slots, leaderInfo,
       h('h2.section-title', null, 'Tap a unit to add or remove'), roster,

@@ -265,3 +265,11 @@ export function elementScene(el: Element): HTMLElement {
   const url = assets.url(`bg.starter.${el}`);
   return h('div.el-scene', { style: { '--el': ELEMENT_COLORS[el], ...(url ? { backgroundImage: `url("${url}")` } : {}) } as unknown as CSSStyleDeclaration });
 }
+
+/** Menu backdrop: the HD painting when delivered (settling from a slight zoom), otherwise `fallback`. */
+export function menuScene(hdId: string, fallback: string): HTMLElement {
+  if (!assets.url(hdId)) return backgroundEl(fallback);
+  const bg = backgroundEl(hdId);
+  bg.classList.add('hd-scene');
+  return bg;
+}
