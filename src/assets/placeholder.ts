@@ -45,7 +45,7 @@ function shade(hex: string, amt: number): string {
 function drawHero(ctx: CanvasRenderingContext2D, heroId: string, tier: number, portrait: boolean) {
   // Recruits are drawn as the enemy they were, turned round to face the other side.
   const enemyId = recruitEnemyId(heroId);
-  if (enemyId) { ctx.save(); ctx.translate(32, 0); ctx.scale(-1, 1); drawEnemy(ctx, enemyId); ctx.restore(); return; }
+  if (enemyId) { const own = canvas(32, 32); drawEnemy(own.ctx, enemyId); ctx.save(); ctx.translate(32, 0); ctx.scale(-1, 1); ctx.drawImage(own.c, 0, 0); ctx.restore(); return; }
   const hero = content.heroes.get(heroId);
   const p = hero?.palette ?? STORY_PALETTES[heroId] ?? { hair: '#ccc', primary: '#556', secondary: '#334', accent: '#bb9', skin: '#dcb' };
   const px = (x: number, y: number, w: number, h: number, col: string) => { ctx.fillStyle = col; ctx.fillRect(x, y, w, h); };
@@ -94,7 +94,7 @@ function drawCompanion(ctx: CanvasRenderingContext2D, companionId: string) {
 
 type Px = (x: number, y: number, w: number, h: number, col: string) => void;
 
-/** Blocky silhouettes, so a harpy, a golem and an orc read differently before their sprites arrive. They face left. */
+/** Rough shapes, so a harpy, a golem and an orc read differently before their sprites arrive. They face left. */
 function drawShape(px: Px, shape: EnemyShape, p: { primary: string; secondary: string; accent: string }) {
   const { primary: a, secondary: b, accent: c } = p;
   const lo = shade(a, -0.25);
@@ -128,20 +128,33 @@ function drawShape(px: Px, shape: EnemyShape, p: { primary: string; secondary: s
   }
 }
 
+/** Where each silhouette's eyes glow. */
+const EYES: Record<EnemyShape, [x: number, y: number, w: number][]> = {
+  humanoid: [[12, 8, 2], [16, 8, 2]], beast: [[4, 13, 2]], flyer: [[12, 8, 2]], spirit: [[12, 11, 3], [18, 11, 3]], construct: [[12, 5, 3], [17, 5, 3]], serpent: [[4, 7, 2]],
+};
+
+/** An enemy without art yet: a dark shape with a thin lit edge and glowing eyes, so it never looks like finished art. */
 function drawEnemy(ctx: CanvasRenderingContext2D, enemyId: string) {
   const e = content.enemies.get(enemyId);
-  const p = e?.palette ?? { primary: '#777', secondary: '#333', accent: '#f00' };
-  const px = (x: number, y: number, w: number, h: number, col: string) => { ctx.fillStyle = col; ctx.fillRect(x, y, w, h); };
-  if (e?.boss && !e.shape) {
-    px(4, 12, 24, 14, p.primary); px(2, 8, 12, 10, p.primary); px(3, 6, 3, 3, p.secondary); px(10, 5, 3, 4, p.secondary);
-    px(4, 11, 2, 2, p.accent); px(1, 15, 6, 2, p.accent); px(8, 16, 18, 1, p.accent); px(10, 20, 14, 1, p.accent);
-    px(6, 26, 4, 5, p.secondary); px(20, 26, 4, 5, p.secondary); px(26, 14, 5, 3, p.primary); px(29, 11, 3, 4, p.accent);
-    return;
+  const shape = e?.shape ?? (e?.boss ? 'beast' : 'spirit');
+  const glow = e ? ELEMENT_COLORS[e.element] : '#58e0c8';
+  drawShape((x, y, w, h, col) => { ctx.fillStyle = col; ctx.fillRect(x, y, w, h); }, shape, e?.palette ?? { primary: '#777777', secondary: '#333333', accent: '#aa3333' });
+  // Repaint: near-black teal inside, the element's colour along the outline.
+  const img = ctx.getImageData(0, 0, 32, 32), d = img.data;
+  const solid = Array.from({ length: 1024 }, (_, i) => d[i * 4 + 3] > 0);
+  const at = (x: number, y: number) => x >= 0 && y >= 0 && x < 32 && y < 32 && solid[y * 32 + x];
+  const edge = parseInt(shade(glow, -0.3).slice(1), 16);
+  for (let i = 0; i < 1024; i++) {
+    if (!solid[i]) continue;
+    const x = i % 32, y = i >> 5, lum = (d[i * 4] + d[i * 4 + 1] + d[i * 4 + 2]) / 765;
+    const rim = !at(x, y - 1) || !at(x - 1, y);
+    d[i * 4] = rim ? edge >> 16 : 22 + lum * 24;
+    d[i * 4 + 1] = rim ? (edge >> 8) & 255 : 54 + lum * 36;
+    d[i * 4 + 2] = rim ? edge & 255 : 64 + lum * 40;
   }
-  if (e?.shape) { drawShape(px, e.shape, p); return; }
-  px(8, 12, 16, 16, p.primary); px(6, 18, 20, 10, p.primary); px(8, 26, 16, 3, p.secondary);
-  px(11, 16, 3, 3, '#fff'); px(18, 16, 3, 3, '#fff'); px(11, 17, 2, 2, '#111'); px(18, 17, 2, 2, '#111');
-  px(13, 22, 6, 1, p.secondary); px(10, 10, 4, 3, p.accent); px(19, 9, 3, 3, p.accent);
+  ctx.putImageData(img, 0, 0);
+  ctx.fillStyle = shade(glow, 0.35);
+  for (const [x, y, w] of EYES[shape]) ctx.fillRect(x, y, w, 1);
 }
 
 /** Battle backdrop colours for a campaign chapter (bg.battle.c12), mixed from its map colour. */
@@ -211,20 +224,26 @@ function drawMap(ctx: CanvasRenderingContext2D, w: number, h: number) {
 function drawIcon(ctx: CanvasRenderingContext2D, label: string, color: string, shape: string) {
   ctx.fillStyle = '#0b0f17';
   if (shape === 'gem') { ctx.beginPath(); ctx.moveTo(8, 1); ctx.lineTo(15, 6); ctx.lineTo(8, 15); ctx.lineTo(1, 6); ctx.closePath(); ctx.fill(); ctx.fillStyle = color; ctx.beginPath(); ctx.moveTo(8, 2); ctx.lineTo(14, 6); ctx.lineTo(8, 13); ctx.lineTo(2, 6); ctx.closePath(); ctx.fill(); ctx.fillStyle = '#ffffffaa'; ctx.fillRect(6, 4, 2, 2); return; }
-  if (shape === 'square') { ctx.fillRect(1, 1, 14, 14); ctx.fillStyle = color; ctx.fillRect(2, 2, 12, 12); }
-  else { ctx.beginPath(); ctx.arc(8, 8, 7, 0, Math.PI * 2); ctx.fill(); ctx.fillStyle = color; ctx.beginPath(); ctx.arc(8, 8, 6, 0, Math.PI * 2); ctx.fill(); }
-  ctx.fillStyle = '#0b0f17';
-  ctx.font = 'bold 9px monospace';
+  // Gold edge, dark teal centre, the item's colour for its letter: the same materials as the menus.
+  const blob = (inset: number, col: string) => {
+    ctx.fillStyle = col;
+    if (shape === 'square') ctx.fillRect(inset, inset, 16 - inset * 2, 16 - inset * 2);
+    else { ctx.beginPath(); ctx.arc(8, 8, 8 - inset, 0, Math.PI * 2); ctx.fill(); }
+  };
+  blob(0.5, '#1c1204'); blob(1, '#c9a54a'); blob(2, label ? '#0b2a34' : color);
+  ctx.fillStyle = shade(color, 0.25);
+  ctx.font = 'bold 9px Georgia, serif';
   ctx.textAlign = 'center';
   ctx.textBaseline = 'middle';
-  ctx.fillText(label.slice(0, 2), 8, 8.5);
+  ctx.fillText(label.slice(0, 2), 8, 8.6);
 }
 
 function drawSplash(ctx: CanvasRenderingContext2D, heroId: string, tier: number) {
   const hero = content.heroes.get(heroId) ?? content.recruits.get(heroId);
   const col = hero ? ELEMENT_COLORS[hero.element] : heroId in STORY_PALETTES ? '#2a8a80' : '#888';
-  const g = ctx.createRadialGradient(32, 40, 4, 32, 48, 60);
-  g.addColorStop(0, shade(col, 0.2)); g.addColorStop(1, '#0b1420');
+  // A soft light behind the figure that fades out before the edges, so the scene shows through.
+  const g = ctx.createRadialGradient(32, 52, 2, 32, 52, 32);
+  g.addColorStop(0, `${col}66`); g.addColorStop(1, `${col}00`);
   ctx.fillStyle = g; ctx.fillRect(0, 0, 64, 96);
   ctx.save(); ctx.translate(0, 24); ctx.scale(2, 2); drawHero(ctx, heroId, tier, false); ctx.restore();
 }
@@ -260,7 +279,7 @@ export function placeholderUrl(spec: PlaceholderSpec): string {
       const r = canvas(320, 180); drawBackground(r.ctx, spec.id, 320, 180); c = r.c; break;
     }
     case 'building': { const r = canvas(32, 32); drawBuilding(r.ctx, spec.color, spec.level); c = r.c; break; }
-    case 'icon': { const r = canvas(16, 16); drawIcon(r.ctx, spec.label, spec.color, spec.shape ?? 'circle'); c = r.c; break; }
+    case 'icon': { const r = canvas(96, 96); r.ctx.scale(6, 6); drawIcon(r.ctx, spec.label, spec.color, spec.shape ?? 'circle'); c = r.c; break; }
   }
   const url = c.toDataURL();
   cache.set(key, url);

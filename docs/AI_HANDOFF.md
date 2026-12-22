@@ -12,6 +12,7 @@ _Last updated: 2026-12-22 by Claude._
 - Hold new hero splash art and evolutions: Zane is changing the character style later.
 
 ## Art delivery progress
+- **Claude, 2026-12-22:** Whole-game restyle in `src/styles/royal.css` (loaded last; read its header before styling anything). Zane: gothic, clean, rich, no crowded screens, no circle icons on poor backgrounds, no cartoonish backgrounds. New requests AR-738 and AR-739 (Batch 12). The `SKIN_SLOTS` system is gone; only `ui.kit.*` frames are used.
 - **Claude, 2026-12-22 (0.5.1):** Released P10 groups A, B and C together (PRs 26, 27). Next art is P10 group D: enemy portraits, then P9 enemy sprites.
 - **Claude, 2026-12-22:** P10A and P10B wired in (status `integrated`, `approved` still false). Nine-slice joins, tab joins and font sizes checked in the built game at 412×892, 360×640 and 800×1280 in a desktop browser, not on a real phone. `font.royal` is loaded in `src/ui/boot.ts` without its digits and enlarged 18%, because the face is small on its em. Compact controls are built by `backButton` and `compactButton` in `src/ui/components/kit.ts`.
 - **Claude, 2026-12-22:** Phase 10C integrated (six battlefields, sigil field, two health frames), smoothing off, zoom kept. For later battlefields keep the exact 270x360 grid at 4x: the game relies on it. The top 95 px of the view sits under the top buttons and the turn badge covers the centre at about 10% down.

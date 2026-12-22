@@ -13040,6 +13040,40 @@
       "status": "integrated",
       "approved": false,
       "notes": "Optional P10A compact control requested by Zane. Claude to wire asset id and dynamic glyph/label; no gameplay change."
+    },
+    {
+      "id": "bg.menu_hall",
+      "request": "AR-738",
+      "name": "Main menu hall",
+      "category": "background",
+      "description": "The main menu backdrop in the same royal kingdom as bg.summon_hall and bg.units: a gothic castle balcony or throne hall at blue dusk, tall pointed arches, teal banners with antique-gold trim, a far view of a dark kingdom with a few lit windows. Calm and dark overall. The top 15% sits under the player header, the middle 50% behind five tall team cards, the bottom 30% behind the Quest banner and dock, so put the detail in the arches at the sides and top. Smooth HD painting, opaque, no characters, no text, no bright sunset, no cartoon outlines.",
+      "path": "assets/backgrounds/menu_hall.png",
+      "format": "png",
+      "width": 1080,
+      "height": 1920,
+      "transparent": false,
+      "pixelArt": false,
+      "priority": "P1",
+      "batch": 11,
+      "status": "requested",
+      "approved": false
+    },
+    {
+      "id": "bg.village_dusk",
+      "request": "AR-739",
+      "name": "Village ground at dusk",
+      "category": "background",
+      "description": "Portrait village ground behind the seven village buildings, at blue dusk: dark moss and trodden earth paths with lanterns, a stream at one edge, pine trees and a low stone wall around the border. Crisp original pixel art on a 270x480 working grid enlarged 4x nearest-neighbour, matching the building sprites. Leave flat, quiet clearings at 18%, 50% and 82% across, and 27%, 51% and 76% down, because buildings stand there. Muted deep greens and teals, no bright lime grass. Opaque, no buildings, no characters, no text.",
+      "path": "assets/backgrounds/village_dusk.png",
+      "format": "png",
+      "width": 1080,
+      "height": 1920,
+      "transparent": false,
+      "pixelArt": false,
+      "priority": "P1",
+      "batch": 11,
+      "status": "requested",
+      "approved": false
     }
   ]
 }

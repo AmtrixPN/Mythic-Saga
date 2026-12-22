@@ -31,8 +31,9 @@ function producedIcon(b: BuildingDef, size = 16) {
 export const villageScreen: Screen = ({ navigate }) => {
   const bar = topBar('Village', () => navigate('menu'));
   const res = resourceStrip();
+  const dusk = !!assets.url('bg.village_dusk'); // until it is painted, the bright meadow under a dark teal shade
   const grid = h('div.village-grid');
-  const collectBtn = h('button.btn.primary', { onclick: () => {
+  const collectBtn = h('button.btn.primary.big', { onclick: () => {
     const got = game.update((p) => collectAll(game.db, p, Date.now()));
     const parts = Object.entries(got).map(([k, v]) => `${fmt(v)} ${k === 'gold' ? 'gold' : game.db.item(k).name}`);
     game.toast(parts.length ? `Collected ${parts.join(', ')}` : 'Nothing to collect yet', parts.length ? 'good' : 'info');
@@ -45,22 +46,22 @@ export const villageScreen: Screen = ({ navigate }) => {
       const lvl = buildingLevel(p, b.id);
       const out = pendingOutput(game.db, p, b.id, now);
       const up = canUpgrade(game.db, p, b.id);
-      return h('button.plot', {
-        class: [lvl ? 'built' : 'empty', out.full ? 'full' : ''].join(' '),
-        style: { gridColumn: String(b.plot.x + 1), gridRow: String(b.plot.y + 1) },
+      return h('button.vplot', {
+        class: [lvl ? 'built' : 'empty', out.full ? 'full' : '', b.id === 'town_hall' ? 'main' : ''].join(' '),
+        // Three roomy columns on a phone: the data's outer plots sit left and right, the Town Hall in the middle.
+        style: { gridColumn: String(b.plot.x < 2 ? 1 : b.plot.x > 2 ? 3 : 2), gridRow: String(b.plot.y + 1) },
         onclick: () => openBuilding(b),
       },
-        out.amount > 0 ? h('span.ready', null, producedIcon(b, 14), fmt(out.amount)) : null,
-        up.ok ? h('span.up-badge', { 'aria-label': 'Upgrade available' }, '▲') : null,
-        buildingSprite(b, lvl, 72),
-        h('span.plot-name', null, b.name),
-        h('span.plot-level', null, lvl ? `Lv ${lvl}` : 'Empty plot'));
+        out.amount > 0 ? h('span.vp-ready', null, producedIcon(b, 18), fmt(out.amount)) : null,
+        buildingSprite(b, lvl, b.id === 'town_hall' ? 132 : 108),
+        h('span.vp-plate', null, h('b', null, b.name),
+          h('span', null, lvl ? `Level ${lvl}` : 'Empty plot', up.ok ? h('i', { 'aria-label': lvl ? 'Upgrade available' : 'Can be built' }, '▲') : null)));
     }));
   }
 
   function openBuilding(b: BuildingDef) {
     const body = h('div.building-panel');
-    const m = modal(body);
+    const m = modal(body, { closeX: true });
     const draw = () => {
       const p = game.player;
       const lvl = buildingLevel(p, b.id);
@@ -93,7 +94,6 @@ export const villageScreen: Screen = ({ navigate }) => {
             const r = game.update((pp) => upgrade(game.db, pp, b.id, Date.now()));
             if (r.ok) { game.toast(lvl ? `${b.name} upgraded to level ${r.next.level}` : `${b.name} built`, 'good'); draw(); }
           } }, check.ok ? (lvl ? 'Upgrade' : 'Build') : REASON[check.reason])) : h('p.good', null, 'Fully upgraded'),
-        h('button.btn.btn-ghost.close', { onclick: () => m.close() }, 'Close'),
       ]);
     };
     draw();
@@ -102,10 +102,7 @@ export const villageScreen: Screen = ({ navigate }) => {
   render();
   const off = game.events.on('change', render);
   const timer = window.setInterval(render, 5000);
-  const el = h('main.screen.village-screen', null, backgroundEl('bg.village'), bar.el,
-    h('div.content', null,
-      h('div.village-tools', null, res.el, collectBtn),
-      h('section.village-map', null, grid),
-      h('p.small.center', null, 'Tap a building to collect, build or upgrade. Producers keep working while you are away.')));
+  const el = h('main.screen.village-screen', { class: dusk ? 'dusk' : '' }, backgroundEl(dusk ? 'bg.village_dusk' : 'bg.village'), bar.el, res.el, grid,
+    h('footer.village-foot', null, h('p.small', null, 'Tap a building to collect, build or upgrade.'), collectBtn));
   return { el, dispose: () => { bar.dispose(); res.dispose(); off(); clearInterval(timer); } };
 };

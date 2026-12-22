@@ -73,21 +73,24 @@ export function heroIdleSprite(heroId: string, tier: number, size = 96): HTMLEle
   return spriteEl(bestTierAsset(assetIds.heroIdle, heroId, tier), { kind: 'hero', heroId, tier }, { height: size, className: 'unit-sprite' });
 }
 
-/** Square hero tile used in collection, team and summon results. */
-export function heroTile(owned: Pick<OwnedHero, 'heroId' | 'tier' | 'level'> | { heroId: string; tier: number; level?: number }, opts: { onClick?: () => void; badge?: string; dim?: boolean; selected?: boolean } = {}): HTMLElement {
-  const def = game.db.hero(owned.heroId);
-  return h('button.hero-tile', {
-    class: [`el-${def.element}`, opts.dim ? 'dim' : '', opts.selected ? 'selected' : ''].join(' '),
-    onclick: opts.onClick, disabled: !opts.onClick,
-    style: { '--el': ELEMENT_COLORS[def.element] } as unknown as CSSStyleDeclaration,
+/** Tall card with a zoomed bust of the unit's splash art, stars and name at the foot. Used for the team. */
+export function unitPillar(o: Pick<OwnedHero, 'heroId' | 'tier'>, opts: { onClick: () => void; label?: string; leader?: boolean; tag?: string }): HTMLElement {
+  const def = game.db.hero(o.heroId);
+  return h('button.team-pillar', {
+    class: opts.leader ? 'leader' : '', style: { '--el': ELEMENT_COLORS[def.element] } as unknown as CSSStyleDeclaration,
+    onclick: opts.onClick, 'aria-label': opts.label ?? `${def.name}${opts.leader ? ', leader' : ''}`,
   },
-    h('div.tile-art', null, heroPortrait(owned.heroId, owned.tier, 72)),
-    h('div.tile-el', null, elementIcon(def.element, 16)),
-    opts.badge ? h('div.tile-badge', null, opts.badge) : null,
-    h('div.tile-name', null, def.name),
-    h('div.tile-stars', { 'aria-label': `Tier ${owned.tier}` }, '★'.repeat(owned.tier)),
-    owned.level ? h('div.tile-meta', null, `Lv ${owned.level}`) : null,
-  );
+    heroBustEl(o.heroId, o.tier),
+    h('span.tc-el', null, elementIcon(def.element, 18)),
+    h('span.tc-foot', null,
+      opts.tag ? h('span.tc-tag', null, opts.tag) : null,
+      h('span.tc-stars', { 'aria-label': `Tier ${o.tier}` }, '★'.repeat(o.tier)),
+      h('b.tc-name', null, def.name)));
+}
+
+/** An empty team place. */
+export function emptyPillar(onClick?: () => void): HTMLElement {
+  return h('button.team-pillar.empty', { onclick: onClick, disabled: !onClick, 'aria-label': 'Empty team place' }, h('span', null, '+'));
 }
 
 /** Live currency readout that updates on every game change. */

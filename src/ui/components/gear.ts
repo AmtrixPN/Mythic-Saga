@@ -9,7 +9,7 @@ import { h } from '../dom';
 
 export const SLOT_LABEL: Record<GearSlot, string> = { weapon: 'Weapon', armor: 'Armour', accessory: 'Accessory' };
 const SLOT_COLOR: Record<GearSlot, string> = { weapon: '#d9a066', armor: '#9fb0c0', accessory: '#58e0c8' };
-const RARITY_COLOR = ['#9fb0c0', '#9fb0c0', '#5fae4a', '#3b8fd9', '#8a52c9', '#e8c24a'];
+const RARITY_COLOR = ['#fff0c6', '#fff0c6', '#93dba4', '#86c5f0', '#c9a4f2', '#f0c860'];
 
 export function gearIcon(g: EquipmentDef, size = 32): HTMLElement {
   return spriteEl(assetIds.gear(g.id), { kind: 'icon', label: g.name[0], color: SLOT_COLOR[g.slot], shape: g.slot === 'accessory' ? 'gem' : 'square' }, { height: size, className: 'icon', alt: g.name });
@@ -40,9 +40,7 @@ export function gearSlots(hero: OwnedHero, onChange: () => void): HTMLElement {
       options.length ? h('div.gear-list', null, ...options.map((g) => h('button.gear-row', { onclick: () => { game.update((p) => equip(game.db, p, hero, g.id)); m.close(); onChange(); } },
         gearIcon(g, 32), h('div', null, h('b', { style: { color: rarityColor(g.rarity) } }, g.name), h('p.small', null, statText(g))), h('span.small', null, `×${availableGear(game.player, g.id)}`))))
         : h('p.small', null, 'No spare gear for this slot. Craft some at the Blacksmith in your village.'),
-      h('div.row.center', null,
-        current ? h('button.btn', { onclick: () => { game.update(() => unequip(hero, s)); m.close(); onChange(); } }, 'Unequip') : null,
-        h('button.btn.btn-ghost', { onclick: () => m.close() }, 'Close'))), { closeX: true });
+      current ? h('button.btn', { onclick: () => { game.update(() => unequip(hero, s)); m.close(); onChange(); } }, 'Unequip') : null), { closeX: true });
   };
   return h('div.gear-slots', null, ...(['weapon', 'armor', 'accessory'] as const).map(slot));
 }

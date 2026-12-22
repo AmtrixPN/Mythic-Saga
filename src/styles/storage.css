@@ -1,7 +1,6 @@
 /* Unit storage grid, feeding and the spoils of war list. Colours and buttons come from main.css. */
 .storage-screen { padding-bottom: 150px; }
-.storage-head { display: flex; justify-content: space-between; align-items: center; }
-.storage-head h2 { margin: 0; }
+
 .unit-filters { display: grid; gap: 8px; }
 .unit-filters .chips { flex-wrap: nowrap; justify-content: space-between; }
 .unit-filters .chip { flex: 1; min-width: 0; padding: 0 4px; }

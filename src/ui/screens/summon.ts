@@ -56,20 +56,19 @@ export const summonScreen: Screen = ({ navigate }) => {
       h('div.sm-strip-art', null, heroBustEl(def.id, 1)),
       h('div.sm-strip-text', null, h('b', null, endsAt ? 'Limited-time summon' : 'Featured summon'), h('h2', null, banner.name), h('span.sm-time')));
     card.replaceChildren(h('div.sm-card-in', { class: evolved ? 'evolved' : 'single', style: el },
-      h('div.sm-bg'), h('div.sm-slash'),
+      h('div.sm-bg'),
       evolved ? h('div.sm-before', null, heroSplashEl(def.id, 1, 190)) : null,
       h('div.sm-after', null, heroSplashEl(def.id, maxTier, evolved ? 420 : 372)),
       h('div.sm-id', null, tierStars(maxTier, maxTier), h('div.sm-name', null, elementIcon(def.element, 24), h('span', null, def.name)), h('p', null, def.epithet)),
       evolved ? h('span.sm-tag.before', null, 'Before') : null,
       evolved ? h('span.sm-tag.after', null, 'After') : null,
-      evolved ? h('span.sm-arrow', null, `Tier ${maxTier}`) : null),
-    diamondButton('i', `About ${def.name}`, () => showUnit(def.id, maxTier as TierNumber), 'Details'));
+      evolved ? h('span.sm-arrow', { 'aria-hidden': 'true' }, '›') : null),
+    diamondButton('i', `About ${def.name}`, () => showUnit(def.id, maxTier as TierNumber)));
   }
 
   function showUnit(id: string, tier: TierNumber) {
     const def = game.db.hero(id), t = game.db.heroTier(id, tier);
-    const m = modal(h('div.sm-unit', null, h('h2', null, `${def.name}, ${def.epithet}`), h('p.small', null, `Skills at tier ${tier}: ${t.name}`), abilityList(t, id),
-      h('div.us-actions', null, h('button.btn.btn-ghost', { onclick: () => m.close() }, 'Close'))));
+    modal(h('div.sm-unit', null, h('h2', null, `${def.name}, ${def.epithet}`), h('p.small', null, `Skills at tier ${tier}: ${t.name}`), abilityList(t, id)), { closeX: true });
   }
 
   function chooseCount() {
@@ -81,8 +80,7 @@ export const summonScreen: Screen = ({ navigate }) => {
     const m = modal(h('div.sm-choose', null,
       h('h2', null, 'How many summons?'),
       option(1, 1, banner.costSingle), option(10, banner.multiCount, banner.costMulti),
-      h('p.small', null, gems < banner.costSingle ? `You have ${gems} gems. Clear new quests to earn more.` : `You have ${gems.toLocaleString()} gems.`),
-      h('button.btn.btn-ghost', { onclick: () => m.close() }, 'Cancel')));
+      h('p.small', null, gems < banner.costSingle ? `You have ${gems} gems. Clear new quests to earn more.` : `You have ${gems.toLocaleString()} gems.`)), { closeX: true });
   }
 
   async function run(count: 1 | 10) {
@@ -98,7 +96,7 @@ export const summonScreen: Screen = ({ navigate }) => {
     const { banner } = current();
     const total = Object.values(banner.tierRates).reduce((s, v) => s + (v ?? 0), 0);
     const nonFeatured = banner.pool.filter((p) => !banner.featured.includes(p));
-    const m = modal(h('div.rates', null,
+    modal(h('div.rates', null,
       h('h2', null, 'Summon rates'),
       h('table', null,
         h('tr', null, h('th', null, 'Tier'), h('th', null, 'Chance'), h('th', null, game.db.hero(banner.featured[0]).name), h('th', null, 'Each other unit')),
@@ -111,8 +109,7 @@ export const summonScreen: Screen = ({ navigate }) => {
       h('p.small', null, banner.description),
       h('p.small', null, `If ${banner.pity - 1} summons in a row miss the featured unit, the next one is the featured unit at tier ${topTier}. Your count carries over when the featured unit changes.`),
       h('p.small', null, 'Duplicates of a unit you own turn into sigils and Saga Crystals. A duplicate at a higher tier than your copy raises your copy to that tier instead.'),
-      h('p.small', null, `Pool: ${banner.pool.map((id) => game.db.hero(id).name).join(', ')}.`),
-      h('div.us-actions', null, h('button.btn.btn-ghost', { onclick: () => m.close() }, 'Close'))), { closeX: true });
+      h('p.small', null, `Pool: ${banner.pool.map((id) => game.db.hero(id).name).join(', ')}.`)), { closeX: true });
   }
 
   render();
@@ -121,6 +118,6 @@ export const summonScreen: Screen = ({ navigate }) => {
   // Until bg.summon_hall is painted, the Gate of Legends at night: the same gate the ceremony opens.
   const hall = assets.url('bg.summon_hall');
   const el = h('main.screen.summon-screen', { class: hall ? '' : 'night' }, menuScene('bg.summon_hall', 'bg.menu'), bar.el,
-    h('div.sm-body', null, strip, card, pity, cta, h('button.btn.btn-small.btn-ghost.sm-rates', { onclick: showRates }, 'Rates')));
+    h('div.sm-body', null, strip, card, pity, cta, h('button.btn.btn-small.sm-rates', { onclick: showRates }, 'Rates')));
   return { el, dispose: () => { clearInterval(tick); show?.dispose(); off(); bar.dispose(); } };
 };
