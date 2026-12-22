@@ -83,10 +83,14 @@ export const roamScreen: Screen = ({ navigate }) => {
       compactButton('square', '‹', 'Leave the forest', askLeave),
       h('div.roam-goal', null, h('span', null, 'Camps ', campCount), h('span', null, currencyIcon('gold', 18), goldCount))),
     h('div.roam-toggles', null, autoBtn, specialBtn), mapBtn, bossBar, feed, banner, overlay, loading);
-  const ring = assets.url('roam.ui.stick');
-  if (ring) { stick.el.classList.add('art'); stick.el.style.backgroundImage = `url(${ring})`; }
-  const knob = assets.url('roam.ui.knob');
-  if (knob) { const k = stick.el.firstElementChild as HTMLElement; k.classList.add('art'); k.style.backgroundImage = `url(${knob})`; }
+  // Painted joystick parts replace the drawn ones only once they have really loaded.
+  for (const [id, part] of [['roam.ui.stick', stick.el], ['roam.ui.knob', stick.el.firstElementChild as HTMLElement]] as const) {
+    const url = assets.url(id), img = new Image();
+    if (!url) continue;
+    img.onload = () => { part.classList.add('art'); part.style.backgroundImage = `url(${url})`; };
+    img.onerror = () => assets.markBroken(id);
+    img.src = url;
+  }
 
   let bannerTimer = 0;
   function say(title: string, text = '') {
