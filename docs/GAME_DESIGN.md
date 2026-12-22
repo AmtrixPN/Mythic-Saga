@@ -30,6 +30,14 @@ Earth green (Verdant), Thunder yellow (Storm), Light white (Dawn), Dark purple (
 - Next ideas: guild buy orders, soul stones as Blacksmith upgrade and recipe ingredients, fusing
   three stones into the next size.
 
+## Enemies that join you (Zane, 2026-12-22)
+Beaten enemies can join the player as real units, called recruits. All numbers are in `data/recruits/recruits.json`; `src/data/recruits.ts` builds one unit per non-boss enemy (id `foe_<enemyId>`) and `src/systems/recruits.ts` has the rules.
+- **Drops:** each cleared quest has a 25% chance (`drops.chance`) that one of the enemies beaten there joins. Set `drops.roll` to `"enemy"` to roll for every enemy instead, up to `maxPerQuest`. Bosses never join. An act N enemy joins at N stars.
+- **Strength:** 85% of the average hero of the same tier (`units.power`), leaning towards what the enemy is good at. Recruits have the enemy's own moves, a burst from 3 stars, no leader skill, and stop at 6 stars.
+- **Uses:** fight in the team, go on expeditions, disenchant for soul orbs, or feed to another unit for XP (50% more for the same element). Heroes cannot be fed or disenchanted. Units in the team, on expeditions or locked are safe.
+- **Soul orbs:** a currency (like Karma in Brave Frontier, assumed by Claude) from every quest and from disenchanting. They evolve recruits and buy storage slots. Soul stones stay as they were.
+- **Storage:** 200 recruits, expandable to 500. Heroes take no room. When storage is full, a drop turns into soul orbs.
+
 ## Core loop
 Summon heroes → build a team of 5 → clear campaign stages → earn gold, XP, gems and materials → level and evolve heroes → take on harder stages, dungeons and bosses.
 
@@ -104,7 +112,7 @@ Six acts of five chapters. A chapter is 25 quests in five areas; each area ends 
 
 **Bosses.** Bosses change tactics when their HP falls below set marks (`phases`): chapter bosses once, act bosses twice, Morvane three times. Each phase opens with its own move.
 
-**Play time.** `npm run balance:playtime` plays the real battle, XP, soul stone, evolution and summon code from start to finish and adds up on-screen time. The player it models uses normal auto choices, plays new quests at 1x with about two seconds of thought per turn, and farms its best quest at 2x only after losing. Of twelve such players, ten needed 308 to 348 hours. Two never fielded Cassian and hit walls in acts V and VI, needing about 570 and 630 hours; the model cannot rethink its team, a person can. In a typical run 40 to 45 hours is winning each quest once and about 75 to 80 is lost attempts; the rest is farming and upgrading. Playing everything on 2x auto and skipping the story takes about 235 to 270 hours for the typical ten. The model does not use village, gear, expeditions, battle items or boosters (they make a player faster) and does not count time spent in those screens. Energy refills at 480 a day, so with level-up refills the 65,000 to 75,000 energy this takes is roughly three to five months of daily play.
+**Play time.** `npm run balance:playtime` plays the real battle, XP, soul stone, evolution and summon code from start to finish and adds up on-screen time. The player it models uses normal auto choices, plays new quests at 1x with about two seconds of thought per turn, and farms its best quest at 2x only after losing. Measured again on 2026-12-22 with recruits feeding the team: of twelve such players, ten needed 312 to 343 hours. Two never fielded Cassian and hit walls in acts V and VI, needing about 526 hours each; the model cannot rethink its team, a person can. In a typical run 40 to 45 hours is winning each quest once and about 75 to 80 is lost attempts; the rest is farming and upgrading. Playing everything on 2x auto and skipping the story takes about 240 to 263 hours for the typical ten. The model does not use village, gear, expeditions, battle items or boosters (they make a player faster) and does not count time spent in those screens. Energy refills at 480 a day, so with level-up refills the 65,000 to 75,000 energy this takes is roughly three to five months of daily play.
 
 **Tuning.** `npm run balance:tune` rewrites the enemy strengths in `data/campaign/balance.json`. Run it, then the play time check, after changing XP, stats, enemies or rewards.
 

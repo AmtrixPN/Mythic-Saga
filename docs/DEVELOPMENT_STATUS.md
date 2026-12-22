@@ -40,6 +40,8 @@ Legend: [x] done · [~] partial / placeholder · [ ] not started
 - [x] Team building (5 slots, leader skill)
 - [x] Equipment: 3 gear slots, Blacksmith crafting, stats apply in battle
 
+- Recruits (beaten enemies as units), storage grid, feeding, disenchanting, soul orbs: done, on placeholder enemy art.
+
 ## Village and gathering
 - [x] Village with 7 buildings, levels 1-5, Town Hall caps, offline producers with storage cap
 - [x] Expeditions: timed gathering with element/tier bonuses, claim once, recall

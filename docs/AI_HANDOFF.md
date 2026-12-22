@@ -112,6 +112,7 @@ Batch 1 is in [ASSET_REQUESTS.md](ASSET_REQUESTS.md) (84 assets). Please start w
 Deliver by saving the PNG at the listed path and setting its registry status to `delivered`; see AGENTS.md.
 
 ## Outstanding decisions (for Zane)
+- Recruits: is one 25% roll per quest right (or one per enemy), and is a separate soul orb currency what Zane meant?
 - **First hero's name**: "Aurelle" is a working name. Rename freely; it only appears in `data/` and docs.
 - **Aurelle's element**: set to Earth to match the forest-green palette. Light or a new "Nature" element are alternatives.
 - **Splash style**: high-detail illustration (current plan) or large high-resolution pixel art?

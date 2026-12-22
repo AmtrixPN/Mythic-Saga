@@ -2735,11 +2735,11 @@ Enemies the player beats can join as units and sit in the unit storage grid. Eac
 
 - **Asset ID:** `icon.currency.orbs`
 - **Path:** `public/assets/icons/currency_orbs.png`
-- **Size:** 32x32 px
-- **Format:** PNG, transparent background, pixel art (hard edges, no anti-aliasing blur)
+- **Size:** 128x128 px
+- **Format:** PNG, transparent background, smooth painted art
 - **Priority:** P1
 - **Status:** requested
-- **Description:** A round violet spirit orb with a soft white swirl inside and a thin gold ring. A currency, so it must not look like a faceted soul stone. 32x32 pixel-art icon in the same style as the gem and gold icons, transparent background, 1px dark outline so it reads on any panel.
+- **Description:** A round violet spirit orb with a soft white swirl inside and a thin gold ring. A currency, so it must not look like a faceted soul stone. Crisp HD painted icon matching the gem and gold icons, transparent background, readable at 20 px.
 
 #### AR-631 · Moss Slime: portrait
 
@@ -3260,6 +3260,526 @@ Enemies the player beats can join as units and sit in the unit storage grid. Eac
 - **Priority:** P2
 - **Status:** requested
 - **Description:** A tower-tall giant cut out of the world, with torn paper at its edges. Dark element. Head-and-shoulders portrait for a square unit tile and the battle panels, FACING LEFT, the head filling about two thirds of the frame, clean smooth painted art (not pixel art), transparent background. Main colours #1a1428, #08060e, accent #8a52c9.
+
+#### AR-683 · Moss Slime: splash art
+
+- **Asset ID:** `enemy.moss_slime.splash`
+- **Path:** `public/assets/enemies/moss_slime/splash.png`
+- **Size:** 1024x1536 px
+- **Format:** PNG, transparent background, smooth painted art
+- **Priority:** P3
+- **Status:** requested
+- **Description:** A wobbling green slime covered in moss and tiny mushrooms. Earth element. Full-body splash for the unit detail screen, FACING LEFT, feet inside the frame, matching its portrait, clean smooth painted art (not pixel art), transparent background. Main colours #5f9d3c, #2f5a24, accent #d9e66b.
+
+#### AR-684 · Ember Imp: splash art
+
+- **Asset ID:** `enemy.ember_imp.splash`
+- **Path:** `public/assets/enemies/ember_imp/splash.png`
+- **Size:** 1024x1536 px
+- **Format:** PNG, transparent background, smooth painted art
+- **Priority:** P3
+- **Status:** requested
+- **Description:** A small horned imp with a burning tail and a mischievous grin. Fire element. Full-body splash for the unit detail screen, FACING LEFT, feet inside the frame, matching its portrait, clean smooth painted art (not pixel art), transparent background. Main colours #c0442a, #5a1d14, accent #ffb347.
+
+#### AR-685 · Brook Crab: splash art
+
+- **Asset ID:** `enemy.brook_crab.splash`
+- **Path:** `public/assets/enemies/brook_crab/splash.png`
+- **Size:** 1024x1536 px
+- **Format:** PNG, transparent background, smooth painted art
+- **Priority:** P3
+- **Status:** requested
+- **Description:** A river crab with a mossy blue shell and oversized claws. Water element. Full-body splash for the unit detail screen, FACING LEFT, feet inside the frame, matching its portrait, clean smooth painted art (not pixel art), transparent background. Main colours #3d7fb6, #1f3e63, accent #a5e4ff.
+
+#### AR-686 · Storm Wisp: splash art
+
+- **Asset ID:** `enemy.storm_wisp.splash`
+- **Path:** `public/assets/enemies/storm_wisp/splash.png`
+- **Size:** 1024x1536 px
+- **Format:** PNG, transparent background, smooth painted art
+- **Priority:** P3
+- **Status:** requested
+- **Description:** A crackling yellow orb of living lightning with a tiny face. Lightning element. Full-body splash for the unit detail screen, FACING LEFT, feet inside the frame, matching its portrait, clean smooth painted art (not pixel art), transparent background. Main colours #e8d24a, #6b5bbf, accent #ffffff.
+
+#### AR-687 · Grave Thrall: splash art
+
+- **Asset ID:** `enemy.grave_thrall.splash`
+- **Path:** `public/assets/enemies/grave_thrall/splash.png`
+- **Size:** 1024x1536 px
+- **Format:** PNG, transparent background, smooth painted art
+- **Priority:** P3
+- **Status:** requested
+- **Description:** A hunched skeletal servant wrapped in tattered violet cloth. Dark element. Full-body splash for the unit detail screen, FACING LEFT, feet inside the frame, matching its portrait, clean smooth painted art (not pixel art), transparent background. Main colours #4a3a5e, #1e1828, accent #b07cff.
+
+#### AR-688 · Orc Grunt: splash art
+
+- **Asset ID:** `enemy.orc_grunt.splash`
+- **Path:** `public/assets/enemies/orc_grunt/splash.png`
+- **Size:** 1024x1536 px
+- **Format:** PNG, transparent background, smooth painted art
+- **Priority:** P3
+- **Status:** requested
+- **Description:** A green orc warrior with pale, empty eyes, patched leather armour and a chipped axe. Earth element. Full-body splash for the unit detail screen, FACING LEFT, feet inside the frame, matching its portrait, clean smooth painted art (not pixel art), transparent background. Main colours #6f8f4a, #4a3524, accent #d9d0a0.
+
+#### AR-689 · Orc Spearhand: splash art
+
+- **Asset ID:** `enemy.orc_spearhand.splash`
+- **Path:** `public/assets/enemies/orc_spearhand/splash.png`
+- **Size:** 1024x1536 px
+- **Format:** PNG, transparent background, smooth painted art
+- **Priority:** P3
+- **Status:** requested
+- **Description:** A lean orc in a boar-hide hood carrying a bundle of throwing spears. Earth element. Full-body splash for the unit detail screen, FACING LEFT, feet inside the frame, matching its portrait, clean smooth painted art (not pixel art), transparent background. Main colours #7f9a55, #5a4630, accent #c9d3dc.
+
+#### AR-690 · Bog Lurker: splash art
+
+- **Asset ID:** `enemy.bog_lurker.splash`
+- **Path:** `public/assets/enemies/bog_lurker/splash.png`
+- **Size:** 1024x1536 px
+- **Format:** PNG, transparent background, smooth painted art
+- **Priority:** P3
+- **Status:** requested
+- **Description:** A wide, toad-like swamp beast with reeds growing from its back. Water element. Full-body splash for the unit detail screen, FACING LEFT, feet inside the frame, matching its portrait, clean smooth painted art (not pixel art), transparent background. Main colours #46603a, #26351f, accent #b7d36a.
+
+#### AR-691 · Mire Witch: splash art
+
+- **Asset ID:** `enemy.mire_witch.splash`
+- **Path:** `public/assets/enemies/mire_witch/splash.png`
+- **Size:** 1024x1536 px
+- **Format:** PNG, transparent background, smooth painted art
+- **Priority:** P3
+- **Status:** requested
+- **Description:** A stooped witch in a cloak of moss and crow feathers, holding a lantern of green light. Dark element. Full-body splash for the unit detail screen, FACING LEFT, feet inside the frame, matching its portrait, clean smooth painted art (not pixel art), transparent background. Main colours #4f4a66, #2a2438, accent #9fe07a.
+
+#### AR-692 · Orc Brute: splash art
+
+- **Asset ID:** `enemy.orc_brute.splash`
+- **Path:** `public/assets/enemies/orc_brute/splash.png`
+- **Size:** 1024x1536 px
+- **Format:** PNG, transparent background, smooth painted art
+- **Priority:** P3
+- **Status:** requested
+- **Description:** A massive orc with one iron arm guard and a tree-trunk club. Earth element. Full-body splash for the unit detail screen, FACING LEFT, feet inside the frame, matching its portrait, clean smooth painted art (not pixel art), transparent background. Main colours #5f7f3f, #3a2a1c, accent #c96a2a.
+
+#### AR-693 · Dire Boar: splash art
+
+- **Asset ID:** `enemy.dire_boar.splash`
+- **Path:** `public/assets/enemies/dire_boar/splash.png`
+- **Size:** 1024x1536 px
+- **Format:** PNG, transparent background, smooth painted art
+- **Priority:** P3
+- **Status:** requested
+- **Description:** A war boar with broken tusks, a spiked harness and a scarred snout. Earth element. Full-body splash for the unit detail screen, FACING LEFT, feet inside the frame, matching its portrait, clean smooth painted art (not pixel art), transparent background. Main colours #6a4a34, #3a261a, accent #efe2c0.
+
+#### AR-694 · War Drummer: splash art
+
+- **Asset ID:** `enemy.war_drummer.splash`
+- **Path:** `public/assets/enemies/war_drummer/splash.png`
+- **Size:** 1024x1536 px
+- **Format:** PNG, transparent background, smooth painted art
+- **Priority:** P3
+- **Status:** requested
+- **Description:** An orc with a great hide drum strapped to the chest and two bone beaters. Lightning element. Full-body splash for the unit detail screen, FACING LEFT, feet inside the frame, matching its portrait, clean smooth painted art (not pixel art), transparent background. Main colours #7a8a4a, #5a2f22, accent #e8c24a.
+
+#### AR-695 · Cinder Hound: splash art
+
+- **Asset ID:** `enemy.cinder_hound.splash`
+- **Path:** `public/assets/enemies/cinder_hound/splash.png`
+- **Size:** 1024x1536 px
+- **Format:** PNG, transparent background, smooth painted art
+- **Priority:** P3
+- **Status:** requested
+- **Description:** A lean black hound with glowing cracks in its hide and smoke at its jaws. Fire element. Full-body splash for the unit detail screen, FACING LEFT, feet inside the frame, matching its portrait, clean smooth painted art (not pixel art), transparent background. Main colours #4a2a22, #1f1412, accent #ff8a3a.
+
+#### AR-696 · Orc Shaman: splash art
+
+- **Asset ID:** `enemy.orc_shaman.splash`
+- **Path:** `public/assets/enemies/orc_shaman/splash.png`
+- **Size:** 1024x1536 px
+- **Format:** PNG, transparent background, smooth painted art
+- **Priority:** P3
+- **Status:** requested
+- **Description:** An orc elder with ash markings, a skull staff and a handful of living fire. Fire element. Full-body splash for the unit detail screen, FACING LEFT, feet inside the frame, matching its portrait, clean smooth painted art (not pixel art), transparent background. Main colours #6f8a50, #7a2f1f, accent #ffb347.
+
+#### AR-697 · Ironhide Troll: splash art
+
+- **Asset ID:** `enemy.ironhide_troll.splash`
+- **Path:** `public/assets/enemies/ironhide_troll/splash.png`
+- **Size:** 1024x1536 px
+- **Format:** PNG, transparent background, smooth painted art
+- **Priority:** P3
+- **Status:** requested
+- **Description:** A hulking troll with skin like rusted iron plates and tiny, puzzled eyes. Earth element. Full-body splash for the unit detail screen, FACING LEFT, feet inside the frame, matching its portrait, clean smooth painted art (not pixel art), transparent background. Main colours #6d7568, #3c423a, accent #a8b0a0.
+
+#### AR-698 · Orc Warguard: splash art
+
+- **Asset ID:** `enemy.orc_warguard.splash`
+- **Path:** `public/assets/enemies/orc_warguard/splash.png`
+- **Size:** 1024x1536 px
+- **Format:** PNG, transparent background, smooth painted art
+- **Priority:** P3
+- **Status:** requested
+- **Description:** One of the warlord's own guard: black plate, red sash and a two-handed cleaver. Earth element. Full-body splash for the unit detail screen, FACING LEFT, feet inside the frame, matching its portrait, clean smooth painted art (not pixel art), transparent background. Main colours #587a3e, #5b1f1f, accent #d8b04a.
+
+#### AR-699 · Drowned Sailor: splash art
+
+- **Asset ID:** `enemy.drowned_sailor.splash`
+- **Path:** `public/assets/enemies/drowned_sailor/splash.png`
+- **Size:** 1024x1536 px
+- **Format:** PNG, transparent background, smooth painted art
+- **Priority:** P3
+- **Status:** requested
+- **Description:** A barnacled sailor with seaweed hair, a rusted cutlass and lantern-pale eyes. Water element. Full-body splash for the unit detail screen, FACING LEFT, feet inside the frame, matching its portrait, clean smooth painted art (not pixel art), transparent background. Main colours #6fa3a0, #24404a, accent #d9e6c0.
+
+#### AR-700 · Reef Crawler: splash art
+
+- **Asset ID:** `enemy.reef_crawler.splash`
+- **Path:** `public/assets/enemies/reef_crawler/splash.png`
+- **Size:** 1024x1536 px
+- **Format:** PNG, transparent background, smooth painted art
+- **Priority:** P3
+- **Status:** requested
+- **Description:** A crab the size of a cart with living coral on its shell. Water element. Full-body splash for the unit detail screen, FACING LEFT, feet inside the frame, matching its portrait, clean smooth painted art (not pixel art), transparent background. Main colours #c06a5a, #5a2a34, accent #ffd0a0.
+
+#### AR-701 · Gull Harpy: splash art
+
+- **Asset ID:** `enemy.gull_harpy.splash`
+- **Path:** `public/assets/enemies/gull_harpy/splash.png`
+- **Size:** 1024x1536 px
+- **Format:** PNG, transparent background, smooth painted art
+- **Priority:** P3
+- **Status:** requested
+- **Description:** A harpy with ragged gull wings, a hooked beak and a necklace of stolen buttons. Lightning element. Full-body splash for the unit detail screen, FACING LEFT, feet inside the frame, matching its portrait, clean smooth painted art (not pixel art), transparent background. Main colours #e4e6ea, #6a7684, accent #f0b040.
+
+#### AR-702 · Tide Wisp: splash art
+
+- **Asset ID:** `enemy.tide_wisp.splash`
+- **Path:** `public/assets/enemies/tide_wisp/splash.png`
+- **Size:** 1024x1536 px
+- **Format:** PNG, transparent background, smooth painted art
+- **Priority:** P3
+- **Status:** requested
+- **Description:** A floating curl of seawater with two bright bubbles for eyes. Water element. Full-body splash for the unit detail screen, FACING LEFT, feet inside the frame, matching its portrait, clean smooth painted art (not pixel art), transparent background. Main colours #5fc0e0, #1f5a80, accent #e0ffff.
+
+#### AR-703 · Coral Golem: splash art
+
+- **Asset ID:** `enemy.coral_golem.splash`
+- **Path:** `public/assets/enemies/coral_golem/splash.png`
+- **Size:** 1024x1536 px
+- **Format:** PNG, transparent background, smooth painted art
+- **Priority:** P3
+- **Status:** requested
+- **Description:** A golem of stacked pink coral with a glowing pearl in its chest. Water element. Full-body splash for the unit detail screen, FACING LEFT, feet inside the frame, matching its portrait, clean smooth painted art (not pixel art), transparent background. Main colours #d0788a, #4a3a5a, accent #8ff0e0.
+
+#### AR-704 · Pearl Acolyte: splash art
+
+- **Asset ID:** `enemy.pearl_acolyte.splash`
+- **Path:** `public/assets/enemies/pearl_acolyte/splash.png`
+- **Size:** 1024x1536 px
+- **Format:** PNG, transparent background, smooth painted art
+- **Priority:** P3
+- **Status:** requested
+- **Description:** A veiled underwater novice in white robes who swings a pearl censer. Light element. Full-body splash for the unit detail screen, FACING LEFT, feet inside the frame, matching its portrait, clean smooth painted art (not pixel art), transparent background. Main colours #e8e4f0, #6a8ab0, accent #fff0c0.
+
+#### AR-705 · Lost Siren: splash art
+
+- **Asset ID:** `enemy.siren.splash`
+- **Path:** `public/assets/enemies/siren/splash.png`
+- **Size:** 1024x1536 px
+- **Format:** PNG, transparent background, smooth painted art
+- **Priority:** P3
+- **Status:** requested
+- **Description:** A siren with torn fins and a broken harp, singing the same few notes. Water element. Full-body splash for the unit detail screen, FACING LEFT, feet inside the frame, matching its portrait, clean smooth painted art (not pixel art), transparent background. Main colours #4a9ab0, #2a3a6a, accent #f0a0c0.
+
+#### AR-706 · Abyss Eel: splash art
+
+- **Asset ID:** `enemy.abyss_eel.splash`
+- **Path:** `public/assets/enemies/abyss_eel/splash.png`
+- **Size:** 1024x1536 px
+- **Format:** PNG, transparent background, smooth painted art
+- **Priority:** P3
+- **Status:** requested
+- **Description:** A long black eel with bars of blue lightning running down its body. Lightning element. Full-body splash for the unit detail screen, FACING LEFT, feet inside the frame, matching its portrait, clean smooth painted art (not pixel art), transparent background. Main colours #2a3a7a, #141a3a, accent #8fe8ff.
+
+#### AR-707 · Trench Knight: splash art
+
+- **Asset ID:** `enemy.trench_knight.splash`
+- **Path:** `public/assets/enemies/trench_knight/splash.png`
+- **Size:** 1024x1536 px
+- **Format:** PNG, transparent background, smooth painted art
+- **Priority:** P3
+- **Status:** requested
+- **Description:** A knight in corroded deep-sea plate with a teal glow behind the visor. Dark element. Full-body splash for the unit detail screen, FACING LEFT, feet inside the frame, matching its portrait, clean smooth painted art (not pixel art), transparent background. Main colours #4a5a6a, #1c242e, accent #58e0c8.
+
+#### AR-708 · Sky Raider: splash art
+
+- **Asset ID:** `enemy.sky_raider.splash`
+- **Path:** `public/assets/enemies/sky_raider/splash.png`
+- **Size:** 1024x1536 px
+- **Format:** PNG, transparent background, smooth painted art
+- **Priority:** P3
+- **Status:** requested
+- **Description:** A goggled pirate of the air with a hooked blade and a patched glider. Lightning element. Full-body splash for the unit detail screen, FACING LEFT, feet inside the frame, matching its portrait, clean smooth painted art (not pixel art), transparent background. Main colours #8a6a4a, #2f4a7a, accent #f0c040.
+
+#### AR-709 · Cloud Ram: splash art
+
+- **Asset ID:** `enemy.cloud_ram.splash`
+- **Path:** `public/assets/enemies/cloud_ram/splash.png`
+- **Size:** 1024x1536 px
+- **Format:** PNG, transparent background, smooth painted art
+- **Priority:** P3
+- **Status:** requested
+- **Description:** A stout ram whose fleece is a small thundercloud. Light element. Full-body splash for the unit detail screen, FACING LEFT, feet inside the frame, matching its portrait, clean smooth painted art (not pixel art), transparent background. Main colours #eef0f8, #8a90b0, accent #f0d060.
+
+#### AR-710 · Rune Sentinel: splash art
+
+- **Asset ID:** `enemy.rune_sentinel.splash`
+- **Path:** `public/assets/enemies/rune_sentinel/splash.png`
+- **Size:** 1024x1536 px
+- **Format:** PNG, transparent background, smooth painted art
+- **Priority:** P3
+- **Status:** requested
+- **Description:** A square stone guardian with floating fists and blue counting runes. Earth element. Full-body splash for the unit detail screen, FACING LEFT, feet inside the frame, matching its portrait, clean smooth painted art (not pixel art), transparent background. Main colours #8a8a90, #4a4a58, accent #7fd0ff.
+
+#### AR-711 · Wind Dancer: splash art
+
+- **Asset ID:** `enemy.wind_dancer.splash`
+- **Path:** `public/assets/enemies/wind_dancer/splash.png`
+- **Size:** 1024x1536 px
+- **Format:** PNG, transparent background, smooth painted art
+- **Priority:** P3
+- **Status:** requested
+- **Description:** A ribbon of wind in the rough shape of a dancer. Lightning element. Full-body splash for the unit detail screen, FACING LEFT, feet inside the frame, matching its portrait, clean smooth painted art (not pixel art), transparent background. Main colours #b0e0d0, #4a8a90, accent #ffffff.
+
+#### AR-712 · Stormwarden: splash art
+
+- **Asset ID:** `enemy.stormwarden.splash`
+- **Path:** `public/assets/enemies/stormwarden/splash.png`
+- **Size:** 1024x1536 px
+- **Format:** PNG, transparent background, smooth painted art
+- **Priority:** P3
+- **Status:** requested
+- **Description:** A soldier in blue and brass armour with a lightning-rod halberd. Lightning element. Full-body splash for the unit detail screen, FACING LEFT, feet inside the frame, matching its portrait, clean smooth painted art (not pixel art), transparent background. Main colours #3f5a9a, #1f2a4a, accent #f0d850.
+
+#### AR-713 · Thunder Drake: splash art
+
+- **Asset ID:** `enemy.thunder_drake.splash`
+- **Path:** `public/assets/enemies/thunder_drake/splash.png`
+- **Size:** 1024x1536 px
+- **Format:** PNG, transparent background, smooth painted art
+- **Priority:** P3
+- **Status:** requested
+- **Description:** A young two-winged drake with a broken collar and sparks along its horns. Lightning element. Full-body splash for the unit detail screen, FACING LEFT, feet inside the frame, matching its portrait, clean smooth painted art (not pixel art), transparent background. Main colours #5a6ab8, #2a2a58, accent #ffe060.
+
+#### AR-714 · Echo Shade: splash art
+
+- **Asset ID:** `enemy.echo_shade.splash`
+- **Path:** `public/assets/enemies/echo_shade/splash.png`
+- **Size:** 1024x1536 px
+- **Format:** PNG, transparent background, smooth painted art
+- **Priority:** P3
+- **Status:** requested
+- **Description:** A pale outline of a person, mouth open, always one word behind. Dark element. Full-body splash for the unit detail screen, FACING LEFT, feet inside the frame, matching its portrait, clean smooth painted art (not pixel art), transparent background. Main colours #8a86a8, #3a3850, accent #e0e0ff.
+
+#### AR-715 · Dune Stalker: splash art
+
+- **Asset ID:** `enemy.dune_stalker.splash`
+- **Path:** `public/assets/enemies/dune_stalker/splash.png`
+- **Size:** 1024x1536 px
+- **Format:** PNG, transparent background, smooth painted art
+- **Priority:** P3
+- **Status:** requested
+- **Description:** A sand-coloured hunting lizard with long legs and a frilled neck. Earth element. Full-body splash for the unit detail screen, FACING LEFT, feet inside the frame, matching its portrait, clean smooth painted art (not pixel art), transparent background. Main colours #d0a860, #7a5a30, accent #40e0a0.
+
+#### AR-716 · Sand Shaper: splash art
+
+- **Asset ID:** `enemy.sand_shaper.splash`
+- **Path:** `public/assets/enemies/sand_shaper/splash.png`
+- **Size:** 1024x1536 px
+- **Format:** PNG, transparent background, smooth painted art
+- **Priority:** P3
+- **Status:** requested
+- **Description:** A veiled desert mage with sand spiralling around both hands. Earth element. Full-body splash for the unit detail screen, FACING LEFT, feet inside the frame, matching its portrait, clean smooth painted art (not pixel art), transparent background. Main colours #c89a50, #6a3a2a, accent #ffe8a0.
+
+#### AR-717 · Furnace Thrall: splash art
+
+- **Asset ID:** `enemy.furnace_thrall.splash`
+- **Path:** `public/assets/enemies/furnace_thrall/splash.png`
+- **Size:** 1024x1536 px
+- **Format:** PNG, transparent background, smooth painted art
+- **Priority:** P3
+- **Status:** requested
+- **Description:** A soot-black worker with a small furnace door set into the chest. Fire element. Full-body splash for the unit detail screen, FACING LEFT, feet inside the frame, matching its portrait, clean smooth painted art (not pixel art), transparent background. Main colours #8a4a3a, #3a1f1a, accent #ffa040.
+
+#### AR-718 · Brass Legionary: splash art
+
+- **Asset ID:** `enemy.brass_legionary.splash`
+- **Path:** `public/assets/enemies/brass_legionary/splash.png`
+- **Size:** 1024x1536 px
+- **Format:** PNG, transparent background, smooth painted art
+- **Priority:** P3
+- **Status:** requested
+- **Description:** A legion soldier in brass scale with a tower shield and a blank faceplate. Fire element. Full-body splash for the unit detail screen, FACING LEFT, feet inside the frame, matching its portrait, clean smooth painted art (not pixel art), transparent background. Main colours #c8963a, #6a2a1f, accent #fff0b0.
+
+#### AR-719 · Magma Brute: splash art
+
+- **Asset ID:** `enemy.magma_brute.splash`
+- **Path:** `public/assets/enemies/magma_brute/splash.png`
+- **Size:** 1024x1536 px
+- **Format:** PNG, transparent background, smooth painted art
+- **Priority:** P3
+- **Status:** requested
+- **Description:** A walking heap of black rock with lava in its joints. Fire element. Full-body splash for the unit detail screen, FACING LEFT, feet inside the frame, matching its portrait, clean smooth painted art (not pixel art), transparent background. Main colours #4a2f2a, #231512, accent #ff6a1f.
+
+#### AR-720 · Ash Revenant: splash art
+
+- **Asset ID:** `enemy.ash_revenant.splash`
+- **Path:** `public/assets/enemies/ash_revenant/splash.png`
+- **Size:** 1024x1536 px
+- **Format:** PNG, transparent background, smooth painted art
+- **Priority:** P3
+- **Status:** requested
+- **Description:** A drifting figure of grey ash around one stubborn ember. Dark element. Full-body splash for the unit detail screen, FACING LEFT, feet inside the frame, matching its portrait, clean smooth painted art (not pixel art), transparent background. Main colours #8a8480, #3a3634, accent #ff9a60.
+
+#### AR-721 · Flame Oracle: splash art
+
+- **Asset ID:** `enemy.flame_oracle.splash`
+- **Path:** `public/assets/enemies/flame_oracle/splash.png`
+- **Size:** 1024x1536 px
+- **Format:** PNG, transparent background, smooth painted art
+- **Priority:** P3
+- **Status:** requested
+- **Description:** A blindfolded oracle in orange silk with three candles for a crown. Fire element. Full-body splash for the unit detail screen, FACING LEFT, feet inside the frame, matching its portrait, clean smooth painted art (not pixel art), transparent background. Main colours #d06a3a, #5a1f3a, accent #ffe080.
+
+#### AR-722 · Gilded Zealot: splash art
+
+- **Asset ID:** `enemy.gilded_zealot.splash`
+- **Path:** `public/assets/enemies/gilded_zealot/splash.png`
+- **Size:** 1024x1536 px
+- **Format:** PNG, transparent background, smooth painted art
+- **Priority:** P3
+- **Status:** requested
+- **Description:** A smiling pilgrim in white and gold who carries a sun-headed mace. Light element. Full-body splash for the unit detail screen, FACING LEFT, feet inside the frame, matching its portrait, clean smooth painted art (not pixel art), transparent background. Main colours #f0e0b0, #a07a2a, accent #ffffff.
+
+#### AR-723 · Lantern Monk: splash art
+
+- **Asset ID:** `enemy.lantern_monk.splash`
+- **Path:** `public/assets/enemies/lantern_monk/splash.png`
+- **Size:** 1024x1536 px
+- **Format:** PNG, transparent background, smooth painted art
+- **Priority:** P3
+- **Status:** requested
+- **Description:** A shaven monk with a pole strung with dozens of small lamps. Light element. Full-body splash for the unit detail screen, FACING LEFT, feet inside the frame, matching its portrait, clean smooth painted art (not pixel art), transparent background. Main colours #d8b878, #6a4a2a, accent #fff4a0.
+
+#### AR-724 · Censer Bearer: splash art
+
+- **Asset ID:** `enemy.censer_bearer.splash`
+- **Path:** `public/assets/enemies/censer_bearer/splash.png`
+- **Size:** 1024x1536 px
+- **Format:** PNG, transparent background, smooth painted art
+- **Priority:** P3
+- **Status:** requested
+- **Description:** A hooded bearer who swings a golden censer of sweet, heavy smoke. Light element. Full-body splash for the unit detail screen, FACING LEFT, feet inside the frame, matching its portrait, clean smooth painted art (not pixel art), transparent background. Main colours #e8e0d0, #8a6a4a, accent #f0c0ff.
+
+#### AR-725 · Seraph Guard: splash art
+
+- **Asset ID:** `enemy.seraph_guard.splash`
+- **Path:** `public/assets/enemies/seraph_guard/splash.png`
+- **Size:** 1024x1536 px
+- **Format:** PNG, transparent background, smooth painted art
+- **Priority:** P3
+- **Status:** requested
+- **Description:** A winged guardian in gold plate, with a painted-on smile. Light element. Full-body splash for the unit detail screen, FACING LEFT, feet inside the frame, matching its portrait, clean smooth painted art (not pixel art), transparent background. Main colours #fff0c8, #c0963a, accent #8fe0ff.
+
+#### AR-726 · Mirror Saint: splash art
+
+- **Asset ID:** `enemy.mirror_saint.splash`
+- **Path:** `public/assets/enemies/mirror_saint/splash.png`
+- **Size:** 1024x1536 px
+- **Format:** PNG, transparent background, smooth painted art
+- **Priority:** P3
+- **Status:** requested
+- **Description:** A robed statue with a polished mirror in place of its face. Light element. Full-body splash for the unit detail screen, FACING LEFT, feet inside the frame, matching its portrait, clean smooth painted art (not pixel art), transparent background. Main colours #cfe0ea, #7a8a9a, accent #ffffff.
+
+#### AR-727 · Grief Wraith: splash art
+
+- **Asset ID:** `enemy.grief_wraith.splash`
+- **Path:** `public/assets/enemies/grief_wraith/splash.png`
+- **Size:** 1024x1536 px
+- **Format:** PNG, transparent background, smooth painted art
+- **Priority:** P3
+- **Status:** requested
+- **Description:** A tall, dripping figure wrapped in thousands of ribbons. Water element. Full-body splash for the unit detail screen, FACING LEFT, feet inside the frame, matching its portrait, clean smooth painted art (not pixel art), transparent background. Main colours #5a7a9a, #2a344a, accent #c0e0ff.
+
+#### AR-728 · Sun Lion: splash art
+
+- **Asset ID:** `enemy.sun_lion.splash`
+- **Path:** `public/assets/enemies/sun_lion/splash.png`
+- **Size:** 1024x1536 px
+- **Format:** PNG, transparent background, smooth painted art
+- **Priority:** P3
+- **Status:** requested
+- **Description:** A golden lion whose mane is made of slow, bright flame. Fire element. Full-body splash for the unit detail screen, FACING LEFT, feet inside the frame, matching its portrait, clean smooth painted art (not pixel art), transparent background. Main colours #f0b850, #a0601f, accent #fff6c0.
+
+#### AR-729 · Ink Hound: splash art
+
+- **Asset ID:** `enemy.ink_hound.splash`
+- **Path:** `public/assets/enemies/ink_hound/splash.png`
+- **Size:** 1024x1536 px
+- **Format:** PNG, transparent background, smooth painted art
+- **Priority:** P3
+- **Status:** requested
+- **Description:** A hound made of dripping ink that leaves smudged footprints. Dark element. Full-body splash for the unit detail screen, FACING LEFT, feet inside the frame, matching its portrait, clean smooth painted art (not pixel art), transparent background. Main colours #22222e, #0c0c14, accent #b8a0ff.
+
+#### AR-730 · Hollow Soldier: splash art
+
+- **Asset ID:** `enemy.hollow_soldier.splash`
+- **Path:** `public/assets/enemies/hollow_soldier/splash.png`
+- **Size:** 1024x1536 px
+- **Format:** PNG, transparent background, smooth painted art
+- **Priority:** P3
+- **Status:** requested
+- **Description:** An empty suit of mismatched armour with grey light where a face should be. Dark element. Full-body splash for the unit detail screen, FACING LEFT, feet inside the frame, matching its portrait, clean smooth painted art (not pixel art), transparent background. Main colours #7a7a88, #34343f, accent #e0e0f0.
+
+#### AR-731 · Nightmare Stag: splash art
+
+- **Asset ID:** `enemy.nightmare_stag.splash`
+- **Path:** `public/assets/enemies/nightmare_stag/splash.png`
+- **Size:** 1024x1536 px
+- **Format:** PNG, transparent background, smooth painted art
+- **Priority:** P3
+- **Status:** requested
+- **Description:** A huge, thin stag with too many antlers and stars in its hide. Dark element. Full-body splash for the unit detail screen, FACING LEFT, feet inside the frame, matching its portrait, clean smooth painted art (not pixel art), transparent background. Main colours #3a2f58, #181428, accent #ff70c0.
+
+#### AR-732 · Moon-Eater: splash art
+
+- **Asset ID:** `enemy.moon_eater.splash`
+- **Path:** `public/assets/enemies/moon_eater/splash.png`
+- **Size:** 1024x1536 px
+- **Format:** PNG, transparent background, smooth painted art
+- **Priority:** P3
+- **Status:** requested
+- **Description:** A round, wide-mouthed night beast with a crescent glow in its belly. Water element. Full-body splash for the unit detail screen, FACING LEFT, feet inside the frame, matching its portrait, clean smooth painted art (not pixel art), transparent background. Main colours #4a5a80, #1c2238, accent #f4f0d0.
+
+#### AR-733 · Quill Wraith: splash art
+
+- **Asset ID:** `enemy.quill_wraith.splash`
+- **Path:** `public/assets/enemies/quill_wraith/splash.png`
+- **Size:** 1024x1536 px
+- **Format:** PNG, transparent background, smooth painted art
+- **Priority:** P3
+- **Status:** requested
+- **Description:** A floating scribe's robe with a ring of red-tipped quills instead of a head. Dark element. Full-body splash for the unit detail screen, FACING LEFT, feet inside the frame, matching its portrait, clean smooth painted art (not pixel art), transparent background. Main colours #d8d0c0, #2a2030, accent #c02a3a.
+
+#### AR-734 · Void Colossus: splash art
+
+- **Asset ID:** `enemy.void_colossus.splash`
+- **Path:** `public/assets/enemies/void_colossus/splash.png`
+- **Size:** 1024x1536 px
+- **Format:** PNG, transparent background, smooth painted art
+- **Priority:** P3
+- **Status:** requested
+- **Description:** A tower-tall giant cut out of the world, with torn paper at its edges. Dark element. Full-body splash for the unit detail screen, FACING LEFT, feet inside the frame, matching its portrait, clean smooth painted art (not pixel art), transparent background. Main colours #1a1428, #08060e, accent #8a52c9.
 
 ## Upcoming batches (not requested yet)
 

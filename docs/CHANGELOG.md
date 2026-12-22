@@ -1,5 +1,14 @@
 # Changelog
 
+## 2026-12-22: enemy drops, unit storage and spoils of war (Claude)
+- Beaten enemies can join as units: 25% chance per cleared quest, set in `data/recruits/recruits.json`. 52 enemies can join; bosses cannot.
+- Units screen is now a five-across portrait storage grid with filters, sorting, locking, disenchanting and levelling up by feeding (`#/feed/<uid>`).
+- New currency, soul orbs: from quests and disenchanting; evolves recruits and expands storage.
+- Victory shows Spoils of war: XP, summoner XP, gold, soul orbs, gems, items and who joined (`src/ui/spoils.ts`).
+- Save version 7. Old saves are upgraded and keep everything.
+- Play time measured again: still above 300 hours, no retuning needed.
+- Art requests AR-630 to AR-734 (batch 12): soul orb icon, enemy portraits, enemy splash art.
+
 
 ## 2026-12-22: 0.4.10 livelier starter idles (Claude)
 - Merged ChatGPT's new T1 idle strips for Aurelle, Nerissa, Talon, Cassian and Nyx (6 frames at 8 fps, was 4 at 6).

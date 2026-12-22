@@ -1,5 +1,6 @@
 import { game } from '../../core/game';
 import { backgroundEl } from '../../assets/sprite';
+import { recruitConfig } from '../../data/content';
 import { atMaxLevel, feed, feedXp, keepReason, previewFeed } from '../../systems/recruits';
 import { busyUnits } from '../../systems/expeditions';
 import { xpToNext } from '../../systems/progression';
@@ -80,6 +81,6 @@ export const feedScreen: Screen = ({ navigate, params }) => {
   render();
 
   const el = h('main.screen.storage-screen', null, backgroundEl('bg.hub'), bar.el,
-    h('div.content', null, head, h('p.small.center', null, `Same-element recruits give 50% more XP.`), filters, grid), foot);
+    h('div.content', null, head, h('p.feed-tip', null, `Recruits of the same element give ${Math.round((recruitConfig.feedElementMatch - 1) * 100)}% more XP.`), filters, grid), foot);
   return { el, dispose: bar.dispose };
 };
