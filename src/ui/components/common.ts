@@ -5,6 +5,7 @@ import { assetIds, assets, bestTierAsset } from '../../assets/registry';
 import { backgroundEl, spriteEl } from '../../assets/sprite';
 import { ELEMENT_COLORS } from '../../assets/placeholder';
 import { soulConfig } from '../../data/content';
+import { isRecruitId } from '../../data/recruits';
 import type { Element, ItemStack } from '../../data/types';
 import type { OwnedHero } from '../../systems/player';
 import { fmt, h } from '../dom';
@@ -14,7 +15,8 @@ export function elementIcon(el: Element, size = 18): HTMLElement {
   return spriteEl(assetIds.element(el), { kind: 'icon', label: el[0].toUpperCase(), color: ELEMENT_COLORS[el], shape: 'circle' }, { height: size, className: 'icon', alt: el });
 }
 
-export function currencyIcon(c: 'gems' | 'gold', size = 18): HTMLElement {
+export function currencyIcon(c: 'gems' | 'gold' | 'orbs', size = 18): HTMLElement {
+  if (c === 'orbs') return spriteEl(assetIds.currency(c), { kind: 'icon', label: '', color: '#b98cff', shape: 'circle' }, { height: size, className: 'icon', alt: 'soul orbs' });
   return spriteEl(assetIds.currency(c), c === 'gems' ? { kind: 'icon', label: '', color: '#36d6b0', shape: 'gem' } : { kind: 'icon', label: 'G', color: '#e8c24a', shape: 'coin' }, { height: size, className: 'icon', alt: c });
 }
 
@@ -44,7 +46,9 @@ export function tierStars(tier: number, max = 8): HTMLElement {
 }
 
 export function heroPortrait(heroId: string, tier: number, size = 64, exact = false): HTMLElement {
-  return spriteEl(exact ? assetIds.heroPortrait(heroId, tier) : bestTierAsset(assetIds.heroPortrait, heroId, tier), { kind: 'hero', heroId, tier, pose: 'portrait' }, { height: size, className: 'portrait' });
+  // An enemy that joined shows its battle sprite until its portrait is delivered.
+  const recruitArt = isRecruitId(heroId) && !assets.url(assetIds.heroPortrait(heroId, tier)) ? assetIds.heroIdle(heroId, tier) : null;
+  return spriteEl(recruitArt ?? (exact ? assetIds.heroPortrait(heroId, tier) : bestTierAsset(assetIds.heroPortrait, heroId, tier)), { kind: 'hero', heroId, tier, pose: 'portrait' }, { height: size, className: 'portrait' });
 }
 
 export function heroIdleSprite(heroId: string, tier: number, size = 96): HTMLElement {

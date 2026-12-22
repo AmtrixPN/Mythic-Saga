@@ -33,6 +33,8 @@ export interface ItemStack {
 export interface EvolutionCost {
   gold: number;
   materials: ItemStack[];
+  /** Soul orbs, for enemies that joined the player. */
+  orbs?: number;
 }
 
 /** A summoned familiar that fights beside a hero from a given tier upward (visual + bonus hits). */
@@ -80,6 +82,8 @@ export interface HeroDef {
   palette: { hair: string; primary: string; secondary: string; accent: string; skin: string };
   companions: CompanionDef[];
   tiers: HeroTierDef[];
+  /** Set on recruits: the enemy this unit was before it joined (src/data/recruits.ts). */
+  enemyId?: string;
 }
 
 export type TargetKind = 'single_enemy' | 'all_enemies' | 'random_enemies' | 'self' | 'single_ally' | 'all_allies';

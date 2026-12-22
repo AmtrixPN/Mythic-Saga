@@ -1,0 +1,16 @@
+{
+  "_doc": "Beaten enemies that join the player (Zane, 2026-12-22). Every number here can be changed freely; src/data/recruits.ts turns each non-boss enemy into a playable unit with id foe_<enemyId>. chance: 0.25 = 25%. roll: 'quest' rolls once per cleared quest and one of the enemies you beat joins; 'enemy' rolls for every enemy beaten, up to maxPerQuest.",
+  "drops": { "chance": 0.25, "roll": "quest", "maxPerQuest": 3, "tierByAct": [1, 2, 3, 4, 5, 6] },
+  "units": {
+    "power": 0.85,
+    "burstFromTier": 3,
+    "rankNames": ["Recruit", "Fighter", "Veteran", "Elite", "Champion", "Warlord"]
+  },
+  "feedXp": [700, 3000, 8000, 20000, 48000, 80000],
+  "feedElementMatch": 1.5,
+  "feedXpReturn": 0.5,
+  "disenchantOrbs": [10, 25, 60, 120, 240, 400],
+  "evolveOrbs": [60, 150, 400, 900, 2000],
+  "questOrbsByAct": [5, 8, 12, 18, 25, 35],
+  "storage": { "start": 200, "step": 25, "max": 500, "orbsPerStep": 150 }
+}

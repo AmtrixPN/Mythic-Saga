@@ -1,10 +1,11 @@
+import { recruitConfig } from '../data/content';
 import { STARTER_SUPPLIES, newPlayer, newVillage, type PlayerState } from '../systems/player';
 
 /**
  * Local save system. Saves are versioned; add a migration whenever PlayerState changes shape.
  * A cloud account backend can later implement the same SaveStore interface.
  */
-export const SAVE_VERSION = 6;
+export const SAVE_VERSION = 7;
 const KEY = 'mythic-saga.save';
 
 export interface SaveFile {
@@ -46,6 +47,8 @@ const migrations: Record<number, (save: SaveFile) => SaveFile> = {
   4: (save) => ({ ...save, version: 5, player: { ...save.player, progress: { ...save.player.progress, smithing: { level: 1, xp: 0 } } } }),
   // v6 adds the story campaign: which scenes were watched.
   5: (save) => ({ ...save, version: 6, player: { ...save.player, progress: { ...save.player.progress, seenScenes: [] } } }),
+  // v7 adds soul orbs and room for enemies that join the player.
+  6: (save) => ({ ...save, version: 7, player: { ...save.player, currencies: { ...save.player.currencies, orbs: 0 }, storage: { capacity: recruitConfig.storage.start } } }),
 };
 
 export function serialize(player: PlayerState): string {
@@ -69,6 +72,7 @@ export function deserialize(raw: string): PlayerState {
     ...file.player,
     currencies: { ...fresh.currencies, ...file.player.currencies },
     progress: { ...fresh.progress, ...file.player.progress },
+    storage: { ...fresh.storage, ...file.player.storage },
     summon: { ...fresh.summon, ...file.player.summon },
     settings: { ...fresh.settings, ...file.player.settings },
     village: { buildings: { ...fresh.village.buildings, ...file.player.village?.buildings } },

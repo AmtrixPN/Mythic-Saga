@@ -1,7 +1,9 @@
 import type { ActDef, SceneDef, SoulStoneConfig, StatKey, AbilityDef, BannerDef, BuildingDef, EnemyDef, EquipmentDef, ExpeditionDef, HeroDef, ItemDef, StageDef, ChapterDef } from './types';
 import { ELEMENTS, GEAR_SLOTS, HERO_CLASSES, STAT_KEYS, TIER_COUNT } from './types';
 import { buildChapters, buildStages, type CampaignBalance } from './campaign';
+import { buildRecruitAbilities, buildRecruits, type RecruitConfig } from './recruits';
 import balanceJson from '../../data/campaign/balance.json';
+import recruitJson from '../../data/recruits/recruits.json';
 import soulJson from '../../data/soul/soul_stones.json';
 
 /**
@@ -30,6 +32,7 @@ const buildings = flatten<BuildingDef>(import.meta.glob('/data/village/buildings
 const expeditions = flatten<ExpeditionDef>(import.meta.glob('/data/village/expeditions*.json', { eager: true }));
 const banners = flatten<BannerDef>(import.meta.glob('/data/summon/*.json', { eager: true }));
 
+export const recruitConfig = recruitJson as unknown as RecruitConfig;
 export const soulConfig = soulJson as unknown as SoulStoneConfig;
 
 /** Soul stone id for an element, size, quality and (radiant only) stat trait. */
@@ -70,8 +73,11 @@ function required<T>(map: Map<string, T>, kind: string, id: string): T {
 }
 
 export class ContentDB {
+  /** Heroes that can be summoned. */
   readonly heroes = byId(heroes);
-  readonly abilities = byId(abilities);
+  /** Beaten enemies that can join the player, by unit id (foe_<enemyId>). */
+  readonly recruits = byId(buildRecruits(enemies, heroes, recruitConfig));
+  readonly abilities = byId([...abilities, ...buildRecruitAbilities(enemies, abilities)]);
   readonly enemies = byId(enemies);
   readonly acts = new Map(acts.map((a) => [a.id, a] as const));
   readonly scenes = byId(scenes);
@@ -83,7 +89,9 @@ export class ContentDB {
   readonly buildings = byId(buildings);
   readonly expeditions = byId(expeditions.sort((a, b) => a.minutes - b.minutes));
 
-  hero(id: string) { return required(this.heroes, 'hero', id); }
+  /** Any unit the player can own: a hero or a recruit. */
+  hero(id: string) { return this.recruits.get(id) ?? required(this.heroes, 'hero', id); }
+  hasUnit(id: string) { return this.heroes.has(id) || this.recruits.has(id); }
   ability(id: string) { return required(this.abilities, 'ability', id); }
   enemy(id: string) { return required(this.enemies, 'enemy', id); }
   chapter(id: number) { const c = this.chapters.get(id); if (!c) throw new Error(`Unknown chapter ${id}`); return c; }
@@ -123,6 +131,15 @@ export class ContentDB {
         t.evolution?.materials.forEach((m) => item(o, m.itemId));
       });
     }
+    for (const r of this.recruits.values()) {
+      for (const t of r.tiers) [t.abilities.attack, t.abilities.skill, t.abilities.ultimate].forEach((a) => abil(`${r.id} t${t.tier}`, a));
+    }
+    const rc = recruitConfig;
+    if (rc.drops.chance < 0 || rc.drops.chance > 1) errors.push('recruits: drop chance must be 0-1');
+    const lastTier = rc.evolveOrbs.length + 1;
+    if (lastTier > TIER_COUNT) errors.push('recruits: too many tiers');
+    if (rc.feedXp.length !== lastTier || rc.disenchantOrbs.length !== lastTier) errors.push(`recruits: feedXp and disenchantOrbs need ${lastTier} entries`);
+    if (rc.drops.tierByAct.some((t) => t < 1 || t > lastTier)) errors.push('recruits: tierByAct out of range');
     for (const e of this.enemies.values()) {
       e.abilities.forEach((a) => abil(e.id, a));
       e.phases?.forEach((p, i) => {

@@ -102,7 +102,7 @@ describe('growth limits and saves', () => {
   });
 
   it('migrates v5 saves without losing progress', () => {
-    expect(SAVE_VERSION).toBe(6);
+    expect(SAVE_VERSION).toBeGreaterThanOrEqual(6);
     const old = newPlayer('t') as ReturnType<typeof newPlayer> & { progress: { seenScenes?: string[] } };
     old.progress.clearedStages = ['c1_s1', 'c1_s2'];
     const { seenScenes: _drop, ...progress } = old.progress;

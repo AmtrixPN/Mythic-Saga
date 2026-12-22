@@ -45,7 +45,7 @@ it('measures campaign play time', () => {
       sum += t; fast += a.fast;
       console.log(`act ${i + 1}: ${hr(t)} h | story ${hr(a.story)} retries ${hr(a.retry)} farming ${hr(a.farm)} menus ${hr(a.menus)} reading ${hr(a.read)} | runs ${a.runs} (${a.farmRuns} farm, ${(a.farm / Math.max(1, a.farmRuns)).toFixed(0)}s each) story fight ${(a.story / 125).toFixed(0)}s ${(a.turns / 125).toFixed(1)} turns, bosses ${(a.bossTurns / 5).toFixed(0)} turns | energy ${a.energy}`);
     });
-    console.log(`TOTAL ${hr(sum)} h, ${player.runs} fights; fastest (2x auto throughout, story skipped) ${hr(fast)} h`);
+    console.log(`TOTAL ${hr(sum)} h, ${player.runs} fights, ${player.fed} recruits fed, ${Math.round(player.p.currencies.orbs / 1000)}K orbs; fastest (2x auto throughout, story skipped) ${hr(fast)} h`);
     totals.push(sum / 3600);
   }
   expect(Math.min(...totals)).toBeGreaterThan(300);

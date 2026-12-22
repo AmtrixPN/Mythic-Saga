@@ -260,7 +260,7 @@ function openSettings(navigate: (p: string) => void) {
     h('h3', null, 'Developer tools (playtest only)'),
     h('p.small', null, `Art registry: ${Object.entries(stats).map(([k, v]) => `${v} ${k}`).join(', ')}.`),
     h('div.row', null,
-      h('button.btn', { onclick: () => { game.update((p) => { p.currencies.gems += 5000; p.currencies.gold += 200000; addEnergy(p, 100); for (const it of game.db.items.values()) p.inventory[it.id] = (p.inventory[it.id] ?? 0) + (it.kind === 'consumable' ? 20 : 60); }); game.toast('Granted gems, gold and materials', 'good'); } }, 'Grant resources'),
+      h('button.btn', { onclick: () => { game.update((p) => { p.currencies.gems += 5000; p.currencies.gold += 200000; p.currencies.orbs += 5000; addEnergy(p, 100); for (const it of game.db.items.values()) p.inventory[it.id] = (p.inventory[it.id] ?? 0) + (it.kind === 'consumable' ? 20 : 60); }); game.toast('Granted gems, gold and materials', 'good'); } }, 'Grant resources'),
       h('button.btn', { onclick: () => { game.update((p) => { for (const hero of p.heroes) hero.level = game.db.heroTier(hero.heroId, hero.tier).maxLevel; }); game.toast('All heroes at max level', 'good'); } }, 'Max levels'),
       h('button.btn', { onclick: () => { game.update((p) => { for (const def of game.db.heroes.values()) { const owned = p.heroes.find((x) => x.heroId === def.id); if (owned) owned.tier = TIER_COUNT as 8; } }); game.toast('Owned heroes set to tier 8', 'good'); } }, 'Tier 8 preview'),
     ),

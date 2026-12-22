@@ -1,6 +1,6 @@
 import type { ContentDB } from '../data/content';
 import type { Stats, TierNumber } from '../data/types';
-import { STAT_KEYS, TIER_COUNT } from '../data/types';
+import { STAT_KEYS } from '../data/types';
 import type { OwnedHero, PlayerState } from './player';
 import { gearBonus } from './crafting';
 
@@ -42,16 +42,20 @@ export function addXp(db: ContentDB, hero: OwnedHero, amount: number): { levelsG
   return { levelsGained };
 }
 
+/** A unit's final tier: 8 for heroes, fewer for recruits. */
+export const maxTier = (db: ContentDB, heroId: string) => db.hero(heroId).tiers.length;
+
 export type EvolveCheck =
   | { ok: true }
-  | { ok: false; reason: 'max_tier' | 'level' | 'gold' | 'materials'; missing?: { itemId: string; have: number; need: number }[] };
+  | { ok: false; reason: 'max_tier' | 'level' | 'gold' | 'orbs' | 'materials'; missing?: { itemId: string; have: number; need: number }[] };
 
 export function canEvolve(db: ContentDB, player: PlayerState, hero: OwnedHero): EvolveCheck {
-  if (hero.tier >= TIER_COUNT) return { ok: false, reason: 'max_tier' };
+  if (hero.tier >= maxTier(db, hero.heroId)) return { ok: false, reason: 'max_tier' };
   const t = db.heroTier(hero.heroId, hero.tier);
   const cost = t.evolution!;
   if (hero.level < t.maxLevel) return { ok: false, reason: 'level' };
   if (player.currencies.gold < cost.gold) return { ok: false, reason: 'gold' };
+  if (player.currencies.orbs < (cost.orbs ?? 0)) return { ok: false, reason: 'orbs' };
   const missing = cost.materials
     .map((m) => ({ itemId: m.itemId, have: player.inventory[m.itemId] ?? 0, need: m.qty }))
     .filter((m) => m.have < m.need);
@@ -65,6 +69,7 @@ export function evolve(db: ContentDB, player: PlayerState, hero: OwnedHero): Evo
   if (!check.ok) return check;
   const cost = db.heroTier(hero.heroId, hero.tier).evolution!;
   player.currencies.gold -= cost.gold;
+  player.currencies.orbs -= cost.orbs ?? 0;
   for (const m of cost.materials) player.inventory[m.itemId] -= m.qty;
   hero.tier = (hero.tier + 1) as TierNumber;
   hero.level = 1;

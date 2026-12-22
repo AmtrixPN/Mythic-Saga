@@ -1,4 +1,5 @@
 import { content } from '../data/content';
+import { recruitEnemyId } from '../data/recruits';
 import type { Element, EnemyShape } from '../data/types';
 
 /**
@@ -42,6 +43,9 @@ function shade(hex: string, amt: number): string {
 
 /** Draws a 32x32 chibi caster/fighter. Higher tiers add trim, chains, aura and a crown. */
 function drawHero(ctx: CanvasRenderingContext2D, heroId: string, tier: number, portrait: boolean) {
+  // Recruits are drawn as the enemy they were, turned round to face the other side.
+  const enemyId = recruitEnemyId(heroId);
+  if (enemyId) { ctx.save(); ctx.translate(32, 0); ctx.scale(-1, 1); drawEnemy(ctx, enemyId); ctx.restore(); return; }
   const hero = content.heroes.get(heroId);
   const p = hero?.palette ?? STORY_PALETTES[heroId] ?? { hair: '#ccc', primary: '#556', secondary: '#334', accent: '#bb9', skin: '#dcb' };
   const px = (x: number, y: number, w: number, h: number, col: string) => { ctx.fillStyle = col; ctx.fillRect(x, y, w, h); };
@@ -217,7 +221,7 @@ function drawIcon(ctx: CanvasRenderingContext2D, label: string, color: string, s
 }
 
 function drawSplash(ctx: CanvasRenderingContext2D, heroId: string, tier: number) {
-  const hero = content.heroes.get(heroId);
+  const hero = content.heroes.get(heroId) ?? content.recruits.get(heroId);
   const col = hero ? ELEMENT_COLORS[hero.element] : heroId in STORY_PALETTES ? '#2a8a80' : '#888';
   const g = ctx.createRadialGradient(32, 40, 4, 32, 48, 60);
   g.addColorStop(0, shade(col, 0.2)); g.addColorStop(1, '#0b1420');

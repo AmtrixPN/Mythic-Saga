@@ -8,6 +8,7 @@ import { grantStageRewards } from '../../src/systems/rewards';
 import { addSummonerXp, XP_PER_ENERGY } from '../../src/systems/account';
 import { evolve, useTomes } from '../../src/systems/progression';
 import { infuseRoom, infuseSoul, ownedSouls } from '../../src/systems/soulstones';
+import { atMaxLevel, feed, isRecruit, keepReason } from '../../src/systems/recruits';
 import { summon } from '../../src/systems/gacha';
 import { cutInMs } from '../../src/systems/animation';
 
@@ -60,6 +61,8 @@ export class SimPlayer {
   readonly p: PlayerState;
   runs = 0;
   energy = 0;
+  /** Recruits fed so far. */
+  fed = 0;
   constructor(readonly rng: Rng, starter = 'brann') { this.p = newPlayer('Sim', starter); this.spend(); }
 
   team(): OwnedHero[] { return this.p.team.map((u) => this.p.heroes.find((h) => h.uid === u)!); }
@@ -81,7 +84,8 @@ export class SimPlayer {
     const { p } = this;
     while (p.currencies.gems >= 450 && Array.isArray(summon(db, p, 'banner_verdant_grimoire', 10, this.rng)));
     // The healer always comes along; the other four are the strongest.
-    const rank = (h: OwnedHero) => (h.heroId === 'nerissa' ? -100 : 0) - h.tier * 10 + TEAM_ORDER.indexOf(h.heroId);
+    // Beaten enemies that joined fill the seats no hero can take yet.
+    const rank = (h: OwnedHero) => (isRecruit(h) ? 1000 : 0) + (h.heroId === 'nerissa' ? -100 : 0) - h.tier * 10 + TEAM_ORDER.indexOf(h.heroId);
     const team = [...p.heroes].sort((a, b) => rank(a) - rank(b)).slice(0, 5);
     p.team = team.sort((a, b) => TEAM_ORDER.indexOf(a.heroId) - TEAM_ORDER.indexOf(b.heroId)).map((h) => h.uid);
     for (let again = true; again;) {
@@ -89,6 +93,13 @@ export class SimPlayer {
       for (const h of this.team()) while (evolve(db, p, h).ok) again = true;
       const behind = () => [...this.team()].sort((a, b) => a.tier - b.tier || a.level / db.heroTier(a.heroId, a.tier).maxLevel - b.level / db.heroTier(b.heroId, b.tier).maxLevel);
       for (const t of ['tome_mythic', 'tome_grand', 'tome_greater', 'tome_minor']) while ((p.inventory[t] ?? 0) > 0 && useTomes(db, p, behind()[0], t, 1)) again = true;
+      // Spare recruits are fed to a unit of their element, or to whoever is furthest behind.
+      for (const r of p.heroes.filter((u) => !keepReason(p, u))) {
+        const open = behind().filter((h) => !atMaxLevel(db, h));
+        const target = open.find((h) => db.hero(h.heroId).element === db.hero(r.heroId).element) ?? open[0];
+        if (!target) break;
+        if (feed(db, p, target.uid, [r.uid]).count) { again = true; this.fed++; }
+      }
       for (const s of ownedSouls(db, p)) {
         const soul = db.item(s.itemId).soul!;
         for (let n = 0; n < s.qty; n++) {

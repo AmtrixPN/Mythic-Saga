@@ -2,9 +2,9 @@ import { game } from '../../core/game';
 import { assetIds } from '../../assets/registry';
 import { backgroundEl, spriteEl } from '../../assets/sprite';
 import { ELEMENT_COLORS } from '../../assets/placeholder';
-import { ELEMENT_LABEL, STAT_KEYS, TIER_COUNT, type HeroTierDef } from '../../data/types';
+import { ELEMENT_LABEL, STAT_KEYS, type HeroTierDef } from '../../data/types';
 import type { OwnedHero } from '../../systems/player';
-import { canEvolve, evolve, heroStats, useTomes, xpToNext } from '../../systems/progression';
+import { canEvolve, evolve, heroStats, maxTier, useTomes, xpToNext } from '../../systems/progression';
 import { infuseRoom, infuseSoul, ownedSouls, soulXpFor } from '../../systems/soulstones';
 import { elementIcon, heroBustEl, heroSplashEl, itemIcon, itemStack, modal, soulIcon, statBar, tierStars, topBar } from '../components/common';
 import { fmt, h, sleep } from '../dom';
@@ -45,7 +45,7 @@ function header(o: OwnedHero) {
       h('div.name-row', null, elementIcon(def.element, 22), h('h2', null, def.name)),
       h('p.epithet', null, def.epithet),
       h('p.tier-name', null, `Tier ${o.tier}: ${t.name}`),
-      tierStars(o.tier, TIER_COUNT),
+      tierStars(o.tier, def.tiers.length),
       h('p.class', null, `${ELEMENT_LABEL[def.element]} · ${def.heroClass}`),
     ));
 }
@@ -71,11 +71,12 @@ export const heroScreen: Screen = ({ navigate, params }) => {
       header(o!),
       h('section.panel', null,
         h('h3', null, `Level ${o!.level} / ${t.maxLevel}`),
-        atMax ? h('p.small.good', null, o!.tier < TIER_COUNT ? 'Max level reached. Ready to evolve!' : 'Max level at the final tier.') : h('div', null, statBar(o!.xp, need, 'xp'), h('p.small', null, `${fmt(o!.xp)} / ${fmt(need)} XP`)),
+        atMax ? h('p.small.good', null, o!.tier < maxTier(game.db, o!.heroId) ? 'Max level reached. Ready to evolve!' : 'Max level at the final tier.') : h('div', null, statBar(o!.xp, need, 'xp'), h('p.small', null, `${fmt(o!.xp)} / ${fmt(need)} XP`)),
         h('div.stats', null, ...STAT_KEYS.map((k) => h('div.stat', null, h('span', null, STAT_LABEL[k]), h('b', null, fmt(stats[k]))))),
         h('div.row', null, ...tomes),
         h('div.row', null,
-          h('button.btn.primary', { onclick: () => navigate(`evolve/${o!.uid}`) }, o!.tier < TIER_COUNT ? 'Evolution' : 'Evolution path'),
+          h('button.btn.primary', { onclick: () => navigate(`evolve/${o!.uid}`) }, o!.tier < maxTier(game.db, o!.heroId) ? 'Evolution' : 'Evolution path'),
+          h('button.btn', { disabled: atMax, onclick: () => navigate(`feed/${o!.uid}`) }, 'Feed units'),
           h('button.btn', { onclick: () => { game.update((p) => { if (!p.team.includes(o!.uid) && p.team.length < 5) p.team.push(o!.uid); }); navigate('team'); } }, 'Team'))),
       soulPanel(o!, render),
       h('section.panel', null, h('h3', null, 'Equipment'), gearSlots(o!, render)),
@@ -128,7 +129,7 @@ export const evolveScreen: Screen = ({ navigate, params }) => {
   const bar = topBar('Evolution', () => navigate(o ? `hero/${o.uid}` : 'heroes'));
   if (!o) { navigate('heroes'); return { el: h('main.screen'), dispose: bar.dispose }; }
   const def = game.db.hero(o.heroId);
-  let preview = Math.min(TIER_COUNT, o.tier + 1);
+  let preview = Math.min(maxTier(game.db, o!.heroId), o.tier + 1);
   const body = h('div.content');
 
   function render() {
@@ -145,10 +146,11 @@ export const evolveScreen: Screen = ({ navigate, params }) => {
       h('h3', null, `Evolve to tier ${o!.tier + 1}: ${game.db.heroTier(o!.heroId, o!.tier + 1).name}`),
       h('ul.req-list', null,
         h('li', { class: o!.level >= cur.maxLevel ? 'ok' : 'missing' }, `Reach level ${cur.maxLevel} (now ${o!.level})`),
-        h('li', { class: game.player.currencies.gold >= cost.gold ? 'ok' : 'missing' }, `${fmt(cost.gold)} gold (have ${fmt(game.player.currencies.gold)})`)),
+        h('li', { class: game.player.currencies.gold >= cost.gold ? 'ok' : 'missing' }, `${fmt(cost.gold)} gold (have ${fmt(game.player.currencies.gold)})`),
+        cost.orbs ? h('li', { class: game.player.currencies.orbs >= cost.orbs ? 'ok' : 'missing' }, `${fmt(cost.orbs)} soul orbs (have ${fmt(game.player.currencies.orbs)})`) : null),
       h('div.row', null, ...cost.materials.map((m) => itemStack(m, game.player.inventory[m.itemId] ?? 0))),
       h('button.btn.primary.big', { disabled: !check.ok, onclick: doEvolve }, check.ok ? 'Evolve!' : 'Requirements not met'),
-      check.ok ? null : h('p.small', null, 'Earn materials and gold in the Campaign. Duplicate summons also give sigils and crystals.'),
+      check.ok ? null : h('p.small', null, cost.orbs ? 'Earn soul orbs from quests, or by disenchanting units you do not need.' : 'Earn materials and gold in the Campaign. Duplicate summons also give sigils and crystals.'),
     ) : h('section.panel', null, h('h3', null, 'Final form reached'), h('p', null, `${def.name} has reached the final tier.`));
 
     body.replaceChildren(
@@ -156,7 +158,7 @@ export const evolveScreen: Screen = ({ navigate, params }) => {
       h('section.panel.evo-preview', null,
         h('div.splash-wrap', null, splash(o!.heroId, preview, 260, true)),
         h('div', null,
-          h('h3', null, `Tier ${preview}: ${pt.name}`), tierStars(preview),
+          h('h3', null, `Tier ${preview}: ${pt.name}`), tierStars(preview, def.tiers.length),
           h('p.small', null, preview > o!.tier ? 'Not yet unlocked' : preview === o!.tier ? 'Current form' : 'Past form'),
           h('p.small', null, `Max level ${pt.maxLevel} · HP ${fmt(pt.maxStats.hp)} · ATK ${fmt(pt.maxStats.atk)} at max`),
           abilityList(pt, o!.heroId))),
@@ -177,9 +179,9 @@ export const evolveScreen: Screen = ({ navigate, params }) => {
     stage.classList.remove('flash');
     stage.classList.add('reveal');
     const t = game.db.heroTier(o!.heroId, o!.tier);
-    stage.after(h('div.evo-text', null, h('h2', null, 'Evolution!'), h('p', null, `${def.name} became ${t.name}`), tierStars(o!.tier),
+    stage.after(h('div.evo-text', null, h('h2', null, 'Evolution!'), h('p', null, `${def.name} became ${t.name}`), tierStars(o!.tier, def.tiers.length),
       t.companions.length ? h('p.good', null, `Companion${t.companions.length > 1 ? 's' : ''}: ${t.companions.map((c) => def.companions.find((x) => x.id === c)!.name).join(' and ')}`) : null,
-      h('button.btn.primary', { onclick: () => { m.close(); preview = Math.min(TIER_COUNT, o!.tier + 1); render(); } }, 'Continue')));
+      h('button.btn.primary', { onclick: () => { m.close(); preview = Math.min(maxTier(game.db, o!.heroId), o!.tier + 1); render(); } }, 'Continue')));
   }
 
   render();

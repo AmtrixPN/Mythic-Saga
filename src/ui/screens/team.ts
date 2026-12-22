@@ -1,6 +1,7 @@
 import { game } from '../../core/game';
 import { TEAM_SIZE } from '../../systems/player';
 import { backgroundEl } from '../../assets/sprite';
+import { isRecruit } from '../../systems/recruits';
 import { heroTile, topBar } from '../components/common';
 import { h } from '../dom';
 import type { Screen } from '../router';
@@ -21,19 +22,19 @@ export const teamScreen: Screen = ({ navigate, params }) => {
         i > 0 ? h('button.btn.btn-small', { onclick: () => makeLeader(o.uid) }, 'Make leader') : null);
     }));
     const inTeam = new Set(game.player.team);
-    roster.replaceChildren(...game.player.heroes.map((o) => heroTile(o, { selected: inTeam.has(o.uid), onClick: () => toggle(o.uid) })));
+    roster.replaceChildren(...[...game.player.heroes].sort((a, b) => Number(isRecruit(a)) - Number(isRecruit(b)) || b.tier - a.tier || b.level - a.level).map((o) => heroTile(o, { selected: inTeam.has(o.uid), onClick: () => toggle(o.uid) })));
     const leader = team[0];
     const ls = leader && game.db.heroTier(leader.heroId, leader.tier).abilities.leader;
-    leaderInfo.replaceChildren(ls ? `Leader skill: ${game.db.ability(ls).name}. ${game.db.ability(ls).description}` : 'Your leader has no leader skill yet (unlocks at tier 3).');
+    leaderInfo.replaceChildren(ls ? `Leader skill: ${game.db.ability(ls).name}. ${game.db.ability(ls).description}` : leader && isRecruit(leader) ? 'Recruits have no leader skill. Put a hero first to use one.' : 'Your leader has no leader skill yet (unlocks at tier 3).');
   }
 
   function toggle(uid: string) {
     game.update((p) => {
       if (p.team.includes(uid)) {
-        if (p.team.length === 1) { game.toast('Your team needs at least one hero', 'bad'); return; }
+        if (p.team.length === 1) { game.toast('Your team needs at least one unit', 'bad'); return; }
         p.team = p.team.filter((u) => u !== uid);
       } else if (p.team.length >= TEAM_SIZE) {
-        game.toast(`A team holds ${TEAM_SIZE} heroes`, 'bad');
+        game.toast(`A team holds ${TEAM_SIZE} units`, 'bad');
       } else p.team.push(uid);
     });
     render();
@@ -48,7 +49,7 @@ export const teamScreen: Screen = ({ navigate, params }) => {
   const el = h('main.screen', null, backgroundEl('bg.hub'), bar.el,
     h('div.content', null,
       h('h2.section-title', null, 'Your team'), slots, leaderInfo,
-      h('h2.section-title', null, 'Tap a hero to add or remove'), roster,
+      h('h2.section-title', null, 'Tap a unit to add or remove'), roster,
       h('div.row.center', null, h('button.btn.primary', { onclick: () => navigate(returnTo) }, 'Done'))));
   return { el, dispose: bar.dispose };
 };
