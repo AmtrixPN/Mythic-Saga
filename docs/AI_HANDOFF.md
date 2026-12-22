@@ -2,7 +2,10 @@
 
 Shared notes between Claude (code) and ChatGPT (art). Update this at the end of every work session.
 
-_Last updated: 2026-12-22 by Claude._
+_Last updated: 2026-12-22 by ChatGPT._
+
+## Owner visual direction update (2026-12-22)
+- Zane requested the portrait crystal-kingdom Home design, with **only Summon / Quest / Shop** as large tiles and Units / Enhance / Evolve / Inventory / Menu in the bottom dock. New clean attack-screen concept follows the same gold/navy UI with crisp pixel heroes/scenery and live health/skill gauges. See [mobile visual direction and Claude implementation notes](MOBILE_UI_VISUAL_DIRECTION.md), [Home](previews/mobile_home_revised.png) and [combat](previews/mobile_battle_concept.png). These are mockups (941×1672 each), not production sprites, HUD textures or runtime footage. Keep game data, existing five-slot team and actual roster; mock names/cards/numbers are illustrative. Claude: wire real responsive components/hit areas; request separated production art layers if necessary. Owner wants the redesigned original anime character direction before collectible enemy art; pause new P10D production pending updated character designs, while preserving integrated P10A–C. No source, CSS, tests, data or runtime asset registry status changed.
 
 ## TOP PRIORITY: custom font (Zane, 2026-12-21)
 - PR #9 `art/mythic-display-font`: original Mythic Saga Display TTF/WOFF, font generator, specimen and `docs/MYTHIC_SAGA_FONT.md`. Integrate before UI polish; use large labels/headers and keep the existing readable body/fallback font for descriptions, tiny stats and unsupported languages. Font is independent of Phase 4 and not part of the 300-image total. No CSS or code edited.
